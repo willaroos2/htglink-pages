@@ -1,0 +1,34 @@
+id,resource_id,provider_id,published_on,title,summary,prompted_by_feedback
+upd-001,res-011,pr-003,2026-04-15,Volunteer-only option,A lighter support package for programs run entirely by volunteers.,Yes
+upd-002,res-008,pr-001,2026-04-20,Photos from border towns,Added flyer photos from communities along the Arizona and Texas border.,Yes
+upd-003,res-001,pr-002,2026-05-04,Upper Peninsula examples,New sample conversations from volunteer messengers in Michigan's Upper Peninsula.,Yes
+upd-004,res-022,pr-005,2026-05-05,Youth scenarios,New role-play scenarios for supporting teens and young adults.,Yes
+upd-005,res-005,pr-001,2026-05-12,Guidance for Deaf readers,New tips on writing for readers whose first language is ASL.,Yes
+upd-006,res-030,pr-008,2026-05-18,Quick checklist version,A one-page proposal checklist for smaller grants.,Yes
+upd-007,res-046,pr-016,2026-06-02,Food security measures,Three new outcome measures for food security programs.,No
+upd-008,res-003,pr-003,2026-06-10,Southern cooking examples,Meal planning handouts now include Southern and soul food dishes.,Yes
+upd-009,res-020,pr-004,2026-06-29,Traditional Native foods,Two new class sessions built around traditional Native foods.,Yes
+upd-010,res-026,pr-006,2026-07-01,2025 county data,The dashboard now includes 2025 data for every county.,No
+upd-011,res-013,pr-001,2026-07-08,Hmong reviewers from the start,Adaptation projects now include Hmong community reviewers from the first draft.,Yes
+upd-012,res-021,pr-004,2026-07-14,Hmong audio versions,Recorded Hmong audio versions of the guide for elders.,Yes
+upd-013,res-041,pr-014,2026-07-20,Woodstove safety,A new woodstove and chimney section in the checklist.,Yes
+upd-014,res-036,pr-011,2026-07-27,Mixteco terms and examples,Added a glossary of Mixteco health terms to the course.,Yes
+upd-015,res-005,pr-001,2026-08-03,Long sentences are flagged,"Sentences over 20 words are now highlighted, with suggested rewrites.",No
+upd-016,res-009,pr-002,2026-08-12,Research from Black communities,Added four studies on trusted messengers in Black communities.,Yes
+upd-017,res-040,pr-013,2026-08-18,Vietnamese radio scripts,Ten scripts are now available in Vietnamese.,Yes
+upd-018,res-028,pr-007,2026-08-25,Tips for rural roads,Safety tips for walking groups on rural roads without sidewalks.,Yes
+upd-019,res-023,pr-005,2026-09-10,Shorter coaching calls,Coaching can now be booked as 30-minute calls every two weeks.,Yes
+upd-020,res-001,pr-002,2026-09-15,Stories from Black churches,Two new conversation examples written with ministers in the Mississippi Delta.,Yes
+upd-021,res-049,pr-019,2026-09-16,Local clinic finder,Each fact sheet now links to a page for finding a nearby clinic.,Yes
+upd-022,res-012,pr-001,2026-09-21,Mixteco and Zapoteco interpreters,Interpretation is now available in two Indigenous languages from Mexico.,Yes
+upd-023,res-014,pr-003,2026-09-24,The skills lab in Spanish,A Spanish-language cohort now starts every quarter.,Yes
+upd-024,res-009,pr-002,2026-10-01,Research led by Native communities,A new section on studies led by tribal health programs.,Yes
+upd-025,res-044,pr-015,2026-10-05,Updated device list,The guide now covers lending tablets with built-in hotspots.,No
+upd-026,res-007,pr-003,2026-10-12,Vietnamese and Hmong handouts,All eight session handouts are now available in Vietnamese and Hmong.,Yes
+upd-027,res-039,pr-013,2026-10-28,ASL-first editing,Videos can now be edited with ASL as the primary language.,Yes
+upd-028,res-008,pr-001,2026-11-09,Orchard and field work photos,Added photos of orchard and field workers to the image library.,Yes
+upd-029,res-007,pr-003,2026-11-14,Large print handouts,Every handout now comes in a large print version.,Yes
+upd-030,res-001,pr-002,2026-11-18,Mountain community stories,Three new stories from Appalachian volunteers about talking with neighbors.,Yes
+upd-031,res-003,pr-003,2026-11-20,Punjabi dishes in meal planning,Added Punjabi dishes and portion guides to the session 3 handouts.,Yes
+upd-032,res-004,pr-002,2026-11-30,Calls are now recorded,Each monthly call is recorded and shared with members within two days.,Yes
+upd-033,res-016,pr-002,2026-12-01,Evening coaching calls,Coaching calls are now available on weekday evenings for volunteer teams.,Yes

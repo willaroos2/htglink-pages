@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore Resources - The Workbench</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<input class="vh" type="radio" name="view" id="v-foryou" checked>
+<input class="vh" type="radio" name="view" id="v-audience">
+<input class="vh" type="radio" name="view" id="v-similar">
+<input class="vh" type="radio" name="view" id="v-rated">
+<input class="vh" type="radio" name="view" id="v-new">
+<input class="vh" type="radio" name="view" id="v-all">
+<input class="vh" type="radio" name="view" id="v-s1">
+<input class="vh" type="radio" name="view" id="v-s2">
+<input class="vh" type="radio" name="view" id="v-s3">
+<input class="vh" type="radio" name="sel" id="r0">
+<input class="vh" type="radio" name="sel" id="r1" checked>
+<input class="vh" type="radio" name="sel" id="r2">
+<input class="vh" type="radio" name="sel" id="r3">
+<input class="vh" type="radio" name="sel" id="r4">
+<input class="vh" type="radio" name="sel" id="r5">
+<input class="vh" type="radio" name="sel" id="r6">
+<input class="vh" type="radio" name="sel" id="r7">
+<input class="vh" type="radio" name="sel" id="r8">
+<input class="vh" type="radio" name="sel" id="r9">
+<input class="vh" type="radio" name="sel" id="r10">
+
+<!-- LEFT: views -->
+<nav class="left" aria-label="Views">
+  <div class="brand">
+    <div class="brand-top"><span class="mark"></span><strong>Explore Resources</strong></div>
+    <div class="org">Riverside Community Alliance<small>Youth and families</small></div>
+  </div>
+  <div class="left-scroll">
+    <h2 class="nh">Suggested</h2>
+<label class="nav" for="v-foryou"><span class="nm">For you</span></label>
+<label class="nav" for="v-audience"><span class="nm">Fits your audience</span><span class="cnt">48</span></label>
+<label class="nav" for="v-similar"><span class="nm">Used by organizations like yours</span><span class="cnt">36</span></label>
+<label class="nav" for="v-rated"><span class="nm">Highest rated</span><span class="cnt">40</span></label>
+<label class="nav" for="v-new"><span class="nm">Newly added</span><span class="badge unreadb">12 unread</span></label>
+<label class="nav" for="v-all"><span class="nm">Everything</span><span class="cnt">212</span></label>
+    <h2 class="nh">Saved searches</h2>
+<label class="nav" for="v-s1"><span class="nm">Youth mental health guides</span><span class="badge newb">5 new</span></label>
+<label class="nav" for="v-s2"><span class="nm">Food access grants</span><span class="badge newb">2 new</span></label>
+<label class="nav" for="v-s3"><span class="nm">Rural family programs</span><span class="badge zero">0 new</span></label>
+  </div>
+  <div class="left-cta">
+<a class="cta " href="guided-search.html">
+  <span class="cta-q">Not sure what you're looking for?</span>
+  <span class="cta-go">Get help finding it</span>
+</a>
+  </div>
+</nav>
+
+<!-- CENTER: results -->
+<main class="center">
+  <div class="chead">
+    <div class="titlebar">
+      <div class="tt">
+        <h1><span class="vt vt-foryou">For you</span><span class="vt vt-audience">Fits your audience</span><span class="vt vt-similar">Used by organizations like yours</span><span class="vt vt-rated">Highest rated</span><span class="vt vt-new">Newly added</span><span class="vt vt-all">Everything</span><span class="vt vt-s1">Youth mental health guides</span><span class="vt vt-s2">Food access grants</span><span class="vt vt-s3">Rural family programs</span></h1>
+        <span class="count"><span class="vt vt-foryou">14 in digest</span><span class="vt vt-audience">48 results</span><span class="vt vt-similar">36 results</span><span class="vt vt-rated">40 results</span><span class="vt vt-new">12 new</span><span class="vt vt-all">212 results</span><span class="vt vt-s1">23 results</span><span class="vt vt-s2">17 results</span><span class="vt vt-s3">0 results</span></span>
+        <span class="filtered">Filtered</span>
+      </div>
+      <div class="actions">
+        <button type="button" class="save save-new">Save this search</button>
+        <button type="button" class="save save-upd">Update saved search</button>
+        <button type="button" class="sortbtn" popovertarget="pop-sort" style="anchor-name:--a-sort"><em>Sort</em> <span class="sortv sortv-0">Recommended</span><span class="sortv sortv-1">Highest rated</span><span class="sortv sortv-2">Newest</span><span class="sortv sortv-3">Most used</span><span class="sortv sortv-4">A to Z</span></button>
+      </div>
+      <p class="desc"><span class="vt vt-foryou">A digest picked for Riverside Community Alliance</span><span class="vt vt-audience">Made for youth and families</span><span class="vt vt-similar">Youth and family organizations of your size</span><span class="vt vt-rated">Rated by organizations that used them</span><span class="vt vt-new">Added since your last visit, 12 unread</span><span class="vt vt-all">Every resource in the directory</span><span class="vt vt-s1">Saved search: Guides, Mental wellbeing, Youth</span><span class="vt vt-s2">Saved search: Grants, Healthy eating, Food insecurity</span><span class="vt vt-s3">Saved search: Families, Rural residents</span></p>
+    </div>
+
+    <form class="toolbar" id="filters">
+      <span class="tlabel">Filter</span>
+      <button type="button" class="fbtn fb-type" popovertarget="pop-type" style="anchor-name:--a-type">Type <i class="dot"></i></button>
+      <button type="button" class="fbtn fb-goals" popovertarget="pop-goals" style="anchor-name:--a-goals">Goals <i class="dot"></i></button>
+      <button type="button" class="fbtn fb-aud" popovertarget="pop-aud" style="anchor-name:--a-aud">Audience <i class="dot"></i></button>
+      <button type="button" class="fbtn fb-prob" popovertarget="pop-prob" style="anchor-name:--a-prob">Problem <i class="dot"></i></button>
+      <span class="rule">Within a filter: <b>any of</b>. Across filters: <b>all of</b>.</span>
+
+      <div class="chips">
+        <span class="chips-l">Matching</span>
+        <div class="cgs"><div class="cg cg-type"><span class="cgl">Type <em>any of</em></span><label class="chip chip-ty-1" for="ty-1">All tools and materials</label><label class="chip chip-ty-1-1" for="ty-1-1">Guides</label><label class="chip chip-ty-1-2" for="ty-1-2">Tools</label><label class="chip chip-ty-1-3" for="ty-1-3">Data</label><label class="chip chip-ty-1-4" for="ty-1-4">Curricula</label><label class="chip chip-ty-1-5" for="ty-1-5">Templates</label><label class="chip chip-ty-1-6" for="ty-1-6">Evidence summaries</label><label class="chip chip-ty-2" for="ty-2">All training and learning</label><label class="chip chip-ty-2-1" for="ty-2-1">Courses</label><label class="chip chip-ty-2-2" for="ty-2-2">Workshops</label><label class="chip chip-ty-2-3" for="ty-2-3">Webinars</label><label class="chip chip-ty-2-4" for="ty-2-4">Coaching</label><label class="chip chip-ty-3" for="ty-3">All funding</label><label class="chip chip-ty-3-1" for="ty-3-1">Grants</label><label class="chip chip-ty-3-2" for="ty-3-2">Sponsorships</label><label class="chip chip-ty-3-3" for="ty-3-3">In-kind support</label><label class="chip chip-ty-4" for="ty-4">All people and networks</label><label class="chip chip-ty-4-1" for="ty-4-1">Experts</label><label class="chip chip-ty-4-2" for="ty-4-2">Peer groups</label><label class="chip chip-ty-4-3" for="ty-4-3">Coalitions</label><label class="chip chip-ty-4-4" for="ty-4-4">Mentors</label><label class="chip chip-ty-5" for="ty-5">All services</label><label class="chip chip-ty-5-1" for="ty-5-1">Technical assistance</label><label class="chip chip-ty-5-2" for="ty-5-2">Evaluation support</label><label class="chip chip-ty-5-3" for="ty-5-3">Translation</label><label class="chip chip-ty-5-4" for="ty-5-4">Facilitation</label></div><div class="cg cg-goal"><span class="cgl">Goals <em>any of</em></span><label class="chip chip-go-1" for="go-1">Healthy eating</label><label class="chip chip-go-2" for="go-2">Active living</label><label class="chip chip-go-3" for="go-3">Mental wellbeing</label><label class="chip chip-go-4" for="go-4">Safe neighborhoods</label><label class="chip chip-go-5" for="go-5">Stable housing</label><label class="chip chip-go-6" for="go-6">Access to care</label><label class="chip chip-go-7" for="go-7">Economic opportunity</label><label class="chip chip-go-8" for="go-8">Early childhood development</label><label class="chip chip-go-9" for="go-9">Social connection</label><label class="chip chip-go-10" for="go-10">Clean environment</label></div><div class="cg cg-aud"><span class="cgl">Audience <em>any of</em></span><label class="chip chip-au-1" for="au-1">Youth</label><label class="chip chip-au-2" for="au-2">Families</label><label class="chip chip-au-3" for="au-3">Older adults</label><label class="chip chip-au-4" for="au-4">Immigrants and refugees</label><label class="chip chip-au-5" for="au-5">People with disabilities</label><label class="chip chip-au-6" for="au-6">Rural residents</label><label class="chip chip-au-7" for="au-7">Frontline staff</label></div><div class="cg cg-prob"><span class="cgl">Problem <em>any of</em></span><label class="chip chip-pr-1" for="pr-1">Food insecurity</label><label class="chip chip-pr-2" for="pr-2">Social isolation</label><label class="chip chip-pr-3" for="pr-3">Chronic disease</label><label class="chip chip-pr-4" for="pr-4">Substance use</label><label class="chip chip-pr-5" for="pr-5">Housing instability</label><label class="chip chip-pr-6" for="pr-6">Transportation barriers</label><label class="chip chip-pr-7" for="pr-7">Unemployment</label><label class="chip chip-pr-8" for="pr-8">Youth disengagement</label></div></div>
+        <button type="reset" class="clear">Clear all</button>
+      </div>
+
+<div id="pop-type" popover class="pop pop-type">
+  <div class="pophead"><strong>Type</strong><span>Pick a whole type, or any mix of subcategories.</span></div>
+  <div class="typemenu">
+    <input class="vh" type="radio" name="typepane" id="tp-1" checked>
+<input class="vh" type="radio" name="typepane" id="tp-2">
+<input class="vh" type="radio" name="typepane" id="tp-3">
+<input class="vh" type="radio" name="typepane" id="tp-4">
+<input class="vh" type="radio" name="typepane" id="tp-5">
+    <div class="tcol">
+<div class="trow trow-1"><input class="fi fi-type tcb" type="checkbox" id="ty-1" name="ty" aria-label="All tools and materials"><label for="tp-1" class="tn"><span>Tools and materials</span><i class="chev"></i></label></div>
+<div class="trow trow-2"><input class="fi fi-type tcb" type="checkbox" id="ty-2" name="ty" aria-label="All training and learning"><label for="tp-2" class="tn"><span>Training and learning</span><i class="chev"></i></label></div>
+<div class="trow trow-3"><input class="fi fi-type tcb" type="checkbox" id="ty-3" name="ty" aria-label="All funding"><label for="tp-3" class="tn"><span>Funding</span><i class="chev"></i></label></div>
+<div class="trow trow-4"><input class="fi fi-type tcb" type="checkbox" id="ty-4" name="ty" aria-label="All people and networks"><label for="tp-4" class="tn"><span>People and networks</span><i class="chev"></i></label></div>
+<div class="trow trow-5"><input class="fi fi-type tcb" type="checkbox" id="ty-5" name="ty" aria-label="All services"><label for="tp-5" class="tn"><span>Services</span><i class="chev"></i></label></div>
+    </div>
+    <div class="scol">
+<div class="pane pane-1">
+    <label class="opt allopt" for="ty-1"><span class="fakebox"></span><span>All tools and materials</span></label>
+    <div class="subs">
+<label class="opt sub"><input class="fi fi-type sub-1" type="checkbox" id="ty-1-1" name="sub"><span>Guides</span></label>
+<label class="opt sub"><input class="fi fi-type sub-1" type="checkbox" id="ty-1-2" name="sub"><span>Tools</span></label>
+<label class="opt sub"><input class="fi fi-type sub-1" type="checkbox" id="ty-1-3" name="sub"><span>Data</span></label>
+<label class="opt sub"><input class="fi fi-type sub-1" type="checkbox" id="ty-1-4" name="sub"><span>Curricula</span></label>
+<label class="opt sub"><input class="fi fi-type sub-1" type="checkbox" id="ty-1-5" name="sub"><span>Templates</span></label>
+<label class="opt sub"><input class="fi fi-type sub-1" type="checkbox" id="ty-1-6" name="sub"><span>Evidence summaries</span></label>
+    </div>
+  </div>
+<div class="pane pane-2">
+    <label class="opt allopt" for="ty-2"><span class="fakebox"></span><span>All training and learning</span></label>
+    <div class="subs">
+<label class="opt sub"><input class="fi fi-type sub-2" type="checkbox" id="ty-2-1" name="sub"><span>Courses</span></label>
+<label class="opt sub"><input class="fi fi-type sub-2" type="checkbox" id="ty-2-2" name="sub"><span>Workshops</span></label>
+<label class="opt sub"><input class="fi fi-type sub-2" type="checkbox" id="ty-2-3" name="sub"><span>Webinars</span></label>
+<label class="opt sub"><input class="fi fi-type sub-2" type="checkbox" id="ty-2-4" name="sub"><span>Coaching</span></label>
+    </div>
+  </div>
+<div class="pane pane-3">
+    <label class="opt allopt" for="ty-3"><span class="fakebox"></span><span>All funding</span></label>
+    <div class="subs">
+<label class="opt sub"><input class="fi fi-type sub-3" type="checkbox" id="ty-3-1" name="sub"><span>Grants</span></label>
+<label class="opt sub"><input class="fi fi-type sub-3" type="checkbox" id="ty-3-2" name="sub"><span>Sponsorships</span></label>
+<label class="opt sub"><input class="fi fi-type sub-3" type="checkbox" id="ty-3-3" name="sub"><span>In-kind support</span></label>
+    </div>
+  </div>
+<div class="pane pane-4">
+    <label class="opt allopt" for="ty-4"><span class="fakebox"></span><span>All people and networks</span></label>
+    <div class="subs">
+<label class="opt sub"><input class="fi fi-type sub-4" type="checkbox" id="ty-4-1" name="sub"><span>Experts</span></label>
+<label class="opt sub"><input class="fi fi-type sub-4" type="checkbox" id="ty-4-2" name="sub"><span>Peer groups</span></label>
+<label class="opt sub"><input class="fi fi-type sub-4" type="checkbox" id="ty-4-3" name="sub"><span>Coalitions</span></label>
+<label class="opt sub"><input class="fi fi-type sub-4" type="checkbox" id="ty-4-4" name="sub"><span>Mentors</span></label>
+    </div>
+  </div>
+<div class="pane pane-5">
+    <label class="opt allopt" for="ty-5"><span class="fakebox"></span><span>All services</span></label>
+    <div class="subs">
+<label class="opt sub"><input class="fi fi-type sub-5" type="checkbox" id="ty-5-1" name="sub"><span>Technical assistance</span></label>
+<label class="opt sub"><input class="fi fi-type sub-5" type="checkbox" id="ty-5-2" name="sub"><span>Evaluation support</span></label>
+<label class="opt sub"><input class="fi fi-type sub-5" type="checkbox" id="ty-5-3" name="sub"><span>Translation</span></label>
+<label class="opt sub"><input class="fi fi-type sub-5" type="checkbox" id="ty-5-4" name="sub"><span>Facilitation</span></label>
+    </div>
+  </div>
+    </div>
+  </div>
+  <div class="popfoot"><button type="button" popovertarget="pop-type" popovertargetaction="hide">Done</button></div>
+</div>
+<div id="pop-goals" popover class="pop pop-goal">
+  <div class="pophead"><strong>Community goals</strong><span>Tick any. Results match any ticked option.</span></div>
+  <div class="opts cols2">
+<label class="opt"><input class="fi fi-goal" type="checkbox" id="go-1" name="go"><span>Healthy eating</span></label>
+<label class="opt"><input class="fi fi-goal" type="checkbox" id="go-2" name="go"><span>Active living</span></label>
+<label class="opt"><input class="fi fi-goal" type="checkbox" id="go-3" name="go"><span>Mental wellbeing</span></label>
+<label class="opt"><input class="fi fi-goal" type="checkbox" id="go-4" name="go"><span>Safe neighborhoods</span></label>
+<label class="opt"><input class="fi fi-goal" type="checkbox" id="go-5" name="go"><span>Stable housing</span></label>
+<label class="opt"><input class="fi fi-goal" type="checkbox" id="go-6" name="go"><span>Access to care</span></label>
+<label class="opt"><input class="fi fi-goal" type="checkbox" id="go-7" name="go"><span>Economic opportunity</span></label>
+<label class="opt"><input class="fi fi-goal" type="checkbox" id="go-8" name="go"><span>Early childhood development</span></label>
+<label class="opt"><input class="fi fi-goal" type="checkbox" id="go-9" name="go"><span>Social connection</span></label>
+<label class="opt"><input class="fi fi-goal" type="checkbox" id="go-10" name="go"><span>Clean environment</span></label>
+  </div>
+  <div class="popfoot"><button type="button" popovertarget="pop-goals" popovertargetaction="hide">Done</button></div>
+</div>
+<div id="pop-aud" popover class="pop pop-aud">
+  <div class="pophead"><strong>Intended audience</strong><span>Tick any. Results match any ticked option.</span></div>
+  <div class="opts cols1">
+<label class="opt"><input class="fi fi-aud" type="checkbox" id="au-1" name="au"><span>Youth</span></label>
+<label class="opt"><input class="fi fi-aud" type="checkbox" id="au-2" name="au"><span>Families</span></label>
+<label class="opt"><input class="fi fi-aud" type="checkbox" id="au-3" name="au"><span>Older adults</span></label>
+<label class="opt"><input class="fi fi-aud" type="checkbox" id="au-4" name="au"><span>Immigrants and refugees</span></label>
+<label class="opt"><input class="fi fi-aud" type="checkbox" id="au-5" name="au"><span>People with disabilities</span></label>
+<label class="opt"><input class="fi fi-aud" type="checkbox" id="au-6" name="au"><span>Rural residents</span></label>
+<label class="opt"><input class="fi fi-aud" type="checkbox" id="au-7" name="au"><span>Frontline staff</span></label>
+  </div>
+  <div class="popfoot"><button type="button" popovertarget="pop-aud" popovertargetaction="hide">Done</button></div>
+</div>
+<div id="pop-prob" popover class="pop pop-prob">
+  <div class="pophead"><strong>Community problem</strong><span>Tick any. Results match any ticked option.</span></div>
+  <div class="opts cols1">
+<label class="opt"><input class="fi fi-prob" type="checkbox" id="pr-1" name="pr"><span>Food insecurity</span></label>
+<label class="opt"><input class="fi fi-prob" type="checkbox" id="pr-2" name="pr"><span>Social isolation</span></label>
+<label class="opt"><input class="fi fi-prob" type="checkbox" id="pr-3" name="pr"><span>Chronic disease</span></label>
+<label class="opt"><input class="fi fi-prob" type="checkbox" id="pr-4" name="pr"><span>Substance use</span></label>
+<label class="opt"><input class="fi fi-prob" type="checkbox" id="pr-5" name="pr"><span>Housing instability</span></label>
+<label class="opt"><input class="fi fi-prob" type="checkbox" id="pr-6" name="pr"><span>Transportation barriers</span></label>
+<label class="opt"><input class="fi fi-prob" type="checkbox" id="pr-7" name="pr"><span>Unemployment</span></label>
+<label class="opt"><input class="fi fi-prob" type="checkbox" id="pr-8" name="pr"><span>Youth disengagement</span></label>
+  </div>
+  <div class="popfoot"><button type="button" popovertarget="pop-prob" popovertargetaction="hide">Done</button></div>
+</div>
+    </form>
+  </div>
+
+  <div class="list">
+<div class="view" id="view-foryou">
+<section class="grp">
+  <header class="grph"><h3>Fits your audience</h3><span class="why">Made for youth and families</span><label class="seeall" for="v-audience">See all 48</label></header>
+<label class="row" for="r1" aria-label="Resource 1"></label>
+<label class="row" for="r2" aria-label="Resource 2"></label>
+<label class="row" for="r3" aria-label="Resource 3"></label>
+</section><section class="grp">
+  <header class="grph"><h3>Used by organizations like yours</h3><span class="why">Youth and family organizations of your size</span><label class="seeall" for="v-similar">See all 36</label></header>
+<label class="row" for="r4" aria-label="Resource 4"></label>
+<label class="row" for="r5" aria-label="Resource 5"></label>
+<label class="row" for="r6" aria-label="Resource 6"></label>
+</section><section class="grp">
+  <header class="grph"><h3>Highest rated</h3><span class="why">Rated by organizations that used them</span><label class="seeall" for="v-rated">See all 40</label></header>
+<label class="row" for="r7" aria-label="Resource 7"></label>
+<label class="row" for="r8" aria-label="Resource 8"></label>
+<label class="row" for="r9" aria-label="Resource 9"></label>
+</section><section class="grp">
+  <header class="grph"><h3>Newly added</h3><span class="why">Added since your last visit</span><label class="seeall" for="v-new">See all 12</label></header>
+<label class="row unread" for="r10" aria-label="Resource 10"></label>
+<label class="row unread" for="r1" aria-label="Resource 1"></label>
+<label class="row unread" for="r2" aria-label="Resource 2"></label>
+</section>
+</div>
+<div class="view" id="view-audience">
+<section class="grp">
+<label class="row" for="r1" aria-label="Resource 1"></label>
+<label class="row" for="r2" aria-label="Resource 2"></label>
+<label class="row" for="r3" aria-label="Resource 3"></label>
+<label class="row" for="r4" aria-label="Resource 4"></label>
+<label class="row" for="r5" aria-label="Resource 5"></label>
+<label class="row" for="r6" aria-label="Resource 6"></label>
+<label class="row" for="r7" aria-label="Resource 7"></label>
+<label class="row" for="r8" aria-label="Resource 8"></label>
+<label class="row" for="r9" aria-label="Resource 9"></label>
+<label class="row" for="r10" aria-label="Resource 10"></label>
+<label class="row" for="r1" aria-label="Resource 1"></label>
+<label class="row" for="r2" aria-label="Resource 2"></label>
+<label class="row" for="r3" aria-label="Resource 3"></label>
+<label class="row" for="r4" aria-label="Resource 4"></label></section><div class="listfoot"><span>Showing 14 of 48</span><span class="more">Load more</span></div>
+</div>
+<div class="view" id="view-similar">
+<section class="grp">
+<label class="row" for="r4" aria-label="Resource 4"></label>
+<label class="row" for="r5" aria-label="Resource 5"></label>
+<label class="row" for="r6" aria-label="Resource 6"></label>
+<label class="row" for="r7" aria-label="Resource 7"></label>
+<label class="row" for="r8" aria-label="Resource 8"></label>
+<label class="row" for="r9" aria-label="Resource 9"></label>
+<label class="row" for="r10" aria-label="Resource 10"></label>
+<label class="row" for="r1" aria-label="Resource 1"></label>
+<label class="row" for="r2" aria-label="Resource 2"></label>
+<label class="row" for="r3" aria-label="Resource 3"></label>
+<label class="row" for="r4" aria-label="Resource 4"></label>
+<label class="row" for="r5" aria-label="Resource 5"></label>
+<label class="row" for="r6" aria-label="Resource 6"></label>
+<label class="row" for="r7" aria-label="Resource 7"></label></section><div class="listfoot"><span>Showing 14 of 36</span><span class="more">Load more</span></div>
+</div>
+<div class="view" id="view-rated">
+<section class="grp">
+<label class="row" for="r7" aria-label="Resource 7"></label>
+<label class="row" for="r8" aria-label="Resource 8"></label>
+<label class="row" for="r9" aria-label="Resource 9"></label>
+<label class="row" for="r10" aria-label="Resource 10"></label>
+<label class="row" for="r1" aria-label="Resource 1"></label>
+<label class="row" for="r2" aria-label="Resource 2"></label>
+<label class="row" for="r3" aria-label="Resource 3"></label>
+<label class="row" for="r4" aria-label="Resource 4"></label>
+<label class="row" for="r5" aria-label="Resource 5"></label>
+<label class="row" for="r6" aria-label="Resource 6"></label>
+<label class="row" for="r7" aria-label="Resource 7"></label>
+<label class="row" for="r8" aria-label="Resource 8"></label>
+<label class="row" for="r9" aria-label="Resource 9"></label>
+<label class="row" for="r10" aria-label="Resource 10"></label></section><div class="listfoot"><span>Showing 14 of 40</span><span class="more">Load more</span></div>
+</div>
+<div class="view" id="view-new">
+<section class="grp"><header class="grph plain"><h3>Today</h3></header>
+<label class="row unread" for="r1" aria-label="Resource 1"></label>
+<label class="row unread" for="r2" aria-label="Resource 2"></label>
+<label class="row unread" for="r3" aria-label="Resource 3"></label></section><section class="grp"><header class="grph plain"><h3>This week</h3></header>
+<label class="row unread" for="r4" aria-label="Resource 4"></label>
+<label class="row unread" for="r5" aria-label="Resource 5"></label>
+<label class="row unread" for="r6" aria-label="Resource 6"></label>
+<label class="row unread" for="r7" aria-label="Resource 7"></label>
+<label class="row unread" for="r8" aria-label="Resource 8"></label></section><section class="grp"><header class="grph plain"><h3>Earlier</h3></header>
+<label class="row" for="r9" aria-label="Resource 9"></label>
+<label class="row" for="r10" aria-label="Resource 10"></label>
+<label class="row" for="r1" aria-label="Resource 1"></label>
+<label class="row" for="r2" aria-label="Resource 2"></label></section><div class="listfoot"><span>Showing 12 of 12</span><span class="more">Load more</span></div>
+</div>
+<div class="view" id="view-all">
+<section class="grp">
+<label class="row" for="r1" aria-label="Resource 1"></label>
+<label class="row" for="r2" aria-label="Resource 2"></label>
+<label class="row" for="r3" aria-label="Resource 3"></label>
+<label class="row" for="r4" aria-label="Resource 4"></label>
+<label class="row" for="r5" aria-label="Resource 5"></label>
+<label class="row" for="r6" aria-label="Resource 6"></label>
+<label class="row" for="r7" aria-label="Resource 7"></label>
+<label class="row" for="r8" aria-label="Resource 8"></label>
+<label class="row" for="r9" aria-label="Resource 9"></label>
+<label class="row" for="r10" aria-label="Resource 10"></label>
+<label class="row" for="r1" aria-label="Resource 1"></label>
+<label class="row" for="r2" aria-label="Resource 2"></label>
+<label class="row" for="r3" aria-label="Resource 3"></label>
+<label class="row" for="r4" aria-label="Resource 4"></label>
+<label class="row" for="r5" aria-label="Resource 5"></label>
+<label class="row" for="r6" aria-label="Resource 6"></label>
+<label class="row" for="r7" aria-label="Resource 7"></label>
+<label class="row" for="r8" aria-label="Resource 8"></label>
+<label class="row" for="r9" aria-label="Resource 9"></label>
+<label class="row" for="r10" aria-label="Resource 10"></label></section><div class="listfoot"><span>Showing 20 of 212</span><span class="more">Load more</span></div>
+</div>
+<div class="view" id="view-s1">
+<section class="grp"><header class="grph plain"><h3>New matches</h3></header>
+<label class="row unread" for="r2" aria-label="Resource 2"></label>
+<label class="row unread" for="r3" aria-label="Resource 3"></label>
+<label class="row unread" for="r4" aria-label="Resource 4"></label>
+<label class="row unread" for="r5" aria-label="Resource 5"></label>
+<label class="row unread" for="r6" aria-label="Resource 6"></label></section><section class="grp"><header class="grph plain"><h3>Already seen</h3></header>
+<label class="row" for="r6" aria-label="Resource 6"></label>
+<label class="row" for="r7" aria-label="Resource 7"></label>
+<label class="row" for="r8" aria-label="Resource 8"></label>
+<label class="row" for="r9" aria-label="Resource 9"></label>
+<label class="row" for="r10" aria-label="Resource 10"></label>
+<label class="row" for="r1" aria-label="Resource 1"></label>
+<label class="row" for="r2" aria-label="Resource 2"></label>
+<label class="row" for="r3" aria-label="Resource 3"></label></section><div class="listfoot"><span>Showing 13 of 23</span><span class="more">Load more</span></div>
+</div>
+<div class="view" id="view-s2">
+<section class="grp"><header class="grph plain"><h3>New matches</h3></header>
+<label class="row unread" for="r5" aria-label="Resource 5"></label>
+<label class="row unread" for="r6" aria-label="Resource 6"></label></section><section class="grp"><header class="grph plain"><h3>Already seen</h3></header>
+<label class="row" for="r3" aria-label="Resource 3"></label>
+<label class="row" for="r4" aria-label="Resource 4"></label>
+<label class="row" for="r5" aria-label="Resource 5"></label>
+<label class="row" for="r6" aria-label="Resource 6"></label>
+<label class="row" for="r7" aria-label="Resource 7"></label>
+<label class="row" for="r8" aria-label="Resource 8"></label>
+<label class="row" for="r9" aria-label="Resource 9"></label>
+<label class="row" for="r10" aria-label="Resource 10"></label></section><div class="listfoot"><span>Showing 10 of 17</span><span class="more">Load more</span></div>
+</div>
+<div class="view" id="view-s3">
+<div class="empty">
+  <div class="empty-box"></div>
+  <h2>No resources match this search yet</h2>
+  <p>Nothing fits Families and Rural residents right now. Loosen a filter, or let us do the looking.</p>
+  <a class="cta cta-empty" href="guided-search.html">
+  <span class="cta-q">Not sure what you're looking for?</span>
+  <span class="cta-go">Get help finding it</span>
+</a>
+</div>
+</div>
+  </div>
+
+  <div id="pop-sort" popover class="pop pop-sort">
+    <div class="pophead"><strong>Sort by</strong></div>
+    <div class="opts">
+<label class="opt"><input type="radio" name="sort" id="so-0" checked><span>Recommended</span></label>
+<label class="opt"><input type="radio" name="sort" id="so-1"><span>Highest rated</span></label>
+<label class="opt"><input type="radio" name="sort" id="so-2"><span>Newest</span></label>
+<label class="opt"><input type="radio" name="sort" id="so-3"><span>Most used</span></label>
+<label class="opt"><input type="radio" name="sort" id="so-4"><span>A to Z</span></label>
+    </div>
+  </div>
+</main>
+
+<!-- RIGHT: preview -->
+<aside class="right" aria-label="Preview">
+  <header class="rhead"><strong>Preview</strong><label class="closep" for="r0">Close</label></header>
+  <div class="pv-body">
+    <div class="pv-title"></div>
+    <div class="pv-meta"><span></span><span></span><span></span></div>
+    <div class="pv-hero"></div>
+    <div class="pv-lines"><i></i><i></i><i></i><i></i></div>
+    <div class="pv-actions"><span></span><span></span></div>
+  </div>
+  <div class="pv-none"><p>Select a row to preview it here. Your place in the list stays put.</p></div>
+  <footer class="rfoot">
+<div class="pnbar pnbar-1"><label class="pn" for="r10">Previous</label><span class="pos">1 of 10</span><label class="pn" for="r2">Next</label></div>
+<div class="pnbar pnbar-2"><label class="pn" for="r1">Previous</label><span class="pos">2 of 10</span><label class="pn" for="r3">Next</label></div>
+<div class="pnbar pnbar-3"><label class="pn" for="r2">Previous</label><span class="pos">3 of 10</span><label class="pn" for="r4">Next</label></div>
+<div class="pnbar pnbar-4"><label class="pn" for="r3">Previous</label><span class="pos">4 of 10</span><label class="pn" for="r5">Next</label></div>
+<div class="pnbar pnbar-5"><label class="pn" for="r4">Previous</label><span class="pos">5 of 10</span><label class="pn" for="r6">Next</label></div>
+<div class="pnbar pnbar-6"><label class="pn" for="r5">Previous</label><span class="pos">6 of 10</span><label class="pn" for="r7">Next</label></div>
+<div class="pnbar pnbar-7"><label class="pn" for="r6">Previous</label><span class="pos">7 of 10</span><label class="pn" for="r8">Next</label></div>
+<div class="pnbar pnbar-8"><label class="pn" for="r7">Previous</label><span class="pos">8 of 10</span><label class="pn" for="r9">Next</label></div>
+<div class="pnbar pnbar-9"><label class="pn" for="r8">Previous</label><span class="pos">9 of 10</span><label class="pn" for="r10">Next</label></div>
+<div class="pnbar pnbar-10"><label class="pn" for="r9">Previous</label><span class="pos">10 of 10</span><label class="pn" for="r1">Next</label></div>
+  </footer>
+</aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore Resources &middot; Picked for you</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="bar" id="top-bar">
+  <div class="bar-row">
+    <a class="brand" href="#top">Explore Resources</a>
+    <nav class="chapters" aria-label="Chapters">
+      <a href="#for-you">For your audience</a>
+      <a href="#like-yours">Like yours</a>
+      <a href="#highest-rated">Highest rated</a>
+      <a href="#just-added">Just added</a>
+      <a href="#browse">Browse everything</a>
+    </nav>
+    <div class="bar-tools">
+      <button class="bar-btn filters-btn" type="button" popovertarget="filters-panel">Filters <span class="count" aria-hidden="true"></span></button>
+      <button class="bar-btn saved-btn" type="button" popovertarget="saved-panel"><span class="sv">Saved searches</span><span class="sv2">Saved: loaded</span></button>
+    </div>
+  </div>
+  <div class="chiprow" aria-label="Applied filters">
+    <span class="applied">Applied</span>
+    <div class="chips">
+      <label class="chip chip-saved" id="chip-s1" for="s0">Saved: Youth mental health guides<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip chip-saved" id="chip-s2" for="s0">Saved: Food access grants<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip chip-saved" id="chip-s3" for="s0">Saved: Rural family programs<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tp0" for="tp0">All tools and materials<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc0_0" for="tc0_0">Guides<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc0_1" for="tc0_1">Tools<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc0_2" for="tc0_2">Data<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc0_3" for="tc0_3">Curricula<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc0_4" for="tc0_4">Templates<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc0_5" for="tc0_5">Evidence summaries<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tp1" for="tp1">All training and learning<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc1_0" for="tc1_0">Courses<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc1_1" for="tc1_1">Workshops<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc1_2" for="tc1_2">Webinars<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc1_3" for="tc1_3">Coaching<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tp2" for="tp2">All funding<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc2_0" for="tc2_0">Grants<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc2_1" for="tc2_1">Sponsorships<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc2_2" for="tc2_2">In-kind support<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tp3" for="tp3">All people and networks<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc3_0" for="tc3_0">Experts<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc3_1" for="tc3_1">Peer groups<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc3_2" for="tc3_2">Coalitions<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc3_3" for="tc3_3">Mentors<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tp4" for="tp4">All services<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc4_0" for="tc4_0">Technical assistance<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc4_1" for="tc4_1">Evaluation support<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc4_2" for="tc4_2">Translation<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-tc4_3" for="tc4_3">Facilitation<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-g0" for="g0">Healthy eating<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-g1" for="g1">Active living<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-g2" for="g2">Mental wellbeing<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-g3" for="g3">Safe neighborhoods<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-g4" for="g4">Stable housing<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-g5" for="g5">Access to care<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-g6" for="g6">Economic opportunity<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-g7" for="g7">Early childhood development<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-g8" for="g8">Social connection<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-g9" for="g9">Clean environment<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-a0" for="a0">Youth<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-a1" for="a1">Families<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-a2" for="a2">Older adults<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-a3" for="a3">Immigrants and refugees<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-a4" for="a4">People with disabilities<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-a5" for="a5">Rural residents<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-a6" for="a6">Frontline staff<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-p0" for="p0">Food insecurity<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-p1" for="p1">Social isolation<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-p2" for="p2">Chronic disease<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-p3" for="p3">Substance use<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-p4" for="p4">Housing instability<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-p5" for="p5">Transportation barriers<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-p6" for="p6">Unemployment<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+      <label class="chip" id="chip-p7" for="p7">Youth disengagement<span aria-hidden="true">&times;</span><span class="sr">Remove</span></label>
+    </div>
+    <button class="clear" type="reset" form="filters" >Clear all</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hello">
+  <div class="wrap hello-grid">
+    <div>
+      <p class="eyebrow">Explore Resources</p>
+      <h1>Welcome back, <em>Riverside Community Alliance</em></h1>
+      <p class="basis">Recommendations below are based on your audience: <strong>youth and families</strong>.</p>
+    </div>
+    <form class="search" role="search" action="#browse">
+      <label class="sr" for="q">Search resources</label>
+      <input id="q" type="search" name="q" placeholder="Search resources">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="chapter c-foryou" id="for-you">
+  <div class="wrap">
+    <header class="ch-head">
+      <div>
+        <p class="eyebrow">Chapter one</p>
+        <h2>Made for your audience</h2>
+        <p class="lede">Resources that fit youth and families, chosen for Riverside Community Alliance.</p>
+      </div>
+      <a class="see-all" href="#browse">See all &rarr;</a>
+    </header>
+    <div class="foryou-grid">
+      <article class="ph lead"></article>
+      <article class="ph s1"></article>
+      <article class="ph s2"></article>
+      <article class="ph s3"></article>
+      <article class="ph s4"></article>
+    </div>
+  </div>
+</section>
+
+<section class="chapter c-like" id="like-yours">
+  <div class="wrap">
+    <header class="ch-head">
+      <div>
+        <p class="eyebrow">Chapter two</p>
+        <h2>Organizations like yours are using</h2>
+        <p class="like-def"><span class="dot"></span>&ldquo;Like yours&rdquo; means community organizations of a similar size, serving youth and families in your region.</p>
+      </div>
+      <a class="see-all" href="#browse">See all &rarr;</a>
+    </header>
+  </div>
+  <div class="rail" tabindex="0" aria-label="Resources used by similar organizations">
+    <article class="ph rail-card"></article><article class="ph rail-card"></article><article class="ph rail-card"></article><article class="ph rail-card"></article><article class="ph rail-card"></article><article class="ph rail-card"></article><article class="ph rail-card"></article><article class="ph rail-card"></article>
+  </div>
+</section>
+
+<section class="cta-band" id="guided">
+  <div class="wrap cta-inner">
+    <div>
+      <p class="eyebrow">Nothing quite right?</p>
+      <h2>Not sure what you&rsquo;re looking for?</h2>
+      <p class="lede">Answer a few questions and we&rsquo;ll narrow it down with you.</p>
+    </div>
+    <a class="cta-btn" href="guided-search.html">Get help finding it <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+
+<section class="chapter c-top" id="highest-rated">
+  <div class="wrap top-grid">
+    <header class="ch-head stack">
+      <p class="eyebrow">Chapter three</p>
+      <h2>Highest rated</h2>
+      <p class="lede">The five best-reviewed resources across the whole library, ranked by organizations that have used them.</p>
+      <a class="see-all" href="#browse">See all &rarr;</a>
+    </header>
+    <ol class="ranking"><li class="rank r1"><span class="num">1</span><article class="ph"></article></li><li class="rank r2"><span class="num">2</span><article class="ph"></article></li><li class="rank r3"><span class="num">3</span><article class="ph"></article></li><li class="rank r4"><span class="num">4</span><article class="ph"></article></li><li class="rank r5"><span class="num">5</span><article class="ph"></article></li></ol>
+  </div>
+</section>
+
+<section class="chapter c-added" id="just-added">
+  <div class="wrap">
+    <header class="ch-head">
+      <div>
+        <p class="eyebrow">Chapter four</p>
+        <h2>Just added</h2>
+        <p class="lede">New to the library, newest first.</p>
+      </div>
+      <a class="see-all" href="#browse">See all &rarr;</a>
+    </header>
+    <div class="timeline">
+      <div class="week"><div class="wk-label"><strong>This week</strong><span>Dec 14 &ndash; 20</span></div><div class="wk-items"><figure><time>Wed 16 Dec</time><article class="ph"></article></figure><figure><time>Tue 15 Dec</time><article class="ph"></article></figure><figure><time>Mon 14 Dec</time><article class="ph"></article></figure></div></div>
+      <div class="week"><div class="wk-label"><strong>Last week</strong><span>Dec 7 &ndash; 13</span></div><div class="wk-items"><figure><time>Fri 11 Dec</time><article class="ph"></article></figure><figure><time>Thu 10 Dec</time><article class="ph"></article></figure><figure><time>Wed 9 Dec</time><article class="ph"></article></figure><figure><time>Mon 7 Dec</time><article class="ph"></article></figure></div></div>
+      <div class="week"><div class="wk-label"><strong>Week of Nov 30</strong><span>Nov 30 &ndash; Dec 6</span></div><div class="wk-items"><figure><time>Fri 4 Dec</time><article class="ph"></article></figure><figure><time>Tue 1 Dec</time><article class="ph"></article></figure></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter c-browse" id="browse">
+  <div class="sort-slot">
+    <button class="bar-btn sort-btn" type="button" popovertarget="sort-panel">Sort: <span class="so so0">Recommended</span><span class="so so1">Highest rated</span><span class="so so2">Newest</span><span class="so so3">Most used</span><span class="so so4">A to Z</span> <span class="caret" aria-hidden="true"></span></button>
+  </div>
+  <div class="wrap">
+    <header class="ch-head">
+      <div>
+        <p class="eyebrow">Chapter five</p>
+        <h2>Browse everything</h2>
+        <p class="lede">Start from a type of resource, or open the full list.</p>
+      </div>
+    </header>
+    <div class="tiles"><div class="tile t0"><h3><a href="#results">Tools and materials</a></h3><ul><li><a href="#results">Guides</a></li><li><a href="#results">Tools</a></li><li><a href="#results">Data</a></li><li><a href="#results">Curricula</a></li><li><a href="#results">Templates</a></li><li><a href="#results">Evidence summaries</a></li></ul></div><div class="tile t1"><h3><a href="#results">Training and learning</a></h3><ul><li><a href="#results">Courses</a></li><li><a href="#results">Workshops</a></li><li><a href="#results">Webinars</a></li><li><a href="#results">Coaching</a></li></ul></div><div class="tile t2"><h3><a href="#results">Funding</a></h3><ul><li><a href="#results">Grants</a></li><li><a href="#results">Sponsorships</a></li><li><a href="#results">In-kind support</a></li></ul></div><div class="tile t3"><h3><a href="#results">People and networks</a></h3><ul><li><a href="#results">Experts</a></li><li><a href="#results">Peer groups</a></li><li><a href="#results">Coalitions</a></li><li><a href="#results">Mentors</a></li></ul></div><div class="tile t4"><h3><a href="#results">Services</a></h3><ul><li><a href="#results">Technical assistance</a></li><li><a href="#results">Evaluation support</a></li><li><a href="#results">Translation</a></li><li><a href="#results">Facilitation</a></li></ul></div></div>
+    <div class="results-head" id="results">
+      <h3>All resources</h3>
+      <p>248 resources</p>
+    </div>
+    <div class="results"><article class="ph res"></article><article class="ph res"></article><article class="ph res"></article><article class="ph res"></article><article class="ph res"></article><article class="ph res"></article><article class="ph res"></article><article class="ph res"></article><article class="ph res"></article><article class="ph res"></article><article class="ph res"></article><article class="ph res"></article></div>
+    <div class="more"><button class="more-btn" type="button">Load more</button></div>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">Explore Resources &middot; design exploration 2 of 5, Picked for you</div></footer>
+
+</main>
+
+<!-- Filters panel: four filters as columns. Inputs live in one form so Clear all can reset them. -->
+<form id="filters" action="#results">
+<div id="filters-panel" popover aria-label="Filters">
+  <div class="panel-head">
+    <h2>Filters</h2>
+    <p>Choose several options in one column to <b>widen</b> results. Each additional column <b>narrows</b> them.</p>
+    <button class="x" type="button" popovertarget="filters-panel" popovertargetaction="hide">Close</button>
+  </div>
+  <div class="cols">
+    <section class="col col-type">
+      <h3>Type <small>any of</small></h3>
+      <div class="type-groups"><fieldset class="grp"><legend>Tools and materials</legend><label class="opt parent"><input class="f parent-box" type="checkbox" id="tp0" name="type" value="All tools and materials"><span class="box"></span><span class="t">All tools and materials</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc0_0" name="type" value="Guides"><span class="box"></span><span class="t">Guides</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc0_1" name="type" value="Tools"><span class="box"></span><span class="t">Tools</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc0_2" name="type" value="Data"><span class="box"></span><span class="t">Data</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc0_3" name="type" value="Curricula"><span class="box"></span><span class="t">Curricula</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc0_4" name="type" value="Templates"><span class="box"></span><span class="t">Templates</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc0_5" name="type" value="Evidence summaries"><span class="box"></span><span class="t">Evidence summaries</span><span class="inc">included</span></label></fieldset><fieldset class="grp"><legend>Training and learning</legend><label class="opt parent"><input class="f parent-box" type="checkbox" id="tp1" name="type" value="All training and learning"><span class="box"></span><span class="t">All training and learning</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc1_0" name="type" value="Courses"><span class="box"></span><span class="t">Courses</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc1_1" name="type" value="Workshops"><span class="box"></span><span class="t">Workshops</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc1_2" name="type" value="Webinars"><span class="box"></span><span class="t">Webinars</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc1_3" name="type" value="Coaching"><span class="box"></span><span class="t">Coaching</span><span class="inc">included</span></label></fieldset><fieldset class="grp"><legend>Funding</legend><label class="opt parent"><input class="f parent-box" type="checkbox" id="tp2" name="type" value="All funding"><span class="box"></span><span class="t">All funding</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc2_0" name="type" value="Grants"><span class="box"></span><span class="t">Grants</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc2_1" name="type" value="Sponsorships"><span class="box"></span><span class="t">Sponsorships</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc2_2" name="type" value="In-kind support"><span class="box"></span><span class="t">In-kind support</span><span class="inc">included</span></label></fieldset><fieldset class="grp"><legend>People and networks</legend><label class="opt parent"><input class="f parent-box" type="checkbox" id="tp3" name="type" value="All people and networks"><span class="box"></span><span class="t">All people and networks</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc3_0" name="type" value="Experts"><span class="box"></span><span class="t">Experts</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc3_1" name="type" value="Peer groups"><span class="box"></span><span class="t">Peer groups</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc3_2" name="type" value="Coalitions"><span class="box"></span><span class="t">Coalitions</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc3_3" name="type" value="Mentors"><span class="box"></span><span class="t">Mentors</span><span class="inc">included</span></label></fieldset><fieldset class="grp"><legend>Services</legend><label class="opt parent"><input class="f parent-box" type="checkbox" id="tp4" name="type" value="All services"><span class="box"></span><span class="t">All services</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc4_0" name="type" value="Technical assistance"><span class="box"></span><span class="t">Technical assistance</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc4_1" name="type" value="Evaluation support"><span class="box"></span><span class="t">Evaluation support</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc4_2" name="type" value="Translation"><span class="box"></span><span class="t">Translation</span><span class="inc">included</span></label><label class="opt child"><input class="f child-box" type="checkbox" id="tc4_3" name="type" value="Facilitation"><span class="box"></span><span class="t">Facilitation</span><span class="inc">included</span></label></fieldset></div>
+    </section>
+    <span class="and">and</span>
+    <section class="col">
+      <h3>Community goal <small>any of</small></h3>
+      <div class="opts"><label class="opt"><input class="f" type="checkbox" id="g0" name="goal" value="Healthy eating"><span class="box"></span><span class="t">Healthy eating</span></label><label class="opt"><input class="f" type="checkbox" id="g1" name="goal" value="Active living"><span class="box"></span><span class="t">Active living</span></label><label class="opt"><input class="f" type="checkbox" id="g2" name="goal" value="Mental wellbeing"><span class="box"></span><span class="t">Mental wellbeing</span></label><label class="opt"><input class="f" type="checkbox" id="g3" name="goal" value="Safe neighborhoods"><span class="box"></span><span class="t">Safe neighborhoods</span></label><label class="opt"><input class="f" type="checkbox" id="g4" name="goal" value="Stable housing"><span class="box"></span><span class="t">Stable housing</span></label><label class="opt"><input class="f" type="checkbox" id="g5" name="goal" value="Access to care"><span class="box"></span><span class="t">Access to care</span></label><label class="opt"><input class="f" type="checkbox" id="g6" name="goal" value="Economic opportunity"><span class="box"></span><span class="t">Economic opportunity</span></label><label class="opt"><input class="f" type="checkbox" id="g7" name="goal" value="Early childhood development"><span class="box"></span><span class="t">Early childhood development</span></label><label class="opt"><input class="f" type="checkbox" id="g8" name="goal" value="Social connection"><span class="box"></span><span class="t">Social connection</span></label><label class="opt"><input class="f" type="checkbox" id="g9" name="goal" value="Clean environment"><span class="box"></span><span class="t">Clean environment</span></label></div>
+    </section>
+    <span class="and">and</span>
+    <section class="col">
+      <h3>Intended audience <small>any of</small></h3>
+      <div class="opts"><label class="opt"><input class="f" type="checkbox" id="a0" name="audience" value="Youth"><span class="box"></span><span class="t">Youth</span></label><label class="opt"><input class="f" type="checkbox" id="a1" name="audience" value="Families"><span class="box"></span><span class="t">Families</span></label><label class="opt"><input class="f" type="checkbox" id="a2" name="audience" value="Older adults"><span class="box"></span><span class="t">Older adults</span></label><label class="opt"><input class="f" type="checkbox" id="a3" name="audience" value="Immigrants and refugees"><span class="box"></span><span class="t">Immigrants and refugees</span></label><label class="opt"><input class="f" type="checkbox" id="a4" name="audience" value="People with disabilities"><span class="box"></span><span class="t">People with disabilities</span></label><label class="opt"><input class="f" type="checkbox" id="a5" name="audience" value="Rural residents"><span class="box"></span><span class="t">Rural residents</span></label><label class="opt"><input class="f" type="checkbox" id="a6" name="audience" value="Frontline staff"><span class="box"></span><span class="t">Frontline staff</span></label></div>
+    </section>
+    <span class="and">and</span>
+    <section class="col">
+      <h3>Community problem <small>any of</small></h3>
+      <div class="opts"><label class="opt"><input class="f" type="checkbox" id="p0" name="problem" value="Food insecurity"><span class="box"></span><span class="t">Food insecurity</span></label><label class="opt"><input class="f" type="checkbox" id="p1" name="problem" value="Social isolation"><span class="box"></span><span class="t">Social isolation</span></label><label class="opt"><input class="f" type="checkbox" id="p2" name="problem" value="Chronic disease"><span class="box"></span><span class="t">Chronic disease</span></label><label class="opt"><input class="f" type="checkbox" id="p3" name="problem" value="Substance use"><span class="box"></span><span class="t">Substance use</span></label><label class="opt"><input class="f" type="checkbox" id="p4" name="problem" value="Housing instability"><span class="box"></span><span class="t">Housing instability</span></label><label class="opt"><input class="f" type="checkbox" id="p5" name="problem" value="Transportation barriers"><span class="box"></span><span class="t">Transportation barriers</span></label><label class="opt"><input class="f" type="checkbox" id="p6" name="problem" value="Unemployment"><span class="box"></span><span class="t">Unemployment</span></label><label class="opt"><input class="f" type="checkbox" id="p7" name="problem" value="Youth disengagement"><span class="box"></span><span class="t">Youth disengagement</span></label></div>
+    </section>
+  </div>
+  <div class="panel-foot">
+    <button class="clear" type="reset">Clear all</button>
+    <button class="primary" type="button" popovertarget="filters-panel" popovertargetaction="hide">Show results</button>
+  </div>
+</div>
+</form>
+
+<form id="saved-form">
+<div id="saved-panel" popover aria-label="Saved searches">
+  <h2>Saved searches</h2>
+  <label class="opt radio"><input type="radio" name="saved" id="s0" checked><span class="box"></span><span class="t">None loaded</span></label><label class="opt radio"><input type="radio" name="saved" id="s1"><span class="box"></span><span class="t">&ldquo;Youth mental health guides&rdquo;</span></label><label class="opt radio"><input type="radio" name="saved" id="s2"><span class="box"></span><span class="t">&ldquo;Food access grants&rdquo;</span></label><label class="opt radio"><input type="radio" name="saved" id="s3"><span class="box"></span><span class="t">&ldquo;Rural family programs&rdquo;</span></label>
+</div>
+</form>
+
+<form id="sort-form">
+<div id="sort-panel" popover aria-label="Sort">
+  <h2>Sort by</h2>
+  <label class="opt radio"><input type="radio" name="sort" id="sort0" checked><span class="box"></span><span class="t">Recommended</span></label><label class="opt radio"><input type="radio" name="sort" id="sort1"><span class="box"></span><span class="t">Highest rated</span></label><label class="opt radio"><input type="radio" name="sort" id="sort2"><span class="box"></span><span class="t">Newest</span></label><label class="opt radio"><input type="radio" name="sort" id="sort3"><span class="box"></span><span class="t">Most used</span></label><label class="opt radio"><input type="radio" name="sort" id="sort4"><span class="box"></span><span class="t">A to Z</span></label>
+</div>
+</form>
+
+</body>
+</html>

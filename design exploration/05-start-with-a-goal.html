@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home feed · The Link</title>
+<style>
+/* ==========================================================
+   Tokens: brand colours, invented shades, fonts
+   ========================================================== */
+:root {
+  /* Brand colours (HT Brand, pending) */
+  --brand-blue: #2272A5;
+  --light-blue: #61AED8;
+  --light-orange: #FFB16D;
+  --brick: #BD4143;
+  --coral: #FD7764;
+  --ink: #111111;
+  --cream: #FCF2E9;
+  --deep-blue: #014C83;
+
+  /* Lighter and darker shades of the brand colours */
+  --ink-soft: #4F4842;        /* near-black blended into cream, 7.9:1 on cream */
+  --cream-deep: #F6E4D4;      /* darker cream for wells */
+  --cream-line: #E8D3C0;      /* darker cream for borders */
+  --paper: #FFFDFB;           /* lightest cream for cards */
+  --blue-tint: #E3F0F8;       /* light blue, lightened */
+  --blue-tint-2: #CFE5F3;
+  --orange-tint: #FFE9D6;     /* light orange, lightened */
+  --coral-tint: #FFE1DC;      /* coral, lightened */
+  --brick-dark: #9A3134;      /* brick, darkened */
+  --deep-blue-dark: #003A66;  /* dark blue, darkened */
+
+  /* Fonts (no network fonts; system fallbacks) */
+  --font-title: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sub: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Layout */
+  --column: 760px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--brand-blue);
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+a { color: var(--brand-blue); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--deep-blue); text-decoration-thickness: 2px; }
+:where(a, button, input, label, summary):focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: 8px;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: 16px; top: -60px; z-index: 50;
+  background: var(--deep-blue); color: #fff; padding: 10px 16px; border-radius: 10px;
+}
+.skip:focus { top: 12px; color: #fff; }
+.icon { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { width: min(100% - 40px, var(--column)); margin-inline: auto; }
+
+/* ==========================================================
+   Top bar: wordmark and Menu only
+   ========================================================== */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--cream) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+.topbar__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px; width: min(100% - 40px, 1200px); margin-inline: auto;
+}
+.wordmark {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-title); font-weight: 700; font-size: 21px;
+  color: var(--deep-blue); text-decoration: none; letter-spacing: -0.01em;
+  min-height: 44px;
+}
+.wordmark__dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--light-blue) 0 40%, var(--brand-blue) 41%);
+  box-shadow: 12px 0 0 -4px var(--light-orange);
+  margin-right: 8px;
+}
+.menu-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 0 18px;
+  border: 1.5px solid var(--deep-blue); border-radius: 999px;
+  font: 600 16px/1 var(--font-sub); color: var(--deep-blue); text-decoration: none;
+  background: transparent;
+}
+.menu-btn:hover { background: var(--deep-blue); color: #fff; text-decoration: none; }
+
+/* ==========================================================
+   Full-screen directory (CSS only, :target)
+   ========================================================== */
+.directory {
+  position: fixed; inset: 0; z-index: 40;
+  background: var(--deep-blue); color: #fff;
+  overflow-y: auto;
+  visibility: hidden; opacity: 0;
+  transition: opacity .2s ease, visibility 0s linear .2s;
+}
+.directory:target { visibility: visible; opacity: 1; transition: opacity .2s ease; }
+.directory a { color: #fff; }
+.directory :where(a):focus-visible { box-shadow: 0 0 0 3px var(--deep-blue), 0 0 0 6px var(--light-orange); }
+.directory__bar {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px; width: min(100% - 40px, 1200px); margin-inline: auto;
+}
+.directory__bar .wordmark { color: #fff; }
+.directory__close {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px;
+  border: 1.5px solid #fff; border-radius: 999px; text-decoration: none;
+  font: 600 16px/1 var(--font-sub);
+}
+.directory__close:hover { background: #fff; color: var(--deep-blue) !important; text-decoration: none; }
+.directory__body { width: min(100% - 40px, 1200px); margin: 32px auto 80px; }
+.directory__lead { font: 600 15px/1.4 var(--font-sub); letter-spacing: .08em; text-transform: uppercase; color: var(--light-orange); margin: 0 0 24px; }
+.directory__grid { display: grid; gap: 40px; grid-template-columns: repeat(4, 1fr); }
+.directory h2 { margin: 0 0 14px; font: 700 clamp(26px, 3vw, 34px)/1.15 var(--font-title); }
+.directory h2 a { text-decoration: none; }
+.directory h2 a:hover { text-decoration: underline; }
+.directory ul { list-style: none; margin: 0; padding: 0; }
+.directory li a { display: flex; align-items: center; min-height: 44px; font-size: 18px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.18); }
+.directory li a:hover { text-decoration: underline; }
+.directory li li a { font-size: 16px; padding-left: 16px; color: #DCEBF5; }
+.directory__count { margin-left: auto; font-size: 14px; color: var(--light-orange); }
+
+/* ==========================================================
+   Hero: one big question
+   ========================================================== */
+.hero { padding: 72px 0 40px; }
+.hello {
+  display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline;
+  margin: 0 0 18px; font: 500 16px/1.4 var(--font-sub); color: var(--ink-soft);
+}
+.hello strong { color: var(--ink); font-weight: 600; }
+.hero h1 {
+  margin: 0 0 32px;
+  font: 700 clamp(30px, 5.4vw, 60px)/1.08 var(--font-title);
+  letter-spacing: -0.025em; color: var(--ink);
+  text-wrap: balance;
+}
+.hero h1 em { font-style: normal; color: var(--brand-blue); }
+.search {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--paper);
+  border: 2px solid var(--ink); border-radius: 999px;
+  padding: 8px 8px 8px 26px;
+  box-shadow: 0 10px 30px -18px rgba(1, 76, 131, .45), 0 2px 0 var(--ink);
+}
+.search:focus-within { border-color: var(--brand-blue); box-shadow: 0 0 0 4px var(--blue-tint-2), 0 10px 30px -18px rgba(1,76,131,.45); }
+.search > .icon { width: 26px; height: 26px; color: var(--ink-soft); }
+.search input {
+  flex: 1; min-width: 0; height: 60px;
+  border: 0; background: transparent; outline: none;
+  font: 400 21px/1 var(--font-body); color: var(--ink);
+}
+.search input::placeholder { color: #7A706A; }
+.search input:focus-visible { box-shadow: none; }
+.search button {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 60px; padding: 0 30px; border: 0; border-radius: 999px;
+  background: var(--brand-blue); color: #fff; cursor: pointer;
+  font: 600 18px/1 var(--font-sub);
+}
+.search button:hover { background: var(--deep-blue); }
+.search button:focus-visible { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--deep-blue); }
+
+/* ==========================================================
+   Pending-feedback bar (directly beneath the field)
+   ========================================================== */
+.pending {
+  margin-top: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  background: var(--deep-blue); color: #fff;
+  border-radius: var(--radius);
+  padding: 12px 14px 12px 16px;
+  border-left: 6px solid var(--light-orange);
+}
+.pending__label { display: flex; align-items: center; gap: 10px; margin: 0; font: 600 16px/1.35 var(--font-sub); }
+.pending__count {
+  display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px;
+  border-radius: 999px; background: var(--light-orange); color: var(--ink);
+  font: 700 16px/1 var(--font-title);
+}
+.pending ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pending li a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+  padding: 6px 14px; border-radius: 999px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.35);
+  color: #fff; text-decoration: none; font-size: 15px; line-height: 1.3;
+}
+.pending li a:hover { background: #fff; color: var(--deep-blue); }
+.pending li a:focus-visible { box-shadow: 0 0 0 3px var(--deep-blue), 0 0 0 6px var(--light-orange); }
+.pending__cta { font-weight: 600; color: var(--light-orange); white-space: nowrap; }
+.pending li a:hover .pending__cta { color: var(--brick); }
+.pending__age { color: #BFD7E8; font-size: 13px; white-space: nowrap; }
+.pending li a:hover .pending__age { color: var(--ink-soft); }
+
+/* Tablet and desktop: the three pending resources sit side by side */
+@media (min-width: 768px) {
+  .pending { display: block; padding: 14px 16px 16px 18px; }
+  .pending ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .pending li a {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    gap: 6px; height: 100%; border-radius: 12px; padding: 10px 12px;
+    font-weight: 500;
+  }
+  .pending__foot { display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: 8px; }
+}
+
+/* ==========================================================
+   Goal chips
+   ========================================================== */
+.goals { margin-top: 36px; }
+.goals__label { margin: 0 0 12px; font: 600 15px/1.4 var(--font-sub); color: var(--ink-soft); }
+.goals ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  padding: 8px 16px; border-radius: 999px;
+  background: var(--paper); border: 1.5px solid var(--cream-line);
+  color: var(--deep-blue); text-decoration: none; font-size: 16px; line-height: 1.3;
+}
+.chip:hover { border-color: var(--brand-blue); background: var(--blue-tint); color: var(--deep-blue); text-decoration: none; }
+.chip .icon { color: var(--brand-blue); }
+.browse { margin: 22px 0 0; font-size: 16px; color: var(--ink-soft); }
+.browse a { font-weight: 600; }
+
+/* ==========================================================
+   Section scaffolding
+   ========================================================== */
+.section { padding: 56px 0 0; }
+.section__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 20px; }
+.section h2 { margin: 0; font: 600 26px/1.2 var(--font-sub); letter-spacing: -0.01em; }
+.section__head p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.section__head a { font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ==========================================================
+   Picked for you: recommendation cards
+   ========================================================== */
+.recs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.rec {
+  display: flex; flex-direction: column;
+  background: var(--paper); border: 1px solid var(--cream-line); border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.rec__art {
+  display: grid; place-items: center; height: 104px;
+  background: var(--blue-tint); color: var(--brand-blue);
+}
+.rec__art .icon { width: 40px; height: 40px; stroke-width: 1.6; }
+.rec__art--orange { background: var(--orange-tint); color: var(--brick-dark); }
+.rec__art--coral { background: var(--coral-tint); color: var(--brick-dark); }
+.rec__body { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 16px; flex: 1; }
+.rec__cat { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.rec h3 { margin: 0; font: 600 18px/1.3 var(--font-sub); }
+.rec h3 a { color: var(--ink); text-decoration: none; }
+.rec h3 a:hover { color: var(--brand-blue); text-decoration: underline; }
+.rec__by { margin: 0; font-size: 14px; }
+.rec__goal { margin: 0; font-size: 14px; color: var(--ink); }
+.rec__goal span { color: var(--ink-soft); }
+.rec__why {
+  margin: 4px 0 0; padding: 10px 12px; border-radius: 10px;
+  background: var(--cream); font-size: 14px; color: var(--ink); line-height: 1.45;
+}
+.rec__why b { font-weight: 600; color: var(--deep-blue); }
+.rec__rating { font-size: 13px; color: var(--ink-soft); display: inline-flex; gap: 4px; align-items: center; }
+.rec__rating .icon { color: var(--brick); fill: var(--light-orange); stroke: var(--brick); width: 14px; height: 14px; }
+.rec__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; }
+.save input { position: absolute; opacity: 0; pointer-events: none; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  font: 600 15px/1 var(--font-sub); white-space: nowrap;
+}
+.btn--save { background: var(--brand-blue); color: #fff; border: 1.5px solid var(--brand-blue); flex: 1; }
+.btn--save:hover { background: var(--deep-blue); border-color: var(--deep-blue); }
+.btn--ghost { flex: 1 1 auto; background: transparent; color: var(--ink-soft); border: 1.5px solid var(--cream-line); }
+.btn--ghost:hover { color: var(--brick-dark); border-color: var(--brick); }
+.btn--ghost:focus-visible { box-shadow: var(--focus); }
+.save .when-saved { display: none; }
+.save input:checked + .btn--save { background: var(--paper); color: var(--deep-blue); }
+.save input:checked + .btn--save .when-saved { display: inline; }
+.save input:checked + .btn--save .when-unsaved { display: none; }
+.save input:checked + .btn--save .icon { fill: currentColor; }
+.save input:focus-visible + .btn { box-shadow: var(--focus); }
+.save { display: flex; flex: 1; }
+
+/* ==========================================================
+   Pick up where you left off: Currently using chips
+   ========================================================== */
+.using { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.using a {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+  padding: 6px 16px 6px 6px; border-radius: 999px;
+  background: var(--paper); border: 1px solid var(--cream-line);
+  color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; line-height: 1.25;
+}
+.using a:hover { border-color: var(--brand-blue); color: var(--deep-blue); }
+.using__ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blue-tint); color: var(--brand-blue); flex: none; }
+.using__ico--orange { background: var(--orange-tint); color: var(--brick-dark); }
+.using__ico--coral { background: var(--coral-tint); color: var(--brick-dark); }
+
+/* ==========================================================
+   What's new: calm single-column feed
+   ========================================================== */
+.feed-wrap { max-width: 620px; margin-inline: auto; }
+.feed { list-style: none; margin: 0; padding: 0; }
+.feed__divider {
+  display: flex; align-items: center; gap: 12px; margin: 8px 0 4px;
+  font: 600 13px/1 var(--font-sub); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft);
+}
+.feed__divider::after { content: ""; flex: 1; height: 1px; background: var(--cream-line); }
+.item { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--cream-line); }
+.feed li:last-child .item, .item:last-child { border-bottom: 0; }
+.avatar {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  font: 700 15px/1 var(--font-title); color: #fff; background: var(--brand-blue);
+}
+.avatar--pw { background: var(--brand-blue); }
+.avatar--cc { background: var(--brick); }
+.avatar--hf { background: var(--deep-blue); }
+.avatar--rh { background: var(--ink-soft); }
+.item__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 6px; font-size: 13px; color: var(--ink-soft); }
+.tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 600 12px/1 var(--font-sub); letter-spacing: .02em;
+  padding: 5px 9px; border-radius: 999px; background: var(--cream-deep); color: var(--ink);
+}
+.tag .icon { width: 13px; height: 13px; }
+.tag--response { background: var(--blue-tint); color: var(--deep-blue); }
+.tag--feedback { background: var(--orange-tint); color: var(--brick-dark); }
+.tag--update { background: var(--cream-deep); color: var(--ink); }
+.tag--org { background: var(--coral-tint); color: var(--brick-dark); }
+.new {
+  display: inline-flex; align-items: center; gap: 4px;
+  font: 700 12px/1 var(--font-sub); text-transform: uppercase; letter-spacing: .06em;
+  color: var(--brick);
+}
+.new .icon { width: 12px; height: 12px; fill: currentColor; stroke: none; }
+.item__text { margin: 0; font-size: 17px; line-height: 1.5; }
+.item__text a.org { color: var(--ink); font-weight: 600; text-decoration: none; }
+.item__text a.org:hover { color: var(--brand-blue); text-decoration: underline; }
+.item__text a.res { font-weight: 600; }
+.version { font-size: 14px; color: var(--ink-soft); white-space: nowrap; }
+.item__quote { margin: 8px 0 0; font-size: 17px; color: var(--ink); }
+.yours {
+  margin: 12px 0 0; padding: 12px 14px; border-radius: 12px;
+  background: var(--paper); border: 1px solid var(--cream-line); border-left: 4px solid var(--light-blue);
+  font-size: 15px; color: var(--ink-soft); line-height: 1.45;
+}
+.yours b { color: var(--ink); font-weight: 600; }
+.item__foot { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 10px 0 0; font-size: 14px; color: var(--ink-soft); }
+.item__foot a { font-weight: 600; display: inline-flex; align-items: center; min-height: 32px; }
+.status { display: inline-flex; align-items: center; gap: 6px; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-blue); }
+.status--done::before { background: var(--brick); }
+.feed__more { text-align: center; margin: 24px 0 0; }
+.item__date, .swipe-hint { display: none; }
+
+/* ==========================================================
+   Footer directory
+   ========================================================== */
+.foot { margin-top: 88px; padding: 40px 0 56px; border-top: 1px solid var(--cream-line); }
+.foot nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--ink-soft); }
+.foot a:hover { color: var(--deep-blue); }
+.foot p { margin: 12px 0 0; font-size: 14px; color: var(--ink-soft); }
+
+/* ==========================================================
+   Tablet: 768 to 1023px
+   ========================================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero { padding-top: 56px; }
+  .recs { grid-template-columns: 1fr; gap: 14px; }
+  .rec { flex-direction: row; }
+  .rec__art { width: 160px; height: auto; flex: none; }
+  .rec__body { padding: 20px 22px; }
+  .rec__actions { justify-content: flex-start; }
+  .save, .btn--save { flex: 0 0 auto; }
+  .btn--save { padding: 0 22px; }
+  .directory__grid { grid-template-columns: repeat(2, 1fr); gap: 48px 40px; }
+}
+
+/* ==========================================================
+   Desktop: 1024px and up
+   ========================================================== */
+@media (min-width: 1024px) {
+  .feed-wrap { max-width: 640px; }
+  .item { grid-template-columns: 76px 44px 1fr; }
+  .item__date {
+    display: block; padding-top: 12px;
+    font: 600 13px/1.3 var(--font-sub); color: var(--ink-soft); text-align: right;
+  }
+  .item__meta .when { display: none; }
+}
+
+/* ==========================================================
+   Phone: under 768px
+   ========================================================== */
+@media (max-width: 767px) {
+  body { font-size: 16px; }
+  .topbar__inner, .directory__bar { height: 60px; }
+  .wordmark { font-size: 19px; }
+  .hero { padding: 18px 0 8px; }
+  .hello { font-size: 14px; margin-bottom: 8px; }
+  .hello .date { display: none; }
+  .hero h1 { margin-bottom: 18px; font-size: 31px; }
+  .search { padding: 5px 5px 5px 16px; gap: 6px; }
+  .search > .icon { width: 20px; height: 20px; }
+  .search input { height: 48px; font-size: 17px; }
+  .search button { height: 48px; padding: 0 18px; font-size: 16px; }
+  .search button .icon { display: none; }
+
+  .pending { margin-top: 12px; padding: 12px; border-left-width: 5px; gap: 8px; }
+  .pending__label { font-size: 15px; }
+  .pending ol { flex-direction: column; width: 100%; gap: 6px; }
+  .pending li a {
+    width: 100%; min-height: 44px; border-radius: 10px; padding: 8px 12px;
+    justify-content: space-between; font-size: 14px;
+  }
+  .pending__age { display: none; }
+
+  .goals { margin-top: 22px; }
+  .goals ul {
+    flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: -20px; padding: 2px 20px 8px; scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .goals ul::-webkit-scrollbar { display: none; }
+  .goals li { flex: none; scroll-snap-align: start; }
+  .chip { white-space: nowrap; font-size: 15px; }
+
+  .section { padding-top: 44px; }
+  .section h2 { font-size: 22px; }
+  .recs {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px;
+    margin-inline: -20px; padding: 2px 20px 12px; scroll-padding-inline: 20px;
+  }
+  .rec { flex: 0 0 84%; scroll-snap-align: start; }
+  .rec__art { height: 88px; }
+  .swipe-hint { display: block; margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+  .using a { font-size: 14px; }
+  .item { grid-template-columns: 36px 1fr; gap: 12px; padding: 20px 0; }
+  .avatar { width: 36px; height: 36px; font-size: 13px; }
+  .item__text, .item__quote { font-size: 16px; }
+
+  .directory__grid { grid-template-columns: 1fr; gap: 32px; }
+  .directory__body { margin-top: 12px; }
+  .foot nav ul { flex-direction: column; gap: 0; }
+}
+
+/* ==========================================================
+   Reduced motion
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body id="top">
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 8l8 8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 8 5 12l5 4"/><path d="M5 12h9a5 5 0 0 1 5 5v1"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16m0 4v-4h-4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 12 12"><path d="M6 0l1.6 4.4L12 6l-4.4 1.6L6 12 4.4 7.6 0 6l4.4-1.6z"/></symbol>
+  <symbol id="i-goal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 8.5l2.6 7.2M16 8.5l-2.6 7.2M8.5 7h7"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5 5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+  <symbol id="i-expert" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M12 12v3"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="wordmark" href="#"><span class="wordmark__dot" aria-hidden="true"></span>The Link</a>
+    <a class="menu-btn" href="#directory" aria-controls="directory">
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>Menu
+    </a>
+  </div>
+</header>
+
+<!-- Full-screen directory -->
+<nav class="directory" id="directory" aria-label="All destinations">
+  <div class="directory__bar">
+    <a class="wordmark" href="#"><span class="wordmark__dot" aria-hidden="true"></span>The Link</a>
+    <a class="directory__close" href="#top">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Close
+    </a>
+  </div>
+  <div class="directory__body">
+    <p class="directory__lead">Where would you like to go?</p>
+    <div class="directory__grid">
+      <section>
+        <h2><a href="#top">Home feed</a></h2>
+        <ul>
+          <li><a href="#" aria-current="page">You are here</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Resources</h2>
+        <ul>
+          <li><a href="#">My Resources <span class="directory__count">12</span></a>
+            <ul>
+              <li><a href="#">See all lists <span class="directory__count">3</span></a></li>
+              <li><a href="#">Want to use <span class="directory__count">3</span></a></li>
+              <li><a href="#">Currently using <span class="directory__count">4</span></a></li>
+              <li><a href="#">Completed use <span class="directory__count">4</span></a></li>
+              <li><a href="#">Did not use <span class="directory__count">1</span></a></li>
+              <li><a href="#">Resources pending feedback <span class="directory__count">3</span></a></li>
+            </ul>
+          </li>
+          <li><a href="#">Help me find a resource</a></li>
+          <li><a href="#">All resources</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Organisations</h2>
+        <ul>
+          <li><a href="#">All organisations</a>
+            <ul>
+              <li><a href="#">Community Partners</a></li>
+              <li><a href="#">Providers</a></li>
+            </ul>
+          </li>
+          <li><a href="#">My Links <span class="directory__count">4</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h2><a href="#">My Organisation's Profile</a></h2>
+        <ul>
+          <li><a href="#">Details</a></li>
+          <li><a href="#">Resources used</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- Hero: prompt, pending bar, goal chips -->
+  <section class="hero" aria-labelledby="ask">
+    <div class="wrap">
+      <p class="hello"><span>Welcome back, <strong>Promotoras Unidas of Merced</strong></span><span class="date">Tuesday 15 December</span></p>
+      <h1 id="ask">What would you like to <em>get done</em> next?</h1>
+
+      <form class="search" action="#" role="search" aria-labelledby="ask">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="goal">Describe what you want to get done</label>
+        <input id="goal" type="search" placeholder="e.g. reach more seniors" autocomplete="off">
+        <button type="button">Search <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+
+      <div class="pending" role="region" aria-labelledby="pending-label">
+        <p class="pending__label" id="pending-label"><span class="pending__count">3</span> resources are waiting for your feedback:</p>
+        <ol>
+          <li><a href="#"><span>Community Health Worker Program Support</span> <span class="pending__foot"><span class="pending__cta">Give feedback<span class="sr-only"> on Community Health Worker Program Support</span></span> <span class="pending__age">25 days ago</span></span></a></li>
+          <li><a href="#"><span>Healthy Aging Group Curriculum</span> <span class="pending__foot"><span class="pending__cta">Give feedback<span class="sr-only"> on Healthy Aging Group Curriculum</span></span> <span class="pending__age">13 days ago</span></span></a></li>
+          <li><a href="#"><span>Plain Language Checker</span> <span class="pending__foot"><span class="pending__cta">Give feedback<span class="sr-only"> on Plain Language Checker</span></span> <span class="pending__age">6 days ago</span></span></a></li>
+        </ol>
+      </div>
+
+      <div class="goals">
+        <p class="goals__label" id="goals-label">Or start with a goal</p>
+        <ul aria-labelledby="goals-label">
+          <li><a class="chip" href="#"><svg class="icon" aria-hidden="true"><use href="#i-goal"/></svg>Make health information available in Spanish</a></li>
+          <li><a class="chip" href="#"><svg class="icon" aria-hidden="true"><use href="#i-goal"/></svg>Increase turnout at community health events</a></li>
+          <li><a class="chip" href="#"><svg class="icon" aria-hidden="true"><use href="#i-goal"/></svg>Support and retain new community health workers</a></li>
+          <li><a class="chip" href="#"><svg class="icon" aria-hidden="true"><use href="#i-goal"/></svg>Connect with trusted local leaders</a></li>
+          <li><a class="chip" href="#"><svg class="icon" aria-hidden="true"><use href="#i-goal"/></svg>Get expert answers on long-term conditions</a></li>
+          <li><a class="chip" href="#"><svg class="icon" aria-hidden="true"><use href="#i-goal"/></svg>Learn from other community groups' outreach</a></li>
+        </ul>
+        <p class="browse">Not sure yet? <a href="#">Help me find a resource</a> walks you through it step by step, or browse <a href="#">All resources</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Picked for you -->
+  <section class="section" aria-labelledby="picked">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="picked">Picked for you</h2>
+        <a href="#">Help me find a resource</a>
+        <p class="swipe-hint">Swipe to see all three</p>
+      </div>
+      <ul class="recs">
+        <li class="rec">
+          <div class="rec__art" aria-hidden="true"><svg class="icon"><use href="#i-network"/></svg></div>
+          <div class="rec__body">
+            <p class="rec__cat">Connections &amp; Networks › Expert referrals</p>
+            <h3><a href="#">Chronic Condition Expert Referrals</a></h3>
+            <p class="rec__by"><a href="#">Community Care Learning Institute</a></p>
+            <p class="rec__goal"><span>Goal:</span> Get expert answers on long-term conditions</p>
+            <p class="rec__why"><b>Why this?</b> You serve seniors and people with disabilities.</p>
+            <div class="rec__actions">
+              <label class="save"><input type="checkbox"><span class="btn btn--save"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="when-unsaved">Save</span><span class="when-saved">Saved</span></span><span class="sr-only"> Chronic Condition Expert Referrals</span></label>
+              <button class="btn btn--ghost" type="button" aria-haspopup="dialog">Not interested<span class="sr-only"> in Chronic Condition Expert Referrals</span></button>
+            </div>
+          </div>
+        </li>
+        <li class="rec">
+          <div class="rec__art rec__art--orange" aria-hidden="true"><svg class="icon"><use href="#i-people"/></svg></div>
+          <div class="rec__body">
+            <p class="rec__cat">Connections &amp; Networks › Introductions</p>
+            <h3><a href="#">Trusted Messenger Introductions</a></h3>
+            <p class="rec__by"><a href="#">Rural Health Message Center</a></p>
+            <p class="rec__goal"><span>Goal:</span> Connect with trusted local leaders</p>
+            <p class="rec__why"><b>Why this?</b> Helps reach geographically isolated households.</p>
+            <div class="rec__actions">
+              <label class="save"><input type="checkbox"><span class="btn btn--save"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="when-unsaved">Save</span><span class="when-saved">Saved</span></span><span class="sr-only"> Trusted Messenger Introductions</span></label>
+              <button class="btn btn--ghost" type="button" aria-haspopup="dialog">Not interested<span class="sr-only"> in Trusted Messenger Introductions</span></button>
+            </div>
+          </div>
+        </li>
+        <li class="rec">
+          <div class="rec__art rec__art--coral" aria-hidden="true"><svg class="icon"><use href="#i-cap"/></svg></div>
+          <div class="rec__body">
+            <p class="rec__cat">Training or Coaching › Workshops</p>
+            <h3><a href="#">Living Well with Diabetes Facilitator Workshop</a></h3>
+            <p class="rec__by"><a href="#">Community Care Learning Institute</a> <span class="rec__rating"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Rated 4 out of 5</span></p>
+            <p class="rec__goal"><span>Goal:</span> Help people manage diabetes day to day</p>
+            <p class="rec__why"><b>Why this?</b> Fits your community health worker training.</p>
+            <div class="rec__actions">
+              <label class="save"><input type="checkbox"><span class="btn btn--save"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="when-unsaved">Save</span><span class="when-saved">Saved</span></span><span class="sr-only"> Living Well with Diabetes Facilitator Workshop</span></label>
+              <button class="btn btn--ghost" type="button" aria-haspopup="dialog">Not interested<span class="sr-only"> in Living Well with Diabetes Facilitator Workshop</span></button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pick up where you left off: Currently using -->
+  <section class="section" aria-labelledby="pickup">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="pickup">Pick up where you left off</h2>
+        <a href="#">My Resources</a>
+      </div>
+      <ul class="using" aria-label="Resources you are Currently using (4)">
+        <li><a href="#"><span class="using__ico" aria-hidden="true"><svg class="icon"><use href="#i-lang"/></svg></span>Spanish Health Materials Translation</a></li>
+        <li><a href="#"><span class="using__ico" aria-hidden="true"><svg class="icon"><use href="#i-expert"/></svg></span>Spanish Interpretation for Health Events</a></li>
+        <li><a href="#"><span class="using__ico using__ico--coral" aria-hidden="true"><svg class="icon"><use href="#i-network"/></svg></span>Language Access Community of Practice</a></li>
+        <li><a href="#"><span class="using__ico using__ico--orange" aria-hidden="true"><svg class="icon"><use href="#i-doc"/></svg></span>Bilingual Event Flyer Templates</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- What's new: activity feed -->
+  <section class="section" aria-labelledby="new">
+    <div class="wrap">
+      <div class="feed-wrap">
+        <div class="section__head">
+          <h2 id="new">What's new</h2>
+          <p>5 new since Wednesday 9 December</p>
+        </div>
+        <ol class="feed">
+
+          <li><article class="item">
+            <span class="item__date">Today</span>
+            <span class="avatar avatar--pw" aria-hidden="true">PW</span>
+            <div>
+              <p class="item__meta"><span class="new"><svg class="icon" aria-hidden="true"><use href="#i-dot"/></svg>New</span><span class="tag tag--response"><svg class="icon" aria-hidden="true"><use href="#i-reply"/></svg>Responded to your feedback</span><span class="when">Today</span></p>
+              <p class="item__text"><a class="org" href="#">Plain Words Health Studio</a> changed <a class="res" href="#">Bilingual Event Flyer Templates</a> <span class="version">v2.0 → v2.1</span></p>
+              <p class="item__quote">“Added a photo set of orchard and field work.”</p>
+              <p class="yours"><b>You suggested</b> on 27 Oct (More local examples): “Add photos of orchard and field work.”</p>
+              <p class="item__foot"><span class="status">Currently using</span></p>
+            </div>
+          </article></li>
+
+          <li><article class="item">
+            <span class="item__date">Mon 14 Dec</span>
+            <span class="avatar avatar--pw" aria-hidden="true">PW</span>
+            <div>
+              <p class="item__meta"><span class="new"><svg class="icon" aria-hidden="true"><use href="#i-dot"/></svg>New</span><span class="tag tag--response"><svg class="icon" aria-hidden="true"><use href="#i-reply"/></svg>Responded to your feedback</span><span class="when">Mon 14 Dec</span></p>
+              <p class="item__text"><a class="org" href="#">Plain Words Health Studio</a> changed <a class="res" href="#">Spanish Interpretation for Health Events</a> <span class="version">v1.2 → v1.3</span></p>
+              <p class="item__quote">“Mixteco interpretation now available on request.”</p>
+              <p class="yours"><b>You suggested</b> on 6 Nov (Translate into another language): “Offer Indigenous languages from Mexico.”</p>
+              <p class="item__foot"><span class="status">Currently using</span></p>
+            </div>
+          </article></li>
+
+          <li><article class="item">
+            <span class="item__date">Sun 13 Dec</span>
+            <span class="avatar avatar--hf" aria-hidden="true">HF</span>
+            <div>
+              <p class="item__meta"><span class="new"><svg class="icon" aria-hidden="true"><use href="#i-dot"/></svg>New</span><span class="tag tag--feedback"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Feedback received</span><span class="when">Sun 13 Dec</span></p>
+              <p class="item__text"><a class="org" href="#">Highlands Faith and Wellness Network</a>, a linked Community Partner, shared feedback on <a class="res" href="#">Bilingual Event Flyer Templates</a></p>
+              <p class="item__quote">“Easy to adapt for our church bulletin.”</p>
+              <p class="item__foot"><span>Experience 5 out of 5</span><span>Would recommend</span><a href="#">All feedback</a></p>
+            </div>
+          </article></li>
+
+          <li><article class="item">
+            <span class="item__date">Fri 11 Dec</span>
+            <span class="avatar avatar--cc" aria-hidden="true">CC</span>
+            <div>
+              <p class="item__meta"><span class="new"><svg class="icon" aria-hidden="true"><use href="#i-dot"/></svg>New</span><span class="tag tag--update"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Resource update</span><span class="when">Fri 11 Dec</span></p>
+              <p class="item__text"><a class="org" href="#">Community Care Learning Institute</a> updated <a class="res" href="#">Healthy Aging Group Curriculum</a> <span class="version">v1.3 → v1.4</span></p>
+              <p class="item__quote">“Large-print handouts added for every session.”</p>
+              <p class="item__foot"><span class="status status--done">Completed use, feedback still pending</span><a href="#">Give feedback<span class="sr-only"> on Healthy Aging Group Curriculum</span></a></p>
+            </div>
+          </article></li>
+
+          <li><article class="item">
+            <span class="item__date">Thu 10 Dec</span>
+            <span class="avatar avatar--pw" aria-hidden="true">PW</span>
+            <div>
+              <p class="item__meta"><span class="new"><svg class="icon" aria-hidden="true"><use href="#i-dot"/></svg>New</span><span class="tag tag--org"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Linked organisation</span><span class="when">Thu 10 Dec</span></p>
+              <p class="item__text"><a class="org" href="#">Plain Words Health Studio</a> posted a new resource, <a class="res" href="#">Heat Safety for Field Workers</a></p>
+              <p class="item__quote">“A bilingual fotonovela about spotting heat illness and staying safe in orchard and field work.”</p>
+              <p class="item__foot"><span>Tools &amp; Materials › Guides</span></p>
+            </div>
+          </article></li>
+
+          <li class="feed__divider" aria-hidden="true">Before your last visit</li>
+
+          <li><article class="item">
+            <span class="item__date">Tue 8 Dec</span>
+            <span class="avatar avatar--pw" aria-hidden="true">PW</span>
+            <div>
+              <p class="item__meta"><span class="tag tag--response"><svg class="icon" aria-hidden="true"><use href="#i-reply"/></svg>Responded to your feedback</span><span class="when">Tue 8 Dec</span></p>
+              <p class="item__text"><a class="org" href="#">Plain Words Health Studio</a> changed <a class="res" href="#">Language Access Community of Practice</a></p>
+              <p class="item__quote">“A short summary is now shared after every meeting.”</p>
+              <p class="yours"><b>You suggested</b> on 24 Nov (Shorter or more flexible format): “Share a short summary after each meeting.”</p>
+            </div>
+          </article></li>
+
+          <li><article class="item">
+            <span class="item__date">Mon 7 Dec</span>
+            <span class="avatar avatar--rh" aria-hidden="true">RH</span>
+            <div>
+              <p class="item__meta"><span class="tag tag--org"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Linked organisation</span><span class="when">Mon 7 Dec</span></p>
+              <p class="item__text"><a class="org" href="#">Rural Health Message Center</a> posted a new resource, <a class="res" href="#">Winter Respiratory Season Message Pack</a></p>
+              <p class="item__quote">“Ready-to-adapt messages and radio scripts for flu, COVID-19 and RSV season.”</p>
+              <p class="item__foot"><span>Tools &amp; Materials › Guides</span></p>
+            </div>
+          </article></li>
+
+          <li><article class="item">
+            <span class="item__date">Mon 30 Nov</span>
+            <span class="avatar avatar--cc" aria-hidden="true">CC</span>
+            <div>
+              <p class="item__meta"><span class="tag tag--response"><svg class="icon" aria-hidden="true"><use href="#i-reply"/></svg>Responded to your feedback</span><span class="when">Mon 30 Nov</span></p>
+              <p class="item__text"><a class="org" href="#">Community Care Learning Institute</a> changed <a class="res" href="#">Motivational Conversations Skills Lab</a> <span class="version">v2.0 → v2.1</span></p>
+              <p class="item__quote">“Spanish-language cohort opens in February 2027.”</p>
+              <p class="yours"><b>You suggested</b> on 12 Nov (Translate into another language): “Offer the sessions in Spanish.”</p>
+            </div>
+          </article></li>
+        </ol>
+        <p class="feed__more"><a href="#">See activity from My Links</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer directory -->
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#">My Resources</a></li>
+        <li><a href="#">Help me find a resource</a></li>
+        <li><a href="#">All resources</a></li>
+        <li><a href="#">All organisations</a></li>
+        <li><a href="#">My Links</a></li>
+        <li><a href="#">My Organisation's Profile</a></li>
+      </ul>
+    </nav>
+    <p>The Link · Promotoras Unidas of Merced, Community Partner, Merced, CA</p>
+  </div>
+</footer>
+
+</body>
+</html>

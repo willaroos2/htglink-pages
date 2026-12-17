@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore Resources: start from the goal</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<form class="page" id="explore" autocomplete="off">
+
+<header class="top">
+<div class="brand">
+<h1>Explore Resources</h1>
+<p class="org"><span class="org-dot" aria-hidden="true"></span>Riverside Community Alliance <span class="org-sep">/</span> serves youth and families</p>
+</div>
+<div class="find">
+<div class="search" role="search"><input type="search" form="none" placeholder="Search resources by keyword" aria-label="Search by keyword"><button type="button">Search</button></div>
+<fieldset class="saved"><legend>Saved searches</legend>
+<span class="sv"><input type="checkbox" id="sv0" class="f f-saved open-trigger"><label for="sv0"><span class="sv-mark" aria-hidden="true"></span>Youth mental health guides</label></span>
+<span class="sv"><input type="checkbox" id="sv1" class="f f-saved open-trigger"><label for="sv1"><span class="sv-mark" aria-hidden="true"></span>Food access grants</label></span>
+<span class="sv"><input type="checkbox" id="sv2" class="f f-saved open-trigger"><label for="sv2"><span class="sv-mark" aria-hidden="true"></span>Rural family programs</label></span>
+</fieldset>
+</div>
+</header>
+
+<main>
+<section class="goals" aria-labelledby="goals-h">
+<div class="goals-intro">
+<h2 id="goals-h">What change are you trying to make?</h2>
+<p>Choose one or more community goals. Goals marked <span class="focus-tag inline">Your focus</span> are the ones Riverside Community Alliance works on.</p>
+</div>
+<fieldset class="goal-grid"><legend class="sr">Community goals</legend>
+<div class="tile"><input type="checkbox" id="g0" name="goal" value="Healthy eating" class="f f-goal open-trigger goal-input"><label for="g0" class="tile-label is-focus"><span class="tick" aria-hidden="true"></span><span class="focus-tag">Your focus</span><span class="tile-name">Healthy eating</span></label></div>
+<div class="tile"><input type="checkbox" id="g1" name="goal" value="Active living" class="f f-goal open-trigger goal-input"><label for="g1" class="tile-label"><span class="tick" aria-hidden="true"></span><span class="tile-name">Active living</span></label></div>
+<div class="tile"><input type="checkbox" id="g2" name="goal" value="Mental wellbeing" class="f f-goal open-trigger goal-input"><label for="g2" class="tile-label is-focus"><span class="tick" aria-hidden="true"></span><span class="focus-tag">Your focus</span><span class="tile-name">Mental wellbeing</span></label></div>
+<div class="tile"><input type="checkbox" id="g3" name="goal" value="Safe neighborhoods" class="f f-goal open-trigger goal-input"><label for="g3" class="tile-label"><span class="tick" aria-hidden="true"></span><span class="tile-name">Safe neighborhoods</span></label></div>
+<div class="tile"><input type="checkbox" id="g4" name="goal" value="Stable housing" class="f f-goal open-trigger goal-input"><label for="g4" class="tile-label"><span class="tick" aria-hidden="true"></span><span class="tile-name">Stable housing</span></label></div>
+<div class="tile"><input type="checkbox" id="g5" name="goal" value="Access to care" class="f f-goal open-trigger goal-input"><label for="g5" class="tile-label"><span class="tick" aria-hidden="true"></span><span class="tile-name">Access to care</span></label></div>
+<div class="tile"><input type="checkbox" id="g6" name="goal" value="Economic opportunity" class="f f-goal open-trigger goal-input"><label for="g6" class="tile-label"><span class="tick" aria-hidden="true"></span><span class="tile-name">Economic opportunity</span></label></div>
+<div class="tile"><input type="checkbox" id="g7" name="goal" value="Early childhood development" class="f f-goal open-trigger goal-input"><label for="g7" class="tile-label"><span class="tick" aria-hidden="true"></span><span class="tile-name">Early childhood development</span></label></div>
+<div class="tile"><input type="checkbox" id="g8" name="goal" value="Social connection" class="f f-goal open-trigger goal-input"><label for="g8" class="tile-label"><span class="tick" aria-hidden="true"></span><span class="tile-name">Social connection</span></label></div>
+<div class="tile"><input type="checkbox" id="g9" name="goal" value="Clean environment" class="f f-goal open-trigger goal-input"><label for="g9" class="tile-label"><span class="tick" aria-hidden="true"></span><span class="tile-name">Clean environment</span></label></div>
+<a class="tile cta" href="guided-search.html"><span class="cta-q">Not sure what you're looking for?</span><span class="cta-a">Get help finding it <span aria-hidden="true">&rarr;</span></span></a>
+</fieldset>
+</section>
+
+<div class="landing">
+<section class="recs" aria-labelledby="recs-h">
+<div class="sec-head"><h2 id="recs-h">Recommended before you choose</h2><p>Three ways of ranking, side by side. Rank 1 to 3 in each column.</p></div>
+<div class="rec-grid">
+<article class="rec-col"><header><h3>Fits your audience</h3><p>Matched to youth and families</p></header><ol class="rec-list"><li><span class="rank">1</span><div class="card"></div></li><li><span class="rank">2</span><div class="card"></div></li><li><span class="rank">3</span><div class="card"></div></li></ol><label for="r-aud" class="seeall">See all that fit your audience <span aria-hidden="true">&rarr;</span></label></article>
+<article class="rec-col"><header><h3>Used by organizations like yours</h3><p>Chosen by peers working on Healthy eating and Mental wellbeing</p></header><ol class="rec-list"><li><span class="rank">1</span><div class="card"></div></li><li><span class="rank">2</span><div class="card"></div></li><li><span class="rank">3</span><div class="card"></div></li></ol><label for="r-peer" class="seeall">See all used by peers <span aria-hidden="true">&rarr;</span></label></article>
+<article class="rec-col"><header><h3>Highest rated</h3><p>Rated best by the organizations that used them</p></header><ol class="rec-list"><li><span class="rank">1</span><div class="card"></div></li><li><span class="rank">2</span><div class="card"></div></li><li><span class="rank">3</span><div class="card"></div></li></ol><label for="r-top" class="seeall">See all top rated <span aria-hidden="true">&rarr;</span></label></article>
+</div>
+</section>
+
+<section class="newly" aria-labelledby="new-h">
+<div class="sec-head row"><h2 id="new-h">Newly added</h2><label for="r-new" class="seeall">See all new <span aria-hidden="true">&rarr;</span></label></div>
+<div class="new-row"><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div></div>
+</section>
+
+<section class="browse-band" aria-labelledby="br-h">
+<div><h2 id="br-h">Or browse everything</h2><p>All five kinds of help and all four filters, without choosing a goal.</p></div>
+<span class="big-btn"><input type="checkbox" id="browse-open" class="open-trigger"><label for="browse-open">Browse everything <span aria-hidden="true">&rarr;</span></label></span>
+</section>
+</div>
+
+<section class="explore" aria-label="Resources">
+<div class="ex-head">
+<div>
+<h2 class="ex-title-goal">Resources for your goals</h2>
+<h2 class="ex-title-all">Browse everything</h2>
+<p class="ex-sub-goal">Five kinds of help exist for this goal. Take a whole kind, or only the formats you want.</p>
+<p class="ex-sub-all">No goal chosen. Narrow with the filters, or open a kind of help below.</p>
+</div>
+<button type="reset" class="startover">Start over</button>
+</div>
+
+<div class="tools">
+<div class="tool-group"><span class="cap">Narrow by</span>
+<button type="button" class="pill" id="btn-prob" popovertarget="pop-prob">Which problem?</button>
+<button type="button" class="pill" id="btn-aud" popovertarget="pop-aud">Who is it for?</button>
+</div>
+<div class="tool-group"><span class="cap">Quick switches</span>
+<span class="sw"><input type="checkbox" id="r-aud" class="f f-rec open-trigger"><label for="r-aud"><span class="box" aria-hidden="true"></span>For your audience</label></span>
+<span class="sw"><input type="checkbox" id="r-peer" class="f f-rec open-trigger"><label for="r-peer"><span class="box" aria-hidden="true"></span>Peers use</label></span>
+<span class="sw"><input type="checkbox" id="r-top" class="f f-rec open-trigger"><label for="r-top"><span class="box" aria-hidden="true"></span>Top rated</label></span>
+<span class="sw"><input type="checkbox" id="r-new" class="f f-rec open-trigger"><label for="r-new"><span class="box" aria-hidden="true"></span>New</label></span>
+</div>
+<div class="tool-group right">
+<div class="seg" role="radiogroup" aria-label="Layout"><input type="radio" name="view" id="v-lanes" checked><label for="v-lanes">Lanes</label><input type="radio" name="view" id="v-grid"><label for="v-grid">One grid</label></div>
+<label class="sort">Sort<select name="sort"><option selected>Recommended</option><option>Highest rated</option><option>Newest</option><option>Most used</option><option>A to Z</option></select></label>
+</div>
+</div>
+
+<div id="pop-prob" popover class="pop"><h3>Which problem?</h3><p class="hint">Pick several to widen. Each filter you add narrows further.</p><ul class="opt-list two">
+<li><input type="checkbox" id="p0" class="f f-prob"><label for="p0" class="opt"><span class="box" aria-hidden="true"></span>Food insecurity</label></li>
+<li><input type="checkbox" id="p1" class="f f-prob"><label for="p1" class="opt"><span class="box" aria-hidden="true"></span>Social isolation</label></li>
+<li><input type="checkbox" id="p2" class="f f-prob"><label for="p2" class="opt"><span class="box" aria-hidden="true"></span>Chronic disease</label></li>
+<li><input type="checkbox" id="p3" class="f f-prob"><label for="p3" class="opt"><span class="box" aria-hidden="true"></span>Substance use</label></li>
+<li><input type="checkbox" id="p4" class="f f-prob"><label for="p4" class="opt"><span class="box" aria-hidden="true"></span>Housing instability</label></li>
+<li><input type="checkbox" id="p5" class="f f-prob"><label for="p5" class="opt"><span class="box" aria-hidden="true"></span>Transportation barriers</label></li>
+<li><input type="checkbox" id="p6" class="f f-prob"><label for="p6" class="opt"><span class="box" aria-hidden="true"></span>Unemployment</label></li>
+<li><input type="checkbox" id="p7" class="f f-prob"><label for="p7" class="opt"><span class="box" aria-hidden="true"></span>Youth disengagement</label></li>
+</ul><button type="button" class="done" popovertarget="pop-prob" popovertargetaction="hide">Done</button></div>
+<div id="pop-aud" popover class="pop"><h3>Who is it for?</h3><p class="hint">Pick several to widen. Each filter you add narrows further.</p><ul class="opt-list">
+<li><input type="checkbox" id="a0" class="f f-aud"><label for="a0" class="opt"><span class="box" aria-hidden="true"></span>Youth</label></li>
+<li><input type="checkbox" id="a1" class="f f-aud"><label for="a1" class="opt"><span class="box" aria-hidden="true"></span>Families</label></li>
+<li><input type="checkbox" id="a2" class="f f-aud"><label for="a2" class="opt"><span class="box" aria-hidden="true"></span>Older adults</label></li>
+<li><input type="checkbox" id="a3" class="f f-aud"><label for="a3" class="opt"><span class="box" aria-hidden="true"></span>Immigrants and refugees</label></li>
+<li><input type="checkbox" id="a4" class="f f-aud"><label for="a4" class="opt"><span class="box" aria-hidden="true"></span>People with disabilities</label></li>
+<li><input type="checkbox" id="a5" class="f f-aud"><label for="a5" class="opt"><span class="box" aria-hidden="true"></span>Rural residents</label></li>
+<li><input type="checkbox" id="a6" class="f f-aud"><label for="a6" class="opt"><span class="box" aria-hidden="true"></span>Frontline staff</label></li>
+</ul><button type="button" class="done" popovertarget="pop-aud" popovertargetaction="hide">Done</button></div>
+
+<div class="applied" aria-label="Applied filters">
+<span class="applied-lead">Applied</span>
+<div class="cg cg-goal"><span class="cg-cap">Goals<em>any of</em></span><label class="chip" for="g0">Healthy eating<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="g1">Active living<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="g2">Mental wellbeing<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="g3">Safe neighborhoods<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="g4">Stable housing<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="g5">Access to care<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="g6">Economic opportunity<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="g7">Early childhood development<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="g8">Social connection<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="g9">Clean environment<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label></div>
+<div class="cg cg-saved"><span class="cg-cap">Saved search<em>any of</em></span><label class="chip" for="sv0">Youth mental health guides<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="sv1">Food access grants<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="sv2">Rural family programs<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label></div>
+<div class="cg cg-rec"><span class="cg-cap">Show<em>any of</em></span><label class="chip" for="r-aud">For your audience<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="r-peer">Peers use<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="r-top">Top rated<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="r-new">New<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label></div>
+<div class="cg cg-type"><span class="cg-cap">Type<em>any of</em></span><label class="chip" for="t0">All tools and materials<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t0" for="s0-0">Guides<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t0" for="s0-1">Tools<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t0" for="s0-2">Data<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t0" for="s0-3">Curricula<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t0" for="s0-4">Templates<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t0" for="s0-5">Evidence summaries<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="t1">All training and learning<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t1" for="s1-0">Courses<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t1" for="s1-1">Workshops<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t1" for="s1-2">Webinars<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t1" for="s1-3">Coaching<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="t2">All funding<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t2" for="s2-0">Grants<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t2" for="s2-1">Sponsorships<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t2" for="s2-2">In-kind support<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="t3">All people and networks<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t3" for="s3-0">Experts<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t3" for="s3-1">Peer groups<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t3" for="s3-2">Coalitions<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t3" for="s3-3">Mentors<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="t4">All services<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t4" for="s4-0">Technical assistance<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t4" for="s4-1">Evaluation support<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t4" for="s4-2">Translation<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip in-t4" for="s4-3">Facilitation<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label></div>
+<div class="cg cg-prob"><span class="cg-cap">Problem<em>any of</em></span><label class="chip" for="p0">Food insecurity<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="p1">Social isolation<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="p2">Chronic disease<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="p3">Substance use<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="p4">Housing instability<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="p5">Transportation barriers<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="p6">Unemployment<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="p7">Youth disengagement<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label></div>
+<div class="cg cg-aud"><span class="cg-cap">Audience<em>any of</em></span><label class="chip" for="a0">Youth<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="a1">Families<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="a2">Older adults<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="a3">Immigrants and refugees<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="a4">People with disabilities<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="a5">Rural residents<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label><label class="chip" for="a6">Frontline staff<span class="x" aria-hidden="true">&times;</span><span class="sr">, remove</span></label></div>
+<button type="reset" class="clear">Clear all</button>
+<span class="logic">Inside a group: any of these. Between groups: all of them.</span>
+</div>
+
+<div class="lanes">
+<section class="lane">
+<div class="lane-head">
+<input type="checkbox" id="t0" class="f f-type type-input"><label for="t0" class="type-label"><span class="box" aria-hidden="true"></span><span class="tn">Tools and materials<small>Select all tools and materials</small></span></label>
+<span class="partial-tag">Partly selected</span><span class="included-tag">Everything included</span>
+<details class="subs"><summary>Choose from 6 kinds</summary><ul class="sub-list">
+<li><input type="checkbox" id="s0-0" class="f f-type sub-input"><label for="s0-0" class="sub-label"><span class="box" aria-hidden="true"></span>Guides</label></li>
+<li><input type="checkbox" id="s0-1" class="f f-type sub-input"><label for="s0-1" class="sub-label"><span class="box" aria-hidden="true"></span>Tools</label></li>
+<li><input type="checkbox" id="s0-2" class="f f-type sub-input"><label for="s0-2" class="sub-label"><span class="box" aria-hidden="true"></span>Data</label></li>
+<li><input type="checkbox" id="s0-3" class="f f-type sub-input"><label for="s0-3" class="sub-label"><span class="box" aria-hidden="true"></span>Curricula</label></li>
+<li><input type="checkbox" id="s0-4" class="f f-type sub-input"><label for="s0-4" class="sub-label"><span class="box" aria-hidden="true"></span>Templates</label></li>
+<li><input type="checkbox" id="s0-5" class="f f-type sub-input"><label for="s0-5" class="sub-label"><span class="box" aria-hidden="true"></span>Evidence summaries</label></li>
+</ul></details>
+</div>
+<div class="lane-cards"><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div></div>
+</section>
+<section class="lane">
+<div class="lane-head">
+<input type="checkbox" id="t1" class="f f-type type-input"><label for="t1" class="type-label"><span class="box" aria-hidden="true"></span><span class="tn">Training and learning<small>Select all training and learning</small></span></label>
+<span class="partial-tag">Partly selected</span><span class="included-tag">Everything included</span>
+<details class="subs"><summary>Choose from 4 kinds</summary><ul class="sub-list">
+<li><input type="checkbox" id="s1-0" class="f f-type sub-input"><label for="s1-0" class="sub-label"><span class="box" aria-hidden="true"></span>Courses</label></li>
+<li><input type="checkbox" id="s1-1" class="f f-type sub-input"><label for="s1-1" class="sub-label"><span class="box" aria-hidden="true"></span>Workshops</label></li>
+<li><input type="checkbox" id="s1-2" class="f f-type sub-input"><label for="s1-2" class="sub-label"><span class="box" aria-hidden="true"></span>Webinars</label></li>
+<li><input type="checkbox" id="s1-3" class="f f-type sub-input"><label for="s1-3" class="sub-label"><span class="box" aria-hidden="true"></span>Coaching</label></li>
+</ul></details>
+</div>
+<div class="lane-cards"><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div></div>
+</section>
+<section class="lane">
+<div class="lane-head">
+<input type="checkbox" id="t2" class="f f-type type-input"><label for="t2" class="type-label"><span class="box" aria-hidden="true"></span><span class="tn">Funding<small>Select all funding</small></span></label>
+<span class="partial-tag">Partly selected</span><span class="included-tag">Everything included</span>
+<details class="subs"><summary>Choose from 3 kinds</summary><ul class="sub-list">
+<li><input type="checkbox" id="s2-0" class="f f-type sub-input"><label for="s2-0" class="sub-label"><span class="box" aria-hidden="true"></span>Grants</label></li>
+<li><input type="checkbox" id="s2-1" class="f f-type sub-input"><label for="s2-1" class="sub-label"><span class="box" aria-hidden="true"></span>Sponsorships</label></li>
+<li><input type="checkbox" id="s2-2" class="f f-type sub-input"><label for="s2-2" class="sub-label"><span class="box" aria-hidden="true"></span>In-kind support</label></li>
+</ul></details>
+</div>
+<div class="lane-cards"><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div></div>
+</section>
+<section class="lane">
+<div class="lane-head">
+<input type="checkbox" id="t3" class="f f-type type-input"><label for="t3" class="type-label"><span class="box" aria-hidden="true"></span><span class="tn">People and networks<small>Select all people and networks</small></span></label>
+<span class="partial-tag">Partly selected</span><span class="included-tag">Everything included</span>
+<details class="subs"><summary>Choose from 4 kinds</summary><ul class="sub-list">
+<li><input type="checkbox" id="s3-0" class="f f-type sub-input"><label for="s3-0" class="sub-label"><span class="box" aria-hidden="true"></span>Experts</label></li>
+<li><input type="checkbox" id="s3-1" class="f f-type sub-input"><label for="s3-1" class="sub-label"><span class="box" aria-hidden="true"></span>Peer groups</label></li>
+<li><input type="checkbox" id="s3-2" class="f f-type sub-input"><label for="s3-2" class="sub-label"><span class="box" aria-hidden="true"></span>Coalitions</label></li>
+<li><input type="checkbox" id="s3-3" class="f f-type sub-input"><label for="s3-3" class="sub-label"><span class="box" aria-hidden="true"></span>Mentors</label></li>
+</ul></details>
+</div>
+<div class="lane-cards"><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div></div>
+</section>
+<section class="lane">
+<div class="lane-head">
+<input type="checkbox" id="t4" class="f f-type type-input"><label for="t4" class="type-label"><span class="box" aria-hidden="true"></span><span class="tn">Services<small>Select all services</small></span></label>
+<span class="partial-tag">Partly selected</span><span class="included-tag">Everything included</span>
+<details class="subs"><summary>Choose from 4 kinds</summary><ul class="sub-list">
+<li><input type="checkbox" id="s4-0" class="f f-type sub-input"><label for="s4-0" class="sub-label"><span class="box" aria-hidden="true"></span>Technical assistance</label></li>
+<li><input type="checkbox" id="s4-1" class="f f-type sub-input"><label for="s4-1" class="sub-label"><span class="box" aria-hidden="true"></span>Evaluation support</label></li>
+<li><input type="checkbox" id="s4-2" class="f f-type sub-input"><label for="s4-2" class="sub-label"><span class="box" aria-hidden="true"></span>Translation</label></li>
+<li><input type="checkbox" id="s4-3" class="f f-type sub-input"><label for="s4-3" class="sub-label"><span class="box" aria-hidden="true"></span>Facilitation</label></li>
+</ul></details>
+</div>
+<div class="lane-cards"><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div></div>
+</section>
+</div>
+</section>
+</main>
+</form>
+</body>
+</html>

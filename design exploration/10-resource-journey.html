@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home feed · The Link</title>
+<style>
+/* ==========================================================
+   Brand tokens: colours and fonts (HT Brand, pending)
+   ========================================================== */
+:root {
+  /* Brand colours */
+  --blue: #2272A5;
+  --blue-dark: #014C83;
+  --blue-light: #61AED8;
+  --orange-light: #FFB16D;
+  --brick: #BD4143;
+  --coral: #FD7764;
+  --ink: #111111;
+  --cream: #FCF2E9;
+
+  /* Lighter and darker shades of the brand colours */
+  --blue-deeper: #013a65;
+  --blue-tint: #e4eff7;
+  --blue-light-tint: #e3f1f9;
+  --orange-tint: #ffefe0;
+  --coral-tint: #ffe9e5;
+  --brick-tint: #f9e4e3;
+  --brick-dark: #9b3335;
+  --cream-deep: #f5e5d5;
+  --line: #ead8c6;
+  --line-strong: #d6bfa8;
+  --ink-2: #4a4440;
+  --ink-3: #5c5550;
+  --surface: #ffffff;
+
+  /* Fonts (system fallbacks only, no network fonts) */
+  --font-title: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Own decisions: radii, shadows */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --shadow-1: 0 1px 2px rgba(17,17,17,.06), 0 1px 1px rgba(17,17,17,.04);
+  --shadow-2: 0 8px 28px rgba(1,76,131,.16);
+  --focus: 3px solid var(--blue);
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 15px/1.5 var(--font-body);
+  padding-bottom: 76px; /* room for the phone bottom bar */
+}
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.2; margin: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: var(--blue); text-underline-offset: 2px; }
+a:hover { color: var(--blue-dark); }
+button { font: inherit; }
+svg { flex: none; }
+:focus-visible { outline: var(--focus); outline-offset: 2px; border-radius: 4px; }
+.vh {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--surface); color: var(--blue-dark); padding: 10px 14px;
+  border-radius: var(--r-sm); font-weight: 600;
+}
+.skip:focus { top: 12px; }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 16px; }
+.icon { width: 18px; height: 18px; }
+
+/* ==========================================================
+   Top bar and grouped dropdown navigation (tablet and desktop)
+   ========================================================== */
+.topbar {
+  background: var(--blue-dark);
+  color: #fff;
+  position: sticky; top: 0; z-index: 30;
+}
+.topbar :focus-visible { outline-color: var(--orange-light); }
+.topbar .wrap { display: flex; align-items: center; gap: 24px; min-height: 56px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #fff; text-decoration: none;
+  font-family: var(--font-title); font-weight: 700; font-size: 18px; letter-spacing: .01em;
+  min-height: 44px;
+}
+.brand:hover { color: #fff; }
+.brand svg { width: 26px; height: 26px; }
+.topnav { display: none; flex: 1; }
+.topnav > ul { display: flex; align-items: center; gap: 4px; }
+.topnav a, .topnav summary {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: #fff; text-decoration: none; font-weight: 500; font-size: 14.5px;
+  padding: 0 12px; min-height: 44px; border-radius: var(--r-sm); cursor: pointer;
+}
+.topnav summary { list-style: none; }
+.topnav summary::-webkit-details-marker { display: none; }
+.topnav a:hover, .topnav summary:hover { background: rgba(255,255,255,.12); color: #fff; }
+.topnav a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--orange-light); border-radius: 0; }
+.topnav .chev { width: 14px; height: 14px; transition: transform .15s ease; }
+.nav-group { position: relative; }
+.nav-group[open] .chev { transform: rotate(180deg); }
+.nav-group[open] > summary { background: rgba(255,255,255,.14); }
+.nav-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 270px;
+  background: var(--surface); color: var(--ink);
+  border-radius: var(--r-md); box-shadow: var(--shadow-2);
+  padding: 8px; z-index: 40;
+}
+.nav-menu :focus-visible { outline-color: var(--blue); }
+.nav-menu a {
+  display: flex; color: var(--ink); font-weight: 600; padding: 8px 12px; min-height: 40px;
+}
+.nav-menu a:hover { background: var(--blue-tint); color: var(--blue-dark); }
+.nav-menu .sub a { font-weight: 400; color: var(--ink-2); padding-left: 28px; min-height: 34px; font-size: 14px; }
+.nav-menu .sub a:hover { color: var(--blue-dark); }
+.nav-menu hr { border: 0; border-top: 1px solid var(--line); margin: 6px 4px; }
+
+/* ==========================================================
+   Intro: greeting and journey summary
+   ========================================================== */
+.intro { padding: 18px 0 12px; }
+.intro .eyebrow {
+  font-family: var(--font-title); font-weight: 600; font-size: 12.5px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--blue);
+}
+.intro h1 { font-size: 22px; font-weight: 700; margin-top: 2px; }
+.intro .lede { color: var(--ink-2); margin-top: 4px; font-size: 14.5px; }
+.intro .lede strong { color: var(--ink); }
+
+/* Summary chip above the board (phone and tablet) */
+.waiting-chip {
+  display: flex; align-items: center; gap: 10px;
+  margin: 4px 0 14px; padding: 10px 14px; min-height: 48px;
+  background: var(--brick); color: #fff; text-decoration: none;
+  border-radius: 999px; font-weight: 600; width: fit-content; max-width: 100%;
+}
+.waiting-chip:hover { color: #fff; background: var(--brick-dark); }
+.waiting-chip .count {
+  display: inline-grid; place-items: center; width: 26px; height: 26px;
+  border-radius: 50%; background: #fff; color: var(--brick); font-size: 14px; font-weight: 700;
+}
+.waiting-chip .go { width: 16px; height: 16px; }
+
+/* ==========================================================
+   Shared: resource rows, tiles, buttons, status chips
+   ========================================================== */
+.res {
+  display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start;
+  padding: 10px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.res + .res { margin-top: 8px; }
+.tile {
+  width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center;
+}
+.tile svg { width: 18px; height: 18px; }
+.tile--expert { background: var(--blue-light-tint); color: var(--blue-dark); }
+.tile--tools { background: var(--orange-tint); color: #8a4a12; }
+.tile--training { background: var(--coral-tint); color: var(--brick-dark); }
+.tile--connect { background: var(--blue-tint); color: var(--blue); }
+.res-name { font-weight: 600; font-size: 14px; line-height: 1.3; }
+.res-name a { color: var(--ink); text-decoration: none; }
+.res-name a:hover { color: var(--blue-dark); text-decoration: underline; }
+.res-prov { font-size: 13px; color: var(--ink-2); margin-top: 1px; }
+.res-note {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12.5px; color: var(--ink-2); margin-top: 6px;
+}
+.res-note svg { width: 14px; height: 14px; }
+.res-note--updated { color: var(--blue-dark); font-weight: 600; }
+.res-note--done { color: #1f5f3a; font-weight: 600; }
+.res-note--done svg { color: #1f5f3a; }
+
+/* Pending feedback: the highlighted bottleneck */
+.res--pending {
+  border: 2px solid var(--coral);
+  border-left-width: 6px;
+  background: var(--surface);
+  padding: 10px 10px 12px;
+}
+.res-age { font-size: 12.5px; color: var(--brick-dark); font-weight: 600; margin-top: 4px; }
+.res-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: -2px; padding-left: 44px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 6px 14px; border-radius: 999px;
+  font-weight: 600; font-size: 13.5px; text-decoration: none; cursor: pointer;
+  border: 1.5px solid transparent; line-height: 1.2;
+}
+.btn svg { width: 15px; height: 15px; }
+.btn--feedback { background: var(--brick); color: #fff; }
+.btn--feedback:hover { background: var(--brick-dark); color: #fff; }
+.btn--primary { background: var(--blue); color: #fff; }
+.btn--primary:hover { background: var(--blue-dark); color: #fff; }
+.btn--ghost { background: transparent; color: var(--ink-2); border-color: var(--line-strong); }
+.btn--ghost:hover { background: var(--cream-deep); color: var(--ink); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 600; line-height: 1.2;
+  padding: 4px 10px 4px 8px; border-radius: 999px; text-decoration: none;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+.chip--want { background: var(--blue-light-tint); color: var(--blue-deeper); border-color: #bfe0f1; }
+.chip--want .dot { background: var(--blue-light); }
+.chip--using { background: var(--blue-tint); color: var(--blue-dark); border-color: #bcd6ea; }
+.chip--using .dot { background: var(--blue); }
+.chip--completed { background: var(--brick-tint); color: var(--brick-dark); border-color: #f0c3c0; }
+.chip--completed .dot { background: var(--brick); }
+.chip--none { background: var(--cream-deep); color: var(--ink-2); border-color: var(--line); }
+.chip--none .dot { background: transparent; border: 1.5px dashed var(--ink-3); }
+a.chip:hover { text-decoration: underline; }
+
+/* ==========================================================
+   The pipeline board (tablet and desktop)
+   ========================================================== */
+.board { display: none; }
+.col {
+  display: flex; flex-direction: column;
+  background: rgba(255,255,255,.55);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 12px;
+  position: relative;
+  min-width: 0;
+}
+.col-head { padding: 2px 2px 12px; }
+.col-step {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-title); font-size: 11.5px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3);
+}
+.col-step .n {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--surface); border: 2px solid currentColor; font-size: 11px; letter-spacing: 0;
+}
+.col-title-row { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 6px; }
+.col h2 { font-size: 17px; font-weight: 600; white-space: nowrap; }
+.col h2 .num {
+  font-family: var(--font-title); font-weight: 700; margin-left: 6px;
+  display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 6px;
+  border-radius: 999px; font-size: 13px; vertical-align: 2px;
+}
+.col-link { font-size: 13px; font-weight: 500; white-space: nowrap; }
+.col-bar { height: 4px; border-radius: 4px; margin-top: 10px; }
+
+.col--want .col-step { color: #1b6a96; }
+.col--want .col-bar { background: var(--blue-light); }
+.col--want h2 .num { background: var(--blue-light-tint); color: var(--blue-deeper); }
+.col--using .col-step { color: var(--blue); }
+.col--using .col-bar { background: var(--blue); }
+.col--using h2 .num { background: var(--blue-tint); color: var(--blue-dark); }
+
+/* Completed use: highlighted as the bottleneck */
+.col--completed {
+  background: var(--surface);
+  border: 2px solid var(--coral);
+  box-shadow: 0 0 0 4px var(--coral-tint), var(--shadow-1);
+}
+.col--completed .col-step { color: var(--brick); }
+.col--completed .col-bar {
+  background: linear-gradient(90deg, var(--brick) 0 75%, #e9b4b0 75% 100%);
+}
+.col--completed h2 .num { background: var(--brick); color: #fff; }
+.flag {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+  background: var(--coral-tint); color: var(--brick-dark);
+  border: 1px solid #f6b9ae; border-radius: 999px;
+  padding: 5px 12px 5px 8px; font-size: 13px; font-weight: 700; text-decoration: none;
+}
+.flag svg { width: 16px; height: 16px; color: var(--brick); }
+.flag:hover { background: #ffdcd5; color: var(--brick-dark); text-decoration: underline; }
+.col-sub {
+  font-family: var(--font-title); font-size: 11.5px; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ink-3); margin: 14px 2px 8px;
+}
+
+/* Did not use: set apart, lighter treatment */
+.col--off {
+  background: transparent;
+  border: 1.5px dashed var(--line-strong);
+}
+.col--off .col-step { color: var(--ink-3); }
+.col--off .col-step .n { border-style: dashed; }
+.col--off h2 { color: var(--ink-2); font-weight: 500; }
+.col--off h2 .num { background: var(--cream-deep); color: var(--ink-2); }
+.col--off .col-bar { background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 10px); }
+.col--off .res { background: transparent; border-style: dashed; }
+.col--off .res-name a { color: var(--ink-2); }
+
+/* Find something new card and recommendation */
+.find {
+  display: flex; align-items: center; gap: 10px;
+  border: 2px dashed var(--blue-light); border-radius: var(--r-md);
+  padding: 12px; color: var(--blue-dark); text-decoration: none;
+  background: var(--blue-light-tint);
+  font-weight: 600;
+}
+.find:hover { background: #d3e9f6; color: var(--blue-deeper); border-color: var(--blue); }
+.find .plus {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface); border: 2px solid var(--blue-light); flex: none;
+}
+.find .plus svg { width: 16px; height: 16px; }
+.find small { display: block; font-weight: 400; color: var(--ink-2); font-size: 12.5px; margin-top: 1px; }
+.rec {
+  margin-top: 8px; padding: 10px; border-radius: var(--r-md);
+  background: var(--surface); border: 1px solid var(--line);
+}
+.rec-label {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue);
+}
+.rec-label svg { width: 13px; height: 13px; }
+.rec .res-body { display: grid; grid-template-columns: 34px 1fr; gap: 10px; margin-top: 6px; }
+.rec-why { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+.rec .res-actions { margin-top: 10px; }
+.rec .res-actions .btn { min-height: 34px; }
+
+/* Pipeline arrows between steps (desktop only) */
+.arrow { display: none; }
+
+/* ==========================================================
+   Phone: vertical stepper of accordions
+   ========================================================== */
+.stepper { position: relative; margin-bottom: 8px; }
+.stepper::before {
+  content: ""; position: absolute; left: 27px; top: 28px; bottom: 28px;
+  width: 2px; background: var(--line-strong);
+}
+.step {
+  position: relative; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-lg); margin-bottom: 10px;
+}
+.step > summary {
+  list-style: none; display: flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 8px 14px 8px 12px; cursor: pointer;
+}
+.step > summary::-webkit-details-marker { display: none; }
+.step .n {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  font-family: var(--font-title); font-weight: 700; font-size: 14px; flex: none;
+  background: var(--surface); border: 2px solid currentColor;
+}
+.step-name { font-family: var(--font-title); font-weight: 600; font-size: 16px; flex: 1; min-width: 0; }
+.step-name small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 12.5px; color: var(--ink-2); }
+.step-count {
+  font-family: var(--font-title); font-weight: 700; font-size: 14px;
+  min-width: 30px; height: 28px; display: inline-grid; place-items: center; border-radius: 999px; padding: 0 8px;
+}
+.step .chev { width: 18px; height: 18px; color: var(--ink-3); transition: transform .15s ease; }
+.step[open] .chev { transform: rotate(180deg); }
+.step-body { padding: 0 12px 14px 12px; }
+.step-body .step-link {
+  display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 14px;
+}
+.step--want .n { color: #1b6a96; }
+.step--want .step-count { background: var(--blue-light-tint); color: var(--blue-deeper); }
+.step--using .n { color: var(--blue); }
+.step--using .step-count { background: var(--blue-tint); color: var(--blue-dark); }
+.step--completed { border: 2px solid var(--coral); box-shadow: 0 0 0 3px var(--coral-tint); }
+.step--completed .n { color: var(--brick); }
+.step--completed .step-count { background: var(--brick); color: #fff; }
+.step--completed .step-name small { color: var(--brick-dark); font-weight: 600; }
+.step--off { background: transparent; border: 1.5px dashed var(--line-strong); margin-top: 18px; }
+.step--off .n { color: var(--ink-3); border-style: dashed; background: var(--cream); }
+.step--off .step-name { color: var(--ink-2); font-weight: 500; }
+.step--off .step-count { background: var(--cream-deep); color: var(--ink-2); }
+.step .btn { min-height: 44px; padding: 8px 16px; }
+.step .res-name a { display: inline-block; padding: 2px 0; }
+
+/* ==========================================================
+   Lower area: the feed and side panels
+   ========================================================== */
+.lower { display: grid; gap: 20px; padding: 18px 0 32px; }
+.feed-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.feed-head h2 { font-size: 20px; font-weight: 700; }
+.feed-head p { color: var(--ink-2); font-size: 14px; }
+.feed-group {
+  display: flex; align-items: center; gap: 10px; margin: 16px 0 10px;
+  font-family: var(--font-title); font-weight: 600; font-size: 12.5px; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--ink-2);
+}
+.feed-group::after { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
+.feed-group--new { color: var(--blue-dark); }
+
+.item {
+  display: grid; grid-template-columns: 36px 1fr; gap: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+  padding: 14px; margin-bottom: 10px;
+}
+.item--old { background: rgba(255,255,255,.6); }
+.item-icon {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-title); font-weight: 700; font-size: 13px;
+}
+.item-icon svg { width: 18px; height: 18px; }
+.ic--response { background: var(--blue); color: #fff; }
+.ic--received { background: var(--orange-light); color: var(--ink); }
+.ic--update { background: var(--blue-light-tint); color: var(--blue-dark); border: 1px solid #bfe0f1; }
+.ic--org { background: var(--blue-dark); color: #fff; }
+.item-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; justify-content: space-between; }
+.item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12.5px; color: var(--ink-2); }
+.item-type { font-weight: 600; color: var(--ink); }
+.new {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--orange-light); color: var(--ink); font-weight: 700; font-size: 11.5px;
+  padding: 2px 8px 2px 6px; border-radius: 999px; letter-spacing: .02em;
+}
+.new svg { width: 11px; height: 11px; }
+.item-title { font-size: 15px; line-height: 1.4; margin-top: 6px; }
+.item-title a { font-weight: 600; }
+.ver {
+  display: inline-block; font-size: 12px; font-weight: 600; color: var(--ink-2);
+  background: var(--cream-deep); border-radius: 4px; padding: 1px 6px; margin-left: 2px; white-space: nowrap;
+}
+.quote { margin: 8px 0 0; padding: 0 0 0 12px; border-left: 3px solid var(--line-strong); color: var(--ink); }
+.you-said {
+  margin-top: 10px; background: var(--blue-tint); border-radius: var(--r-md);
+  padding: 10px 12px; font-size: 13.5px; color: var(--ink);
+}
+.you-said b { color: var(--blue-dark); }
+.you-said .tag {
+  display: inline-block; font-size: 12px; font-weight: 600; background: var(--surface);
+  color: var(--blue-dark); border-radius: 4px; padding: 1px 6px; margin: 0 2px;
+}
+.rating { display: inline-flex; align-items: center; gap: 2px; vertical-align: -2px; }
+.rating svg { width: 14px; height: 14px; color: #c2620f; }
+.item-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
+.item-foot .pending-note { font-size: 13px; color: var(--brick-dark); font-weight: 600; }
+
+/* Side panels: My Links and lists */
+.panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px;
+}
+.panel + .panel { margin-top: 14px; }
+.panel h2 { font-size: 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.panel h2 a { font-family: var(--font-body); font-size: 13px; font-weight: 500; }
+.orgs li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.orgs li:last-child { border-bottom: 0; }
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  font-family: var(--font-title); font-weight: 700; font-size: 12.5px; color: #fff; background: var(--blue);
+}
+.avatar--cp { background: var(--brick); }
+.avatar--alt { background: var(--blue-dark); }
+.orgs .org-name { font-weight: 600; font-size: 14px; line-height: 1.3; }
+.orgs .org-name a { color: var(--ink); text-decoration: none; }
+.orgs .org-name a:hover { text-decoration: underline; color: var(--blue-dark); }
+.orgs .org-meta { font-size: 12.5px; color: var(--ink-2); }
+.orgs .org-new { margin-left: auto; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.orgs .org-new--zero { font-weight: 400; color: var(--ink-3); }
+.lists li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.lists li:last-child { border-bottom: 0; }
+.lists span { color: var(--ink-2); white-space: nowrap; }
+.panel-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 14px; }
+.panel-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ==========================================================
+   Phone bottom bar and bottom sheet menu
+   ========================================================== */
+.bottombar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  background: var(--surface); border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 16px rgba(17,17,17,.06);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bottombar ul { display: grid; grid-template-columns: repeat(4, 1fr); }
+.bottombar a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 60px; padding: 6px 4px; text-decoration: none; color: var(--ink-2);
+  font-size: 11.5px; font-weight: 600; text-align: center; line-height: 1.15;
+}
+.bottombar a svg { width: 22px; height: 22px; }
+.bottombar a[aria-current="page"] { color: var(--blue-dark); }
+.bottombar a[aria-current="page"] svg { color: var(--blue); }
+
+.sheet { position: fixed; inset: 0; z-index: 50; visibility: hidden; }
+.sheet:target { visibility: visible; }
+.sheet-scrim { position: absolute; inset: 0; background: rgba(1,58,101,.45); opacity: 0; transition: opacity .2s ease; }
+.sheet:target .sheet-scrim { opacity: 1; }
+.sheet-panel {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 86vh; overflow: auto;
+  background: var(--surface); border-radius: 18px 18px 0 0; padding: 8px 16px 24px;
+  transform: translateY(100%); transition: transform .22s ease;
+}
+.sheet:target .sheet-panel { transform: none; }
+.sheet-grip { width: 40px; height: 4px; border-radius: 4px; background: var(--line-strong); margin: 4px auto 8px; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; }
+.sheet-head h2 { font-size: 18px; }
+.sheet-close {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  color: var(--ink); background: var(--cream-deep);
+}
+.sheet-close svg { width: 18px; height: 18px; }
+.sheet h3 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3);
+  margin: 16px 0 4px; font-weight: 600;
+}
+.sheet a.s-link {
+  display: flex; align-items: center; min-height: 48px; padding: 0 8px;
+  color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line);
+}
+.sheet a.s-link.sub { padding-left: 24px; font-weight: 400; color: var(--ink-2); min-height: 44px; }
+.sheet a.s-link[aria-current="page"] { color: var(--blue-dark); }
+
+/* ==========================================================
+   Tablet: 768 to 1023px (board as two by two)
+   ========================================================== */
+@media (min-width: 768px) {
+  body { padding-bottom: 0; }
+  .wrap { padding: 0 28px; }
+  .topnav { display: block; }
+  .bottombar, .sheet, .stepper { display: none; }
+  .intro { padding: 22px 0 14px; }
+  .intro h1 { font-size: 26px; }
+  .board {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start;
+  }
+  .lower { grid-template-columns: 1fr; }
+  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .side .panel + .panel { margin-top: 0; }
+}
+
+/* ==========================================================
+   Desktop: 1024px and up (four columns in a row)
+   ========================================================== */
+@media (min-width: 1024px) {
+  .wrap { padding: 0 32px; }
+  .topbar .wrap { min-height: 60px; gap: 32px; }
+  .waiting-chip { display: none; }
+  .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 20px 0 16px; }
+  .intro h1 { font-size: 26px; }
+  .board {
+    grid-template-columns: 1fr 1fr 1.18fr .82fr;
+    gap: 22px;
+  }
+  .col--off { margin-left: 14px; }
+  .arrow {
+    display: grid; place-items: center; position: absolute; right: -22px; top: 22px;
+    width: 22px; height: 22px; color: var(--line-strong); z-index: 2;
+  }
+  .arrow svg { width: 20px; height: 20px; }
+  .col--completed .arrow { display: none; }
+  .lower { grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; padding-top: 28px; }
+  .side { display: block; }
+  .side .panel + .panel { margin-top: 14px; }
+}
+@media (min-width: 1280px) {
+  .lower { grid-template-columns: minmax(0, 1fr) 380px; }
+}
+
+/* ==========================================================
+   Reduced motion
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body id="top">
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-expert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-training" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></symbol>
+  <symbol id="i-connect" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 9l2.2 6.5M15.5 9l-2.2 6.5M9 7h6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M5 11a7 7 0 0 1 14 0v4l2 3H3l2-3z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="The Link, Home feed">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="10" cy="14" r="7" fill="none" stroke="#61AED8" stroke-width="3"/><circle cx="18" cy="14" r="7" fill="none" stroke="#FFB16D" stroke-width="3"/></svg>
+      The Link
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <ul>
+        <li><a href="#" aria-current="page">Home feed</a></li>
+        <li>
+          <details class="nav-group">
+            <summary>Resources <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul class="nav-menu">
+              <li><a href="#">My Resources</a></li>
+              <li class="sub"><a href="#">See all lists</a></li>
+              <li class="sub"><a href="#">See resources by status</a></li>
+              <li class="sub"><a href="#">Resources pending feedback</a></li>
+              <li><hr></li>
+              <li><a href="#">Help me find a resource</a></li>
+              <li><a href="#">All resources</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details class="nav-group">
+            <summary>Organisations <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <ul class="nav-menu">
+              <li><a href="#">All organisations</a></li>
+              <li><a href="#">My Links</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="#">My Organisation's Profile</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- Intro -->
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Your resource journey</p>
+        <h1 id="page-title">Welcome back, Promotoras Unidas of Merced</h1>
+        <p class="lede">12 resources on 3 lists. <strong>5 changes</strong> since your last visit on Wednesday 9 December.</p>
+      </div>
+    </section>
+
+    <a class="waiting-chip" href="#m-completed">
+      <span class="count" aria-hidden="true">3</span>
+      <span>3 waiting for feedback</span>
+      <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+
+    <!-- ===================== Pipeline board (tablet, desktop) ===================== -->
+    <section class="board" aria-label="Where your resources stand">
+
+      <!-- Column 1: Want to use -->
+      <section class="col col--want" aria-labelledby="c-want">
+        <span class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        <div class="col-head">
+          <p class="col-step"><span class="n">1</span> Step one</p>
+          <div class="col-title-row">
+            <h2 id="c-want">Want to use <span class="num">3</span></h2>
+            <a class="col-link" href="#">See resources by status<span class="vh">: Want to use</span></a>
+          </div>
+          <div class="col-bar" aria-hidden="true"></div>
+        </div>
+
+        <a class="find" href="#">
+          <span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          <span>Find something new<small>Help me find a resource</small></span>
+        </a>
+        <div class="rec">
+          <p class="rec-label"><svg aria-hidden="true"><use href="#i-spark"/></svg> Suggested for you</p>
+          <div class="res-body">
+            <span class="tile tile--connect" aria-hidden="true"><svg><use href="#i-connect"/></svg></span>
+            <div>
+              <p class="res-name"><a href="#">Trusted Messenger Introductions</a></p>
+              <p class="res-prov"><a href="#">Rural Health Message Center</a></p>
+              <p class="rec-why">Connect with trusted local leaders. Helps reach geographically isolated households.</p>
+            </div>
+          </div>
+          <div class="res-actions">
+            <button class="btn btn--primary" type="button"><svg aria-hidden="true"><use href="#i-bookmark"/></svg> Save</button>
+            <button class="btn btn--ghost" type="button" aria-haspopup="dialog">Not interested</button>
+          </div>
+        </div>
+
+        <p class="col-sub">On your lists</p>
+        <ul>
+          <li class="res">
+            <span class="tile tile--expert" aria-hidden="true"><svg><use href="#i-expert"/></svg></span>
+            <div><p class="res-name"><a href="#">Health Materials Cultural Adaptation</a></p><p class="res-prov">Plain Words Health Studio</p></div>
+          </li>
+          <li class="res">
+            <span class="tile tile--expert" aria-hidden="true"><svg><use href="#i-expert"/></svg></span>
+            <div><p class="res-name"><a href="#">Health Message Consultation</a></p><p class="res-prov">Rural Health Message Center</p></div>
+          </li>
+          <li class="res">
+            <span class="tile tile--training" aria-hidden="true"><svg><use href="#i-training"/></svg></span>
+            <div><p class="res-name"><a href="#">New Community Health Worker Mentoring</a></p><p class="res-prov">Community Care Learning Institute</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Column 2: Currently using (doubles as quick access) -->
+      <section class="col col--using" aria-labelledby="c-using">
+        <span class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        <div class="col-head">
+          <p class="col-step"><span class="n">2</span> Step two</p>
+          <div class="col-title-row">
+            <h2 id="c-using">Currently using <span class="num">4</span></h2>
+            <a class="col-link" href="#">See resources by status<span class="vh">: Currently using</span></a>
+          </div>
+          <div class="col-bar" aria-hidden="true"></div>
+        </div>
+        <ul>
+          <li class="res">
+            <span class="tile tile--tools" aria-hidden="true"><svg><use href="#i-tools"/></svg></span>
+            <div>
+              <p class="res-name"><a href="#">Bilingual Event Flyer Templates</a></p><p class="res-prov">Plain Words Health Studio</p>
+              <p class="res-note res-note--updated"><svg aria-hidden="true"><use href="#i-refresh"/></svg> New: updated 15 Dec after your feedback</p>
+            </div>
+          </li>
+          <li class="res">
+            <span class="tile tile--expert" aria-hidden="true"><svg><use href="#i-expert"/></svg></span>
+            <div>
+              <p class="res-name"><a href="#">Spanish Interpretation for Health Events</a></p><p class="res-prov">Plain Words Health Studio</p>
+              <p class="res-note res-note--updated"><svg aria-hidden="true"><use href="#i-refresh"/></svg> New: updated 14 Dec after your feedback</p>
+            </div>
+          </li>
+          <li class="res">
+            <span class="tile tile--expert" aria-hidden="true"><svg><use href="#i-expert"/></svg></span>
+            <div><p class="res-name"><a href="#">Spanish Health Materials Translation</a></p><p class="res-prov">Plain Words Health Studio</p></div>
+          </li>
+          <li class="res">
+            <span class="tile tile--connect" aria-hidden="true"><svg><use href="#i-connect"/></svg></span>
+            <div><p class="res-name"><a href="#">Language Access Community of Practice</a></p><p class="res-prov">Plain Words Health Studio</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Column 3: Completed use (the bottleneck) -->
+      <section class="col col--completed" id="completed" aria-labelledby="c-completed">
+        <div class="col-head">
+          <p class="col-step"><span class="n">3</span> Step three</p>
+          <div class="col-title-row">
+            <h2 id="c-completed">Completed use <span class="num">4</span></h2>
+            <a class="col-link" href="#">See resources by status<span class="vh">: Completed use</span></a>
+          </div>
+          <a class="flag" href="#"><svg aria-hidden="true"><use href="#i-bell"/></svg> 3 need feedback</a>
+          <div class="col-bar" aria-hidden="true"></div>
+        </div>
+        <ul>
+          <li class="res res--pending">
+            <span class="tile tile--expert" aria-hidden="true"><svg><use href="#i-expert"/></svg></span>
+            <div>
+              <p class="res-name"><a href="#">Community Health Worker Program Support</a></p><p class="res-prov">Community Care Learning Institute</p>
+              <p class="res-age">Completed 20 Nov · 25 days ago</p>
+            </div>
+            <div class="res-actions"><a class="btn btn--feedback" href="#">Give feedback<span class="vh"> on Community Health Worker Program Support</span></a></div>
+          </li>
+          <li class="res res--pending">
+            <span class="tile tile--tools" aria-hidden="true"><svg><use href="#i-tools"/></svg></span>
+            <div>
+              <p class="res-name"><a href="#">Healthy Aging Group Curriculum</a></p><p class="res-prov">Community Care Learning Institute</p>
+              <p class="res-age">Completed 2 Dec · 13 days ago</p>
+              <p class="res-note res-note--updated"><svg aria-hidden="true"><use href="#i-refresh"/></svg> New: updated 11 Dec</p>
+            </div>
+            <div class="res-actions"><a class="btn btn--feedback" href="#">Give feedback<span class="vh"> on Healthy Aging Group Curriculum</span></a></div>
+          </li>
+          <li class="res res--pending">
+            <span class="tile tile--tools" aria-hidden="true"><svg><use href="#i-tools"/></svg></span>
+            <div>
+              <p class="res-name"><a href="#">Plain Language Checker</a></p><p class="res-prov">Plain Words Health Studio</p>
+              <p class="res-age">Completed 9 Dec · 6 days ago</p>
+            </div>
+            <div class="res-actions"><a class="btn btn--feedback" href="#">Give feedback<span class="vh"> on Plain Language Checker</span></a></div>
+          </li>
+          <li class="res">
+            <span class="tile tile--training" aria-hidden="true"><svg><use href="#i-training"/></svg></span>
+            <div>
+              <p class="res-name"><a href="#">Motivational Conversations Skills Lab</a></p><p class="res-prov">Community Care Learning Institute</p>
+              <p class="res-note res-note--done"><svg aria-hidden="true"><use href="#i-tick"/></svg> Feedback shared</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Column 4: Did not use (set apart) -->
+      <section class="col col--off" aria-labelledby="c-off">
+        <div class="col-head">
+          <p class="col-step"><span class="n">–</span> Off the path</p>
+          <div class="col-title-row">
+            <h2 id="c-off">Did not use <span class="num">1</span></h2>
+          </div>
+          <a class="col-link" href="#">See resources by status<span class="vh">: Did not use</span></a>
+          <div class="col-bar" aria-hidden="true"></div>
+        </div>
+        <ul>
+          <li class="res">
+            <span class="tile tile--tools" aria-hidden="true"><svg><use href="#i-tools"/></svg></span>
+            <div>
+              <p class="res-name"><a href="#">Rural Health Information Needs Dataset</a></p><p class="res-prov">Rural Health Message Center</p>
+              <p class="res-note"><svg aria-hidden="true"><use href="#i-tick"/></svg> Note shared</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </section>
+
+    <!-- ===================== Phone stepper ===================== -->
+    <section class="stepper" aria-label="Where your resources stand">
+
+      <details class="step step--want">
+        <summary>
+          <span class="n" aria-hidden="true">1</span>
+          <span class="step-name">Want to use<small>Plus a suggestion for you</small></span>
+          <span class="step-count">3</span>
+          <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </summary>
+        <div class="step-body">
+          <a class="find" href="#">
+            <span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+            <span>Find something new<small>Help me find a resource</small></span>
+          </a>
+          <div class="rec">
+            <p class="rec-label"><svg aria-hidden="true"><use href="#i-spark"/></svg> Suggested for you</p>
+            <div class="res-body">
+              <span class="tile tile--connect" aria-hidden="true"><svg><use href="#i-connect"/></svg></span>
+              <div>
+                <p class="res-name"><a href="#">Trusted Messenger Introductions</a></p>
+                <p class="res-prov"><a href="#">Rural Health Message Center</a></p>
+                <p class="rec-why">Helps reach geographically isolated households.</p>
+              </div>
+            </div>
+            <div class="res-actions">
+              <button class="btn btn--primary" type="button"><svg aria-hidden="true"><use href="#i-bookmark"/></svg> Save</button>
+              <button class="btn btn--ghost" type="button" aria-haspopup="dialog">Not interested</button>
+            </div>
+          </div>
+          <p class="col-sub">On your lists</p>
+          <ul>
+            <li class="res"><span class="tile tile--expert" aria-hidden="true"><svg><use href="#i-expert"/></svg></span><div><p class="res-name"><a href="#">Health Materials Cultural Adaptation</a></p><p class="res-prov">Plain Words Health Studio</p></div></li>
+            <li class="res"><span class="tile tile--expert" aria-hidden="true"><svg><use href="#i-expert"/></svg></span><div><p class="res-name"><a href="#">Health Message Consultation</a></p><p class="res-prov">Rural Health Message Center</p></div></li>
+            <li class="res"><span class="tile tile--training" aria-hidden="true"><svg><use href="#i-training"/></svg></span><div><p class="res-name"><a href="#">New Community Health Worker Mentoring</a></p><p class="res-prov">Community Care Learning Institute</p></div></li>
+          </ul>
+          <a class="step-link" href="#">See resources by status<span class="vh">: Want to use</span></a>
+        </div>
+      </details>
+
+      <details class="step step--using">
+        <summary>
+          <span class="n" aria-hidden="true">2</span>
+          <span class="step-name">Currently using<small>2 updated since your last visit</small></span>
+          <span class="step-count">4</span>
+          <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </summary>
+        <div class="step-body">
+          <ul>
+            <li class="res"><span class="tile tile--tools" aria-hidden="true"><svg><use href="#i-tools"/></svg></span><div><p class="res-name"><a href="#">Bilingual Event Flyer Templates</a></p><p class="res-prov">Plain Words Health Studio</p><p class="res-note res-note--updated"><svg aria-hidden="true"><use href="#i-refresh"/></svg> New: updated 15 Dec</p></div></li>
+            <li class="res"><span class="tile tile--expert" aria-hidden="true"><svg><use href="#i-expert"/></svg></span><div><p class="res-name"><a href="#">Spanish Interpretation for Health Events</a></p><p class="res-prov">Plain Words Health Studio</p><p class="res-note res-note--updated"><svg aria-hidden="true"><use href="#i-refresh"/></svg> New: updated 14 Dec</p></div></li>
+            <li class="res"><span class="tile tile--expert" aria-hidden="true"><svg><use href="#i-expert"/></svg></span><div><p class="res-name"><a href="#">Spanish Health Materials Translation</a></p><p class="res-prov">Plain Words Health Studio</p></div></li>
+            <li class="res"><span class="tile tile--connect" aria-hidden="true"><svg><use href="#i-connect"/></svg></span><div><p class="res-name"><a href="#">Language Access Community of Practice</a></p><p class="res-prov">Plain Words Health Studio</p></div></li>
+          </ul>
+          <a class="step-link" href="#">See resources by status<span class="vh">: Currently using</span></a>
+        </div>
+      </details>
+
+      <details class="step step--completed" id="m-completed" open>
+        <summary>
+          <span class="n" aria-hidden="true">3</span>
+          <span class="step-name">Completed use<small>3 need feedback</small></span>
+          <span class="step-count">4</span>
+          <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </summary>
+        <div class="step-body">
+          <ul>
+            <li class="res res--pending">
+              <span class="tile tile--expert" aria-hidden="true"><svg><use href="#i-expert"/></svg></span>
+              <div><p class="res-name"><a href="#">Community Health Worker Program Support</a></p><p class="res-prov">Community Care Learning Institute</p><p class="res-age">Completed 20 Nov · 25 days ago</p></div>
+              <div class="res-actions"><a class="btn btn--feedback" href="#">Give feedback<span class="vh"> on Community Health Worker Program Support</span></a></div>
+            </li>
+            <li class="res res--pending">
+              <span class="tile tile--tools" aria-hidden="true"><svg><use href="#i-tools"/></svg></span>
+              <div><p class="res-name"><a href="#">Healthy Aging Group Curriculum</a></p><p class="res-prov">Community Care Learning Institute</p><p class="res-age">Completed 2 Dec · 13 days ago</p></div>
+              <div class="res-actions"><a class="btn btn--feedback" href="#">Give feedback<span class="vh"> on Healthy Aging Group Curriculum</span></a></div>
+            </li>
+            <li class="res res--pending">
+              <span class="tile tile--tools" aria-hidden="true"><svg><use href="#i-tools"/></svg></span>
+              <div><p class="res-name"><a href="#">Plain Language Checker</a></p><p class="res-prov">Plain Words Health Studio</p><p class="res-age">Completed 9 Dec · 6 days ago</p></div>
+              <div class="res-actions"><a class="btn btn--feedback" href="#">Give feedback<span class="vh"> on Plain Language Checker</span></a></div>
+            </li>
+            <li class="res">
+              <span class="tile tile--training" aria-hidden="true"><svg><use href="#i-training"/></svg></span>
+              <div><p class="res-name"><a href="#">Motivational Conversations Skills Lab</a></p><p class="res-prov">Community Care Learning Institute</p><p class="res-note res-note--done"><svg aria-hidden="true"><use href="#i-tick"/></svg> Feedback shared</p></div>
+            </li>
+          </ul>
+          <a class="step-link" href="#">See resources by status<span class="vh">: Completed use</span></a>
+        </div>
+      </details>
+
+      <details class="step step--off">
+        <summary>
+          <span class="n" aria-hidden="true">–</span>
+          <span class="step-name">Did not use<small>Off the path</small></span>
+          <span class="step-count">1</span>
+          <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </summary>
+        <div class="step-body">
+          <ul>
+            <li class="res"><span class="tile tile--tools" aria-hidden="true"><svg><use href="#i-tools"/></svg></span><div><p class="res-name"><a href="#">Rural Health Information Needs Dataset</a></p><p class="res-prov">Rural Health Message Center</p><p class="res-note"><svg aria-hidden="true"><use href="#i-tick"/></svg> Note shared</p></div></li>
+          </ul>
+          <a class="step-link" href="#">See resources by status<span class="vh">: Did not use</span></a>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================== Feed and side panels ===================== -->
+    <div class="lower">
+      <section class="feed" aria-labelledby="feed-title">
+        <div class="feed-head">
+          <h2 id="feed-title">What changed on your journey</h2>
+          <p>8 updates · 5 new</p>
+        </div>
+
+        <h3 class="feed-group feed-group--new">New since Wed 9 Dec</h3>
+        <ol>
+          <!-- 1 -->
+          <li class="item">
+            <span class="item-icon ic--response" aria-hidden="true"><svg><use href="#i-reply"/></svg></span>
+            <div>
+              <div class="item-top">
+                <p class="item-meta"><span class="new"><svg aria-hidden="true"><use href="#i-star"/></svg>New</span><span class="item-type">Provider responded to your feedback</span><time datetime="2026-12-15">Tue 15 Dec</time></p>
+                <a class="chip chip--using" href="#"><span class="dot" aria-hidden="true"></span>In Currently using</a>
+              </div>
+              <p class="item-title"><a href="#">Plain Words Health Studio</a> changed <a href="#">Bilingual Event Flyer Templates</a> <span class="ver">v2.0 → v2.1</span></p>
+              <p class="quote">“Added a photo set of orchard and field work.”</p>
+              <p class="you-said"><b>You asked for this.</b> Your feedback on 27 Oct, <span class="tag">More local examples</span>: “Add photos of orchard and field work.”</p>
+            </div>
+          </li>
+          <!-- 2 -->
+          <li class="item">
+            <span class="item-icon ic--response" aria-hidden="true"><svg><use href="#i-reply"/></svg></span>
+            <div>
+              <div class="item-top">
+                <p class="item-meta"><span class="new"><svg aria-hidden="true"><use href="#i-star"/></svg>New</span><span class="item-type">Provider responded to your feedback</span><time datetime="2026-12-14">Mon 14 Dec</time></p>
+                <a class="chip chip--using" href="#"><span class="dot" aria-hidden="true"></span>In Currently using</a>
+              </div>
+              <p class="item-title"><a href="#">Plain Words Health Studio</a> changed <a href="#">Spanish Interpretation for Health Events</a> <span class="ver">v1.2 → v1.3</span></p>
+              <p class="quote">“Mixteco interpretation now available on request.”</p>
+              <p class="you-said"><b>You asked for this.</b> Your feedback on 6 Nov, <span class="tag">Translate into another language</span>: “Offer Indigenous languages from Mexico.”</p>
+            </div>
+          </li>
+          <!-- 3 -->
+          <li class="item">
+            <span class="item-icon ic--received" aria-hidden="true"><svg><use href="#i-msg"/></svg></span>
+            <div>
+              <div class="item-top">
+                <p class="item-meta"><span class="new"><svg aria-hidden="true"><use href="#i-star"/></svg>New</span><span class="item-type">Feedback received</span><time datetime="2026-12-13">Sun 13 Dec</time></p>
+                <a class="chip chip--using" href="#"><span class="dot" aria-hidden="true"></span>In Currently using</a>
+              </div>
+              <p class="item-title"><a href="#">Highlands Faith and Wellness Network</a>, a linked Community Partner, shared feedback on <a href="#">Bilingual Event Flyer Templates</a></p>
+              <p class="quote">
+                <span class="rating" aria-label="Experience 5 out of 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+                5 out of 5, would recommend. “Easy to adapt for our church bulletin.”
+              </p>
+            </div>
+          </li>
+          <!-- 4 -->
+          <li class="item">
+            <span class="item-icon ic--update" aria-hidden="true"><svg><use href="#i-refresh"/></svg></span>
+            <div>
+              <div class="item-top">
+                <p class="item-meta"><span class="new"><svg aria-hidden="true"><use href="#i-star"/></svg>New</span><span class="item-type">Resource update</span><time datetime="2026-12-11">Fri 11 Dec</time></p>
+                <a class="chip chip--completed" href="#"><span class="dot" aria-hidden="true"></span>In Completed use</a>
+              </div>
+              <p class="item-title"><a href="#">Community Care Learning Institute</a> updated <a href="#">Healthy Aging Group Curriculum</a> <span class="ver">v1.3 → v1.4</span></p>
+              <p class="quote">“Large-print handouts added for every session.”</p>
+              <div class="item-foot">
+                <span class="pending-note">You completed this. Your feedback is still pending.</span>
+                <a class="btn btn--feedback" href="#">Give feedback<span class="vh"> on Healthy Aging Group Curriculum</span></a>
+              </div>
+            </div>
+          </li>
+          <!-- 5 -->
+          <li class="item">
+            <span class="item-icon ic--org" aria-hidden="true">PW</span>
+            <div>
+              <div class="item-top">
+                <p class="item-meta"><span class="new"><svg aria-hidden="true"><use href="#i-star"/></svg>New</span><span class="item-type">Linked organisation</span><time datetime="2026-12-10">Thu 10 Dec</time></p>
+                <span class="chip chip--none"><span class="dot" aria-hidden="true"></span>Not on your lists</span>
+              </div>
+              <p class="item-title"><a href="#">Plain Words Health Studio</a> posted a new resource, <a href="#">Heat Safety for Field Workers</a></p>
+              <p class="res-prov">Tools &amp; Materials › Guides</p>
+              <p class="quote">“A bilingual fotonovela about spotting heat illness and staying safe in orchard and field work.”</p>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="feed-group">Earlier</h3>
+        <ol>
+          <!-- 6 -->
+          <li class="item item--old">
+            <span class="item-icon ic--response" aria-hidden="true"><svg><use href="#i-reply"/></svg></span>
+            <div>
+              <div class="item-top">
+                <p class="item-meta"><span class="item-type">Provider responded to your feedback</span><time datetime="2026-12-08">Tue 8 Dec</time></p>
+                <a class="chip chip--using" href="#"><span class="dot" aria-hidden="true"></span>In Currently using</a>
+              </div>
+              <p class="item-title"><a href="#">Plain Words Health Studio</a> changed <a href="#">Language Access Community of Practice</a></p>
+              <p class="quote">“A short summary is now shared after every meeting.”</p>
+              <p class="you-said"><b>You asked for this.</b> Your feedback on 24 Nov, <span class="tag">Shorter or more flexible format</span>: “Share a short summary after each meeting.”</p>
+            </div>
+          </li>
+          <!-- 7 -->
+          <li class="item item--old">
+            <span class="item-icon ic--org" aria-hidden="true">RH</span>
+            <div>
+              <div class="item-top">
+                <p class="item-meta"><span class="item-type">Linked organisation</span><time datetime="2026-12-07">Mon 7 Dec</time></p>
+                <span class="chip chip--none"><span class="dot" aria-hidden="true"></span>Not on your lists</span>
+              </div>
+              <p class="item-title"><a href="#">Rural Health Message Center</a> posted a new resource, <a href="#">Winter Respiratory Season Message Pack</a></p>
+              <p class="res-prov">Tools &amp; Materials › Guides</p>
+              <p class="quote">“Ready-to-adapt messages and radio scripts for flu, COVID-19 and RSV season.”</p>
+            </div>
+          </li>
+          <!-- 8 -->
+          <li class="item item--old">
+            <span class="item-icon ic--response" aria-hidden="true"><svg><use href="#i-reply"/></svg></span>
+            <div>
+              <div class="item-top">
+                <p class="item-meta"><span class="item-type">Provider responded to your feedback</span><time datetime="2026-11-30">Mon 30 Nov</time></p>
+                <a class="chip chip--completed" href="#"><span class="dot" aria-hidden="true"></span>In Completed use</a>
+              </div>
+              <p class="item-title"><a href="#">Community Care Learning Institute</a> changed <a href="#">Motivational Conversations Skills Lab</a> <span class="ver">v2.0 → v2.1</span></p>
+              <p class="quote">“Spanish-language cohort opens in February 2027.”</p>
+              <p class="you-said"><b>You asked for this.</b> Your feedback on 12 Nov, <span class="tag">Translate into another language</span>: “Offer the sessions in Spanish.”</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <aside class="side" aria-label="Your network and lists">
+        <section class="panel" aria-labelledby="links-title">
+          <h2 id="links-title">My Links <a href="#">See all<span class="vh"> My Links</span></a></h2>
+          <ul class="orgs">
+            <li><span class="avatar" aria-hidden="true">PW</span><div><p class="org-name"><a href="#">Plain Words Health Studio</a></p><p class="org-meta">Provider · Sacramento, CA</p></div><span class="org-new">3 new</span></li>
+            <li><span class="avatar avatar--alt" aria-hidden="true">CC</span><div><p class="org-name"><a href="#">Community Care Learning Institute</a></p><p class="org-meta">Provider · Tulsa, OK</p></div><span class="org-new">1 new</span></li>
+            <li><span class="avatar avatar--cp" aria-hidden="true">HF</span><div><p class="org-name"><a href="#">Highlands Faith and Wellness Network</a></p><p class="org-meta">Community Partner · Elkins, WV</p></div><span class="org-new">1 new</span></li>
+            <li><span class="avatar avatar--alt" aria-hidden="true">RH</span><div><p class="org-name"><a href="#">Rural Health Message Center</a></p><p class="org-meta">Provider · Morgantown, WV</p></div><span class="org-new org-new--zero">No new</span></li>
+          </ul>
+          <div class="panel-links"><a href="#">All organisations</a></div>
+        </section>
+        <section class="panel" aria-labelledby="lists-title">
+          <h2 id="lists-title">Your lists <a href="#">See all lists</a></h2>
+          <ul class="lists">
+            <li><a href="#">Language access</a><span>5 resources</span></li>
+            <li><a href="#">Health fair season</a><span>3 resources</span></li>
+            <li><a href="#">Home visits and training</a><span>4 resources</span></li>
+          </ul>
+          <div class="panel-links"><a href="#">My Resources</a><a href="#">All resources</a><a href="#">My Organisation's Profile</a></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- Phone bottom bar -->
+<nav class="bottombar" aria-label="Main">
+  <ul>
+    <li><a href="#" aria-current="page"><svg aria-hidden="true"><use href="#i-home"/></svg>Home feed</a></li>
+    <li><a href="#"><svg aria-hidden="true"><use href="#i-board"/></svg>My Resources</a></li>
+    <li><a href="#"><svg aria-hidden="true"><use href="#i-link"/></svg>My Links</a></li>
+    <li><a href="#menu" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</a></li>
+  </ul>
+</nav>
+
+<!-- Phone bottom sheet menu (opened with :target) -->
+<div class="sheet" id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+  <a class="sheet-scrim" href="#" aria-label="Close menu"></a>
+  <nav class="sheet-panel" aria-label="All pages">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="menu-title">Menu</h2>
+      <a class="sheet-close" href="#" aria-label="Close menu"><svg aria-hidden="true"><use href="#i-x"/></svg></a>
+    </div>
+    <a class="s-link" href="#" aria-current="page">Home feed</a>
+    <h3>Resources</h3>
+    <a class="s-link" href="#">My Resources</a>
+    <a class="s-link sub" href="#">See all lists</a>
+    <a class="s-link sub" href="#">See resources by status</a>
+    <a class="s-link sub" href="#">Resources pending feedback</a>
+    <a class="s-link" href="#">Help me find a resource</a>
+    <a class="s-link" href="#">All resources</a>
+    <h3>Organisations</h3>
+    <a class="s-link" href="#">All organisations</a>
+    <a class="s-link" href="#">My Links</a>
+    <h3>Your organisation</h3>
+    <a class="s-link" href="#">My Organisation's Profile</a>
+  </nav>
+</div>
+
+</body>
+</html>

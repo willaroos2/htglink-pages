@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home feed · The Link</title>
+<style>
+/* ==========================================================
+   Brand tokens: HT colours, invented shades, fonts
+   ========================================================== */
+:root {
+  /* HT brand colours */
+  --ht-blue: #2272A5;
+  --ht-blue-light: #61AED8;
+  --ht-orange: #FFB16D;      /* the "yellow" accent */
+  --ht-brick: #BD4143;
+  --ht-coral: #FD7764;
+  --ht-ink: #111111;
+  --ht-cream: #FCF2E9;
+  --ht-navy: #014C83;
+
+  /* Shades made from the brand colours */
+  --navy-raised: #0A5C99;     /* lighter navy for cards on the dark panel */
+  --navy-deep: #003B66;       /* darker navy for hover */
+  --navy-line: rgba(255, 255, 255, .2);
+  --on-navy: #FFFFFF;
+  --on-navy-soft: #C9DFF0;    /* light blue tint, 6.6:1 on navy */
+  --blue-hover: #195A84;
+  --ink-soft: #4D4D4D;        /* 7.6:1 on cream */
+  --line: #EADFD3;            /* darker cream */
+  --line-strong: #D9C9B8;
+  --surface: #FFFFFF;
+  --blue-tint: #E4F0F8;
+  --sky-tint: #E1F0F9;
+  --orange-tint: #FFEEDD;
+  --orange-mid: #FFD3AC;
+  --coral-tint: #FFE6E1;
+  --brick-dark: #8F2F31;
+
+  /* Fonts (no network fonts: use them if installed) */
+  --sys: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-title: "Poppins", var(--sys);
+  --font-sub: "Poppins", var(--sys);
+  --font-body: "Inter", var(--sys);
+
+  /* One type scale */
+  --t-xs: 13px;
+  --t-s: 15px;
+  --t-m: 16px;
+  --t-l: 20px;
+  --t-xl: 26px;
+  --t-2xl: 34px;
+  --t-3xl: 46px;
+
+  /* One set of radii */
+  --r-card: 22px;
+  --r-inner: 14px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --head-h: 56px;
+  --panel-w: 380px;
+  --gap: 20px;
+  --shadow: 0 1px 2px rgba(1, 76, 131, .06), 0 8px 24px rgba(1, 76, 131, .08);
+  --focus: var(--ht-blue);
+}
+@media (min-width: 768px) { :root { --head-h: 64px; --gap: 28px; } }
+
+/* ==========================================================
+   Base
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ht-cream); color: var(--ht-ink);
+  font: 400 var(--t-m)/1.55 var(--font-body);
+  padding-bottom: 76px; /* room for the phone tab bar */
+}
+@media (min-width: 768px) { body { padding-bottom: 0; } }
+h1, h2, h3, p, ol, ul, figure, blockquote, fieldset { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+legend { padding: 0; }
+a { color: var(--ht-blue); text-underline-offset: 3px; }
+a:hover { color: var(--blue-hover); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic--fill { fill: currentColor; stroke: none; }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; border: 0;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.on-dark { --focus: var(--ht-orange); }
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--ht-orange); color: var(--ht-ink); padding: 10px 16px; border-radius: var(--r-pill);
+  font: 600 var(--t-s) var(--font-sub);
+}
+.skip:focus { top: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .btn, .chip, .org-btn, .q-item, .pend-row { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+}
+
+/* ==========================================================
+   Shared pieces: buttons, badges, avatars, tiles
+   ========================================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px; border-radius: var(--r-pill); border: 2px solid transparent;
+  font: 600 var(--t-s)/1.2 var(--font-sub); text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.btn .ic { width: 18px; height: 18px; }
+.btn--primary { background: var(--ht-navy); color: #fff; }
+.btn--primary:hover { background: var(--navy-deep); color: #fff; }
+.btn--yellow { background: var(--ht-orange); color: var(--ht-ink); }
+.btn--yellow:hover { background: var(--orange-mid); color: var(--ht-ink); }
+.btn--outline { background: var(--surface); border-color: var(--line-strong); color: var(--ht-navy); }
+.btn--outline:hover { border-color: var(--ht-blue); color: var(--ht-navy); }
+.btn--ghost-dark { border-color: var(--navy-line); color: #fff; background: transparent; }
+.btn--ghost-dark:hover { border-color: #fff; color: #fff; background: rgba(255,255,255,.06); }
+.btn--sm { min-height: 40px; padding: 0 16px; font-size: var(--t-xs); }
+
+.new {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--ht-orange); color: var(--ht-ink); border-radius: var(--r-pill);
+  padding: 2px 9px 2px 7px; font: 700 12px/1.4 var(--font-sub); letter-spacing: .02em;
+}
+.new .ic { width: 13px; height: 13px; stroke-width: 2.4; }
+
+.avatar {
+  display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%;
+  font: 700 var(--t-xs)/1 var(--font-sub); letter-spacing: .02em;
+}
+.av-pw { background: var(--ht-blue); color: #fff; }
+.av-cc { background: var(--ht-brick); color: #fff; }
+.av-hf { background: var(--ht-coral); color: var(--ht-ink); }
+.av-rh { background: var(--ht-blue-light); color: var(--ht-ink); }
+.av-all { background: var(--ht-navy); color: #fff; }
+
+.tile { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; }
+.tile .ic { width: 20px; height: 20px; }
+.k-tools { background: var(--orange-tint); color: var(--brick-dark); }
+.k-expert { background: var(--blue-tint); color: var(--ht-navy); }
+.k-network { background: var(--sky-tint); color: var(--ht-navy); }
+.k-training { background: var(--coral-tint); color: var(--brick-dark); }
+
+.version {
+  display: inline-block; font: 600 12px/1.6 var(--font-sub); color: var(--ink-soft);
+  background: var(--ht-cream); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 0 8px; white-space: nowrap;
+}
+.eyebrow { font: 600 var(--t-xs)/1.3 var(--font-sub); letter-spacing: .08em; text-transform: uppercase; }
+
+/* ==========================================================
+   Header: dark bar, joins the dark panel into an L
+   ========================================================== */
+.site-head {
+  position: sticky; top: 0; z-index: 30; height: var(--head-h);
+  background: var(--ht-navy); color: #fff;
+}
+.site-head__inner { height: 100%; display: flex; align-items: center; gap: 24px; padding: 0 16px; }
+@media (min-width: 768px) { .site-head__inner { padding: 0 28px; } }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 var(--t-l)/1 var(--font-title); letter-spacing: -.01em; }
+.brand:hover { color: #fff; }
+.brand .mark { width: 30px; height: 30px; }
+.topnav { display: none; margin-left: auto; }
+.topnav > ul { display: flex; align-items: center; gap: 4px; }
+.topnav a, .topnav summary {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: var(--r-pill);
+  color: var(--on-navy-soft); text-decoration: none; font: 500 var(--t-s)/1 var(--font-sub); cursor: pointer; list-style: none;
+}
+.topnav summary::-webkit-details-marker { display: none; }
+.topnav a:hover, .topnav summary:hover { color: #fff; background: rgba(255,255,255,.08); }
+.topnav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px 0 var(--ht-orange); border-radius: 0; }
+.topnav summary .ic { width: 16px; height: 16px; }
+.topnav details { position: relative; }
+.topnav details[open] summary { color: #fff; background: rgba(255,255,255,.1); }
+.topnav details[open] summary .ic { transform: rotate(180deg); }
+.menu {
+  position: absolute; top: calc(100% + 8px); left: 0; min-width: 250px; padding: 8px;
+  background: var(--surface); border-radius: var(--r-inner); box-shadow: 0 12px 32px rgba(0,0,0,.18); --focus: var(--ht-blue);
+}
+.topnav .menu a { display: flex; justify-content: space-between; width: 100%; color: var(--ht-ink); border-radius: 10px; padding: 0 12px; }
+.topnav .menu a:hover { background: var(--blue-tint); color: var(--ht-navy); }
+.menu small { font: 500 var(--t-xs) var(--font-body); color: var(--ink-soft); }
+.menu-btn {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border: 2px solid var(--navy-line); border-radius: var(--r-pill); color: #fff; text-decoration: none; font: 600 var(--t-s) var(--font-sub);
+}
+.menu-btn:hover { color: #fff; border-color: #fff; }
+@media (min-width: 768px) { .topnav { display: block; } .menu-btn { display: none; } }
+
+/* Phone menu sheet (CSS :target) */
+.sheet {
+  display: none; position: fixed; inset: 0; z-index: 60; overflow-y: auto;
+  background: var(--ht-navy); color: #fff; padding: 0 16px 32px;
+}
+.sheet:target { display: block; }
+.sheet__top { height: var(--head-h); display: flex; align-items: center; justify-content: space-between; }
+.sheet h2 { margin: 24px 0 6px; color: var(--on-navy-soft); }
+.sheet a:not(.brand):not(.menu-btn) {
+  display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 4px;
+  color: #fff; text-decoration: none; font: 600 var(--t-l) var(--font-sub); border-bottom: 1px solid var(--navy-line);
+}
+.sheet small { font: 500 var(--t-s) var(--font-body); color: var(--on-navy-soft); }
+
+/* Phone tab bar */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--ht-navy); border-top: 1px solid var(--navy-line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px;
+  color: var(--on-navy-soft); text-decoration: none; font: 600 12px/1.1 var(--font-sub); text-align: center;
+}
+.tabbar a[aria-current="page"] { color: #fff; }
+.tabbar a[aria-current="page"] .ic { color: var(--ht-orange); }
+.tabbar .ic { width: 22px; height: 22px; }
+@media (min-width: 768px) { .tabbar { display: none; } }
+
+/* ==========================================================
+   Page split: sticky dark shelf (left) + scrolling flow (right)
+   ========================================================== */
+.split { display: block; }
+@media (min-width: 1024px) {
+  .split { display: grid; grid-template-columns: var(--panel-w) minmax(0, 1fr); align-items: start; }
+}
+
+/* ==========================================================
+   Left shelf: waiting for feedback + Quick access
+   ========================================================== */
+.shelf { color: #fff; }
+.shelf__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.waiting { background: var(--ht-navy); padding: 20px 16px 24px; }
+.quick-zone { padding: 24px 0 4px; }
+
+@media (min-width: 768px) {
+  .shelf { background: var(--ht-navy); padding: 12px 28px 32px; }
+  .waiting { padding: 0; }
+  .quick-zone { padding: 0; }
+}
+@media (min-width: 1024px) {
+  .shelf {
+    position: sticky; top: var(--head-h); height: calc(100vh - var(--head-h)); overflow-y: auto;
+    padding: 12px 24px 28px; scrollbar-width: thin; scrollbar-color: var(--navy-raised) transparent;
+  }
+}
+
+/* Count */
+.waiting__head { display: flex; align-items: center; gap: 14px; }
+.waiting__num {
+  font: 800 64px/0.9 var(--font-title); letter-spacing: -.04em; color: var(--ht-orange);
+}
+.waiting__title { font: 700 var(--t-l)/1.2 var(--font-title); }
+.waiting__title span { display: block; font: 500 var(--t-xs)/1.4 var(--font-body); color: var(--on-navy-soft); margin-top: 4px; }
+
+.pending { display: grid; gap: 10px; margin-top: 18px; }
+
+/* Next to review: big, yellow, unmistakable */
+.next {
+  position: relative; background: var(--ht-orange); color: var(--ht-ink);
+  border-radius: var(--r-card); padding: 18px 18px 18px; --focus: var(--ht-navy);
+}
+.next__tag {
+  display: inline-flex; align-items: center; gap: 6px; font: 700 var(--t-xs)/1 var(--font-sub);
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.next__tag .ic { width: 16px; height: 16px; }
+.next__name { margin-top: 10px; font: 700 var(--t-xl)/1.15 var(--font-title); letter-spacing: -.01em; }
+.next__name a { color: var(--ht-ink); text-decoration-thickness: 1px; }
+.next__name a:hover { color: var(--ht-navy); }
+.next__meta { margin-top: 8px; font-size: var(--t-s); line-height: 1.45; }
+.next__meta b { font-weight: 700; }
+.next .btn { margin-top: 14px; }
+
+/* The other two: compact rows */
+.pend-row {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 12px;
+  border: 1px solid var(--navy-line); background: var(--navy-raised); border-radius: var(--r-inner); padding: 12px 12px 12px 16px;
+}
+.pend-row__name { font: 600 var(--t-s)/1.3 var(--font-sub); }
+.pend-row__name a { color: #fff; text-decoration: none; }
+.pend-row__name a:hover { text-decoration: underline; color: #fff; }
+.pend-row__meta { display: block; margin-top: 3px; font: 400 var(--t-xs)/1.4 var(--font-body); color: var(--on-navy-soft); }
+.waiting__all { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; min-height: 44px; color: #fff; font: 600 var(--t-xs) var(--font-sub); }
+.waiting__all:hover { color: var(--ht-orange); }
+.waiting__all .ic { width: 16px; height: 16px; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pending { grid-template-columns: 1.25fr 1fr; grid-template-rows: auto auto; }
+  .next { grid-row: span 2; display: flex; flex-direction: column; }
+  .next .btn { margin-top: auto; align-self: flex-start; }
+  .next__meta { margin-bottom: 14px; }
+}
+@media (max-width: 767px) {
+  .next__name { font-size: 22px; }
+  .pend-row { padding: 10px 10px 10px 14px; }
+}
+
+/* Quick access: light card on the dark panel */
+.quick {
+  background: var(--surface); color: var(--ht-ink); border-radius: var(--r-card); padding: 18px 16px 12px;
+  --focus: var(--ht-blue);
+}
+.quick__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px; }
+.quick__head h2 { font: 700 var(--t-l)/1.2 var(--font-title); }
+.quick__head a { font: 600 var(--t-xs) var(--font-sub); }
+.quick__sub { padding: 2px 4px 0; font-size: var(--t-xs); color: var(--ink-soft); }
+.quick__list { margin-top: 10px; display: grid; }
+.q-item {
+  display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 6px; border-radius: 12px;
+  color: var(--ht-ink); text-decoration: none;
+}
+.q-item:hover { background: var(--ht-cream); color: var(--ht-ink); }
+.q-item__name { display: block; font: 600 var(--t-s)/1.3 var(--font-sub); }
+.q-item__meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-top: 2px; font-size: var(--t-xs); color: var(--ink-soft); }
+.q-changed { display: inline-flex; align-items: center; gap: 3px; color: var(--ht-blue); font-weight: 600; }
+.q-changed .ic { width: 13px; height: 13px; }
+.quick__list li + li .q-item { border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+.quick__list li + li .q-item:hover { border-radius: 12px; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .quick__list { grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .quick__list li + li .q-item { border-top: 0; border-radius: 12px; }
+  .q-item { flex-direction: column; align-items: flex-start; background: var(--ht-cream); padding: 12px; height: 100%; }
+}
+
+/* Phone: Quick access becomes a sideways row of compact cards */
+@media (max-width: 767px) {
+  .quick { background: transparent; padding: 0; border-radius: 0; }
+  .quick__head, .quick__sub { padding: 0 16px; }
+  .quick__list {
+    display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 16px 12px;
+    scroll-padding: 0 16px; scrollbar-width: none;
+  }
+  .quick__list::-webkit-scrollbar { display: none; }
+  .quick__list li { flex: 0 0 64%; scroll-snap-align: start; }
+  .quick__list li + li .q-item { border-top: 0; border-radius: var(--r-inner); }
+  .q-item {
+    flex-direction: column; align-items: flex-start; height: 100%; min-height: 128px; padding: 14px;
+    background: var(--surface); border-radius: var(--r-inner); box-shadow: var(--shadow);
+  }
+}
+
+/* ==========================================================
+   Right flow: light, scrolling
+   ========================================================== */
+.flow { padding: 24px 16px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); min-width: 0; }
+@media (min-width: 768px) { .flow { padding: 36px 28px 64px; } }
+@media (min-width: 1024px) { .flow { padding: 36px 48px 72px; max-width: 1040px; } }
+
+.card { background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow); }
+
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.sec-head h2 { font: 700 var(--t-2xl)/1.1 var(--font-title); letter-spacing: -.02em; }
+.sec-head p { color: var(--ink-soft); font-size: var(--t-s); }
+.sec-head__links { display: flex; gap: 16px; font: 600 var(--t-s) var(--font-sub); }
+@media (max-width: 767px) { .sec-head h2 { font-size: var(--t-xl); } }
+
+/* 1. Large search */
+.search-zone { padding-top: 4px; }
+.hello { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 500 var(--t-s) var(--font-sub); color: var(--ink-soft); }
+.hello strong { color: var(--ht-ink); font-weight: 600; }
+.search-zone h1 {
+  margin-top: 10px; font: 800 var(--t-3xl)/1.05 var(--font-title); letter-spacing: -.03em; max-width: 16ch;
+}
+.search-zone h1 em { font-style: normal; color: var(--ht-blue); }
+@media (max-width: 767px) { .search-zone h1 { font-size: var(--t-2xl); } }
+.search {
+  margin-top: 20px; display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 2px solid var(--line-strong); border-radius: var(--r-pill);
+  padding: 8px 8px 8px 22px; box-shadow: var(--shadow);
+}
+.search:focus-within { border-color: var(--ht-blue); }
+.search > .ic { width: 26px; height: 26px; color: var(--ht-blue); }
+.search input {
+  flex: 1; min-width: 0; height: 52px; border: 0; background: transparent; outline: none;
+  font: 500 var(--t-l) var(--font-body);
+}
+.search input::placeholder { color: #6B6B6B; }
+.search .btn { min-height: 52px; padding: 0 26px; font-size: var(--t-m); }
+@media (max-width: 767px) {
+  .search { padding: 6px 6px 6px 16px; }
+  .search input { height: 44px; font-size: var(--t-m); }
+  .search > .ic { width: 22px; height: 22px; }
+  .search .btn { min-height: 44px; padding: 0 16px; }
+  .search .btn .lbl { display: none; }
+}
+.recall { margin-top: 18px; display: grid; gap: 14px; }
+.recall__group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.recall__label {
+  display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; min-width: 9.5em;
+  font: 600 var(--t-xs) var(--font-sub); color: var(--ink-soft);
+}
+.recall__label .ic { width: 16px; height: 16px; }
+@media (min-width: 768px) { .recall__label { flex-basis: 100%; margin: 0; } }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--r-pill);
+  color: var(--ht-ink); text-decoration: none; font: 500 var(--t-s)/1.25 var(--font-sub);
+}
+.chip:hover { border-color: var(--ht-blue); color: var(--ht-navy); background: var(--blue-tint); }
+.chip .ic { width: 16px; height: 16px; color: var(--ht-blue); }
+.chip--saved { background: var(--blue-tint); border-color: transparent; color: var(--ht-navy); }
+.chip--saved:hover { border-color: var(--ht-blue); }
+.guided { margin-top: 16px; font-size: var(--t-s); color: var(--ink-soft); }
+.guided a { font-weight: 600; }
+@media (max-width: 767px) {
+  .recall__group { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+  .recall__group::-webkit-scrollbar { display: none; }
+  .recall__label { min-width: auto; white-space: nowrap; }
+  .chip { white-space: nowrap; }
+}
+
+/* 2. You asked, they changed it */
+.asked { padding: 24px; }
+@media (min-width: 768px) { .asked { padding: 28px 32px 30px; } }
+.asked__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.asked__top .eyebrow { color: var(--ht-blue); }
+.asked h2 { margin-top: 10px; font: 800 var(--t-2xl)/1.05 var(--font-title); letter-spacing: -.02em; }
+.asked h2 span { color: var(--ht-blue); }
+@media (max-width: 767px) { .asked h2 { font-size: 28px; } }
+.loop { margin-top: 20px; display: grid; gap: 10px; align-items: stretch; }
+@media (min-width: 640px) { .loop { grid-template-columns: 1fr 44px 1fr; } }
+.loop__side { border-radius: var(--r-inner); padding: 16px 18px; }
+.loop__you { background: var(--ht-cream); }
+.loop__them { background: var(--blue-tint); }
+.loop__label { font: 600 var(--t-xs)/1.3 var(--font-sub); color: var(--ink-soft); }
+.loop__them .loop__label { color: var(--ht-navy); }
+.loop blockquote { margin-top: 8px; font: 600 var(--t-l)/1.3 var(--font-sub); }
+.loop__meta { margin-top: 10px; font-size: var(--t-xs); color: var(--ink-soft); }
+.loop__res { margin-top: 6px; font: 600 var(--t-s)/1.35 var(--font-sub); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.loop__arrow { display: grid; place-items: center; color: var(--ht-blue); }
+.loop__arrow span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ht-navy); color: #fff; }
+@media (max-width: 639px) { .loop__arrow .ic { transform: rotate(90deg); } .loop__arrow span { width: 36px; height: 36px; } }
+.asked__foot { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.asked__foot p { font-size: var(--t-s); color: var(--ink-soft); }
+.asked__foot p b { color: var(--ht-ink); }
+.asked__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* 3. Updates card with filters */
+.updates { padding: 24px 0 8px; }
+@media (min-width: 768px) { .updates { padding-top: 28px; } }
+.updates .sec-head, .filters, .from, .feed, .updates__foot { padding-left: 20px; padding-right: 20px; }
+@media (min-width: 768px) { .updates .sec-head, .filters, .from, .feed, .updates__foot { padding-left: 32px; padding-right: 32px; } }
+
+.filters, .from { margin-top: 18px; }
+.filters legend, .from legend { font: 600 var(--t-xs)/1.3 var(--font-sub); color: var(--ink-soft); margin-bottom: 8px; float: left; width: 100%; }
+.pills { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
+.pills input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; cursor: pointer;
+  border: 1.5px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface);
+  font: 600 var(--t-s)/1.2 var(--font-sub); color: var(--ht-ink); white-space: nowrap;
+}
+.pill b { font-weight: 700; color: var(--ink-soft); }
+.pill:hover { border-color: var(--ht-blue); }
+.pills input:checked + .pill { background: var(--ht-navy); border-color: var(--ht-navy); color: #fff; }
+.pills input:checked + .pill b { color: var(--on-navy-soft); }
+.pills input:focus-visible + label { outline: 3px solid var(--ht-blue); outline-offset: 2px; }
+
+/* Show activity from: organisation buttons */
+.from { padding-top: 16px; border-top: 1px solid var(--line); }
+.org-btn { padding: 0 14px 0 4px; font-weight: 600; }
+.org-btn .avatar { width: 34px; height: 34px; font-size: 12px; }
+.org-btn small { font: 600 12px var(--font-sub); color: var(--ink-soft); }
+.org-btn .has-new { color: var(--brick-dark); }
+.pills input:checked + .org-btn small { color: var(--ht-orange); }
+@media (max-width: 1279px) and (min-width: 1024px), (max-width: 767px) {
+  .from .pills, .filters .pills {
+    flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 2px 20px 6px; scrollbar-width: none;
+  }
+  .from .pills::-webkit-scrollbar, .filters .pills::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 1279px) and (min-width: 1024px) { .from .pills, .filters .pills { margin: 0 -32px; padding: 2px 32px 6px; } }
+/* Tablet: organisation buttons scroll sideways instead of stacking */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .from .pills { flex-wrap: nowrap; overflow-x: auto; margin: 0 -32px; padding: 2px 32px 6px; scrollbar-width: none; }
+  .from .pills::-webkit-scrollbar { display: none; }
+}
+
+/* Feed items, laid out: org avatar | meta, headline, detail, action */
+.feed { margin-top: 8px; }
+.item {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 14px;
+  padding: 20px 0; border-top: 1px solid var(--line);
+}
+.item:first-child { border-top: 0; }
+.item__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--t-xs); color: var(--ink-soft); }
+.kind { display: inline-flex; align-items: center; gap: 5px; font: 600 var(--t-xs)/1.3 var(--font-sub); color: var(--ht-navy); }
+.kind .ic { width: 15px; height: 15px; }
+.kind--resp { color: var(--ht-blue); }
+.kind--fb { color: var(--brick-dark); }
+.item__head { margin-top: 6px; font: 500 var(--t-m)/1.45 var(--font-body); }
+.item__head .org { font-weight: 600; color: var(--ht-ink); }
+.item__head .res { font: 700 var(--t-m)/1.4 var(--font-sub); }
+.item__quote {
+  margin-top: 10px; padding-left: 14px; border-left: 3px solid var(--ht-blue-light);
+  font: 500 var(--t-m)/1.45 var(--font-sub);
+}
+.item__mine { margin-top: 8px; font-size: var(--t-s); color: var(--ink-soft); }
+.item__mine b { color: var(--ht-ink); font-weight: 600; }
+.item__foot { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: var(--t-xs); color: var(--ink-soft); }
+.item__foot a { font: 600 var(--t-xs) var(--font-sub); }
+.status { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: var(--r-pill); background: var(--blue-tint); color: var(--ht-navy); font: 600 12px/1.4 var(--font-sub); }
+.status .ic { width: 13px; height: 13px; }
+.status--pending { background: var(--orange-tint); color: var(--brick-dark); }
+.stars { display: inline-flex; gap: 1px; color: var(--ht-orange); }
+.stars .ic { width: 14px; height: 14px; }
+.item--compact .item__head { color: var(--ink-soft); }
+.divider {
+  display: flex; align-items: center; gap: 12px; padding: 14px 0 0; margin-top: 4px;
+  font: 600 var(--t-xs) var(--font-sub); color: var(--ink-soft); border-top: 1px solid var(--line);
+}
+.divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.divider + .item { border-top: 0; }
+.empty { display: none; padding: 28px 0; text-align: center; color: var(--ink-soft); font-size: var(--t-s); }
+.updates__foot { border-top: 1px solid var(--line); padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; font: 600 var(--t-s) var(--font-sub); }
+.updates__foot a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Filter logic: type and organisation combine */
+.updates:has(#f-resp:checked) .item:not(.t-resp),
+.updates:has(#f-fb:checked) .item:not(.t-fb),
+.updates:has(#f-upd:checked) .item:not(.t-upd),
+.updates:has(#f-org:checked) .item:not(.t-org),
+.updates:has(#o-pw:checked) .item:not(.o-pw),
+.updates:has(#o-cc:checked) .item:not(.o-cc),
+.updates:has(#o-hf:checked) .item:not(.o-hf),
+.updates:has(#o-rh:checked) .item:not(.o-rh) { display: none; }
+/* Hide the "before your last visit" divider when no earlier item remains */
+.updates:has(#f-fb:checked) .divider,
+.updates:has(#f-upd:checked) .divider,
+.updates:has(#o-hf:checked) .divider,
+.updates:has(#f-resp:checked):has(#o-rh:checked) .divider,
+.updates:has(#f-org:checked):has(#o-pw:checked) .divider,
+.updates:has(#f-org:checked):has(#o-cc:checked) .divider { display: none; }
+/* When old items are the only ones left, drop the divider line above them */
+.updates:has(#o-rh:checked) .divider,
+.updates:has(#f-resp:checked):has(#o-cc:checked) .divider { border-top: 0; margin-top: 0; }
+/* Empty combinations */
+.updates:has(#f-resp:checked):has(#o-hf:checked) .empty,
+.updates:has(#f-resp:checked):has(#o-rh:checked) .empty,
+.updates:has(#f-fb:checked):has(#o-pw:checked) .empty,
+.updates:has(#f-fb:checked):has(#o-cc:checked) .empty,
+.updates:has(#f-fb:checked):has(#o-rh:checked) .empty,
+.updates:has(#f-upd:checked):has(#o-pw:checked) .empty,
+.updates:has(#f-upd:checked):has(#o-hf:checked) .empty,
+.updates:has(#f-upd:checked):has(#o-rh:checked) .empty,
+.updates:has(#f-org:checked):has(#o-cc:checked) .empty,
+.updates:has(#f-org:checked):has(#o-hf:checked) .empty { display: block; }
+
+/* 4. Discover: resource cards */
+.discover .sec-head { padding: 8px 4px 0; }
+.recs { margin-top: 16px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.recs > li { display: flex; }
+.res-card { display: flex; flex-direction: column; overflow: hidden; width: 100%; }
+.res-card__media {
+  position: relative; height: 140px; display: grid; place-items: center; overflow: hidden; padding-bottom: 36px;
+}
+.res-card__media::before { content: ""; position: absolute; width: 180px; height: 180px; right: -50px; bottom: -90px; border-radius: 50%; background: rgba(255,255,255,.4); }
+.res-card__media .glyph { position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: rgba(255,255,255,.7); }
+.res-card__media .glyph .ic { width: 32px; height: 32px; stroke-width: 1.6; }
+.res-card__media .cat {
+  position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: var(--r-pill);
+  background: rgba(255,255,255,.94); color: var(--ht-ink); font: 600 12px/1.3 var(--font-sub);
+}
+.m-network { background: linear-gradient(140deg, var(--sky-tint), var(--ht-blue-light)); color: var(--ht-navy); }
+.m-training { background: linear-gradient(140deg, var(--coral-tint), var(--ht-coral)); color: var(--brick-dark); }
+.res-card__body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.res-card h3 { font: 700 var(--t-l)/1.2 var(--font-title); letter-spacing: -.01em; }
+.res-card h3 a { color: var(--ht-ink); text-decoration: none; }
+.res-card h3 a:hover { color: var(--ht-blue); text-decoration: underline; }
+.res-card__by { margin-top: 10px; display: flex; align-items: center; gap: 8px; font: 500 var(--t-xs)/1.3 var(--font-sub); }
+.res-card__by .avatar { width: 28px; height: 28px; font-size: 11px; }
+.res-card__by a { color: var(--ht-ink); }
+.res-card__goal { margin-top: 14px; font: 600 var(--t-s)/1.35 var(--font-sub); }
+.res-card__goal span { display: block; font: 600 12px var(--font-sub); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 2px; }
+.res-card__why { margin-top: 10px; font-size: var(--t-s); color: var(--ink-soft); }
+.res-card__why b { color: var(--ht-ink); font-weight: 600; }
+.res-card__rating { margin-top: 10px; display: flex; align-items: center; gap: 6px; font-size: var(--t-xs); color: var(--ink-soft); }
+.res-card__actions { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.save input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.save .btn > .on { display: none; }
+.save input:checked + .btn { background: var(--ht-navy); border-color: var(--ht-navy); color: #fff; }
+.save input:checked + .btn > .on { display: inline-flex; align-items: center; gap: 6px; }
+.save input:checked + .btn > .off { display: none; }
+.save input:focus-visible + .btn { outline: 3px solid var(--ht-blue); outline-offset: 2px; }
+.save .btn > .off { display: inline-flex; align-items: center; gap: 6px; }
+.notint { background: transparent; border-color: transparent; color: var(--ink-soft); padding: 0 12px; }
+.notint:hover { color: var(--ht-ink); border-color: var(--line-strong); }
+
+@media (max-width: 767px) {
+  .recs {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 16px -16px 0; padding: 4px 16px 16px;
+    scroll-padding: 0 16px; scrollbar-width: none;
+  }
+  .recs::-webkit-scrollbar { display: none; }
+  .recs > li { flex: 0 0 84%; scroll-snap-align: start; display: flex; }
+  .recs .res-card { width: 100%; }
+}
+
+/* Footer */
+.foot { padding: 28px 16px 32px; border-top: 1px solid var(--line); font-size: var(--t-xs); color: var(--ink-soft); }
+@media (min-width: 768px) { .foot { padding: 28px; } }
+@media (min-width: 1024px) { .foot { margin-left: var(--panel-w); padding: 28px 48px; } }
+</style>
+</head>
+<body id="top">
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11A8 8 0 0 0 5.1 8M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V6l8-3 8 3v15"/><path d="M9 21v-5h6v5M8.5 9h1M14.5 9h1M8.5 12.5h1M14.5 12.5h1"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M6 18l3-3M15 9l3-3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="2.5"/><circle cx="18.5" cy="6" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="m7.8 11 8.4-3.9M7.8 13l8.4 3.9"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.7 8.5 2.7 12 0v-5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 32 32"><circle cx="12" cy="16" r="8" stroke-width="3"/><circle cx="20" cy="16" r="8" stroke-width="3"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- Header -->
+<header class="site-head on-dark">
+  <div class="site-head__inner">
+    <a class="brand" href="#"><svg class="ic mark" aria-hidden="true"><use href="#i-mark"/></svg>The Link</a>
+    <nav class="topnav" aria-label="Main">
+      <ul>
+        <li><a href="#" aria-current="page">Home feed</a></li>
+        <li>
+          <details>
+            <summary>Resources <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <div class="menu">
+              <a href="#">My Resources <small>12</small></a>
+              <a href="#">Help me find a resource</a>
+              <a href="#">All resources</a>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>Organisations <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+            <div class="menu">
+              <a href="#">All organisations</a>
+              <a href="#">My Links <small>4 linked</small></a>
+            </div>
+          </details>
+        </li>
+        <li><a href="#">My Organisation's Profile</a></li>
+      </ul>
+    </nav>
+    <a class="menu-btn" href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>Menu</a>
+  </div>
+</header>
+
+<!-- Phone menu sheet -->
+<div class="sheet on-dark" id="menu" role="dialog" aria-label="Menu">
+  <div class="sheet__top">
+    <a class="brand" href="#"><svg class="ic mark" aria-hidden="true"><use href="#i-mark"/></svg>The Link</a>
+    <a class="menu-btn" href="#top"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Close</a>
+  </div>
+  <nav aria-label="Main (phone)">
+    <ul><li><a href="#top" aria-current="page">Home feed</a></li></ul>
+    <h2 class="eyebrow">Resources</h2>
+    <ul>
+      <li><a href="#">My Resources <small>12</small></a></li>
+      <li><a href="#">Help me find a resource</a></li>
+      <li><a href="#">All resources</a></li>
+    </ul>
+    <h2 class="eyebrow">Organisations</h2>
+    <ul>
+      <li><a href="#">All organisations</a></li>
+      <li><a href="#">My Links <small>4 linked</small></a></li>
+    </ul>
+    <h2 class="eyebrow">Your organisation</h2>
+    <ul><li><a href="#">My Organisation's Profile</a></li></ul>
+  </nav>
+</div>
+
+<main id="main" class="split">
+
+  <!-- ======================= Left shelf ======================= -->
+  <aside class="shelf on-dark" aria-label="What needs you">
+    <div class="shelf__inner">
+
+      <section class="waiting" aria-labelledby="waiting-title">
+        <div class="waiting__top">
+          <div class="waiting__head">
+            <span class="waiting__num" aria-hidden="true">3</span>
+            <h2 class="waiting__title" id="waiting-title"><span class="sr-only">3 </span>resources waiting for your feedback
+              <span>You marked these Completed use. Oldest first.</span></h2>
+          </div>
+        </div>
+
+        <ol class="pending">
+          <li class="next">
+            <p class="next__tag"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Next to review</p>
+            <h3 class="next__name"><a href="#">Community Health Worker Program Support</a></h3>
+            <p class="next__meta">Community Care Learning Institute<br>Completed use 20 Nov · <b>25 days ago</b></p>
+            <a class="btn btn--primary" href="#">Give feedback<span class="sr-only"> on Community Health Worker Program Support</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="pend-row">
+            <div>
+              <h3 class="pend-row__name"><a href="#">Healthy Aging Group Curriculum</a></h3>
+              <span class="pend-row__meta">Community Care Learning Institute · 13 days ago</span>
+            </div>
+            <a class="btn btn--ghost-dark btn--sm" href="#">Give feedback<span class="sr-only"> on Healthy Aging Group Curriculum</span></a>
+          </li>
+          <li class="pend-row">
+            <div>
+              <h3 class="pend-row__name"><a href="#">Plain Language Checker</a></h3>
+              <span class="pend-row__meta">Plain Words Health Studio · 6 days ago</span>
+            </div>
+            <a class="btn btn--ghost-dark btn--sm" href="#">Give feedback<span class="sr-only"> on Plain Language Checker</span></a>
+          </li>
+        </ol>
+        <a class="waiting__all" href="#">Resources pending feedback <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
+
+      <div class="quick-zone">
+        <section class="quick" aria-labelledby="quick-title">
+          <div class="quick__head">
+            <h2 id="quick-title">Quick access</h2>
+            <a href="#">My Resources</a>
+          </div>
+          <p class="quick__sub">Currently using · 4 resources</p>
+          <ul class="quick__list">
+            <li><a class="q-item" href="#">
+              <span class="tile k-tools" aria-hidden="true"><svg class="ic"><use href="#i-doc"/></svg></span>
+              <span><span class="q-item__name">Bilingual Event Flyer Templates</span>
+              <span class="q-item__meta"><span>Plain Words Health Studio</span><span class="q-changed"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Updated today</span></span></span>
+            </a></li>
+            <li><a class="q-item" href="#">
+              <span class="tile k-expert" aria-hidden="true"><svg class="ic"><use href="#i-person"/></svg></span>
+              <span><span class="q-item__name">Spanish Interpretation for Health Events</span>
+              <span class="q-item__meta"><span>Plain Words Health Studio</span><span class="q-changed"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Updated Mon</span></span></span>
+            </a></li>
+            <li><a class="q-item" href="#">
+              <span class="tile k-expert" aria-hidden="true"><svg class="ic"><use href="#i-person"/></svg></span>
+              <span><span class="q-item__name">Spanish Health Materials Translation</span>
+              <span class="q-item__meta"><span>Plain Words Health Studio</span></span></span>
+            </a></li>
+            <li><a class="q-item" href="#">
+              <span class="tile k-network" aria-hidden="true"><svg class="ic"><use href="#i-network"/></svg></span>
+              <span><span class="q-item__name">Language Access Community of Practice</span>
+              <span class="q-item__meta"><span>Plain Words Health Studio</span></span></span>
+            </a></li>
+          </ul>
+        </section>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ======================= Right flow ======================= -->
+  <div class="flow">
+
+    <!-- 1. Large search with saved and previous searches -->
+    <section class="search-zone" aria-labelledby="ask">
+      <p class="hello"><span>Good to see you, <strong>Promotoras Unidas of Merced</strong></span><span>Tuesday 15 December</span></p>
+      <h1 id="ask">What do you want to <em>get done</em> next?</h1>
+      <form class="search" action="#" role="search" aria-labelledby="ask">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="goal">Describe a goal or search for a resource</label>
+        <input id="goal" type="search" placeholder="Describe a goal, like “reach more seniors”" autocomplete="off">
+        <button class="btn btn--primary" type="submit"><span class="lbl">Search</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+      <div class="recall">
+        <div class="recall__group" role="group" aria-labelledby="saved-l">
+          <span class="recall__label" id="saved-l"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg>Your saved goals</span>
+          <a class="chip chip--saved" href="#"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg>Make health information available in Spanish</a>
+          <a class="chip chip--saved" href="#"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg>Increase turnout at community health events</a>
+        </div>
+        <div class="recall__group" role="group" aria-labelledby="prev-l">
+          <span class="recall__label" id="prev-l"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Searched before</span>
+          <a class="chip" href="#"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Support and retain new community health workers</a>
+          <a class="chip" href="#"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Learn from other community groups' outreach</a>
+        </div>
+      </div>
+      <p class="guided">Not sure where to start? <a href="#">Help me find a resource</a> walks you through it, or browse <a href="#">All resources</a>.</p>
+    </section>
+
+    <!-- 2. You asked, they changed it -->
+    <section class="card asked" aria-labelledby="asked-title">
+      <div class="asked__top">
+        <span class="new"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>New</span>
+        <span class="eyebrow">Provider responded to your feedback · today</span>
+      </div>
+      <h2 id="asked-title">You asked. <span>They changed it.</span></h2>
+      <div class="loop">
+        <figure class="loop__side loop__you">
+          <figcaption class="loop__label">You suggested · More local examples</figcaption>
+          <blockquote><p>“Add photos of orchard and field work.”</p></blockquote>
+          <p class="loop__meta">Your feedback, 27 Oct</p>
+        </figure>
+        <div class="loop__arrow" aria-hidden="true"><span><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+        <figure class="loop__side loop__them">
+          <figcaption class="loop__label"><a href="#">Plain Words Health Studio</a> changed it</figcaption>
+          <blockquote><p>“Added a photo set of orchard and field work.”</p></blockquote>
+          <p class="loop__res"><a href="#">Bilingual Event Flyer Templates</a> <span class="version"><span aria-hidden="true">v2.0 → v2.1</span><span class="sr-only">version 2.0 to 2.1</span></span></p>
+        </figure>
+      </div>
+      <div class="asked__foot">
+        <p>Providers have changed <b>4 resources</b> after your feedback, 2 since your last visit.</p>
+        <div class="asked__actions">
+          <a class="btn btn--outline btn--sm" href="#">Changelog</a>
+          <a class="btn btn--primary btn--sm" href="#">Open resource <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Updates card: filter by type, then by organisation -->
+    <section class="card updates" id="updates" aria-labelledby="updates-title">
+      <div class="sec-head">
+        <h2 id="updates-title">Updates</h2>
+        <p>5 new since your last visit on Wednesday 9 December</p>
+      </div>
+
+      <fieldset class="filters">
+        <legend>Filter by type</legend>
+        <div class="pills">
+          <input type="radio" name="type" id="f-all" checked><label class="pill" for="f-all">All <b>8</b></label>
+          <input type="radio" name="type" id="f-resp"><label class="pill" for="f-resp">Provider responses <b>4</b></label>
+          <input type="radio" name="type" id="f-fb"><label class="pill" for="f-fb">Feedback received <b>1</b></label>
+          <input type="radio" name="type" id="f-upd"><label class="pill" for="f-upd">Resource updates <b>1</b></label>
+          <input type="radio" name="type" id="f-org"><label class="pill" for="f-org">Linked organisations <b>2</b></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="from">
+        <legend>Show activity from</legend>
+        <div class="pills">
+          <input type="radio" name="org" id="o-all" checked><label class="pill org-btn" for="o-all"><span class="avatar av-all" aria-hidden="true"><svg class="ic" style="width:16px;height:16px"><use href="#i-link"/></svg></span>All 4 links <small class="has-new">5 new</small></label>
+          <input type="radio" name="org" id="o-pw"><label class="pill org-btn" for="o-pw"><span class="avatar av-pw" aria-hidden="true">PW</span>Plain Words Health Studio <small class="has-new">3 new</small></label>
+          <input type="radio" name="org" id="o-cc"><label class="pill org-btn" for="o-cc"><span class="avatar av-cc" aria-hidden="true">CC</span>Community Care Learning Institute <small class="has-new">1 new</small></label>
+          <input type="radio" name="org" id="o-hf"><label class="pill org-btn" for="o-hf"><span class="avatar av-hf" aria-hidden="true">HF</span>Highlands Faith and Wellness Network <small class="has-new">1 new</small></label>
+          <input type="radio" name="org" id="o-rh"><label class="pill org-btn" for="o-rh"><span class="avatar av-rh" aria-hidden="true">RH</span>Rural Health Message Center <small>Nothing new</small></label>
+        </div>
+      </fieldset>
+
+      <ol class="feed">
+        <!-- 1 -->
+        <li class="item item--compact t-resp o-pw">
+          <span class="avatar av-pw" aria-hidden="true">PW</span>
+          <div>
+            <p class="item__meta"><span class="new"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>New</span><span class="kind kind--resp"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>Provider responded to your feedback</span><span>Today</span></p>
+            <p class="item__head"><a class="org" href="#">Plain Words Health Studio</a> changed <a class="res" href="#">Bilingual Event Flyer Templates</a> <span class="version">v2.0 → v2.1</span> after your suggestion.</p>
+            <p class="item__foot"><span class="status"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Currently using</span><a href="#asked-title">See what you asked for, above</a></p>
+          </div>
+        </li>
+        <!-- 2 -->
+        <li class="item t-resp o-pw">
+          <span class="avatar av-pw" aria-hidden="true">PW</span>
+          <div>
+            <p class="item__meta"><span class="new"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>New</span><span class="kind kind--resp"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>Provider responded to your feedback</span><span>Mon 14 Dec</span></p>
+            <p class="item__head"><a class="org" href="#">Plain Words Health Studio</a> changed <a class="res" href="#">Spanish Interpretation for Health Events</a> <span class="version">v1.2 → v1.3</span></p>
+            <p class="item__quote">“Mixteco interpretation now available on request.”</p>
+            <p class="item__mine"><b>You suggested</b> on 6 Nov (Translate into another language): “Offer Indigenous languages from Mexico.”</p>
+            <p class="item__foot"><span class="status"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Currently using</span><a href="#">Changelog</a></p>
+          </div>
+        </li>
+        <!-- 3 -->
+        <li class="item t-fb o-hf">
+          <span class="avatar av-hf" aria-hidden="true">HF</span>
+          <div>
+            <p class="item__meta"><span class="new"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>New</span><span class="kind kind--fb"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Feedback received</span><span>Sun 13 Dec</span></p>
+            <p class="item__head"><a class="org" href="#">Highlands Faith and Wellness Network</a>, a linked Community Partner, shared feedback on <a class="res" href="#">Bilingual Event Flyer Templates</a></p>
+            <p class="item__quote">“Easy to adapt for our church bulletin.”</p>
+            <p class="item__foot">
+              <span><span class="stars" aria-hidden="true"><svg class="ic ic--fill"><use href="#i-star"/></svg><svg class="ic ic--fill"><use href="#i-star"/></svg><svg class="ic ic--fill"><use href="#i-star"/></svg><svg class="ic ic--fill"><use href="#i-star"/></svg><svg class="ic ic--fill"><use href="#i-star"/></svg></span> Experience 5 out of 5</span>
+              <span>Would recommend</span>
+              <a href="#">All feedback</a>
+            </p>
+          </div>
+        </li>
+        <!-- 4 -->
+        <li class="item t-upd o-cc">
+          <span class="avatar av-cc" aria-hidden="true">CC</span>
+          <div>
+            <p class="item__meta"><span class="new"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>New</span><span class="kind"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Resource update</span><span>Fri 11 Dec</span></p>
+            <p class="item__head"><a class="org" href="#">Community Care Learning Institute</a> updated <a class="res" href="#">Healthy Aging Group Curriculum</a> <span class="version">v1.3 → v1.4</span></p>
+            <p class="item__quote">“Large-print handouts added for every session.”</p>
+            <p class="item__foot"><span class="status status--pending">Completed use · feedback still pending</span><a href="#">Give feedback<span class="sr-only"> on Healthy Aging Group Curriculum</span></a></p>
+          </div>
+        </li>
+        <!-- 5 -->
+        <li class="item t-org o-pw">
+          <span class="avatar av-pw" aria-hidden="true">PW</span>
+          <div>
+            <p class="item__meta"><span class="new"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>New</span><span class="kind"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>Linked organisation</span><span>Thu 10 Dec</span></p>
+            <p class="item__head"><a class="org" href="#">Plain Words Health Studio</a> posted a new resource, <a class="res" href="#">Heat Safety for Field Workers</a></p>
+            <p class="item__quote">“A bilingual fotonovela about spotting heat illness and staying safe in orchard and field work.”</p>
+            <p class="item__foot"><span>Tools &amp; Materials › Guides</span></p>
+          </div>
+        </li>
+        <li class="divider" aria-hidden="true">Before your last visit</li>
+        <!-- 6 -->
+        <li class="item t-resp o-pw">
+          <span class="avatar av-pw" aria-hidden="true">PW</span>
+          <div>
+            <p class="item__meta"><span class="kind kind--resp"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>Provider responded to your feedback</span><span>Tue 8 Dec</span></p>
+            <p class="item__head"><a class="org" href="#">Plain Words Health Studio</a> changed <a class="res" href="#">Language Access Community of Practice</a></p>
+            <p class="item__quote">“A short summary is now shared after every meeting.”</p>
+            <p class="item__mine"><b>You suggested</b> on 24 Nov (Shorter or more flexible format): “Share a short summary after each meeting.”</p>
+          </div>
+        </li>
+        <!-- 7 -->
+        <li class="item t-org o-rh">
+          <span class="avatar av-rh" aria-hidden="true">RH</span>
+          <div>
+            <p class="item__meta"><span class="kind"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>Linked organisation</span><span>Mon 7 Dec</span></p>
+            <p class="item__head"><a class="org" href="#">Rural Health Message Center</a> posted a new resource, <a class="res" href="#">Winter Respiratory Season Message Pack</a></p>
+            <p class="item__quote">“Ready-to-adapt messages and radio scripts for flu, COVID-19 and RSV season.”</p>
+            <p class="item__foot"><span>Tools &amp; Materials › Guides</span></p>
+          </div>
+        </li>
+        <!-- 8 -->
+        <li class="item t-resp o-cc">
+          <span class="avatar av-cc" aria-hidden="true">CC</span>
+          <div>
+            <p class="item__meta"><span class="kind kind--resp"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>Provider responded to your feedback</span><span>Mon 30 Nov</span></p>
+            <p class="item__head"><a class="org" href="#">Community Care Learning Institute</a> changed <a class="res" href="#">Motivational Conversations Skills Lab</a> <span class="version">v2.0 → v2.1</span></p>
+            <p class="item__quote">“Spanish-language cohort opens in February 2027.”</p>
+            <p class="item__mine"><b>You suggested</b> on 12 Nov (Translate into another language): “Offer the sessions in Spanish.”</p>
+          </div>
+        </li>
+        <li class="empty">Nothing of this type from this organisation yet. Try another filter.</li>
+      </ol>
+
+      <div class="updates__foot">
+        <a href="#">My Links</a>
+        <a href="#">All organisations</a>
+      </div>
+    </section>
+
+    <!-- 4. Discover: recommended resource cards -->
+    <section class="discover" aria-labelledby="discover-title">
+      <div class="sec-head">
+        <div>
+          <h2 id="discover-title">Discover</h2>
+          <p>3 picked for you, based on the communities you serve.</p>
+        </div>
+        <div class="sec-head__links"><a href="#">Help me find a resource</a><a href="#">All resources</a></div>
+      </div>
+      <ul class="recs">
+        <li>
+          <article class="card res-card" aria-labelledby="rec1">
+            <div class="res-card__media m-network" aria-hidden="true">
+              <span class="glyph"><svg class="ic"><use href="#i-network"/></svg></span>
+              <span class="cat">Connections &amp; Networks › Expert referrals</span>
+            </div>
+            <div class="res-card__body">
+              <h3 id="rec1"><a href="#">Chronic Condition Expert Referrals</a></h3>
+              <p class="res-card__by"><span class="avatar av-cc" aria-hidden="true">CC</span><a href="#">Community Care Learning Institute</a></p>
+              <p class="res-card__goal"><span>Goal</span>Get expert answers on long-term conditions</p>
+              <p class="res-card__why"><b>Why this:</b> you serve seniors and people with disabilities.</p>
+              <p class="res-card__rating">Not yet rated</p>
+              <div class="res-card__actions">
+                <label class="save"><input type="checkbox"><span class="btn btn--outline btn--sm"><span class="off"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg>Save</span><span class="on"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Saved</span><span class="sr-only"> Chronic Condition Expert Referrals</span></span></label>
+                <button class="btn btn--sm notint" type="button" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Not interested<span class="sr-only"> in Chronic Condition Expert Referrals</span></button>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card res-card" aria-labelledby="rec2">
+            <div class="res-card__media m-network" aria-hidden="true">
+              <span class="glyph"><svg class="ic"><use href="#i-network"/></svg></span>
+              <span class="cat">Connections &amp; Networks › Introductions</span>
+            </div>
+            <div class="res-card__body">
+              <h3 id="rec2"><a href="#">Trusted Messenger Introductions</a></h3>
+              <p class="res-card__by"><span class="avatar av-rh" aria-hidden="true">RH</span><a href="#">Rural Health Message Center</a></p>
+              <p class="res-card__goal"><span>Goal</span>Connect with trusted local leaders</p>
+              <p class="res-card__why"><b>Why this:</b> helps reach geographically isolated households.</p>
+              <p class="res-card__rating">Not yet rated</p>
+              <div class="res-card__actions">
+                <label class="save"><input type="checkbox"><span class="btn btn--outline btn--sm"><span class="off"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg>Save</span><span class="on"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Saved</span><span class="sr-only"> Trusted Messenger Introductions</span></span></label>
+                <button class="btn btn--sm notint" type="button" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Not interested<span class="sr-only"> in Trusted Messenger Introductions</span></button>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card res-card" aria-labelledby="rec3">
+            <div class="res-card__media m-training" aria-hidden="true">
+              <span class="glyph"><svg class="ic"><use href="#i-cap"/></svg></span>
+              <span class="cat">Training or Coaching › Workshops</span>
+            </div>
+            <div class="res-card__body">
+              <h3 id="rec3"><a href="#">Living Well with Diabetes Facilitator Workshop</a></h3>
+              <p class="res-card__by"><span class="avatar av-cc" aria-hidden="true">CC</span><a href="#">Community Care Learning Institute</a></p>
+              <p class="res-card__goal"><span>Goal</span>Help people manage diabetes day to day</p>
+              <p class="res-card__why"><b>Why this:</b> fits your community health worker training.</p>
+              <p class="res-card__rating"><span class="stars" aria-hidden="true"><svg class="ic ic--fill"><use href="#i-star"/></svg></span>Rated 4 out of 5</p>
+              <div class="res-card__actions">
+                <label class="save"><input type="checkbox"><span class="btn btn--outline btn--sm"><span class="off"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg>Save</span><span class="on"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Saved</span><span class="sr-only"> Living Well with Diabetes Facilitator Workshop</span></span></label>
+                <button class="btn btn--sm notint" type="button" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Not interested<span class="sr-only"> in Living Well with Diabetes Facilitator Workshop</span></button>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="foot">
+  <p>The Link · Promotoras Unidas of Merced, Community Partner, Merced, CA</p>
+</footer>
+
+<!-- Phone tab bar -->
+<nav class="tabbar on-dark" aria-label="Tabs">
+  <a href="#top" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home feed</a>
+  <a href="#"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>My Resources</a>
+  <a href="#"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>My Links</a>
+  <a href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>Menu</a>
+</nav>
+
+</body>
+</html>

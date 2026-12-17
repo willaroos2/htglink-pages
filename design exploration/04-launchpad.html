@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home feed · The Link</title>
+<style>
+/* ==========================================================
+   Brand tokens: HT colours and fonts, plus invented shades
+   ========================================================== */
+:root {
+  /* HT brand colours */
+  --ht-blue: #2272A5;
+  --ht-light-blue: #61AED8;
+  --ht-light-orange: #FFB16D;
+  --ht-brick: #BD4143;
+  --ht-coral: #FD7764;
+  --ht-ink: #111111;
+  --ht-cream: #FCF2E9;
+  --ht-navy: #014C83;
+
+  /* Shades derived from the brand colours */
+  --blue-800: #1A5A83;
+  --blue-100: #D9EAF5;
+  --blue-50: #EEF6FB;
+  --light-blue-200: #CFE7F4;
+  --orange-200: #FFE0C4;
+  --orange-100: #FFF0E2;
+  --brick-800: #9A3235;
+  --brick-900: #7E2629;
+  --brick-50: #FCECEA;
+  --coral-200: #FED3CC;
+  --ink-700: #444444;
+  --ink-600: #5A5A5A;
+  --cream-50: #FFFAF5;
+  --cream-300: #F2E1D1;
+  --cream-400: #E6CFBA;
+  --white: #FFFFFF;
+
+  /* Roles */
+  --page: var(--ht-cream);
+  --surface: var(--white);
+  --surface-warm: var(--cream-50);
+  --line: var(--cream-300);
+  --line-strong: var(--cream-400);
+  --text: var(--ht-ink);
+  --text-muted: var(--ink-700);
+  --link: var(--ht-blue);
+  --focus: var(--ht-navy);
+
+  /* Fonts: Poppins for titles and subheadings, Inter for body */
+  --font-title: "Poppins", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* My own system decisions */
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --rail-w: 76px;
+  --shadow-tile: 0 1px 0 rgba(17, 17, 17, .04), 0 6px 18px -10px rgba(126, 38, 41, .18);
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+h1, h2, h3, p, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: var(--link); text-underline-offset: 3px; }
+svg { flex: none; }
+.icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* Visible focus everywhere; dark tiles swap the ring colour */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.on-dark { --focus: var(--white); }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--ht-navy); color: var(--white);
+  padding: 12px 16px; border-radius: var(--radius-sm); font-weight: 600;
+}
+.skip:focus { top: 12px; }
+
+/* ==========================================================
+   Icon rail (tablet and desktop). Labels reveal on hover/focus
+   ========================================================== */
+.rail {
+  position: fixed; inset: 0 auto 0 0; z-index: 40;
+  width: var(--rail-w);
+  background: var(--ht-navy); color: var(--white);
+  display: flex; flex-direction: column;
+  padding: 16px 12px;
+  overflow: hidden;
+  transition: width .18s ease, box-shadow .18s ease;
+  --focus: var(--white);
+}
+.rail:hover, .rail:focus-within {
+  width: 264px;
+  box-shadow: 12px 0 32px -12px rgba(1, 76, 131, .45);
+}
+.rail__mark {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--white); text-decoration: none;
+  font-family: var(--font-title); font-weight: 700; font-size: 1.05rem;
+  padding: 4px 4px 20px;
+  white-space: nowrap;
+}
+.mark {
+  width: 44px; height: 44px; border-radius: 14px; flex: none;
+  display: grid; place-items: center;
+  background: var(--ht-light-orange); color: var(--ht-ink);
+  font-family: var(--font-title); font-weight: 700; font-size: 1rem; letter-spacing: -.02em;
+}
+.rail__list { display: flex; flex-direction: column; gap: 4px; }
+.rail__group {
+  font-family: var(--font-title); font-size: .72rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--light-blue-200);
+  height: 22px; padding: 10px 0 0 14px; margin-top: 6px;
+  white-space: nowrap;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+.rail__link {
+  display: flex; align-items: center; gap: 14px;
+  min-height: 48px; padding: 0 13px;
+  border-radius: var(--radius-sm);
+  color: var(--white); text-decoration: none; white-space: nowrap;
+  font-weight: 500;
+}
+.rail__link:hover { background: rgba(255, 255, 255, .1); }
+.rail__link[aria-current="page"] { background: var(--ht-light-orange); color: var(--ht-ink); }
+.rail__label, .rail__group span, .rail__mark span {
+  opacity: 0; transition: opacity .12s ease;
+}
+.rail:hover .rail__label, .rail:focus-within .rail__label,
+.rail:hover .rail__group span, .rail:focus-within .rail__group span,
+.rail:hover .rail__mark span, .rail:focus-within .rail__mark span { opacity: 1; }
+
+/* ==========================================================
+   Phone app bar and full-screen menu (CSS :target)
+   ========================================================== */
+.appbar { display: none; }
+.menu { display: none; }
+
+/* ==========================================================
+   Page frame and greeting
+   ========================================================== */
+.page {
+  margin-left: var(--rail-w);
+  padding: 28px clamp(20px, 3vw, 44px) 56px;
+  max-width: calc(1400px + var(--rail-w));
+}
+.hello {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 4px 24px; margin-bottom: 20px;
+}
+.hello h1 {
+  font-family: var(--font-title); font-weight: 700;
+  font-size: clamp(1.4rem, 1rem + 1.2vw, 1.9rem); line-height: 1.2; letter-spacing: -.01em;
+}
+.hello p { color: var(--text-muted); }
+.hello strong { color: var(--text); font-weight: 600; }
+
+/* ==========================================================
+   Bento board: 4 columns desktop, 2 tablet, 1 phone
+   ========================================================== */
+.board {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    "pending pending using   using"
+    "pending pending updates responses"
+    "find    find    find    links"
+    "latest  latest  allres  allres"
+    "latest  latest  allorg  allorg"
+    "latest  latest  profile profile";
+}
+.t-pending  { grid-area: pending; }
+.t-using    { grid-area: using; }
+.t-updates  { grid-area: updates; }
+.t-responses{ grid-area: responses; }
+.t-find     { grid-area: find; }
+.t-links    { grid-area: links; }
+.t-latest   { grid-area: latest; }
+.t-allres   { grid-area: allres; }
+.t-allorg   { grid-area: allorg; }
+.t-profile  { grid-area: profile; }
+
+/* ==========================================================
+   Tile base (quiet surface) and shared tile parts
+   ========================================================== */
+.tile {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-tile);
+  display: flex; flex-direction: column; gap: 14px;
+  min-width: 0;
+}
+.tile__eyebrow {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-title); font-weight: 600; font-size: .82rem;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+.tile__head { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.num {
+  font-family: var(--font-title); font-weight: 700;
+  font-size: 3.4rem; line-height: .9; letter-spacing: -.04em;
+}
+.tile__label {
+  font-family: var(--font-title); font-weight: 600;
+  font-size: 1.1rem; line-height: 1.25;
+  padding-bottom: 4px;
+}
+.tile__preview { color: var(--text-muted); font-size: .95rem; }
+.tile__preview b { color: var(--text); font-weight: 600; }
+.tile__foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+
+/* Whole-tile link: stretches the main link over the tile */
+.stretch { color: inherit; text-decoration: none; }
+.stretch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.stretch:focus-visible { outline: none; }
+.tile:has(.stretch:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.tile:has(.stretch):hover { border-color: var(--line-strong); }
+.tile:has(.stretch):hover .go { transform: translateX(3px); }
+
+.go {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 600; font-size: .95rem; color: var(--link);
+  transition: transform .15s ease;
+}
+.go .icon { width: 18px; height: 18px; }
+
+/* "New" marker: text plus a dot, never colour alone */
+.new {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--brick-800); background: var(--brick-50);
+  border-radius: 999px; padding: 2px 8px 2px 7px; white-space: nowrap;
+}
+.new::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Buttons and button-like links */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 8px 16px;
+  border-radius: 999px; border: 1.5px solid transparent;
+  font: 600 .92rem/1.2 var(--font-body);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.btn .icon { width: 18px; height: 18px; }
+.btn--warm { background: var(--ht-light-orange); color: var(--ht-ink); }
+.btn--warm:hover { background: var(--white); }
+.btn--blue { background: var(--ht-blue); color: var(--white); }
+.btn--blue:hover { background: var(--blue-800); }
+.btn--line { background: var(--white); color: var(--ht-ink); border-color: var(--line-strong); }
+.btn--line:hover { border-color: var(--ht-ink); }
+
+/* Resource image: tinted block with an icon */
+.thumb {
+  width: 44px; height: 44px; border-radius: 12px; flex: none;
+  display: grid; place-items: center;
+}
+.thumb .icon { width: 22px; height: 22px; }
+.thumb--expert   { background: var(--light-blue-200); color: var(--blue-800); }
+.thumb--tools    { background: var(--orange-200);     color: var(--brick-900); }
+.thumb--training { background: var(--coral-200);      color: var(--brick-900); }
+.thumb--network  { background: var(--blue-100);       color: var(--ht-navy); }
+
+/* Organisation logo: initials in a circle */
+.org {
+  width: 40px; height: 40px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  font: 700 .82rem/1 var(--font-title); letter-spacing: .02em;
+  border: 2px solid var(--white);
+}
+.org--pw { background: var(--ht-light-orange); color: var(--ht-ink); }
+.org--cc { background: var(--ht-light-blue);   color: var(--ht-ink); }
+.org--hf { background: var(--ht-coral);        color: var(--ht-ink); }
+.org--rh { background: var(--ht-navy);         color: var(--white); }
+.org--pu { background: var(--ht-blue);         color: var(--white); }
+
+/* ==========================================================
+   Hero tile: Resources pending feedback (strongest accent)
+   ========================================================== */
+.t-pending {
+  background: var(--brick-800);
+  border-color: var(--brick-900);
+  color: var(--white);
+  padding: 26px;
+  gap: 18px;
+  box-shadow: 0 18px 40px -22px rgba(126, 38, 41, .7);
+}
+.t-pending .tile__eyebrow { color: var(--orange-200); }
+.t-pending .num { font-size: clamp(5.5rem, 4rem + 4vw, 8rem); color: var(--ht-light-orange); }
+.t-pending .tile__label { font-size: clamp(1.35rem, 1rem + 1vw, 1.8rem); max-width: 12ch; padding-bottom: 10px; }
+.t-pending .tile__preview { color: var(--white); font-size: 1rem; max-width: 52ch; }
+.t-pending .tile__preview b { color: var(--white); }
+.pending-list { display: flex; flex-direction: column; gap: 10px; }
+.pending-item {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+  background: var(--brick-900);
+  border-radius: var(--radius-md);
+  padding: 14px 14px 14px 16px;
+}
+.pending-item__step {
+  font: 700 .9rem/1 var(--font-title);
+  width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--orange-200); color: var(--orange-200);
+}
+.pending-item:first-child { background: var(--white); color: var(--ht-ink); --focus: var(--ht-navy); }
+.pending-item:first-child .pending-item__step { background: var(--brick-800); color: var(--white); border-color: var(--brick-800); }
+.pending-item:first-child .pending-item__meta { color: var(--ink-700); }
+.pending-item:first-child .pending-item__name { color: var(--ht-ink); }
+.pending-item:first-child .btn--warm:hover { background: var(--orange-100); }
+.pending-item__name { font-weight: 600; color: var(--white); text-decoration-thickness: 1px; }
+.pending-item__meta { font-size: .88rem; color: var(--orange-100); margin-top: 2px; }
+.oldest {
+  display: inline-block; margin-left: 4px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--brick-800); background: var(--brick-50); padding: 1px 7px; border-radius: 999px;
+  vertical-align: 2px;
+}
+.t-pending .tile__foot a { color: var(--white); font-weight: 600; }
+
+/* ==========================================================
+   Currently using tile (second largest)
+   ========================================================== */
+.t-using .num { color: var(--ht-blue); font-size: 4.2rem; }
+.using-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.using-item {
+  display: flex; gap: 12px; align-items: center;
+  padding: 10px; border-radius: var(--radius-md);
+  background: var(--surface-warm); border: 1px solid var(--line);
+  min-width: 0;
+}
+.using-item a { font-weight: 600; color: var(--ht-ink); text-decoration: none; line-height: 1.3; display: block; }
+.using-item a:hover { text-decoration: underline; color: var(--ht-blue); }
+.using-item small { display: block; color: var(--text-muted); font-size: .82rem; margin-top: 2px; }
+.changed { color: var(--blue-800); font-weight: 600; }
+
+/* ==========================================================
+   Small count tiles: updates, responses, links
+   ========================================================== */
+.t-updates .num, .t-responses .num, .t-links .num { color: var(--ht-ink); }
+.t-updates { background: var(--blue-50); border-color: var(--blue-100); }
+.mix { display: flex; flex-wrap: wrap; gap: 6px; }
+.mix li {
+  font-size: .8rem; font-weight: 600; color: var(--blue-800);
+  background: var(--white); border: 1px solid var(--blue-100);
+  border-radius: 999px; padding: 2px 9px;
+}
+.orgs { display: flex; flex-direction: column; gap: 8px; }
+.orgs li { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
+.orgs .org { width: 34px; height: 34px; font-size: .74rem; }
+.orgs .org-name { flex: 1; min-width: 0; line-height: 1.25; }
+.quiet-note { font-size: .8rem; color: var(--text-muted); white-space: nowrap; }
+
+/* ==========================================================
+   Help me find a resource (wide tile with one recommendation)
+   ========================================================== */
+.t-find {
+  background: var(--surface);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px;
+}
+.find__ask { display: flex; flex-direction: column; gap: 14px; }
+.find__title { font-family: var(--font-title); font-weight: 600; font-size: 1.35rem; line-height: 1.25; }
+.find__field {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 52px; padding: 0 8px 0 16px;
+  background: var(--surface-warm); border: 1.5px solid var(--line-strong); border-radius: 999px;
+  color: var(--text-muted); text-decoration: none;
+}
+.find__field:hover { border-color: var(--ht-blue); }
+.find__field .find__text { flex: 1; }
+.find__field .arrow {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--ht-blue); color: var(--white);
+}
+.find__field .arrow .icon { width: 18px; height: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 36px;
+  padding: 6px 14px; border-radius: 999px;
+  background: var(--orange-100); border: 1px solid var(--orange-200);
+  color: var(--ht-ink); text-decoration: none; font-size: .88rem; font-weight: 500; line-height: 1.25;
+}
+.chip:hover { background: var(--orange-200); }
+
+/* Recommendation carousel: radios choose which one is shown */
+.recs {
+  align-self: start;
+  background: var(--blue-50); border: 1px solid var(--blue-100);
+  border-radius: var(--radius-md); padding: 16px 18px 18px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.recs__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.recs__title { font-family: var(--font-title); font-weight: 600; font-size: .95rem; }
+.pager { display: flex; gap: 4px; }
+.pager label {
+  min-width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  font-weight: 600; font-size: .85rem; color: var(--blue-800);
+  border: 1.5px solid var(--blue-100); background: var(--white);
+}
+#rec-1:checked ~ .recs__head label[for="rec-1"],
+#rec-2:checked ~ .recs__head label[for="rec-2"],
+#rec-3:checked ~ .recs__head label[for="rec-3"] { background: var(--ht-blue); border-color: var(--ht-blue); color: var(--white); }
+#rec-1:focus-visible ~ .recs__head label[for="rec-1"],
+#rec-2:focus-visible ~ .recs__head label[for="rec-2"],
+#rec-3:focus-visible ~ .recs__head label[for="rec-3"] { outline: 3px solid var(--focus); outline-offset: 2px; }
+.rec { display: none; gap: 12px; }
+#rec-1:checked ~ .rec--1,
+#rec-2:checked ~ .rec--2,
+#rec-3:checked ~ .rec--3 { display: grid; }
+.rec__top { display: flex; gap: 12px; align-items: flex-start; }
+.rec__name { font-weight: 700; color: var(--ht-ink); font-size: 1.02rem; line-height: 1.3; }
+.rec__by { font-size: .86rem; color: var(--text-muted); }
+.rec__by a { color: var(--blue-800); }
+.rec__why { font-size: .9rem; }
+.rec__why b { font-weight: 600; }
+.rec__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Save toggle: checkbox swaps the label text */
+.save-toggle + label .on { display: none; }
+.save-toggle:checked + label { background: var(--ht-navy); border-color: var(--ht-navy); color: var(--white); }
+.save-toggle:checked + label .on { display: inline-flex; }
+.save-toggle:checked + label .off { display: none; }
+.save-toggle:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }
+.save-toggle + label span { align-items: center; gap: 8px; }
+.save-toggle + label .off { display: inline-flex; }
+
+/* ==========================================================
+   Latest: deliberately small, five one-line items
+   ========================================================== */
+.t-latest { gap: 10px; }
+.t-latest .tile__headrow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.t-latest h2 { font-family: var(--font-title); font-weight: 600; font-size: 1.1rem; }
+.feed { display: flex; flex-direction: column; }
+.feed li {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: start;
+  padding: 9px 0; border-top: 1px solid var(--line);
+  font-size: .92rem; line-height: 1.4;
+}
+.feed li:first-child { border-top: 0; }
+.feed .kind {
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+}
+.feed .kind .icon { width: 16px; height: 16px; }
+.kind--response { background: var(--orange-200); color: var(--brick-900); }
+.kind--feedback { background: var(--coral-200);  color: var(--brick-900); }
+.kind--update   { background: var(--blue-100);   color: var(--ht-navy); }
+.kind--org      { background: var(--light-blue-200); color: var(--ht-navy); }
+.feed p { padding-top: 4px; }
+.feed a { color: var(--ht-ink); font-weight: 600; text-decoration-color: var(--ht-light-blue); text-decoration-thickness: 2px; }
+.feed a:hover { color: var(--ht-blue); }
+.feed .when { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; padding-top: 4px; font-size: .8rem; color: var(--text-muted); white-space: nowrap; }
+.more { border-top: 1px solid var(--line); }
+.more summary {
+  display: flex; align-items: center; gap: 8px; min-height: 44px;
+  cursor: pointer; font-weight: 600; color: var(--ht-blue); list-style: none;
+}
+.more summary::-webkit-details-marker { display: none; }
+.more summary .icon { width: 18px; height: 18px; transition: transform .15s ease; }
+.more[open] summary .icon { transform: rotate(180deg); }
+.more .earlier { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); padding: 4px 0 2px; }
+
+/* ==========================================================
+   Destination tiles: all resources, all organisations, profile
+   ========================================================== */
+.t-dest { flex-direction: row; align-items: center; gap: 16px; padding: 18px 20px; }
+.t-dest .dest__icon {
+  width: 52px; height: 52px; border-radius: 16px; flex: none;
+  display: grid; place-items: center;
+  background: var(--orange-100); color: var(--brick-800);
+}
+.t-dest .dest__icon .icon { width: 26px; height: 26px; }
+.t-dest .tile__label { padding: 0; }
+.t-dest p { font-size: .88rem; color: var(--text-muted); margin-top: 2px; }
+.t-dest .go { margin-left: auto; }
+.t-allorg .dest__icon { background: var(--blue-50); color: var(--ht-navy); }
+.t-profile { background: var(--surface-warm); }
+.t-profile .org { width: 52px; height: 52px; font-size: .95rem; }
+
+/* ==========================================================
+   Tablet: 768 to 1023px, two columns
+   ========================================================== */
+@media (max-width: 1023px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "pending   pending"
+      "using     using"
+      "find      find"
+      "updates   responses"
+      "latest    latest"
+      "links     profile"
+      "allres    allorg";
+  }
+  .t-find { grid-template-columns: 1fr; }
+  .t-profile { flex-direction: column; align-items: flex-start; }
+  .t-profile .go { margin-left: 0; }
+}
+
+/* ==========================================================
+   Phone: under 768px, one column, app bar and menu
+   ========================================================== */
+@media (max-width: 767px) {
+  .rail { display: none; }
+  .page { margin-left: 0; padding: 16px 16px 40px; }
+
+  .appbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    min-height: 60px; padding: 8px 12px 8px 16px;
+    background: var(--ht-navy); color: var(--white);
+    --focus: var(--white);
+  }
+  .appbar__brand { display: flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; font: 700 1.05rem/1 var(--font-title); }
+  .appbar__brand .mark { width: 38px; height: 38px; border-radius: 12px; font-size: .9rem; }
+  .appbar__menu {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; min-width: 44px; padding: 0 14px;
+    border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .45);
+    color: var(--white); text-decoration: none; font-weight: 600;
+  }
+
+  .menu:target {
+    display: flex; flex-direction: column;
+    position: fixed; inset: 0; z-index: 60;
+    background: var(--ht-navy); color: var(--white);
+    padding: 8px 16px 32px; overflow-y: auto;
+    --focus: var(--white);
+  }
+  .menu__top { display: flex; justify-content: space-between; align-items: center; min-height: 60px; margin-bottom: 8px; }
+  .menu__top h2 { font: 700 1.25rem/1 var(--font-title); }
+  .menu__close {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .45);
+    color: var(--white); text-decoration: none; font-weight: 600;
+  }
+  .menu__group { font: 600 .78rem/1 var(--font-title); letter-spacing: .08em; text-transform: uppercase; color: var(--light-blue-200); padding: 20px 4px 8px; }
+  .menu a.menu__link {
+    display: flex; align-items: center; gap: 14px;
+    min-height: 56px; padding: 0 12px; border-radius: var(--radius-md);
+    color: var(--white); text-decoration: none; font-size: 1.1rem; font-weight: 500;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+  }
+  .menu a.menu__link[aria-current="page"] { background: var(--ht-light-orange); color: var(--ht-ink); border-color: transparent; }
+
+  .hello { margin-bottom: 14px; }
+  .hello p { font-size: .92rem; }
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    grid-template-areas:
+      "pending" "using" "find" "updates" "responses" "latest" "links" "allres" "allorg" "profile";
+  }
+  .tile { padding: 18px; border-radius: 18px; }
+  .t-pending { padding: 20px 18px; gap: 14px; }
+  .t-pending .tile__head { gap: 12px; }
+  .t-pending .num { font-size: 5rem; }
+  .t-pending .tile__label { font-size: 1.3rem; padding-bottom: 6px; }
+  .t-pending .tile__preview { font-size: .92rem; }
+  .pending-item { grid-template-columns: 1fr; gap: 10px; padding: 12px 14px; }
+  .pending-item__step { display: none; }
+  .pending-item .btn { justify-self: start; min-height: 44px; }
+  .using-list { grid-template-columns: 1fr; }
+  .using-item { min-height: 56px; }
+  .btn { min-height: 44px; }
+  .chip { min-height: 44px; }
+  .pager label { min-width: 44px; height: 44px; }
+  .feed li { grid-template-columns: 30px minmax(0, 1fr); }
+  .feed .when { grid-column: 2; flex-direction: row; align-items: center; padding-top: 0; }
+  .t-dest { min-height: 76px; }
+  .t-profile { flex-direction: row; align-items: center; }
+  .t-profile .go { margin-left: auto; }
+  .go-text { display: none; }
+}
+
+/* ==========================================================
+   Reduced motion
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/><path d="M10.5 7.8v5.4M7.8 10.5h5.4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 20.5V5.5l8-2.5v17.5M12 8.5h8v12M2.5 20.5h19M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.7-1.4 1.8-2 3.2-2s2.5.6 3.2 2M14.5 10h4M14.5 14h3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9.5 7.5 4 12.5l5.5 5"/><path d="M4 12.5h10a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.5"/><path d="M20 3.5v5h-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.5l-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2v-4.5"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M10.8 7.7 6.8 15.8M13.2 7.7l4 8.1M8 18h8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icon rail: tablet and desktop -->
+<nav class="rail" aria-label="Main">
+  <a class="rail__mark" href="#"><span class="mark" aria-hidden="true">TL</span><span>The Link</span></a>
+  <ul class="rail__list">
+    <li><a class="rail__link" href="#" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span class="rail__label">Home feed</span></a></li>
+    <li class="rail__group" aria-hidden="true"><span>Resources</span></li>
+    <li><a class="rail__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="rail__label">My Resources</span></a></li>
+    <li><a class="rail__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="rail__label">Help me find a resource</span></a></li>
+    <li><a class="rail__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span class="rail__label">All resources</span></a></li>
+    <li class="rail__group" aria-hidden="true"><span>Organisations</span></li>
+    <li><a class="rail__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg><span class="rail__label">All organisations</span></a></li>
+    <li><a class="rail__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span class="rail__label">My Links</span></a></li>
+    <li class="rail__group" aria-hidden="true"><span>Your organisation</span></li>
+    <li><a class="rail__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-id"/></svg><span class="rail__label">My Organisation's Profile</span></a></li>
+  </ul>
+</nav>
+
+<!-- App bar: phone -->
+<header class="appbar">
+  <a class="appbar__brand" href="#"><span class="mark" aria-hidden="true">TL</span>The Link</a>
+  <a class="appbar__menu" href="#menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>Menu</a>
+</header>
+
+<!-- Full-screen menu: phone -->
+<nav class="menu" id="menu" aria-label="All destinations">
+  <div class="menu__top">
+    <h2>Menu</h2>
+    <a class="menu__close" href="#"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Close</a>
+  </div>
+  <a class="menu__link" href="#" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Home feed</a>
+  <p class="menu__group">Resources</p>
+  <a class="menu__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>My Resources</a>
+  <a class="menu__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Help me find a resource</a>
+  <a class="menu__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>All resources</a>
+  <p class="menu__group">Organisations</p>
+  <a class="menu__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>All organisations</a>
+  <a class="menu__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>My Links</a>
+  <p class="menu__group">Your organisation</p>
+  <a class="menu__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-id"/></svg>My Organisation's Profile</a>
+</nav>
+
+<main class="page" id="main">
+  <div class="hello">
+    <h1>Welcome back, Promotoras Unidas of Merced</h1>
+    <p>Tuesday 15 December · <strong>5 new</strong> since your last visit on 9 December</p>
+  </div>
+
+  <div class="board">
+
+    <!-- HERO: Resources pending feedback -->
+    <section class="tile t-pending on-dark" aria-labelledby="pending-label">
+      <p class="tile__eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Resources pending feedback</p>
+      <div class="tile__head">
+        <span class="num" aria-hidden="true">3</span>
+        <h2 class="tile__label" id="pending-label"><span class="sr-only">3 </span>waiting for your feedback</h2>
+      </div>
+      <p class="tile__preview">The oldest, <b>Community Health Worker Program Support</b>, was marked Completed use 25 days ago.</p>
+      <ol class="pending-list">
+        <li class="pending-item">
+          <span class="pending-item__step" aria-hidden="true">1</span>
+          <div>
+            <a class="pending-item__name" href="#">Community Health Worker Program Support</a><span class="oldest">Oldest</span>
+            <p class="pending-item__meta">Community Care Learning Institute · Completed use 20 Nov, 25 days ago</p>
+          </div>
+          <a class="btn btn--warm" href="#">Give feedback<span class="sr-only"> on Community Health Worker Program Support</span></a>
+        </li>
+        <li class="pending-item">
+          <span class="pending-item__step" aria-hidden="true">2</span>
+          <div>
+            <a class="pending-item__name" href="#">Healthy Aging Group Curriculum</a>
+            <p class="pending-item__meta">Community Care Learning Institute · Completed use 2 Dec, 13 days ago</p>
+          </div>
+          <a class="btn btn--warm" href="#">Give feedback<span class="sr-only"> on Healthy Aging Group Curriculum</span></a>
+        </li>
+        <li class="pending-item">
+          <span class="pending-item__step" aria-hidden="true">3</span>
+          <div>
+            <a class="pending-item__name" href="#">Plain Language Checker</a>
+            <p class="pending-item__meta">Plain Words Health Studio · Completed use 9 Dec, 6 days ago</p>
+          </div>
+          <a class="btn btn--warm" href="#">Give feedback<span class="sr-only"> on Plain Language Checker</span></a>
+        </li>
+      </ol>
+      <div class="tile__foot">
+        <a href="#">See Resources pending feedback in My Resources</a>
+      </div>
+    </section>
+
+    <!-- Currently using -->
+    <section class="tile t-using" aria-labelledby="using-label">
+      <p class="tile__eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>My Resources</p>
+      <div class="tile__head">
+        <span class="num" aria-hidden="true">4</span>
+        <h2 class="tile__label" id="using-label"><span class="sr-only">4 </span>Currently using</h2>
+      </div>
+      <p class="tile__preview">Two of these changed this week after your feedback.</p>
+      <ul class="using-list">
+        <li class="using-item">
+          <span class="thumb thumb--tools" aria-hidden="true"><svg class="icon"><use href="#i-doc"/></svg></span>
+          <div><a href="#">Bilingual Event Flyer Templates</a><small><span class="changed">Updated 15 Dec</span> · v2.1</small></div>
+        </li>
+        <li class="using-item">
+          <span class="thumb thumb--expert" aria-hidden="true"><svg class="icon"><use href="#i-person"/></svg></span>
+          <div><a href="#">Spanish Interpretation for Health Events</a><small><span class="changed">Updated 14 Dec</span> · v1.3</small></div>
+        </li>
+        <li class="using-item">
+          <span class="thumb thumb--expert" aria-hidden="true"><svg class="icon"><use href="#i-person"/></svg></span>
+          <div><a href="#">Spanish Health Materials Translation</a><small>Expert Help › Translation</small></div>
+        </li>
+        <li class="using-item">
+          <span class="thumb thumb--network" aria-hidden="true"><svg class="icon"><use href="#i-network"/></svg></span>
+          <div><a href="#">Language Access Community of Practice</a><small>Connections &amp; Networks</small></div>
+        </li>
+      </ul>
+      <div class="tile__foot">
+        <a class="go" href="#">Open My Resources<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="quiet-note">12 resources on 3 lists</span>
+      </div>
+    </section>
+
+    <!-- Updates since 9 Dec -->
+    <section class="tile t-updates" aria-labelledby="updates-label">
+      <div class="tile__head">
+        <span class="num" aria-hidden="true">5</span>
+        <h2 class="tile__label" id="updates-label"><a class="stretch" href="#latest"><span class="sr-only">5 </span>Updates since 9 Dec</a></h2>
+      </div>
+      <p class="tile__preview">Newest: <b>Plain Words Health Studio</b> added orchard and field photos.</p>
+      <ul class="mix" aria-label="Updates by type">
+        <li>2 responses</li><li>1 feedback</li><li>1 update</li><li>1 new resource</li>
+      </ul>
+      <div class="tile__foot"><span class="go" aria-hidden="true">See Latest<svg class="icon"><use href="#i-arrow"/></svg></span></div>
+    </section>
+
+    <!-- Responses to your feedback -->
+    <section class="tile t-responses" aria-labelledby="responses-label">
+      <div class="tile__head">
+        <span class="num" aria-hidden="true">4</span>
+        <h2 class="tile__label" id="responses-label"><a class="stretch" href="#latest"><span class="sr-only">4 </span>Responses to your feedback</a></h2>
+      </div>
+      <p><span class="new">2 new</span></p>
+      <p class="tile__preview">Providers changed resources after something you suggested. Latest: <b>Mixteco interpretation</b> is now available.</p>
+      <div class="tile__foot"><span class="go" aria-hidden="true">See Latest<svg class="icon"><use href="#i-arrow"/></svg></span></div>
+    </section>
+
+    <!-- Help me find a resource, with one recommendation at a time -->
+    <section class="tile t-find" aria-labelledby="find-label">
+      <div class="find__ask">
+        <p class="tile__eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Find something new</p>
+        <h2 class="find__title" id="find-label">What would help your community next?</h2>
+        <a class="find__field" href="#">
+          <span class="find__text">Help me find a resource</span>
+          <span class="arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+        </a>
+        <p class="tile__preview">Or start from a goal:</p>
+        <ul class="chips">
+          <li><a class="chip" href="#">Make health information available in Spanish</a></li>
+          <li><a class="chip" href="#">Support and retain new community health workers</a></li>
+          <li><a class="chip" href="#">Connect with trusted local leaders</a></li>
+        </ul>
+      </div>
+
+      <div class="recs">
+        <input class="sr-only" type="radio" name="rec" id="rec-1" checked>
+        <input class="sr-only" type="radio" name="rec" id="rec-2">
+        <input class="sr-only" type="radio" name="rec" id="rec-3">
+        <div class="recs__head">
+          <h3 class="recs__title">Suggested for you</h3>
+          <div class="pager">
+            <label for="rec-1"><span aria-hidden="true">1</span><span class="sr-only">Suggestion 1 of 3</span></label>
+            <label for="rec-2"><span aria-hidden="true">2</span><span class="sr-only">Suggestion 2 of 3</span></label>
+            <label for="rec-3"><span aria-hidden="true">3</span><span class="sr-only">Suggestion 3 of 3</span></label>
+          </div>
+        </div>
+
+        <article class="rec rec--1" aria-label="Chronic Condition Expert Referrals">
+          <div class="rec__top">
+            <span class="thumb thumb--network" aria-hidden="true"><svg class="icon"><use href="#i-network"/></svg></span>
+            <div>
+              <a class="rec__name" href="#">Chronic Condition Expert Referrals</a>
+              <p class="rec__by"><a href="#">Community Care Learning Institute</a> · Connections &amp; Networks › Expert referrals</p>
+            </div>
+          </div>
+          <p class="rec__why"><b>Get expert answers on long-term conditions.</b> Suggested because you serve seniors and people with disabilities.</p>
+          <div class="rec__actions">
+            <input class="sr-only save-toggle" type="checkbox" id="save-1">
+            <label class="btn btn--blue" for="save-1"><span class="off"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>Save</span><span class="on"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Saved</span></label>
+            <button class="btn btn--line" type="button" aria-haspopup="dialog">Not interested</button>
+          </div>
+        </article>
+
+        <article class="rec rec--2" aria-label="Trusted Messenger Introductions">
+          <div class="rec__top">
+            <span class="thumb thumb--network" aria-hidden="true"><svg class="icon"><use href="#i-network"/></svg></span>
+            <div>
+              <a class="rec__name" href="#">Trusted Messenger Introductions</a>
+              <p class="rec__by"><a href="#">Rural Health Message Center</a> · Connections &amp; Networks › Introductions</p>
+            </div>
+          </div>
+          <p class="rec__why"><b>Connect with trusted local leaders.</b> Suggested because it helps reach geographically isolated households.</p>
+          <div class="rec__actions">
+            <input class="sr-only save-toggle" type="checkbox" id="save-2">
+            <label class="btn btn--blue" for="save-2"><span class="off"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>Save</span><span class="on"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Saved</span></label>
+            <button class="btn btn--line" type="button" aria-haspopup="dialog">Not interested</button>
+          </div>
+        </article>
+
+        <article class="rec rec--3" aria-label="Living Well with Diabetes Facilitator Workshop">
+          <div class="rec__top">
+            <span class="thumb thumb--training" aria-hidden="true"><svg class="icon"><use href="#i-cap"/></svg></span>
+            <div>
+              <a class="rec__name" href="#">Living Well with Diabetes Facilitator Workshop</a>
+              <p class="rec__by"><a href="#">Community Care Learning Institute</a> · Training or Coaching › Workshops · Rated 4 of 5</p>
+            </div>
+          </div>
+          <p class="rec__why"><b>Help people manage diabetes day to day.</b> Suggested because it fits your community health worker training.</p>
+          <div class="rec__actions">
+            <input class="sr-only save-toggle" type="checkbox" id="save-3">
+            <label class="btn btn--blue" for="save-3"><span class="off"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>Save</span><span class="on"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Saved</span></label>
+            <button class="btn btn--line" type="button" aria-haspopup="dialog">Not interested</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- My Links -->
+    <section class="tile t-links" aria-labelledby="links-label">
+      <div class="tile__head">
+        <span class="num" aria-hidden="true">4</span>
+        <h2 class="tile__label" id="links-label"><a class="stretch" href="#"><span class="sr-only">4 </span>My Links</a></h2>
+      </div>
+      <p class="tile__preview"><b>3 with new activity</b> since 9 Dec.</p>
+      <ul class="orgs">
+        <li><span class="org org--pw" aria-hidden="true">PW</span><span class="org-name">Plain Words Health Studio</span><span class="new">3</span></li>
+        <li><span class="org org--cc" aria-hidden="true">CC</span><span class="org-name">Community Care Learning Institute</span><span class="new">1</span></li>
+        <li><span class="org org--hf" aria-hidden="true">HF</span><span class="org-name">Highlands Faith and Wellness Network</span><span class="new">1</span></li>
+        <li><span class="org org--rh" aria-hidden="true">RH</span><span class="org-name">Rural Health Message Center</span><span class="quiet-note">No news</span></li>
+      </ul>
+    </section>
+
+    <!-- Latest: the small feed -->
+    <section class="tile t-latest" id="latest" aria-labelledby="latest-label">
+      <div class="tile__headrow">
+        <h2 id="latest-label">Latest</h2>
+        <span class="quiet-note">Newest first</span>
+      </div>
+      <ul class="feed">
+        <li>
+          <span class="kind kind--response" aria-hidden="true"><svg class="icon"><use href="#i-reply"/></svg></span>
+          <p><span class="sr-only">Response to your feedback: </span><a href="#">Plain Words Health Studio</a> added orchard and field photos to <a href="#">Bilingual Event Flyer Templates</a>, as you suggested.</p>
+          <span class="when"><span class="new">New</span>15 Dec</span>
+        </li>
+        <li>
+          <span class="kind kind--response" aria-hidden="true"><svg class="icon"><use href="#i-reply"/></svg></span>
+          <p><span class="sr-only">Response to your feedback: </span><a href="#">Plain Words Health Studio</a> now offers Mixteco for <a href="#">Spanish Interpretation for Health Events</a>, as you suggested.</p>
+          <span class="when"><span class="new">New</span>14 Dec</span>
+        </li>
+        <li>
+          <span class="kind kind--feedback" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+          <p><span class="sr-only">Feedback received: </span><a href="#">Highlands Faith and Wellness Network</a> gave <a href="#">Bilingual Event Flyer Templates</a> 5 out of 5 and would recommend it.</p>
+          <span class="when"><span class="new">New</span>13 Dec</span>
+        </li>
+        <li>
+          <span class="kind kind--update" aria-hidden="true"><svg class="icon"><use href="#i-refresh"/></svg></span>
+          <p><span class="sr-only">Resource update: </span><a href="#">Community Care Learning Institute</a> added large-print handouts to <a href="#">Healthy Aging Group Curriculum</a> (v1.4).</p>
+          <span class="when"><span class="new">New</span>11 Dec</span>
+        </li>
+        <li>
+          <span class="kind kind--org" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+          <p><span class="sr-only">Linked organisation: </span><a href="#">Plain Words Health Studio</a> posted a new resource, <a href="#">Heat Safety for Field Workers</a>.</p>
+          <span class="when"><span class="new">New</span>10 Dec</span>
+        </li>
+      </ul>
+      <details class="more">
+        <summary>Show all activity<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <p class="earlier">Before 9 December</p>
+        <ul class="feed">
+          <li>
+            <span class="kind kind--response" aria-hidden="true"><svg class="icon"><use href="#i-reply"/></svg></span>
+            <p><span class="sr-only">Response to your feedback: </span><a href="#">Plain Words Health Studio</a> now shares a short summary after every <a href="#">Language Access Community of Practice</a> meeting, as you suggested.</p>
+            <span class="when">8 Dec</span>
+          </li>
+          <li>
+            <span class="kind kind--org" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+            <p><span class="sr-only">Linked organisation: </span><a href="#">Rural Health Message Center</a> posted a new resource, <a href="#">Winter Respiratory Season Message Pack</a>.</p>
+            <span class="when">7 Dec</span>
+          </li>
+          <li>
+            <span class="kind kind--response" aria-hidden="true"><svg class="icon"><use href="#i-reply"/></svg></span>
+            <p><span class="sr-only">Response to your feedback: </span><a href="#">Community Care Learning Institute</a> opens a Spanish-language cohort of <a href="#">Motivational Conversations Skills Lab</a> in February 2027, as you suggested.</p>
+            <span class="when">30 Nov</span>
+          </li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- All resources -->
+    <section class="tile t-dest t-allres" aria-labelledby="allres-label">
+      <span class="dest__icon" aria-hidden="true"><svg class="icon"><use href="#i-grid"/></svg></span>
+      <div>
+        <h2 class="tile__label" id="allres-label"><a class="stretch" href="#">All resources</a></h2>
+        <p>Tools, expert help, training and networks</p>
+      </div>
+    </section>
+
+    <!-- All organisations -->
+    <section class="tile t-dest t-allorg" aria-labelledby="allorg-label">
+      <span class="dest__icon" aria-hidden="true"><svg class="icon"><use href="#i-building"/></svg></span>
+      <div>
+        <h2 class="tile__label" id="allorg-label"><a class="stretch" href="#">All organisations</a></h2>
+        <p>Community Partners and Providers</p>
+      </div>
+    </section>
+
+    <!-- My Organisation's Profile -->
+    <section class="tile t-dest t-profile" aria-labelledby="profile-label">
+      <span class="org org--pu" aria-hidden="true">PU</span>
+      <div>
+        <h2 class="tile__label" id="profile-label"><a class="stretch" href="#">My Organisation's Profile</a></h2>
+        <p>Promotoras Unidas of Merced · Details and Resources used</p>
+      </div>
+      <span class="go" aria-hidden="true"><span class="go-text">View</span><svg class="icon"><use href="#i-arrow"/></svg></span>
+    </section>
+
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,398 @@
+:root{
+  --bg:#faf7f1; --ink:#1d2a2c; --muted:#66716f; --line:#ddd6c8; --card:#f1ece1;
+  --accent:#1d5c59; --accent-ink:#12403e; --tint:#dcebe6; --paper:#fffdf9;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+form{margin:0}
+:focus-visible{outline:3px solid #e0a43a;outline-offset:3px;border-radius:6px}
+button,select,input{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+
+.top{display:flex;justify-content:space-between;max-width:1200px;margin:0 auto;padding:28px 40px 0;font-size:14px;color:var(--muted)}
+.brand{font-weight:600;color:var(--ink);letter-spacing:.02em}
+
+/* hero */
+.hero{text-align:center;padding:56px 40px 40px;background:var(--bg);transition:padding .25s}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+.sentence{font:400 54px/1.65 var(--serif);max-width:1060px;margin:0 auto;letter-spacing:-.01em;transition:font-size .25s,line-height .25s}
+.blank{display:inline-block;position:relative}
+.bbtn{display:inline-block;max-width:560px;vertical-align:bottom;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:inherit;line-height:1.25;padding:0 .2em;border:0;border-bottom:3px solid var(--accent);border-radius:10px 10px 0 0;background:#efeadd;color:var(--accent);cursor:pointer;font-style:italic;transition:background .15s}
+.bbtn:hover{background:var(--tint)}
+.blank:has(.o:checked) .bbtn{background:var(--tint);font-style:normal;font-weight:600;color:var(--accent-ink)}
+.blank:has(.o:checked) .ph{display:none}
+.s{display:none}
+.s::before{content:", "}
+.s.sv::before{content:none}
+/* separator only between visible spans: approximated by comma before every span after the first in DOM; hide first-visible oddities via flex */
+.bbtn{display:inline-flex;align-items:baseline}
+.s{white-space:pre}
+.cnt{display:none}
+
+/* popovers */
+.pop{inset:auto;margin:0;padding:24px 28px 18px;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 24px 60px -18px rgba(29,42,44,.35);text-align:left;font:15px/1.4 var(--sans);font-style:normal;font-weight:400}
+.pop[popover]:popover-open{display:block}
+.pop-type{width:960px;max-height:78vh;overflow:auto}
+.pop-s{width:460px}
+.b-type .bbtn{anchor-name:--b-type}.b-aud .bbtn{anchor-name:--b-aud}.b-prob .bbtn{anchor-name:--b-prob}.b-goal .bbtn{anchor-name:--b-goal}
+.b-type .pop{position-anchor:--b-type}.b-aud .pop{position-anchor:--b-aud}.b-prob .pop{position-anchor:--b-prob}.b-goal .pop{position-anchor:--b-goal}
+.pop{top:calc(anchor(bottom) + 12px);left:anchor(left);position-try-fallbacks:flip-inline}
+.pop::backdrop{background:rgba(250,247,241,.55)}
+.pophead{display:block;margin-bottom:16px}
+.pophead b{display:block;font:600 20px/1.3 var(--serif)}
+.pophead i{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-top:2px}
+.typegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 28px}
+.simple{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+.popfoot{display:flex;justify-content:flex-end;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.done{border:0;background:var(--accent);color:#fff;border-radius:99px;padding:8px 22px;cursor:pointer;font-weight:600}
+.done:hover{background:var(--accent-ink)}
+
+/* options */
+.opt{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:8px;cursor:pointer;line-height:1.3}
+.opt:hover{background:#f1ede2}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:20px;height:20px;border:2px solid #8b958f;border-radius:5px;background:#fff;position:relative}
+.opt:has(input:checked) .box{background:var(--accent);border-color:var(--accent)}
+.opt:has(input:checked) .box::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.opt:has(input:focus-visible){outline:3px solid #e0a43a;outline-offset:1px}
+.grp{border:1px solid var(--line);border-radius:12px;padding:6px 8px 8px;background:#fff}
+.gsum{list-style:none;cursor:pointer}
+.gsum::-webkit-details-marker{display:none}
+.all{font-weight:600}
+.subs{display:block;margin:2px 0 0 18px;padding-left:10px;border-left:2px solid var(--line)}
+.subs .opt{display:flex}
+/* partly selected: some parts chosen, whole type not */
+.grp:has(.sub-in:checked):not(:has(.all-in:checked)) .all .box{background:var(--accent);border-color:var(--accent)}
+.grp:has(.sub-in:checked):not(:has(.all-in:checked)) .all .box::after{content:"";position:absolute;left:3px;top:7px;width:10px;height:0;border:solid #fff;border-width:0 0 2px 0;transform:none}
+.grp:has(.sub-in:checked):not(:has(.all-in:checked)){border-color:var(--accent)}
+.grp:has(.all-in:checked){border-color:var(--accent);background:#f3f9f6}
+/* whole type selected: parts read as included */
+.grp:has(.all-in:checked) .subopt:not(:has(input:checked)) .box{background:var(--tint);border-color:var(--accent)}
+.grp:has(.all-in:checked) .subopt:not(:has(input:checked)) .box::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.grp:has(.all-in:checked) .subopt:not(:has(input:checked)) .txt{color:var(--accent-ink)}
+
+/* chips */
+.chips{display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;margin:12px auto 0;max-width:1100px}
+body:has(.f:checked) .chips{display:flex}
+.chiphint{font-size:13px;color:var(--muted);width:100%}
+.cg{display:none;flex-wrap:wrap;align-items:center;gap:6px}
+.cgl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chip{display:none;align-items:center;gap:8px;padding:3px 10px 3px 12px;border-radius:99px;background:var(--tint);color:var(--accent-ink);font-size:14px;cursor:pointer;border:1px solid transparent}
+.chip:hover{border-color:var(--accent);background:#fff}
+.chip span{font-size:17px;line-height:1}
+.clear{border:0;background:none;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:600;cursor:pointer;padding:6px 4px}
+
+/* aids */
+.aids{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 32px;margin-top:34px}
+.kw summary{cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:3px;list-style:none;font-weight:500}
+.kw summary::-webkit-details-marker{display:none}
+.kw[open] summary{display:none}
+.kwbox input{width:340px;padding:10px 16px;border-radius:99px;border:1.5px solid var(--accent);background:#fff}
+.saved{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;flex-basis:100%;order:3}
+.saved .lab{align-self:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.svin{position:absolute;opacity:0;width:1px;height:1px}
+.svcard{display:block;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 14px;cursor:pointer;max-width:320px}
+.svcard:hover{border-color:var(--accent)}
+.svcard b{display:block;font-size:14px}
+.svcard i{display:block;font:italic 14px/1.35 var(--serif);color:var(--muted)}
+.svin:focus-visible + .svcard{outline:3px solid #e0a43a;outline-offset:2px}
+.fallback{color:var(--ink);font-family:var(--serif);font-size:20px;font-style:italic;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.fallback:hover{color:var(--accent)}
+
+/* main */
+.main{max-width:1200px;margin:0 auto;padding:0 40px 80px}
+.sechead{display:flex;align-items:baseline;gap:18px;margin-bottom:18px}
+.sechead h2,.help h2{font:600 28px/1.2 var(--serif)}
+.muted{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:120px}
+.start{padding:30px 0 44px}
+.scols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.shead{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ssent{font:400 21px/1.45 var(--serif);margin:6px 0 16px;min-height:62px}
+.ssent u{text-decoration:none;color:var(--accent);border-bottom:2px solid var(--accent);font-style:italic}
+.stack{display:grid;gap:14px}
+.newstrip{padding:36px 0 48px;border-top:1px solid var(--line)}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.card.wide{min-height:150px}
+.results{padding-top:36px;border-top:1px solid var(--line)}
+.resbar{align-items:center}
+.resbar h2{margin-right:auto}
+.t-match{display:none}
+.count{font-size:15px;color:var(--muted)}
+.newonly{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.newonly input{position:absolute;opacity:0;width:1px;height:1px}
+.newonly:has(input:checked) .box{background:var(--accent);border-color:var(--accent)}
+.newonly:has(input:checked) .box::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.newonly:has(input:focus-visible){outline:3px solid #e0a43a;outline-offset:3px;border-radius:6px}
+.sort{font-size:14px;color:var(--muted)}
+.sort select{margin-left:6px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid .card{min-height:230px}
+.help{margin-top:64px;padding:48px 40px;text-align:center;border-radius:22px;background:var(--accent);color:#fff}
+.help h2{color:#fff;margin-bottom:18px}
+.cta{display:inline-block;background:#fff;color:var(--accent-ink);font-weight:600;font-size:18px;padding:14px 30px;border-radius:99px;text-decoration:none}
+.cta:hover{background:var(--tint)}
+
+/* filled: sentence becomes a sticky bar, starting points step aside */
+body:has(.f:checked) .hero{position:sticky;top:0;z-index:20;padding:16px 40px 14px;border-bottom:1px solid var(--line);background:rgba(250,247,241,.96);backdrop-filter:blur(8px);box-shadow:0 8px 24px -16px rgba(29,42,44,.3)}
+body:has(.f:checked) .eyebrow,body:has(.f:checked) .fallback{display:none}
+body:has(.f:checked) .sentence{font-size:28px;line-height:1.7}
+body:has(.f:checked) .aids{margin-top:6px;gap:8px 24px}
+body:has(.f:checked) .saved .svcard{padding:3px 10px}
+body:has(.f:checked) .saved .svcard i{display:none}
+body:has(.f:checked) .saved{gap:8px}
+body:has(.f:checked) .chips{margin-top:2px}
+body:has(.f:checked) .top{display:none}
+body:has(.f:checked) .start,body:has(.f:checked) .newstrip{display:none}
+body:has(.f:checked) .results{border-top:0;padding-top:28px}
+body:has(.f:checked) .t-all{display:none}
+body:has(.f:checked) .t-match{display:inline}
+/* generated per-option rules */
+body:has(#g-tools-and-materials:checked) .chip[data-o="g-tools-and-materials"]{display:inline-flex}
+body:has(#g-tools-and-materials:checked) .s[data-o="g-tools-and-materials"]{display:inline}
+body:has(#g-tools-and-materials:checked) .cg-type{display:flex}
+body:has(#t-guides:checked) .chip[data-o="t-guides"]{display:inline-flex}
+body:has(#t-guides:checked) .s[data-o="t-guides"]{display:inline}
+body:has(#t-guides:checked) .cg-type{display:flex}
+body:has(#t-tools:checked) .chip[data-o="t-tools"]{display:inline-flex}
+body:has(#t-tools:checked) .s[data-o="t-tools"]{display:inline}
+body:has(#t-tools:checked) .cg-type{display:flex}
+body:has(#t-data:checked) .chip[data-o="t-data"]{display:inline-flex}
+body:has(#t-data:checked) .s[data-o="t-data"]{display:inline}
+body:has(#t-data:checked) .cg-type{display:flex}
+body:has(#t-curricula:checked) .chip[data-o="t-curricula"]{display:inline-flex}
+body:has(#t-curricula:checked) .s[data-o="t-curricula"]{display:inline}
+body:has(#t-curricula:checked) .cg-type{display:flex}
+body:has(#t-templates:checked) .chip[data-o="t-templates"]{display:inline-flex}
+body:has(#t-templates:checked) .s[data-o="t-templates"]{display:inline}
+body:has(#t-templates:checked) .cg-type{display:flex}
+body:has(#t-evidence-summaries:checked) .chip[data-o="t-evidence-summaries"]{display:inline-flex}
+body:has(#t-evidence-summaries:checked) .s[data-o="t-evidence-summaries"]{display:inline}
+body:has(#t-evidence-summaries:checked) .cg-type{display:flex}
+body:has(#g-training-and-learning:checked) .chip[data-o="g-training-and-learning"]{display:inline-flex}
+body:has(#g-training-and-learning:checked) .s[data-o="g-training-and-learning"]{display:inline}
+body:has(#g-training-and-learning:checked) .cg-type{display:flex}
+body:has(#t-courses:checked) .chip[data-o="t-courses"]{display:inline-flex}
+body:has(#t-courses:checked) .s[data-o="t-courses"]{display:inline}
+body:has(#t-courses:checked) .cg-type{display:flex}
+body:has(#t-workshops:checked) .chip[data-o="t-workshops"]{display:inline-flex}
+body:has(#t-workshops:checked) .s[data-o="t-workshops"]{display:inline}
+body:has(#t-workshops:checked) .cg-type{display:flex}
+body:has(#t-webinars:checked) .chip[data-o="t-webinars"]{display:inline-flex}
+body:has(#t-webinars:checked) .s[data-o="t-webinars"]{display:inline}
+body:has(#t-webinars:checked) .cg-type{display:flex}
+body:has(#t-coaching:checked) .chip[data-o="t-coaching"]{display:inline-flex}
+body:has(#t-coaching:checked) .s[data-o="t-coaching"]{display:inline}
+body:has(#t-coaching:checked) .cg-type{display:flex}
+body:has(#g-funding:checked) .chip[data-o="g-funding"]{display:inline-flex}
+body:has(#g-funding:checked) .s[data-o="g-funding"]{display:inline}
+body:has(#g-funding:checked) .cg-type{display:flex}
+body:has(#t-grants:checked) .chip[data-o="t-grants"]{display:inline-flex}
+body:has(#t-grants:checked) .s[data-o="t-grants"]{display:inline}
+body:has(#t-grants:checked) .cg-type{display:flex}
+body:has(#t-sponsorships:checked) .chip[data-o="t-sponsorships"]{display:inline-flex}
+body:has(#t-sponsorships:checked) .s[data-o="t-sponsorships"]{display:inline}
+body:has(#t-sponsorships:checked) .cg-type{display:flex}
+body:has(#t-in-kind-support:checked) .chip[data-o="t-in-kind-support"]{display:inline-flex}
+body:has(#t-in-kind-support:checked) .s[data-o="t-in-kind-support"]{display:inline}
+body:has(#t-in-kind-support:checked) .cg-type{display:flex}
+body:has(#g-people-and-networks:checked) .chip[data-o="g-people-and-networks"]{display:inline-flex}
+body:has(#g-people-and-networks:checked) .s[data-o="g-people-and-networks"]{display:inline}
+body:has(#g-people-and-networks:checked) .cg-type{display:flex}
+body:has(#t-experts:checked) .chip[data-o="t-experts"]{display:inline-flex}
+body:has(#t-experts:checked) .s[data-o="t-experts"]{display:inline}
+body:has(#t-experts:checked) .cg-type{display:flex}
+body:has(#t-peer-groups:checked) .chip[data-o="t-peer-groups"]{display:inline-flex}
+body:has(#t-peer-groups:checked) .s[data-o="t-peer-groups"]{display:inline}
+body:has(#t-peer-groups:checked) .cg-type{display:flex}
+body:has(#t-coalitions:checked) .chip[data-o="t-coalitions"]{display:inline-flex}
+body:has(#t-coalitions:checked) .s[data-o="t-coalitions"]{display:inline}
+body:has(#t-coalitions:checked) .cg-type{display:flex}
+body:has(#t-mentors:checked) .chip[data-o="t-mentors"]{display:inline-flex}
+body:has(#t-mentors:checked) .s[data-o="t-mentors"]{display:inline}
+body:has(#t-mentors:checked) .cg-type{display:flex}
+body:has(#g-services:checked) .chip[data-o="g-services"]{display:inline-flex}
+body:has(#g-services:checked) .s[data-o="g-services"]{display:inline}
+body:has(#g-services:checked) .cg-type{display:flex}
+body:has(#t-technical-assistance:checked) .chip[data-o="t-technical-assistance"]{display:inline-flex}
+body:has(#t-technical-assistance:checked) .s[data-o="t-technical-assistance"]{display:inline}
+body:has(#t-technical-assistance:checked) .cg-type{display:flex}
+body:has(#t-evaluation-support:checked) .chip[data-o="t-evaluation-support"]{display:inline-flex}
+body:has(#t-evaluation-support:checked) .s[data-o="t-evaluation-support"]{display:inline}
+body:has(#t-evaluation-support:checked) .cg-type{display:flex}
+body:has(#t-translation:checked) .chip[data-o="t-translation"]{display:inline-flex}
+body:has(#t-translation:checked) .s[data-o="t-translation"]{display:inline}
+body:has(#t-translation:checked) .cg-type{display:flex}
+body:has(#t-facilitation:checked) .chip[data-o="t-facilitation"]{display:inline-flex}
+body:has(#t-facilitation:checked) .s[data-o="t-facilitation"]{display:inline}
+body:has(#t-facilitation:checked) .cg-type{display:flex}
+body:has(#a-youth:checked) .chip[data-o="a-youth"]{display:inline-flex}
+body:has(#a-youth:checked) .s[data-o="a-youth"]{display:inline}
+body:has(#a-youth:checked) .cg-aud{display:flex}
+body:has(#a-families:checked) .chip[data-o="a-families"]{display:inline-flex}
+body:has(#a-families:checked) .s[data-o="a-families"]{display:inline}
+body:has(#a-families:checked) .cg-aud{display:flex}
+body:has(#a-older-adults:checked) .chip[data-o="a-older-adults"]{display:inline-flex}
+body:has(#a-older-adults:checked) .s[data-o="a-older-adults"]{display:inline}
+body:has(#a-older-adults:checked) .cg-aud{display:flex}
+body:has(#a-immigrants-and-refugees:checked) .chip[data-o="a-immigrants-and-refugees"]{display:inline-flex}
+body:has(#a-immigrants-and-refugees:checked) .s[data-o="a-immigrants-and-refugees"]{display:inline}
+body:has(#a-immigrants-and-refugees:checked) .cg-aud{display:flex}
+body:has(#a-people-with-disabilities:checked) .chip[data-o="a-people-with-disabilities"]{display:inline-flex}
+body:has(#a-people-with-disabilities:checked) .s[data-o="a-people-with-disabilities"]{display:inline}
+body:has(#a-people-with-disabilities:checked) .cg-aud{display:flex}
+body:has(#a-rural-residents:checked) .chip[data-o="a-rural-residents"]{display:inline-flex}
+body:has(#a-rural-residents:checked) .s[data-o="a-rural-residents"]{display:inline}
+body:has(#a-rural-residents:checked) .cg-aud{display:flex}
+body:has(#a-frontline-staff:checked) .chip[data-o="a-frontline-staff"]{display:inline-flex}
+body:has(#a-frontline-staff:checked) .s[data-o="a-frontline-staff"]{display:inline}
+body:has(#a-frontline-staff:checked) .cg-aud{display:flex}
+body:has(#p-food-insecurity:checked) .chip[data-o="p-food-insecurity"]{display:inline-flex}
+body:has(#p-food-insecurity:checked) .s[data-o="p-food-insecurity"]{display:inline}
+body:has(#p-food-insecurity:checked) .cg-prob{display:flex}
+body:has(#p-social-isolation:checked) .chip[data-o="p-social-isolation"]{display:inline-flex}
+body:has(#p-social-isolation:checked) .s[data-o="p-social-isolation"]{display:inline}
+body:has(#p-social-isolation:checked) .cg-prob{display:flex}
+body:has(#p-chronic-disease:checked) .chip[data-o="p-chronic-disease"]{display:inline-flex}
+body:has(#p-chronic-disease:checked) .s[data-o="p-chronic-disease"]{display:inline}
+body:has(#p-chronic-disease:checked) .cg-prob{display:flex}
+body:has(#p-substance-use:checked) .chip[data-o="p-substance-use"]{display:inline-flex}
+body:has(#p-substance-use:checked) .s[data-o="p-substance-use"]{display:inline}
+body:has(#p-substance-use:checked) .cg-prob{display:flex}
+body:has(#p-housing-instability:checked) .chip[data-o="p-housing-instability"]{display:inline-flex}
+body:has(#p-housing-instability:checked) .s[data-o="p-housing-instability"]{display:inline}
+body:has(#p-housing-instability:checked) .cg-prob{display:flex}
+body:has(#p-transportation-barriers:checked) .chip[data-o="p-transportation-barriers"]{display:inline-flex}
+body:has(#p-transportation-barriers:checked) .s[data-o="p-transportation-barriers"]{display:inline}
+body:has(#p-transportation-barriers:checked) .cg-prob{display:flex}
+body:has(#p-unemployment:checked) .chip[data-o="p-unemployment"]{display:inline-flex}
+body:has(#p-unemployment:checked) .s[data-o="p-unemployment"]{display:inline}
+body:has(#p-unemployment:checked) .cg-prob{display:flex}
+body:has(#p-youth-disengagement:checked) .chip[data-o="p-youth-disengagement"]{display:inline-flex}
+body:has(#p-youth-disengagement:checked) .s[data-o="p-youth-disengagement"]{display:inline}
+body:has(#p-youth-disengagement:checked) .cg-prob{display:flex}
+body:has(#c-healthy-eating:checked) .chip[data-o="c-healthy-eating"]{display:inline-flex}
+body:has(#c-healthy-eating:checked) .s[data-o="c-healthy-eating"]{display:inline}
+body:has(#c-healthy-eating:checked) .cg-goal{display:flex}
+body:has(#c-active-living:checked) .chip[data-o="c-active-living"]{display:inline-flex}
+body:has(#c-active-living:checked) .s[data-o="c-active-living"]{display:inline}
+body:has(#c-active-living:checked) .cg-goal{display:flex}
+body:has(#c-mental-wellbeing:checked) .chip[data-o="c-mental-wellbeing"]{display:inline-flex}
+body:has(#c-mental-wellbeing:checked) .s[data-o="c-mental-wellbeing"]{display:inline}
+body:has(#c-mental-wellbeing:checked) .cg-goal{display:flex}
+body:has(#c-safe-neighborhoods:checked) .chip[data-o="c-safe-neighborhoods"]{display:inline-flex}
+body:has(#c-safe-neighborhoods:checked) .s[data-o="c-safe-neighborhoods"]{display:inline}
+body:has(#c-safe-neighborhoods:checked) .cg-goal{display:flex}
+body:has(#c-stable-housing:checked) .chip[data-o="c-stable-housing"]{display:inline-flex}
+body:has(#c-stable-housing:checked) .s[data-o="c-stable-housing"]{display:inline}
+body:has(#c-stable-housing:checked) .cg-goal{display:flex}
+body:has(#c-access-to-care:checked) .chip[data-o="c-access-to-care"]{display:inline-flex}
+body:has(#c-access-to-care:checked) .s[data-o="c-access-to-care"]{display:inline}
+body:has(#c-access-to-care:checked) .cg-goal{display:flex}
+body:has(#c-economic-opportunity:checked) .chip[data-o="c-economic-opportunity"]{display:inline-flex}
+body:has(#c-economic-opportunity:checked) .s[data-o="c-economic-opportunity"]{display:inline}
+body:has(#c-economic-opportunity:checked) .cg-goal{display:flex}
+body:has(#c-early-childhood-development:checked) .chip[data-o="c-early-childhood-development"]{display:inline-flex}
+body:has(#c-early-childhood-development:checked) .s[data-o="c-early-childhood-development"]{display:inline}
+body:has(#c-early-childhood-development:checked) .cg-goal{display:flex}
+body:has(#c-social-connection:checked) .chip[data-o="c-social-connection"]{display:inline-flex}
+body:has(#c-social-connection:checked) .s[data-o="c-social-connection"]{display:inline}
+body:has(#c-social-connection:checked) .cg-goal{display:flex}
+body:has(#c-clean-environment:checked) .chip[data-o="c-clean-environment"]{display:inline-flex}
+body:has(#c-clean-environment:checked) .s[data-o="c-clean-environment"]{display:inline}
+body:has(#c-clean-environment:checked) .cg-goal{display:flex}
+body:has(#sv1:checked) .sv-chip[data-o="sv1"]{display:inline-flex}
+body:has(#sv1:checked) .chips{display:flex}
+body:has(#sv1:checked) .s[data-o="sv1"]{display:inline}
+body:has(#sv1:checked) .b-type{--on:1}
+body:has(#sv1:checked) .b-type .ph{display:none}
+body:has(#sv1:checked) .b-type .bbtn{border-bottom-color:var(--accent);background:var(--tint)}
+body:has(#sv1:checked) .s[data-o="sv1"]{display:inline}
+body:has(#sv1:checked) .b-aud{--on:1}
+body:has(#sv1:checked) .b-aud .ph{display:none}
+body:has(#sv1:checked) .b-aud .bbtn{border-bottom-color:var(--accent);background:var(--tint)}
+body:has(#sv1:checked) .s[data-o="sv1"]{display:inline}
+body:has(#sv1:checked) .b-goal{--on:1}
+body:has(#sv1:checked) .b-goal .ph{display:none}
+body:has(#sv1:checked) .b-goal .bbtn{border-bottom-color:var(--accent);background:var(--tint)}
+body:has(#sv1:checked) .svcard[for="sv1"]{border-color:var(--accent);background:var(--tint)}
+body:has(#sv2:checked) .sv-chip[data-o="sv2"]{display:inline-flex}
+body:has(#sv2:checked) .chips{display:flex}
+body:has(#sv2:checked) .s[data-o="sv2"]{display:inline}
+body:has(#sv2:checked) .b-type{--on:1}
+body:has(#sv2:checked) .b-type .ph{display:none}
+body:has(#sv2:checked) .b-type .bbtn{border-bottom-color:var(--accent);background:var(--tint)}
+body:has(#sv2:checked) .s[data-o="sv2"]{display:inline}
+body:has(#sv2:checked) .b-prob{--on:1}
+body:has(#sv2:checked) .b-prob .ph{display:none}
+body:has(#sv2:checked) .b-prob .bbtn{border-bottom-color:var(--accent);background:var(--tint)}
+body:has(#sv2:checked) .s[data-o="sv2"]{display:inline}
+body:has(#sv2:checked) .b-goal{--on:1}
+body:has(#sv2:checked) .b-goal .ph{display:none}
+body:has(#sv2:checked) .b-goal .bbtn{border-bottom-color:var(--accent);background:var(--tint)}
+body:has(#sv2:checked) .svcard[for="sv2"]{border-color:var(--accent);background:var(--tint)}
+body:has(#sv3:checked) .sv-chip[data-o="sv3"]{display:inline-flex}
+body:has(#sv3:checked) .chips{display:flex}
+body:has(#sv3:checked) .s[data-o="sv3"]{display:inline}
+body:has(#sv3:checked) .b-type{--on:1}
+body:has(#sv3:checked) .b-type .ph{display:none}
+body:has(#sv3:checked) .b-type .bbtn{border-bottom-color:var(--accent);background:var(--tint)}
+body:has(#sv3:checked) .s[data-o="sv3"]{display:inline}
+body:has(#sv3:checked) .b-aud{--on:1}
+body:has(#sv3:checked) .b-aud .ph{display:none}
+body:has(#sv3:checked) .b-aud .bbtn{border-bottom-color:var(--accent);background:var(--tint)}
+body:has(#sv3:checked) .svcard[for="sv3"]{border-color:var(--accent);background:var(--tint)}
+.b-type .s[data-o="g-tools-and-materials"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked)) .s[data-o="t-guides"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked)) .s[data-o="t-tools"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked)) .s[data-o="t-data"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked)) .s[data-o="t-curricula"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked)) .s[data-o="t-templates"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked)) .s[data-o="t-evidence-summaries"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked)) .s[data-o="g-training-and-learning"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked)) .s[data-o="t-courses"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked)) .s[data-o="t-workshops"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked)) .s[data-o="t-webinars"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked)) .s[data-o="t-coaching"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked)) .s[data-o="g-funding"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked)) .s[data-o="t-grants"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked,#t-grants:checked)) .s[data-o="t-sponsorships"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked,#t-grants:checked,#t-sponsorships:checked)) .s[data-o="t-in-kind-support"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked,#t-grants:checked,#t-sponsorships:checked,#t-in-kind-support:checked)) .s[data-o="g-people-and-networks"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked,#t-grants:checked,#t-sponsorships:checked,#t-in-kind-support:checked,#g-people-and-networks:checked)) .s[data-o="t-experts"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked,#t-grants:checked,#t-sponsorships:checked,#t-in-kind-support:checked,#g-people-and-networks:checked,#t-experts:checked)) .s[data-o="t-peer-groups"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked,#t-grants:checked,#t-sponsorships:checked,#t-in-kind-support:checked,#g-people-and-networks:checked,#t-experts:checked,#t-peer-groups:checked)) .s[data-o="t-coalitions"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked,#t-grants:checked,#t-sponsorships:checked,#t-in-kind-support:checked,#g-people-and-networks:checked,#t-experts:checked,#t-peer-groups:checked,#t-coalitions:checked)) .s[data-o="t-mentors"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked,#t-grants:checked,#t-sponsorships:checked,#t-in-kind-support:checked,#g-people-and-networks:checked,#t-experts:checked,#t-peer-groups:checked,#t-coalitions:checked,#t-mentors:checked)) .s[data-o="g-services"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked,#t-grants:checked,#t-sponsorships:checked,#t-in-kind-support:checked,#g-people-and-networks:checked,#t-experts:checked,#t-peer-groups:checked,#t-coalitions:checked,#t-mentors:checked,#g-services:checked)) .s[data-o="t-technical-assistance"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked,#t-grants:checked,#t-sponsorships:checked,#t-in-kind-support:checked,#g-people-and-networks:checked,#t-experts:checked,#t-peer-groups:checked,#t-coalitions:checked,#t-mentors:checked,#g-services:checked,#t-technical-assistance:checked)) .s[data-o="t-evaluation-support"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked,#t-grants:checked,#t-sponsorships:checked,#t-in-kind-support:checked,#g-people-and-networks:checked,#t-experts:checked,#t-peer-groups:checked,#t-coalitions:checked,#t-mentors:checked,#g-services:checked,#t-technical-assistance:checked,#t-evaluation-support:checked)) .s[data-o="t-translation"]::before{content:none}
+.b-type:not(:has(#g-tools-and-materials:checked,#t-guides:checked,#t-tools:checked,#t-data:checked,#t-curricula:checked,#t-templates:checked,#t-evidence-summaries:checked,#g-training-and-learning:checked,#t-courses:checked,#t-workshops:checked,#t-webinars:checked,#t-coaching:checked,#g-funding:checked,#t-grants:checked,#t-sponsorships:checked,#t-in-kind-support:checked,#g-people-and-networks:checked,#t-experts:checked,#t-peer-groups:checked,#t-coalitions:checked,#t-mentors:checked,#g-services:checked,#t-technical-assistance:checked,#t-evaluation-support:checked,#t-translation:checked)) .s[data-o="t-facilitation"]::before{content:none}
+.b-aud .s[data-o="a-youth"]::before{content:none}
+.b-aud:not(:has(#a-youth:checked)) .s[data-o="a-families"]::before{content:none}
+.b-aud:not(:has(#a-youth:checked,#a-families:checked)) .s[data-o="a-older-adults"]::before{content:none}
+.b-aud:not(:has(#a-youth:checked,#a-families:checked,#a-older-adults:checked)) .s[data-o="a-immigrants-and-refugees"]::before{content:none}
+.b-aud:not(:has(#a-youth:checked,#a-families:checked,#a-older-adults:checked,#a-immigrants-and-refugees:checked)) .s[data-o="a-people-with-disabilities"]::before{content:none}
+.b-aud:not(:has(#a-youth:checked,#a-families:checked,#a-older-adults:checked,#a-immigrants-and-refugees:checked,#a-people-with-disabilities:checked)) .s[data-o="a-rural-residents"]::before{content:none}
+.b-aud:not(:has(#a-youth:checked,#a-families:checked,#a-older-adults:checked,#a-immigrants-and-refugees:checked,#a-people-with-disabilities:checked,#a-rural-residents:checked)) .s[data-o="a-frontline-staff"]::before{content:none}
+.b-prob .s[data-o="p-food-insecurity"]::before{content:none}
+.b-prob:not(:has(#p-food-insecurity:checked)) .s[data-o="p-social-isolation"]::before{content:none}
+.b-prob:not(:has(#p-food-insecurity:checked,#p-social-isolation:checked)) .s[data-o="p-chronic-disease"]::before{content:none}
+.b-prob:not(:has(#p-food-insecurity:checked,#p-social-isolation:checked,#p-chronic-disease:checked)) .s[data-o="p-substance-use"]::before{content:none}
+.b-prob:not(:has(#p-food-insecurity:checked,#p-social-isolation:checked,#p-chronic-disease:checked,#p-substance-use:checked)) .s[data-o="p-housing-instability"]::before{content:none}
+.b-prob:not(:has(#p-food-insecurity:checked,#p-social-isolation:checked,#p-chronic-disease:checked,#p-substance-use:checked,#p-housing-instability:checked)) .s[data-o="p-transportation-barriers"]::before{content:none}
+.b-prob:not(:has(#p-food-insecurity:checked,#p-social-isolation:checked,#p-chronic-disease:checked,#p-substance-use:checked,#p-housing-instability:checked,#p-transportation-barriers:checked)) .s[data-o="p-unemployment"]::before{content:none}
+.b-prob:not(:has(#p-food-insecurity:checked,#p-social-isolation:checked,#p-chronic-disease:checked,#p-substance-use:checked,#p-housing-instability:checked,#p-transportation-barriers:checked,#p-unemployment:checked)) .s[data-o="p-youth-disengagement"]::before{content:none}
+.b-goal .s[data-o="c-healthy-eating"]::before{content:none}
+.b-goal:not(:has(#c-healthy-eating:checked)) .s[data-o="c-active-living"]::before{content:none}
+.b-goal:not(:has(#c-healthy-eating:checked,#c-active-living:checked)) .s[data-o="c-mental-wellbeing"]::before{content:none}
+.b-goal:not(:has(#c-healthy-eating:checked,#c-active-living:checked,#c-mental-wellbeing:checked)) .s[data-o="c-safe-neighborhoods"]::before{content:none}
+.b-goal:not(:has(#c-healthy-eating:checked,#c-active-living:checked,#c-mental-wellbeing:checked,#c-safe-neighborhoods:checked)) .s[data-o="c-stable-housing"]::before{content:none}
+.b-goal:not(:has(#c-healthy-eating:checked,#c-active-living:checked,#c-mental-wellbeing:checked,#c-safe-neighborhoods:checked,#c-stable-housing:checked)) .s[data-o="c-access-to-care"]::before{content:none}
+.b-goal:not(:has(#c-healthy-eating:checked,#c-active-living:checked,#c-mental-wellbeing:checked,#c-safe-neighborhoods:checked,#c-stable-housing:checked,#c-access-to-care:checked)) .s[data-o="c-economic-opportunity"]::before{content:none}
+.b-goal:not(:has(#c-healthy-eating:checked,#c-active-living:checked,#c-mental-wellbeing:checked,#c-safe-neighborhoods:checked,#c-stable-housing:checked,#c-access-to-care:checked,#c-economic-opportunity:checked)) .s[data-o="c-early-childhood-development"]::before{content:none}
+.b-goal:not(:has(#c-healthy-eating:checked,#c-active-living:checked,#c-mental-wellbeing:checked,#c-safe-neighborhoods:checked,#c-stable-housing:checked,#c-access-to-care:checked,#c-economic-opportunity:checked,#c-early-childhood-development:checked)) .s[data-o="c-social-connection"]::before{content:none}
+.b-goal:not(:has(#c-healthy-eating:checked,#c-active-living:checked,#c-mental-wellbeing:checked,#c-safe-neighborhoods:checked,#c-stable-housing:checked,#c-access-to-care:checked,#c-economic-opportunity:checked,#c-early-childhood-development:checked,#c-social-connection:checked)) .s[data-o="c-clean-environment"]::before{content:none}
