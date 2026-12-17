@@ -3,10 +3,10 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// Served at /htlink/ (dev and preview).
+// Served at /htlink/ (dev and preview). The GitHub Pages workflow overrides it via VITE_BASE.
 // Two pages in one build: the prototype (index.html) and the style guide (style-guide.html).
 export default defineConfig({
-  base: '/htlink/',
+  base: process.env.VITE_BASE ?? '/htlink/',
   plugins: [react(), tailwindcss()],
   build: {
     chunkSizeWarningLimit: 1000,
