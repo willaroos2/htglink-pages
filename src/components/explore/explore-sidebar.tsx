@@ -25,7 +25,7 @@ interface ExploreSidebarProps {
 }
 
 /**
- * Explore's filters, from the wireframe: resources by type
+ * The filters on Resources (from the wireframe for Explore, before the split): resources by type
  * (a picked type lists its subcategories), by community goal, who it's for and what it helps
  * with (user decision), and saved searches. All but saved searches are multi-select (user decision): picking one adds to the filters.
  * Every choice is a link to the Browse tab, so it goes into history.

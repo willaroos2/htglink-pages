@@ -11,8 +11,8 @@ interface TypeTilesProps {
 }
 
 /**
- * Resource types as tiles, each listing its subcategories: a shortcut to the type filter in
- * All resources, like the goal tiles. Picking a type, or one of its subcategories, only sets that filter.
+ * Resource types as tiles, each listing its subcategories. Like the goal tiles, picking a type
+ * or one of its subcategories narrows Picked for you on Explore.
  */
 export function TypeTiles({ filters, onToggleCategory, onToggleSub }: TypeTilesProps) {
   return (

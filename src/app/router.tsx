@@ -3,6 +3,7 @@ import { createHashRouter, Navigate, Outlet, useLocation, type RouteObject } fro
 import { AppShell } from '@/components/layout/app-shell'
 import type { AccountType } from '@/domain/types'
 import { ExplorePage } from '@/pages/explore-page'
+import { ResourcesPage } from '@/pages/resources-page'
 import { FeedbackPage } from '@/pages/feedback-page'
 import { FindPage } from '@/pages/find-page'
 import { HomePage } from '@/pages/home-page'
@@ -57,6 +58,7 @@ const BUILT_SCREENS: Partial<Record<string, ComponentType<ScreenPageProps>>> = {
   'community-partner/home': HomePage,
   'community-partner/explore': ExplorePage,
   'community-partner/explore/find': FindPage,
+  'community-partner/resources': ResourcesPage,
   'community-partner/explore/:resourceId': ResourcePage,
   'community-partner/explore/:resourceId/give-feedback': FeedbackPage,
   'community-partner/my-resources': MyResourcesPage,

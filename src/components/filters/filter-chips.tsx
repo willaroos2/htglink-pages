@@ -16,7 +16,7 @@ interface FilterChipsProps {
   onMuted?: boolean
 }
 
-/** The filters that are on, each removable, with Clear all. Shared by Explore and My Network. */
+/** The filters that are on, each removable, with Clear all. Shared by Resources, Explore's picks and My Network. */
 export function FilterChips({ chips, onClearAll, onMuted = false }: FilterChipsProps) {
   if (!chips.length) return null
   return (

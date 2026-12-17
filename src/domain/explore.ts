@@ -135,6 +135,26 @@ export function toggleFilter<K extends ExploreListKey>(f: ExploreFilters, key: K
   return { [key]: toggle(f[key] as string[], value) }
 }
 
+/**
+ * The filters that are on, as removable tags (Resources and Explore's picks): each with the change
+ * that removes it. A type with subcategories picked shows only those; removing the last one removes the type too.
+ */
+export function filterTags(f: ExploreFilters): { label: string; clear: Partial<ExploreFilters> }[] {
+  const tags: { label: string; clear: Partial<ExploreFilters> }[] = []
+  if (f.query) tags.push({ label: `“${f.query}”`, clear: { query: '' } })
+  for (const category of f.categories) {
+    const subs = pickedSubs(f, category)
+    if (!subs.length) tags.push({ label: category, clear: toggleCategory(f, category) })
+    for (const sub of subs) {
+      tags.push({ label: sub, clear: subs.length === 1 ? toggleCategory(f, category) : toggleSubcategory(f, sub) })
+    }
+  }
+  for (const key of ['goals', 'audiences', 'barriers'] as const) {
+    for (const value of f[key]) tags.push({ label: value, clear: toggleFilter(f, key, value) })
+  }
+  return tags
+}
+
 /** Picked subcategories within one type. */
 export const pickedSubs = (f: ExploreFilters, category: Category) =>
   f.subcategories.filter((s) => categoryOf(s) === category)
@@ -269,13 +289,11 @@ const ROW_SIZE = 5
  * "Recommended for you": three rows of up to five resources (user decision: simple rules).
  * Leaves out anything on the partner's lists or marked "Not interested", and never repeats a resource across rows.
  */
-export function recommendations(data: DemoData, cpId: CommunityPartnerId): RecommendationRow[] {
+export function recommendations(data: DemoData, cpId: CommunityPartnerId, filters?: ExploreFilters): RecommendationRow[] {
   const me = data.communityPartners.find((c) => c.id === cpId)
   if (!me) return []
-  const saved = new Set(data.listItems.filter((i) => i.community_partner_id === cpId).map((i) => i.resource_id))
-  const hidden = hiddenIds(data, cpId)
   const shown = new Set<string>()
-  const pool = data.resources.filter((r) => !saved.has(r.id) && !hidden.has(r.id))
+  const pool = picksPool(data, cpId, filters)
   const take = (ranked: { r: Resource; score: number[] }[]) => {
     const picked = ranked
       .filter((x) => !shown.has(x.r.id) && x.score[0] > 0)
@@ -347,14 +365,27 @@ export function recommendations(data: DemoData, cpId: CommunityPartnerId): Recom
  * "New" picks: the latest resources, newest first, leaving out anything on the partner's lists
  * or marked "Not interested" (the same rule as the other picks).
  */
-export function newPicks(data: DemoData, cpId: CommunityPartnerId, size = ROW_SIZE): Resource[] {
+export function newPicks(data: DemoData, cpId: CommunityPartnerId, filters?: ExploreFilters, size = ROW_SIZE): Resource[] {
+  return sortResources(data, picksPool(data, cpId, filters), 'newest').slice(0, size)
+}
+
+/**
+ * "Top matches" on Explore: the best matches for the tiles picked (most completed first, as
+ * Resources sorts by default), leaving out the partner's saved and hidden resources like the other picks.
+ */
+export function topMatches(data: DemoData, cpId: CommunityPartnerId, filters: ExploreFilters, size = ROW_SIZE): Resource[] {
+  return sortResources(data, picksPool(data, cpId, filters), DEFAULT_SORT).slice(0, size)
+}
+
+/**
+ * What picks are chosen from: resources not on the partner's lists or marked "Not interested",
+ * narrowed by Explore's tiles when any are picked.
+ */
+function picksPool(data: DemoData, cpId: CommunityPartnerId, filters?: ExploreFilters): Resource[] {
   const saved = new Set(data.listItems.filter((i) => i.community_partner_id === cpId).map((i) => i.resource_id))
   const hidden = hiddenIds(data, cpId)
-  return sortResources(
-    data,
-    data.resources.filter((r) => !saved.has(r.id) && !hidden.has(r.id)),
-    'newest',
-  ).slice(0, size)
+  const pool = filters && hasFilters(filters) ? filterResources(data, filters) : data.resources
+  return pool.filter((r) => !saved.has(r.id) && !hidden.has(r.id))
 }
 
 const orList = (items: string[]) =>

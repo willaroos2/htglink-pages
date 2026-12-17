@@ -7,7 +7,7 @@ import type { CommunityPartner, DemoData } from '@/domain/types'
 
 /**
  * The greeting, the big search, and the partner's saved and recent searches (home feed
- * mockup). Search opens Explore's Browse tab, like the search in the top navigation.
+ * mockup). Search opens Resources, like the search in the top navigation.
  */
 export function HomeHero({ data, partner }: { data: DemoData; partner?: CommunityPartner }) {
   const navigate = useNavigate()
@@ -30,7 +30,7 @@ export function HomeHero({ data, partner }: { data: DemoData; partner?: Communit
         onSubmit={(event) => {
           event.preventDefault()
           const query = String(new FormData(event.currentTarget).get('q') ?? '').trim()
-          navigate({ pathname: explorePaths.home, search: exploreSearch('browse', { query }) })
+          navigate({ pathname: explorePaths.resources, search: exploreSearch('browse', { query }) })
         }}
       >
         <Search className="size-5 shrink-0 text-muted-foreground md:size-6" aria-hidden />
@@ -70,7 +70,7 @@ export function HomeHero({ data, partner }: { data: DemoData; partner?: Communit
             {recent && recentFilters && (
               <li className="min-w-0">
                 <Button asChild variant="outline" size="sm" className="max-w-full">
-                  <Link to={{ pathname: explorePaths.home, search: `?${recent.search}` }} title={describeFilters(recentFilters)}>
+                  <Link to={{ pathname: explorePaths.resources, search: `?${recent.search}` }} title={describeFilters(recentFilters)}>
                     <Clock data-icon="inline-start" />
                     <span className="sr-only">Recent: </span>
                     <span className="truncate">{describeFiltersShort(recentFilters)}</span>

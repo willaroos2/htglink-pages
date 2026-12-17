@@ -33,9 +33,13 @@ export const myResourcesPaths = {
 /** My Network, a top-level page with All organizations and My Links tabs (src/domain/network.ts). */
 export const networkPath = (accountType: AccountType) => `/${accountType}/my-network`
 
-/** Community Partner Explore screens. Explore's tab and filters are in the URL search (src/domain/explore.ts). */
+/**
+ * Community Partner Explore and Resources screens. Their filters are in the URL search (src/domain/explore.ts).
+ * Explore is quick discovery (tiles and picks); Resources is every resource with the full filters (user decision, December 2026).
+ */
 export const explorePaths = {
   home: '/community-partner/explore',
+  resources: '/community-partner/resources',
   find: '/community-partner/explore/find',
   resource: (resourceId: ResourceId) => `/community-partner/explore/${resourceId}`,
 }

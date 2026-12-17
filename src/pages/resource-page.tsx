@@ -114,7 +114,7 @@ function ResourceDetail({ resource, data, communityPartnerId, crumbs, url }: Res
           aria-label="Save and rate"
           className="flex flex-col gap-4 md:sticky md:top-20 md:col-span-4 md:self-start lg:col-span-3"
         >
-          <ResourceImage className="aspect-video md:aspect-square" />
+          <ResourceImage src={resource.image_url} className="aspect-video md:aspect-square" />
           <div className="flex flex-col gap-2">
             <SaveToList resourceId={resource.id} />
             <p className="text-center text-sm text-muted-foreground">

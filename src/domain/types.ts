@@ -63,6 +63,8 @@ export interface Resource {
   tags: string[]
   description: string
   link: string
+  /** Bundled URL of its image; empty if it has none. */
+  image_url: string
   /** One or two of COMMUNITY_GOALS. */
   community_goals: CommunityGoal[]
   /** Who it's for: one to three of AUDIENCES, filled in by the Provider (user decision). */

@@ -25,6 +25,13 @@ Open items that need a decision or an action from the team. Claude adds to this 
 - [ ] **Audience lists for real data.** The 12 audiences and the seeded values for each resource and partner are a first pass. Check them with the team.
 
 
+## Explore and Resources (split December 2026)
+
+- [ ] **"Resources" next to "My Resources".** The nav now has both, and Explore still has a "Resources" tab beside "Organizations". Check in testing whether people mix them up; options are renaming the page (for example "All resources" or "Library") or the Explore tab.
+- [ ] **Picks sit low on Explore.** Picked for you is below three tile blocks, so on phones it's a long scroll from a tile to its results. Should the tile blocks fold away, or a "See matches" bar follow the user?
+- [ ] **Few matches when blocks combine.** Different blocks narrow (AND), so for example Health outcomes + Farmworkers gives 1 resource in the seed. Is that the intent, or should more seed resources cover common combinations?
+- [ ] **Provider Resources.** Only Community Partners have the Resources page. Do Providers need it?
+
 ## My Network
 
 - [ ] **How linking works.** Link and Unlink are immediate and mutual, with no request or approval step. Should a link need the other organization to accept it, and should they be told?

@@ -189,7 +189,7 @@ export function ResourceCard({
         <div className={cn('flex gap-6', narrow ? 'flex-col' : 'flex-row')}>
           {/* Wide: the image fills whatever height the details make, without adding to it. */}
           <div className={cn('shrink-0', narrow ? '' : 'relative w-56')}>
-            <ResourceImage size="sm" className={narrow ? 'aspect-video' : 'absolute inset-0'} />
+            <ResourceImage src={resource.image_url} size="sm" className={narrow ? 'aspect-video' : 'absolute inset-0'} />
           </div>
           <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
             {label && (
@@ -227,7 +227,7 @@ export function ResourceCard({
     return (
       <Card className={cn(base, 'gap-0 rounded-2xl border bg-card p-0 shadow-none! hover:bg-muted', className)}>
         <div className="flex flex-wrap items-start gap-x-4 gap-y-3 p-4">
-          <ResourceImage size="sm" className="size-12 shrink-0 rounded-lg" />
+          <ResourceImage src={resource.image_url} size="sm" className="size-12 shrink-0 rounded-lg" />
           {details}
           {corner}
           {action && <div className="self-center">{action}</div>}
@@ -241,7 +241,7 @@ export function ResourceCard({
     return (
       <Card ref={cardRef} className={cn(base, 'gap-0 p-0 hover:shadow-md', className)}>
         <div className="relative p-4 pb-0">
-          <ResourceImage size="sm" className="aspect-video" />
+          <ResourceImage src={resource.image_url} size="sm" className="aspect-video" />
           {corner && <div className="absolute top-6 right-6 rounded-full bg-card shadow-sm">{corner}</div>}
         </div>
         <div className="flex flex-1 flex-col gap-3 p-4">{details}</div>
@@ -256,7 +256,7 @@ export function ResourceCard({
       <Card className={cn(base, 'gap-0 p-3 hover:shadow-md', className)}>
         <div className="flex flex-col gap-4 rounded-2xl bg-muted/60 p-4 md:flex-row md:gap-6 md:p-6">
           <div className="shrink-0 md:w-56">
-            <ResourceImage size="sm" className="aspect-video md:aspect-square" />
+            <ResourceImage src={resource.image_url} size="sm" className="aspect-video md:aspect-square" />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-3">{details}</div>
           {rail}

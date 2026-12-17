@@ -1,35 +1,72 @@
-import { ChevronDown } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
 import { NotInterestedMenu } from '@/components/explore/not-interested-menu'
+import { FilterChips } from '@/components/filters/filter-chips'
 import { ResourceCard } from '@/components/resource/resource-card'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { hiddenIds, newPicks, recommendations } from '@/domain/explore'
+import {
+  exploreSearch,
+  filterTags,
+  hasFilters,
+  hiddenIds,
+  newPicks,
+  noFilters,
+  recommendations,
+  topMatches,
+  type ExploreFilters,
+} from '@/domain/explore'
 import { resourceRating } from '@/domain/selectors'
 import type { CommunityPartnerId, DemoData, Resource } from '@/domain/types'
 import { plural } from '@/lib/format'
-import { cn } from '@/lib/utils'
 import { useDemoStore } from '@/store/demo-store'
 
-/** The shelf's tabs: the three recommendation rows, then the newest resources. */
-const TABS = [
-  { id: 'audience', label: 'For your audience' },
-  { id: 'used', label: 'Used by organizations like yours' },
-  { id: 'rated', label: 'Highest rated' },
-  { id: 'new', label: 'New' },
-] as const
+type TabId = 'first' | 'used' | 'rated' | 'new'
+
+interface ExplorePicksProps {
+  data: DemoData
+  cpId: CommunityPartnerId
+  /** The tiles picked above on Explore. */
+  filters: ExploreFilters
+  /** Changes the picks, for example when a tag is removed. */
+  onChange: (next: Partial<ExploreFilters>) => void
+}
 
 /**
- * "Picked for you": a first shelf of resources chosen before anyone searches, folded away with
- * Hide. The same picks as the old Recommended for you tab, plus the newest resources.
+ * "Picked for you", below Explore's tiles (user decision, December 2026). With no tiles picked,
+ * its tabs are the recommendation rows and the newest resources. Once tiles are picked, the
+ * first tab becomes Top matches for them, and the other tabs are narrowed to them too. All
+ * resources, top right, opens Resources with the same filters.
  */
-export function ExplorePicks({ data, cpId }: { data: DemoData; cpId: CommunityPartnerId }) {
+export function ExplorePicks({ data, cpId, filters, onChange }: ExplorePicksProps) {
   const clearNotInterested = useDemoStore((s) => s.clearNotInterested)
-  const [open, setOpen] = useState(true)
-  const [tab, setTab] = useState<(typeof TABS)[number]['id']>('audience')
-  const rows = recommendations(data, cpId)
+  const [tab, setTab] = useState<TabId>('first')
+  const filtered = hasFilters(filters)
+  const rows = recommendations(data, cpId, filters)
   const hidden = hiddenIds(data, cpId).size
+  const tabs: { id: TabId; label: string }[] = [
+    { id: 'first', label: filtered ? 'Top matches' : 'For your audience' },
+    { id: 'used', label: 'Used by organizations like yours' },
+    { id: 'rated', label: 'Highest rated' },
+    { id: 'new', label: 'New' },
+  ]
+  const shown = (): { reason?: string; resources: Resource[] } => {
+    const row = (id: 'audience' | 'used' | 'rated') => rows.find((r) => r.id === id)!
+    switch (tab) {
+      case 'first':
+        return filtered ? { resources: topMatches(data, cpId, filters) } : row('audience')
+      case 'used':
+      case 'rated':
+        return row(tab)
+      case 'new':
+        return {
+          reason: 'The latest resources on The Link, newest first.',
+          resources: newPicks(data, cpId, filters),
+        }
+    }
+  }
 
   const renderCard = (r: Resource, size: 'sm' | 'md') => (
     <ResourceCard
@@ -40,15 +77,25 @@ export function ExplorePicks({ data, cpId }: { data: DemoData; cpId: CommunityPa
       to={explorePaths.resource(r.id)}
       tags={size === 'sm' ? true : undefined}
       save={size === 'sm' ? 'icon' : undefined}
-      {...(size === 'md' ? { save: 'compact' as const, status: true, menu: <NotInterestedMenu resource={r} labelled /> } : {})}
+      {...(size === 'md'
+        ? {
+            save: 'compact' as const,
+            status: true,
+            menu: <NotInterestedMenu resource={r} labelled />,
+          }
+        : {})}
     />
   )
 
-  const panel = (reason: string, resources: Resource[]) => (
+  const panel = ({ reason, resources }: { reason?: string; resources: Resource[] }) => (
     <>
-      <p className="text-sm text-muted-foreground">{reason}</p>
+      {reason && <p className="text-sm text-muted-foreground">{reason}</p>}
       {resources.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Nothing new to suggest here right now.</p>
+        <p className="text-sm text-muted-foreground">
+          {filtered
+            ? 'Nothing here matches what you picked. Try another tab or fewer choices.'
+            : 'Nothing new to suggest here right now.'}
+        </p>
       ) : (
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
           {/* The first pick leads, as the full card. The rest follow as compact cards. */}
@@ -72,20 +119,23 @@ export function ExplorePicks({ data, cpId }: { data: DemoData; cpId: CommunityPa
           <h2 className="font-heading text-xl font-semibold tracking-tight">Picked for you</h2>
         </CardTitle>
         <CardAction>
-          <Button variant="ghost" size="sm" aria-expanded={open} aria-controls="explore-picks" onClick={() => setOpen(!open)}>
-            {open ? 'Hide' : 'Show'}
-            <ChevronDown data-icon="inline-end" className={cn('transition-transform', open && 'rotate-180')} />
+          {/* Every result for the picks, with all the filters. */}
+          <Button asChild variant="ghost" size="sm">
+            <Link to={{ pathname: explorePaths.resources, search: exploreSearch('browse', filters) }}>
+              All resources
+              <ArrowRight data-icon="inline-end" />
+            </Link>
           </Button>
         </CardAction>
       </CardHeader>
-      <CardContent id="explore-picks" hidden={!open}>
+      <CardContent>
         <div className="flex flex-col gap-4">
           <div
             role="group"
             aria-label="Show picks by type"
             className="-mx-1 flex gap-2 overflow-x-auto px-1 py-1 md:flex-wrap md:overflow-visible"
           >
-            {TABS.map((t) => (
+            {tabs.map((t) => (
               <Button
                 key={t.id}
                 variant={tab === t.id ? 'default' : 'outline'}
@@ -97,11 +147,16 @@ export function ExplorePicks({ data, cpId }: { data: DemoData; cpId: CommunityPa
               </Button>
             ))}
           </div>
-          <div className="flex flex-col gap-4">
-            {tab === 'new'
-              ? panel('The latest resources on The Link, newest first.', newPicks(data, cpId))
-              : rows.filter((row) => row.id === tab).map((row) => panel(row.reason, row.resources))}
-          </div>
+          {/* The tiles picked above, as on Resources: they narrow every tab. */}
+          <FilterChips
+            chips={filterTags(filters).map((c) => ({
+              id: c.label,
+              label: c.label,
+              onRemove: () => onChange(c.clear),
+            }))}
+            onClearAll={() => onChange(noFilters())}
+          />
+          <div className="flex flex-col gap-4">{panel(shown())}</div>
         </div>
         {hidden > 0 && (
           <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">

@@ -17,7 +17,7 @@ import { SearchField } from './search-field'
 
 /**
  * The product's top navigation, from the low-fi wireframe.
- * Desktop: logo, Home and Explore, search, then My Resources, My Network and Profile.
+ * Desktop: logo, Home, Explore (and Resources for Community Partners), search, then My Resources, My Network and Profile.
  * Tablet: logo, centered search, Profile and a menu button.
  * Phone: logo mark, Explore, My Resources, Profile and a menu button; search is in the menu.
  * On tablet and phone every link is also in the menu Sheet. Profile is always a dropdown (ProfileMenu).

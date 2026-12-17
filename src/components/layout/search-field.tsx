@@ -23,8 +23,9 @@ export function SearchField({
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const [params] = useSearchParams()
-  const onExplore = pathname === explorePaths.home
-  const current = onExplore ? readFilters(params) : undefined
+  // Searching on Resources keeps its filters; anywhere else it starts afresh.
+  const onResources = pathname === explorePaths.resources
+  const current = onResources ? readFilters(params) : undefined
   const [open, setOpen] = useState(false)
   // The panel stays while focus is anywhere in the field or the panel.
   const leave = (event: FocusEvent<HTMLDivElement>) => {
@@ -45,7 +46,7 @@ export function SearchField({
           if (accountType !== 'community-partner') return
           const query = String(new FormData(event.currentTarget).get('q') ?? '').trim()
           navigate({
-            pathname: explorePaths.home,
+            pathname: explorePaths.resources,
             search: exploreSearch('browse', { ...current, query }),
           })
           onSearch?.()

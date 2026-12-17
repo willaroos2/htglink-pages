@@ -1,4 +1,4 @@
-import { Compass, House, Library, Network, UserRound, type LucideIcon } from 'lucide-react'
+import { Compass, House, Library, LibraryBig, Network, UserRound, type LucideIcon } from 'lucide-react'
 import type { AccountType } from '@/domain/types'
 
 export const ACCOUNT_TYPE_LABELS: Record<AccountType, string> = {
@@ -24,6 +24,7 @@ export interface NavItem {
 /**
  * Top navigation, from the low-fi wireframe:
  * Home, Explore | Search | My Resources, My Network, Profile.
+ * Community Partners also have Resources after Explore (user decision, December 2026).
  * Both account types use the same labels. Where Provider has no matching
  * screen (Explore), the item goes to a "Not yet specified" placeholder.
  * Profile is a dropdown that also holds the demo controls.
@@ -32,6 +33,7 @@ export const NAVIGATION: Record<AccountType, NavItem[]> = {
   'community-partner': [
     { label: 'Home', path: 'home', icon: House, group: 'start' },
     { label: 'Explore', path: 'explore', icon: Compass, group: 'start', phone: true },
+    { label: 'Resources', path: 'resources', icon: LibraryBig, group: 'start' },
     {
       label: 'My Resources',
       path: 'my-resources',

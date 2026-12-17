@@ -115,7 +115,7 @@ export const SITEMAP: Record<AccountType, Section[]> = {
     {
       path: 'explore',
       title: 'Explore',
-      description: 'Browse every resource on The Link.',
+      description: 'Discover resources by goal, type and audience, with picks for you.',
       children: [
         {
           path: 'find',
@@ -124,6 +124,12 @@ export const SITEMAP: Record<AccountType, Section[]> = {
         },
         viewResourceCP,
       ],
+    },
+    {
+      // Split from Explore (user decision, December 2026): the full list with every filter.
+      path: 'resources',
+      title: 'Resources',
+      description: 'Every resource on The Link, with all the filters.',
     },
     {
       path: 'my-resources',

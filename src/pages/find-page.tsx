@@ -128,17 +128,17 @@ export function FindPage() {
   }, [step])
 
   /**
-   * Explore with the answers as filters (user decision). The search saves first, so Explore's
+   * Resources with the answers as filters (user decision). The search saves first, so the results'
    * banner can lead back to it.
    */
-  const toExplore = () => {
+  const toResources = () => {
     const id = store(step, answers)
-    navigate({ pathname: explorePaths.home, search: exploreSearch('browse', { ...findExploreFilters(step, answers), fromFind: id }) })
+    navigate({ pathname: explorePaths.resources, search: exploreSearch('browse', { ...findExploreFilters(step, answers), fromFind: id }) })
   }
   const next = () => {
     const to = nextStep(step, answers)
     // The end of the flow (the last question, "I don't know" or "None of these").
-    if (to === 'results') toExplore()
+    if (to === 'results') toResources()
     else go(to, answers)
   }
   // A fresh search (not the saved one being worked on), so saving later doesn't overwrite it.
@@ -200,7 +200,7 @@ export function FindPage() {
         <Options step={step} answers={answers} onAnswer={answer} onRequest={() => setRequestOpen(true)} />
       </FlowQuestion>
 
-      <LiveResults data={data} answers={answers} results={results} onAllResults={toExplore} />
+      <LiveResults data={data} answers={answers} results={results} onAllResults={toResources} />
 
       <RequestDialog open={requestOpen} onOpenChange={setRequestOpen} answers={answers} />
     </div>

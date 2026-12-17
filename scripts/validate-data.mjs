@@ -74,6 +74,7 @@ const CATEGORIES = {
   'Connections & Networks': ['Communities of practice', 'Expert referrals', 'Introductions', 'Peer exchange'],
 }
 for (const r of resources) {
+  check(r.image_url && existsSync(join(DATA, r.image_url)), `${r.id}: missing image ${r.image_url}`)
   check(CATEGORIES[r.category]?.includes(r.subcategory), `${r.id}: "${r.category} / ${r.subcategory}" is not a set category and subcategory`)
 }
 

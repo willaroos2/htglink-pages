@@ -40,6 +40,17 @@ function logo(path: string): string {
   return logoUrls[`../../data/${path}`] ?? ''
 }
 
+const imageUrls = import.meta.glob('../../data/resource images/*.{png,jpg,jpeg,JPG}', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>
+
+/** Map a CSV `image_url` such as `resource images/teachers.png` to its bundled URL. */
+function resourceImage(path: string): string {
+  return imageUrls[`../../data/${path}`] ?? ''
+}
+
 const list = (value: string) =>
   value
     .split(';')
@@ -80,6 +91,7 @@ function toResource(r: Record<string, string>): Resource {
     tags: list(r.tags),
     description: r.description,
     link: r.link,
+    image_url: resourceImage(r.image_url),
     community_goals: list(r.community_goals) as Resource['community_goals'],
     audiences: list(r.audiences) as Resource['audiences'],
     barriers: list(r.barriers) as Resource['barriers'],

@@ -78,7 +78,7 @@ export function Picks({ data, cpId, className }: { data: DemoData; cpId: Communi
         </Card>
 
         <section aria-labelledby="picks-title" className="flex min-w-0 flex-col gap-3 lg:col-span-3">
-          <TileHeading id="picks-title" title="Picked for you" to={explorePaths.home} linkLabel="All resources" className="px-1">
+          <TileHeading id="picks-title" title="Picked for you" to={explorePaths.resources} linkLabel="All resources" className="px-1">
             <p className="text-sm text-muted-foreground md:hidden">Swipe for all</p>
           </TileHeading>
           <ul className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-3 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:gap-6">

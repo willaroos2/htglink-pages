@@ -1,5 +1,5 @@
-import{$n as e,A as t,At as n,B as r,Bt as i,C as a,Ct as o,D as s,Dt as c,E as l,Et as u,F as d,G as f,Gn as p,Gt as m,H as h,Ht as ee,I as g,J as _,Jn as te,Jt as v,K as y,Kn as ne,Kt as b,M as x,Mn as re,Mr as ie,Mt as ae,N as S,Nr as oe,Nt as se,O as ce,P as le,Pt as ue,Q as de,Qn as fe,R as pe,Rt as me,S as he,T as ge,Tt as _e,U as ve,Un as ye,Ut as be,V as xe,Vt as Se,W as Ce,Wn as we,Wt as Te,X as Ee,Xn as De,Xt as C,Y as Oe,Yn as ke,Z as Ae,Zn as je,_t as Me,a as Ne,b as Pe,c as Fe,cr as Ie,ct as Le,dn as Re,dr as ze,dt as Be,er as Ve,et as He,f as Ue,fr as We,ft as Ge,g as Ke,gt as qe,h as Je,hn as Ye,hr as Xe,ht as w,i as T,ir as Ze,it as Qe,j as E,jr as $e,jt as et,k as D,kt as tt,l as nt,lr as rt,lt as it,m as at,mt as ot,n as st,nr as ct,nt as lt,o as O,or as ut,p as dt,pn as ft,pt,q as mt,qn as ht,qt as gt,r as k,rn as _t,rt as vt,s as yt,sr as bt,t as xt,tr as A,tt as St,u as Ct,ut as wt,v as Tt,vt as Et,w as Dt,wt as j,x as Ot,xr as kt,xt as M,y as At,yt as jt,z as Mt,zt as Nt}from"./table-Br7qed1R.js";var Pt={name:`inbox`,size:24,node:[[`polyline`,{points:`22 12 16 12 14 15 10 15 8 12 2 12`,key:`o97t9d`}],[`path`,{d:`M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11`,key:`1gpv7n`}]]};Pt.node;var Ft=Xe(Pt),N=oe(ie(),1),P=ct(),It=Object.defineProperty,F=(e,t)=>It(e,`name`,{value:t,configurable:!0}),Lt=`Checkbox`,[Rt,zt]=fe(Lt),[Bt,Vt]=Rt(Lt);function Ht(e){let{__scopeCheckbox:t,checked:n,children:r,defaultChecked:i,disabled:a,form:o,name:s,onCheckedChange:c,required:l,value:u=`on`,internal_do_not_use_render:d}=e,[f,p]=De({prop:n,defaultProp:i??!1,onChange:c,caller:Lt}),[m,h]=N.useState(null),[ee,g]=N.useState(null),[_,v]=N.useState(null),y=te(),ne=m?!!o||!!m.closest(`form`):!y,b={checked:f,disabled:a,setChecked:p,control:m,setControl:h,name:s,form:o,value:u,userClick:_,onUserClick:v,required:l,defaultChecked:!I(i)&&i,isFormControl:ne,bubbleInput:ee,setBubbleInput:g};return(0,P.jsx)(Bt,{scope:t,...b,children:Xt(d)?d(b):r})}F(Ht,`CheckboxProvider`);var Ut=`CheckboxTrigger`,Wt=N.forwardRef(F(function({__scopeCheckbox:t,onKeyDown:n,onClick:r,...i},a){let{control:o,value:s,disabled:c,checked:l,required:u,setControl:d,setChecked:f,onUserClick:p,isFormControl:m,bubbleInput:h}=Vt(Ut,t),ee=Ve(a,d),g=N.useRef(l);return N.useEffect(()=>{let e=o?.form;if(e){let t=F(()=>f(g.current),`reset`);return e.addEventListener(`reset`,t),()=>e.removeEventListener(`reset`,t)}},[o,f]),(0,P.jsx)(e.button,{type:`button`,role:`checkbox`,"aria-checked":I(l)?`mixed`:l,"aria-required":u,"data-state":Zt(l),"data-disabled":c?``:void 0,disabled:c,value:s,...i,ref:ee,onKeyDown:je(n,e=>{e.key===`Enter`&&e.preventDefault()}),onClick:je(r,e=>{let t=e.isPropagationStopped();p({requestedChecked:I(l)?!0:!l,hasConsumerStoppedPropagation:t}),f(e=>I(e)?!0:!e),h&&m&&(t||e.stopPropagation())})})},`CheckboxTrigger`)),Gt=N.forwardRef(F(function(e,t){let{__scopeCheckbox:n,name:r,checked:i,defaultChecked:a,required:o,disabled:s,value:c,onCheckedChange:l,form:u,...d}=e;return(0,P.jsx)(Ht,{__scopeCheckbox:n,checked:i,defaultChecked:a,disabled:s,required:o,onCheckedChange:l,name:r,form:u,value:c,internal_do_not_use_render:({isFormControl:e})=>(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)(Wt,{...d,ref:t,__scopeCheckbox:n}),e&&(0,P.jsx)(Yt,{__scopeCheckbox:n})]})})},`Checkbox`)),Kt=`CheckboxIndicator`,qt=N.forwardRef(F(function(t,n){let{__scopeCheckbox:r,forceMount:i,...a}=t,o=Vt(Kt,r);return(0,P.jsx)(ke,{present:i||I(o.checked)||o.checked===!0,children:(0,P.jsx)(e.span,{"data-state":Zt(o.checked),"data-disabled":o.disabled?``:void 0,...a,ref:n,style:{pointerEvents:`none`,...t.style}})})},`CheckboxIndicator`)),Jt=`CheckboxBubbleInput`,Yt=N.forwardRef(F(function({__scopeCheckbox:t,onClick:n,...r},i){let{control:a,userClick:o,checked:s,defaultChecked:c,required:l,disabled:u,name:d,value:f,form:p,bubbleInput:m,setBubbleInput:h}=Vt(Jt,t),ee=Ve(i,h),g=ht(a),_=N.useRef(!1),te=N.useRef(s),v=N.useRef(o),y=N.useRef(null);N.useEffect(()=>{let e=m;if(!e)return;let t=window.HTMLInputElement.prototype,n=Object.getOwnPropertyDescriptor(t,`checked`).set;if(!n)return;let r=te.current!==s;te.current=s;let i=o!==null&&o!==v.current;if(v.current=o,i)y.current=r?null:o,r&&(e.indeterminate=I(s),n.call(e,!I(s)&&s)),e.dispatchEvent(new Event(`click`,{bubbles:!o.hasConsumerStoppedPropagation}));else if(r){let t=y.current;y.current=null;let r=t?.requestedChecked===s;_.current=!0,e.indeterminate=I(s),n.call(e,!I(s)&&s),e.dispatchEvent(new Event(`click`,{bubbles:!(r&&t.hasConsumerStoppedPropagation)})),_.current=!1}},[m,s,o]);let ne=N.useRef(!I(s)&&s);return(0,P.jsx)(e.input,{type:`checkbox`,"aria-hidden":!0,defaultChecked:c??ne.current,required:l,disabled:u,name:d,value:f,form:p,...r,tabIndex:-1,ref:ee,onClick:je(n,e=>{_.current&&e.stopPropagation()}),style:{...r.style,...g,position:`absolute`,pointerEvents:`none`,opacity:0,margin:0,transform:`translateX(-100%)`}})},`CheckboxBubbleInput`));function Xt(e){return typeof e==`function`}F(Xt,`isFunction`);function I(e){return e===`indeterminate`}F(I,`isIndeterminate`);function Zt(e){return I(e)?`indeterminate`:e?`checked`:`unchecked`}F(Zt,`getState`);var Qt=$e(),L=e=>`:is([data-force~="${e}"], [data-force~="${e}"] *)`;function $t(e){return e.replace(/:focus-visible(?![-\w])/g,L(`focus`)).replace(/:focus-within(?![-\w])/g,L(`focus`)).replace(/:focus(?![-\w])/g,L(`focus`)).replace(/(?<!\(hover\s?):hover(?![-\w])/g,L(`hover`)).replace(/:active(?![-\w])/g,L(`pressed`))}async function en(){let e=[...document.querySelectorAll(`style:not(#forced-states)`)].map(e=>e.textContent??``),t=await Promise.all([...document.querySelectorAll(`link[rel="stylesheet"]`)].map(e=>fetch(e.href).then(e=>e.ok?e.text():``)));return[...e,...t].join(`
-`)}var tn=`style-guide:styles-changed`;async function nn(){let e=$t(await en()),t=document.getElementById(`forced-states`);t||(t=document.createElement(`style`),t.id=`forced-states`,document.head.appendChild(t)),t.textContent=e,window.dispatchEvent(new Event(tn))}var rn=null;function an(){if(!rn){let e=document.createElement(`canvas`);e.width=e.height=1,rn=e.getContext(`2d`,{willReadFrequently:!0})}return rn}function on(e,t=document.body){let n=document.createElement(`span`);n.style.color=`var(--${e})`,t.appendChild(n);let r=getComputedStyle(n).color;return n.remove(),r}function sn(e){let t=an();t.clearRect(0,0,1,1),t.fillStyle=e,t.fillRect(0,0,1,1);let[n,r,i,a]=t.getImageData(0,0,1,1).data;return[n,r,i,a/255]}function cn([e,t,n,r]){return`#${[e,t,n].map(e=>e.toString(16).padStart(2,`0`)).join(``)}${r<1?Math.round(r*255).toString(16).padStart(2,`0`):``}`.toUpperCase()}function ln([e,t,n,r],[i,a,o]){return[e*r+i*(1-r),t*r+a*(1-r),n*r+o*(1-r),1]}function un([e,t,n]){let r=e=>{let t=e/255;return t<=.04045?t/12.92:((t+.055)/1.055)**2.4};return .2126*r(e)+.7152*r(t)+.0722*r(n)}function dn(e,t){let n=un(ln(e,t)),r=un(t);return(Math.max(n,r)+.05)/(Math.min(n,r)+.05)}function fn(){let[e,t]=(0,N.useState)(0);return(0,N.useEffect)(()=>{let e=()=>t(e=>e+1);return window.addEventListener(tn,e),()=>window.removeEventListener(tn,e)},[]),e}function R(e,t=[]){let n=fn(),[r,i]=(0,N.useState)();return(0,N.useLayoutEffect)(()=>i(e()),[n,...t]),r}function z({title:e,description:t,children:n,id:r}){return(0,P.jsxs)(`section`,{id:r,className:`flex min-w-0 scroll-mt-28 flex-col gap-4`,children:[(0,P.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,P.jsx)(`h2`,{className:`font-heading text-lg font-semibold`,children:e}),t&&(0,P.jsx)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:t})]}),n]})}function B({children:e}){return(0,P.jsx)(`h2`,{className:`text-base font-semibold text-foreground`,children:e})}function V({children:e,className:t}){return(0,P.jsx)(`code`,{className:A(`rounded-sm bg-muted px-1 py-0.5 font-mono text-xs break-words`,t),children:e})}function pn({src:e,width:t=375,height:n}){let r=(0,N.useRef)(null),[i,a]=(0,N.useState)(n??200);return(0,N.useEffect)(()=>{if(n)return;let e=r.current;if(!e)return;let t,i=()=>{let n=e.contentDocument;n?.body&&(t?.disconnect(),t=new ResizeObserver(()=>a(n.documentElement.scrollHeight)),t.observe(n.body))};return e.addEventListener(`load`,i),i(),()=>{e.removeEventListener(`load`,i),t?.disconnect()}},[n,e]),(0,P.jsx)(`div`,{className:`w-fit rounded-4xl border-8 border-foreground bg-background p-1 shadow-lg`,children:(0,P.jsx)(`iframe`,{ref:r,src:e,width:t,height:n??i,title:`Phone preview`,className:`block rounded-3xl`})})}function mn({src:e,height:t=360}){return(0,P.jsx)(`iframe`,{src:e,height:t,title:`Open preview`,className:`block w-full rounded-xl border border-dashed bg-background`})}var hn={live:`Live (try it)`,default:`Default`,hover:`Hover`,focus:`Focus`,pressed:`Pressed`,disabled:`Disabled`,error:`Error`,selected:`Selected`,filled:`Filled`};function gn({state:e,children:t}){return(0,P.jsx)(`div`,{"data-force":e===`hover`||e===`focus`||e===`pressed`?e:void 0,className:A(`flex w-fit`,e!==`live`&&e!==`disabled`&&`pointer-events-none`),inert:e!==`live`||void 0,children:t})}var _n=e=>({disabled:e===`disabled`,invalid:e===`error`,selected:e===`selected`,filled:e===`filled`||e===`error`}),vn=`text-xs font-medium whitespace-nowrap text-muted-foreground`;function H({rows:e,states:t,render:n}){return e.length===1?(0,P.jsx)(`div`,{className:`flex flex-wrap gap-x-6 gap-y-5`,children:t.map(t=>(0,P.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,P.jsx)(`span`,{className:vn,children:hn[t]}),(0,P.jsx)(gn,{state:t,children:n(e[0],_n(t))})]},t))}):(0,P.jsx)(yn,{rows:e,columns:t,columnLabel:e=>hn[e],render:(e,t)=>(0,P.jsx)(gn,{state:t,children:n(e,_n(t))})})}function yn({rows:e,columns:t,render:n,columnLabel:r=e=>e,rowHeading:i=`Variant`}){let a=e.length>1;return(0,P.jsx)(`div`,{className:`overflow-x-auto`,children:(0,P.jsxs)(`table`,{className:`border-separate border-spacing-x-0 border-spacing-y-0 text-left`,children:[(0,P.jsx)(`thead`,{children:(0,P.jsxs)(`tr`,{children:[a&&(0,P.jsx)(`th`,{className:A(vn,`pr-6 pb-3`),children:i}),t.map(e=>(0,P.jsx)(`th`,{className:A(vn,`pr-6 pb-3 align-bottom`),children:r(e)},e))]})}),(0,P.jsx)(`tbody`,{children:e.map(e=>(0,P.jsxs)(`tr`,{children:[a&&(0,P.jsx)(`th`,{className:`py-3 pr-6 align-middle text-xs font-normal whitespace-nowrap`,children:(0,P.jsx)(V,{children:e})}),t.map(t=>(0,P.jsx)(`td`,{className:`py-3 pr-6 align-middle`,children:n(e,t)},t))]},e))})]})})}function U({label:e,children:t}){return(0,P.jsxs)(`div`,{className:`flex flex-col items-start gap-2`,children:[t,e&&(0,P.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:e})]})}function bn({target:e}){let t=R(()=>{let t=new Map;return e.current?.querySelectorAll(`[data-slot]`).forEach(e=>{let n=e.dataset.slot,r=[e.dataset.variant,e.dataset.size].filter(Boolean).join(` · `),i=r?`${n} (${r})`:n;t.has(i)||t.set(i,typeof e.className==`string`?e.className:``)}),[...t]});return t?.length?(0,P.jsxs)(`details`,{className:`rounded-lg border`,children:[(0,P.jsxs)(`summary`,{className:`cursor-pointer px-3 py-2 text-sm font-medium`,children:[`Class names used (`,t.length,`)`]}),(0,P.jsx)(`dl`,{className:`flex flex-col gap-3 border-t px-3 py-3`,children:t.map(([e,t])=>(0,P.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,P.jsx)(`dt`,{children:(0,P.jsx)(w,{variant:`outline`,className:`font-mono`,children:e})}),(0,P.jsx)(`dd`,{className:`font-mono text-xs break-words text-muted-foreground`,children:t})]},e))})]}):null}var xn=`import { RouterProvider } from 'react-router'
+import{$n as e,A as t,At as n,B as r,Bt as i,C as a,Ct as o,D as s,Dt as c,E as l,Et as u,F as d,G as ee,Gn as f,Gt as p,H as m,Ht as h,I as g,J as _,Jn as te,Jt as v,K as y,Kn as b,Kt as ne,M as x,Mr as re,Mt as ie,N as S,Nn as ae,Nr as oe,Nt as se,O as ce,P as C,Pr as le,Pt as ue,Q as de,Qn as fe,R as pe,Rt as me,S as he,Sr as ge,T as _e,Tt as ve,U as ye,Ut as be,V as xe,Vt as Se,W as w,Wn as Ce,Wt as we,X as Te,Xn as Ee,Xt as T,Y as De,Yn as Oe,Z as ke,Zn as Ae,_t as je,a as Me,ar as Ne,b as Pe,c as Fe,cr as Ie,ct as Le,dt as Re,er as ze,et as Be,f as Ve,fn as He,fr as Ue,ft as We,g as Ge,gn as Ke,gr as qe,gt as E,h as Je,ht as Ye,i as D,in as Xe,it as Ze,j as O,jt as Qe,k,kt as $e,l as et,lr as tt,lt as nt,m as rt,mn as it,mt as at,n as ot,nr as A,nt as st,o as ct,p as lt,pr as ut,pt as dt,q as ft,qn as pt,qt as mt,r as j,rr as ht,rt as gt,s as _t,sr as vt,t as yt,tr as bt,tt as xt,u as St,ur as Ct,ut as wt,v as Tt,vt as Et,w as Dt,wt as M,x as Ot,xt as N,y as kt,yt as At,z as jt,zt as Mt}from"./table-CXbJLyQ_.js";var Nt={name:`inbox`,size:24,node:[[`polyline`,{points:`22 12 16 12 14 15 10 15 8 12 2 12`,key:`o97t9d`}],[`path`,{d:`M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11`,key:`1gpv7n`}]]};Nt.node;var Pt=qe(Nt),P=le(oe(),1),F=ht(),Ft=Object.defineProperty,I=(e,t)=>Ft(e,`name`,{value:t,configurable:!0}),It=`Checkbox`,[Lt,Rt]=e(It),[zt,Bt]=Lt(It);function Vt(e){let{__scopeCheckbox:t,checked:n,children:r,defaultChecked:i,disabled:a,form:o,name:s,onCheckedChange:c,required:l,value:u=`on`,internal_do_not_use_render:d}=e,[ee,f]=Ae({prop:n,defaultProp:i??!1,onChange:c,caller:It}),[p,m]=P.useState(null),[h,g]=P.useState(null),[_,te]=P.useState(null),v=Oe(),y=p?!!o||!!p.closest(`form`):!v,b={checked:ee,disabled:a,setChecked:f,control:p,setControl:m,name:s,form:o,value:u,userClick:_,onUserClick:te,required:l,defaultChecked:!L(i)&&i,isFormControl:y,bubbleInput:h,setBubbleInput:g};return(0,F.jsx)(zt,{scope:t,...b,children:Yt(d)?d(b):r})}I(Vt,`CheckboxProvider`);var Ht=`CheckboxTrigger`,Ut=P.forwardRef(I(function({__scopeCheckbox:e,onKeyDown:t,onClick:n,...r},i){let{control:a,value:o,disabled:s,checked:c,required:l,setControl:u,setChecked:d,onUserClick:ee,isFormControl:f,bubbleInput:p}=Bt(Ht,e),m=bt(i,u),h=P.useRef(c);return P.useEffect(()=>{let e=a?.form;if(e){let t=I(()=>d(h.current),`reset`);return e.addEventListener(`reset`,t),()=>e.removeEventListener(`reset`,t)}},[a,d]),(0,F.jsx)(ze.button,{type:`button`,role:`checkbox`,"aria-checked":L(c)?`mixed`:c,"aria-required":l,"data-state":Xt(c),"data-disabled":s?``:void 0,disabled:s,value:o,...r,ref:m,onKeyDown:fe(t,e=>{e.key===`Enter`&&e.preventDefault()}),onClick:fe(n,e=>{let t=e.isPropagationStopped();ee({requestedChecked:L(c)?!0:!c,hasConsumerStoppedPropagation:t}),d(e=>L(e)?!0:!e),p&&f&&(t||e.stopPropagation())})})},`CheckboxTrigger`)),Wt=P.forwardRef(I(function(e,t){let{__scopeCheckbox:n,name:r,checked:i,defaultChecked:a,required:o,disabled:s,value:c,onCheckedChange:l,form:u,...d}=e;return(0,F.jsx)(Vt,{__scopeCheckbox:n,checked:i,defaultChecked:a,disabled:s,required:o,onCheckedChange:l,name:r,form:u,value:c,internal_do_not_use_render:({isFormControl:e})=>(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Ut,{...d,ref:t,__scopeCheckbox:n}),e&&(0,F.jsx)(Jt,{__scopeCheckbox:n})]})})},`Checkbox`)),Gt=`CheckboxIndicator`,Kt=P.forwardRef(I(function(e,t){let{__scopeCheckbox:n,forceMount:r,...i}=e,a=Bt(Gt,n);return(0,F.jsx)(Ee,{present:r||L(a.checked)||a.checked===!0,children:(0,F.jsx)(ze.span,{"data-state":Xt(a.checked),"data-disabled":a.disabled?``:void 0,...i,ref:t,style:{pointerEvents:`none`,...e.style}})})},`CheckboxIndicator`)),qt=`CheckboxBubbleInput`,Jt=P.forwardRef(I(function({__scopeCheckbox:e,onClick:t,...n},r){let{control:i,userClick:a,checked:o,defaultChecked:s,required:c,disabled:l,name:u,value:d,form:ee,bubbleInput:f,setBubbleInput:p}=Bt(qt,e),m=bt(r,p),h=te(i),g=P.useRef(!1),_=P.useRef(o),v=P.useRef(a),y=P.useRef(null);P.useEffect(()=>{let e=f;if(!e)return;let t=window.HTMLInputElement.prototype,n=Object.getOwnPropertyDescriptor(t,`checked`).set;if(!n)return;let r=_.current!==o;_.current=o;let i=a!==null&&a!==v.current;if(v.current=a,i)y.current=r?null:a,r&&(e.indeterminate=L(o),n.call(e,!L(o)&&o)),e.dispatchEvent(new Event(`click`,{bubbles:!a.hasConsumerStoppedPropagation}));else if(r){let t=y.current;y.current=null;let r=t?.requestedChecked===o;g.current=!0,e.indeterminate=L(o),n.call(e,!L(o)&&o),e.dispatchEvent(new Event(`click`,{bubbles:!(r&&t.hasConsumerStoppedPropagation)})),g.current=!1}},[f,o,a]);let b=P.useRef(!L(o)&&o);return(0,F.jsx)(ze.input,{type:`checkbox`,"aria-hidden":!0,defaultChecked:s??b.current,required:c,disabled:l,name:u,value:d,form:ee,...n,tabIndex:-1,ref:m,onClick:fe(t,e=>{g.current&&e.stopPropagation()}),style:{...n.style,...h,position:`absolute`,pointerEvents:`none`,opacity:0,margin:0,transform:`translateX(-100%)`}})},`CheckboxBubbleInput`));function Yt(e){return typeof e==`function`}I(Yt,`isFunction`);function L(e){return e===`indeterminate`}I(L,`isIndeterminate`);function Xt(e){return L(e)?`indeterminate`:e?`checked`:`unchecked`}I(Xt,`getState`);var Zt=re(),R=e=>`:is([data-force~="${e}"], [data-force~="${e}"] *)`;function Qt(e){return e.replace(/:focus-visible(?![-\w])/g,R(`focus`)).replace(/:focus-within(?![-\w])/g,R(`focus`)).replace(/:focus(?![-\w])/g,R(`focus`)).replace(/(?<!\(hover\s?):hover(?![-\w])/g,R(`hover`)).replace(/:active(?![-\w])/g,R(`pressed`))}async function $t(){let e=[...document.querySelectorAll(`style:not(#forced-states)`)].map(e=>e.textContent??``),t=await Promise.all([...document.querySelectorAll(`link[rel="stylesheet"]`)].map(e=>fetch(e.href).then(e=>e.ok?e.text():``)));return[...e,...t].join(`
+`)}var en=`style-guide:styles-changed`;async function tn(){let e=Qt(await $t()),t=document.getElementById(`forced-states`);t||(t=document.createElement(`style`),t.id=`forced-states`,document.head.appendChild(t)),t.textContent=e,window.dispatchEvent(new Event(en))}var nn=null;function rn(){if(!nn){let e=document.createElement(`canvas`);e.width=e.height=1,nn=e.getContext(`2d`,{willReadFrequently:!0})}return nn}function an(e,t=document.body){let n=document.createElement(`span`);n.style.color=`var(--${e})`,t.appendChild(n);let r=getComputedStyle(n).color;return n.remove(),r}function on(e){let t=rn();t.clearRect(0,0,1,1),t.fillStyle=e,t.fillRect(0,0,1,1);let[n,r,i,a]=t.getImageData(0,0,1,1).data;return[n,r,i,a/255]}function sn([e,t,n,r]){return`#${[e,t,n].map(e=>e.toString(16).padStart(2,`0`)).join(``)}${r<1?Math.round(r*255).toString(16).padStart(2,`0`):``}`.toUpperCase()}function cn([e,t,n,r],[i,a,o]){return[e*r+i*(1-r),t*r+a*(1-r),n*r+o*(1-r),1]}function ln([e,t,n]){let r=e=>{let t=e/255;return t<=.04045?t/12.92:((t+.055)/1.055)**2.4};return .2126*r(e)+.7152*r(t)+.0722*r(n)}function un(e,t){let n=ln(cn(e,t)),r=ln(t);return(Math.max(n,r)+.05)/(Math.min(n,r)+.05)}function dn(){let[e,t]=(0,P.useState)(0);return(0,P.useEffect)(()=>{let e=()=>t(e=>e+1);return window.addEventListener(en,e),()=>window.removeEventListener(en,e)},[]),e}function z(e,t=[]){let n=dn(),[r,i]=(0,P.useState)();return(0,P.useLayoutEffect)(()=>i(e()),[n,...t]),r}function B({title:e,description:t,children:n,id:r}){return(0,F.jsxs)(`section`,{id:r,className:`flex min-w-0 scroll-mt-28 flex-col gap-4`,children:[(0,F.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,F.jsx)(`h2`,{className:`font-heading text-lg font-semibold`,children:e}),t&&(0,F.jsx)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:t})]}),n]})}function V({children:e}){return(0,F.jsx)(`h2`,{className:`text-base font-semibold text-foreground`,children:e})}function H({children:e,className:t}){return(0,F.jsx)(`code`,{className:A(`rounded-sm bg-muted px-1 py-0.5 font-mono text-xs break-words`,t),children:e})}function fn({src:e,width:t=375,height:n}){let r=(0,P.useRef)(null),[i,a]=(0,P.useState)(n??200);return(0,P.useEffect)(()=>{if(n)return;let e=r.current;if(!e)return;let t,i=()=>{let n=e.contentDocument;n?.body&&(t?.disconnect(),t=new ResizeObserver(()=>a(n.documentElement.scrollHeight)),t.observe(n.body))};return e.addEventListener(`load`,i),i(),()=>{e.removeEventListener(`load`,i),t?.disconnect()}},[n,e]),(0,F.jsx)(`div`,{className:`w-fit rounded-4xl border-8 border-foreground bg-background p-1 shadow-lg`,children:(0,F.jsx)(`iframe`,{ref:r,src:e,width:t,height:n??i,title:`Phone preview`,className:`block rounded-3xl`})})}function pn({src:e,height:t=360}){return(0,F.jsx)(`iframe`,{src:e,height:t,title:`Open preview`,className:`block w-full rounded-xl border border-dashed bg-background`})}var mn={live:`Live (try it)`,default:`Default`,hover:`Hover`,focus:`Focus`,pressed:`Pressed`,disabled:`Disabled`,error:`Error`,selected:`Selected`,filled:`Filled`};function hn({state:e,children:t}){return(0,F.jsx)(`div`,{"data-force":e===`hover`||e===`focus`||e===`pressed`?e:void 0,className:A(`flex w-fit`,e!==`live`&&e!==`disabled`&&`pointer-events-none`),inert:e!==`live`||void 0,children:t})}var gn=e=>({disabled:e===`disabled`,invalid:e===`error`,selected:e===`selected`,filled:e===`filled`||e===`error`}),_n=`text-xs font-medium whitespace-nowrap text-muted-foreground`;function U({rows:e,states:t,render:n}){return e.length===1?(0,F.jsx)(`div`,{className:`flex flex-wrap gap-x-6 gap-y-5`,children:t.map(t=>(0,F.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,F.jsx)(`span`,{className:_n,children:mn[t]}),(0,F.jsx)(hn,{state:t,children:n(e[0],gn(t))})]},t))}):(0,F.jsx)(vn,{rows:e,columns:t,columnLabel:e=>mn[e],render:(e,t)=>(0,F.jsx)(hn,{state:t,children:n(e,gn(t))})})}function vn({rows:e,columns:t,render:n,columnLabel:r=e=>e,rowHeading:i=`Variant`}){let a=e.length>1;return(0,F.jsx)(`div`,{className:`overflow-x-auto`,children:(0,F.jsxs)(`table`,{className:`border-separate border-spacing-x-0 border-spacing-y-0 text-left`,children:[(0,F.jsx)(`thead`,{children:(0,F.jsxs)(`tr`,{children:[a&&(0,F.jsx)(`th`,{className:A(_n,`pr-6 pb-3`),children:i}),t.map(e=>(0,F.jsx)(`th`,{className:A(_n,`pr-6 pb-3 align-bottom`),children:r(e)},e))]})}),(0,F.jsx)(`tbody`,{children:e.map(e=>(0,F.jsxs)(`tr`,{children:[a&&(0,F.jsx)(`th`,{className:`py-3 pr-6 align-middle text-xs font-normal whitespace-nowrap`,children:(0,F.jsx)(H,{children:e})}),t.map(t=>(0,F.jsx)(`td`,{className:`py-3 pr-6 align-middle`,children:n(e,t)},t))]},e))})]})})}function W({label:e,children:t}){return(0,F.jsxs)(`div`,{className:`flex flex-col items-start gap-2`,children:[t,e&&(0,F.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:e})]})}function yn({target:e}){let t=z(()=>{let t=new Map;return e.current?.querySelectorAll(`[data-slot]`).forEach(e=>{let n=e.dataset.slot,r=[e.dataset.variant,e.dataset.size].filter(Boolean).join(` · `),i=r?`${n} (${r})`:n;t.has(i)||t.set(i,typeof e.className==`string`?e.className:``)}),[...t]});return t?.length?(0,F.jsxs)(`details`,{className:`rounded-lg border`,children:[(0,F.jsxs)(`summary`,{className:`cursor-pointer px-3 py-2 text-sm font-medium`,children:[`Class names used (`,t.length,`)`]}),(0,F.jsx)(`dl`,{className:`flex flex-col gap-3 border-t px-3 py-3`,children:t.map(([e,t])=>(0,F.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,F.jsx)(`dt`,{children:(0,F.jsx)(E,{variant:`outline`,className:`font-mono`,children:e})}),(0,F.jsx)(`dd`,{className:`font-mono text-xs break-words text-muted-foreground`,children:t})]},e))})]}):null}var bn=`import { RouterProvider } from 'react-router'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { router } from '@/app/router'
@@ -12,7 +12,7 @@ export default function App() {
     </TooltipProvider>
   )
 }
-`,Sn=`import { Compass, House, Library, Network, UserRound, type LucideIcon } from 'lucide-react'
+`,xn=`import { Compass, House, Library, LibraryBig, Network, UserRound, type LucideIcon } from 'lucide-react'
 import type { AccountType } from '@/domain/types'
 
 export const ACCOUNT_TYPE_LABELS: Record<AccountType, string> = {
@@ -38,6 +38,7 @@ export interface NavItem {
 /**
  * Top navigation, from the low-fi wireframe:
  * Home, Explore | Search | My Resources, My Network, Profile.
+ * Community Partners also have Resources after Explore (user decision, December 2026).
  * Both account types use the same labels. Where Provider has no matching
  * screen (Explore), the item goes to a "Not yet specified" placeholder.
  * Profile is a dropdown that also holds the demo controls.
@@ -46,6 +47,7 @@ export const NAVIGATION: Record<AccountType, NavItem[]> = {
   'community-partner': [
     { label: 'Home', path: 'home', icon: House, group: 'start' },
     { label: 'Explore', path: 'explore', icon: Compass, group: 'start', phone: true },
+    { label: 'Resources', path: 'resources', icon: LibraryBig, group: 'start' },
     {
       label: 'My Resources',
       path: 'my-resources',
@@ -68,7 +70,7 @@ export const NAVIGATION: Record<AccountType, NavItem[]> = {
 
 export const homePath = (accountType: AccountType) => \`/\${accountType}/home\`
 export const navPath = (accountType: AccountType, item: NavItem) => \`/\${accountType}/\${item.path}\`
-`,Cn=`// URLs to records, for the signed-in account type. The two account types are
+`,Sn=`// URLs to records, for the signed-in account type. The two account types are
 // siloed, so some records have no page for one of them (undefined).
 import type { AccountType, OrganizationId, Resource, ResourceId, Status } from '@/domain/types'
 import type { Session } from '@/store/demo-store'
@@ -103,9 +105,13 @@ export const myResourcesPaths = {
 /** My Network, a top-level page with All organizations and My Links tabs (src/domain/network.ts). */
 export const networkPath = (accountType: AccountType) => \`/\${accountType}/my-network\`
 
-/** Community Partner Explore screens. Explore's tab and filters are in the URL search (src/domain/explore.ts). */
+/**
+ * Community Partner Explore and Resources screens. Their filters are in the URL search (src/domain/explore.ts).
+ * Explore is quick discovery (tiles and picks); Resources is every resource with the full filters (user decision, December 2026).
+ */
 export const explorePaths = {
   home: '/community-partner/explore',
+  resources: '/community-partner/resources',
   find: '/community-partner/explore/find',
   resource: (resourceId: ResourceId) => \`/community-partner/explore/\${resourceId}\`,
 }
@@ -121,11 +127,12 @@ export function isFocusedFlow(pathname: string): boolean {
     /^\\/community-partner\\/my-resources\\/pending-feedback\\/[^/]+$/.test(pathname)
   )
 }
-`,wn=`import { useEffect, type ComponentType } from 'react'
+`,Cn=`import { useEffect, type ComponentType } from 'react'
 import { createHashRouter, Navigate, Outlet, useLocation, type RouteObject } from 'react-router'
 import { AppShell } from '@/components/layout/app-shell'
 import type { AccountType } from '@/domain/types'
 import { ExplorePage } from '@/pages/explore-page'
+import { ResourcesPage } from '@/pages/resources-page'
 import { FeedbackPage } from '@/pages/feedback-page'
 import { FindPage } from '@/pages/find-page'
 import { HomePage } from '@/pages/home-page'
@@ -180,6 +187,7 @@ const BUILT_SCREENS: Partial<Record<string, ComponentType<ScreenPageProps>>> = {
   'community-partner/home': HomePage,
   'community-partner/explore': ExplorePage,
   'community-partner/explore/find': FindPage,
+  'community-partner/resources': ResourcesPage,
   'community-partner/explore/:resourceId': ResourcePage,
   'community-partner/explore/:resourceId/give-feedback': FeedbackPage,
   'community-partner/my-resources': MyResourcesPage,
@@ -244,7 +252,7 @@ export const routes: RouteObject[] = [
 
 // Hash routing: GitHub Pages serves only index.html, so refreshes must not hit the server.
 export const router = createHashRouter(routes)
-`,Tn=`import type { Crumb } from '@/components/layout/back-link'
+`,wn=`import type { Crumb } from '@/components/layout/back-link'
 import type { AccountType, DemoData } from '@/domain/types'
 import type { Session } from '@/store/demo-store'
 import { paramLabel } from './screen-params'
@@ -278,7 +286,7 @@ export function screenCrumbs(
   }
   return { crumbs, url }
 }
-`,En=`// Sample values and labels for URL parameters, so placeholder screens can
+`,Tn=`// Sample values and labels for URL parameters, so placeholder screens can
 // link to real seed data and show what they are about.
 import { pendingFeedback } from '@/domain/selectors'
 import { STATUSES, STATUS_LABELS, type DemoData, type Status } from '@/domain/types'
@@ -383,7 +391,7 @@ function lookupAll(kind: ParamKind, value: string, data: DemoData, session: Sess
       return undefined
   }
 }
-`,Dn=`import type { AccountType } from '@/domain/types'
+`,En=`import type { AccountType } from '@/domain/types'
 
 /**
  * Every screen in the two sitemaps in claude/app-fundamentals.md.
@@ -500,7 +508,7 @@ export const SITEMAP: Record<AccountType, Section[]> = {
     {
       path: 'explore',
       title: 'Explore',
-      description: 'Browse every resource on The Link.',
+      description: 'Discover resources by goal, type and audience, with picks for you.',
       children: [
         {
           path: 'find',
@@ -509,6 +517,12 @@ export const SITEMAP: Record<AccountType, Section[]> = {
         },
         viewResourceCP,
       ],
+    },
+    {
+      // Split from Explore (user decision, December 2026): the full list with every filter.
+      path: 'resources',
+      title: 'Resources',
+      description: 'Every resource on The Link, with all the filters.',
     },
     {
       path: 'my-resources',
@@ -631,7 +645,7 @@ export const SITEMAP: Record<AccountType, Section[]> = {
     },
   ],
 }
-`,On=`import { useEffect } from 'react'
+`,Dn=`import { useEffect } from 'react'
 import { useLocation, useMatches, useNavigationType } from 'react-router'
 import { create } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
@@ -751,38 +765,181 @@ export function useOriginVisit(): Crumb | undefined {
     return undefined
   })
 }
-`,kn=`import { ChevronDown } from 'lucide-react'
+`,On=`import { ChoiceTiles } from '@/components/explore/choice-tiles'
+import { AUDIENCES, type Audience } from '@/domain/types'
+
+interface AudienceTilesProps {
+  picked: readonly Audience[]
+  onToggle: (audience: Audience) => void
+  /** The audiences on the partner's profile, tagged so the likely picks stand out (not picked for them). */
+  yours: readonly Audience[]
+}
+
+/** Who it's for, as tiles (user decision, December 2026): picking one narrows Picked for you on Explore. */
+export function AudienceTiles({ picked, onToggle, yours }: AudienceTilesProps) {
+  return (
+    <ChoiceTiles
+      title="Who is it for?"
+      description="Choose the communities you want to reach."
+      values={AUDIENCES}
+      picked={picked}
+      onToggle={onToggle}
+      marked={yours}
+      markLabel="You serve"
+    />
+  )
+}
+`,kn=`import { Check } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
+
+interface ChoiceTilesProps<T extends string> {
+  title: string
+  description?: string
+  values: readonly T[]
+  picked: readonly T[]
+  onToggle: (value: T) => void
+  /** Values to tag, for example the audiences the partner serves. */
+  marked?: readonly T[]
+  markLabel?: string
+  /** Extra tiles after the choices, as \`li\` elements. */
+  children?: ReactNode
+}
+
+/**
+ * Explore's multi-select tiles (community goals, who it's for): each tile picks or unpicks one
+ * value, which narrows Picked for you below.
+ */
+export function ChoiceTiles<T extends string>({
+  title,
+  description,
+  values,
+  picked,
+  onToggle,
+  marked = [],
+  markLabel,
+  children,
+}: ChoiceTilesProps<T>) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h2 className="font-heading text-xl font-semibold tracking-tight">{title}</h2>
+        </CardTitle>
+        {description && <CardDescription>{description}</CardDescription>}
+      </CardHeader>
+      <CardContent>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {values.map((value) => {
+            const on = picked.includes(value)
+            const mark = markLabel && marked.includes(value)
+            return (
+              <li key={value} className="flex">
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => onToggle(value)}
+                  className={cn(
+                    'relative flex min-h-24 w-full flex-col items-start justify-end gap-2 rounded-xl border bg-surface p-3 pr-9 text-left font-heading text-sm font-semibold transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+                    on && 'border-primary bg-muted',
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'absolute top-3 right-3 flex size-5 items-center justify-center rounded-full border-2 border-muted-foreground/60 bg-card',
+                      on && 'border-primary bg-primary text-primary-foreground',
+                    )}
+                  >
+                    {on && <Check className="size-3" />}
+                  </span>
+                  {mark && (
+                    <Badge variant="secondary" className="h-auto max-w-full font-sans font-medium whitespace-normal">
+                      {markLabel}
+                    </Badge>
+                  )}
+                  {value}
+                </button>
+              </li>
+            )
+          })}
+          {children}
+        </ul>
+      </CardContent>
+    </Card>
+  )
+}
+`,An=`import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
 import { NotInterestedMenu } from '@/components/explore/not-interested-menu'
+import { FilterChips } from '@/components/filters/filter-chips'
 import { ResourceCard } from '@/components/resource/resource-card'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { hiddenIds, newPicks, recommendations } from '@/domain/explore'
+import {
+  exploreSearch,
+  filterTags,
+  hasFilters,
+  hiddenIds,
+  newPicks,
+  noFilters,
+  recommendations,
+  topMatches,
+  type ExploreFilters,
+} from '@/domain/explore'
 import { resourceRating } from '@/domain/selectors'
 import type { CommunityPartnerId, DemoData, Resource } from '@/domain/types'
 import { plural } from '@/lib/format'
-import { cn } from '@/lib/utils'
 import { useDemoStore } from '@/store/demo-store'
 
-/** The shelf's tabs: the three recommendation rows, then the newest resources. */
-const TABS = [
-  { id: 'audience', label: 'For your audience' },
-  { id: 'used', label: 'Used by organizations like yours' },
-  { id: 'rated', label: 'Highest rated' },
-  { id: 'new', label: 'New' },
-] as const
+type TabId = 'first' | 'used' | 'rated' | 'new'
+
+interface ExplorePicksProps {
+  data: DemoData
+  cpId: CommunityPartnerId
+  /** The tiles picked above on Explore. */
+  filters: ExploreFilters
+  /** Changes the picks, for example when a tag is removed. */
+  onChange: (next: Partial<ExploreFilters>) => void
+}
 
 /**
- * "Picked for you": a first shelf of resources chosen before anyone searches, folded away with
- * Hide. The same picks as the old Recommended for you tab, plus the newest resources.
+ * "Picked for you", below Explore's tiles (user decision, December 2026). With no tiles picked,
+ * its tabs are the recommendation rows and the newest resources. Once tiles are picked, the
+ * first tab becomes Top matches for them, and the other tabs are narrowed to them too. All
+ * resources, top right, opens Resources with the same filters.
  */
-export function ExplorePicks({ data, cpId }: { data: DemoData; cpId: CommunityPartnerId }) {
+export function ExplorePicks({ data, cpId, filters, onChange }: ExplorePicksProps) {
   const clearNotInterested = useDemoStore((s) => s.clearNotInterested)
-  const [open, setOpen] = useState(true)
-  const [tab, setTab] = useState<(typeof TABS)[number]['id']>('audience')
-  const rows = recommendations(data, cpId)
+  const [tab, setTab] = useState<TabId>('first')
+  const filtered = hasFilters(filters)
+  const rows = recommendations(data, cpId, filters)
   const hidden = hiddenIds(data, cpId).size
+  const tabs: { id: TabId; label: string }[] = [
+    { id: 'first', label: filtered ? 'Top matches' : 'For your audience' },
+    { id: 'used', label: 'Used by organizations like yours' },
+    { id: 'rated', label: 'Highest rated' },
+    { id: 'new', label: 'New' },
+  ]
+  const shown = (): { reason?: string; resources: Resource[] } => {
+    const row = (id: 'audience' | 'used' | 'rated') => rows.find((r) => r.id === id)!
+    switch (tab) {
+      case 'first':
+        return filtered ? { resources: topMatches(data, cpId, filters) } : row('audience')
+      case 'used':
+      case 'rated':
+        return row(tab)
+      case 'new':
+        return {
+          reason: 'The latest resources on The Link, newest first.',
+          resources: newPicks(data, cpId, filters),
+        }
+    }
+  }
 
   const renderCard = (r: Resource, size: 'sm' | 'md') => (
     <ResourceCard
@@ -793,15 +950,25 @@ export function ExplorePicks({ data, cpId }: { data: DemoData; cpId: CommunityPa
       to={explorePaths.resource(r.id)}
       tags={size === 'sm' ? true : undefined}
       save={size === 'sm' ? 'icon' : undefined}
-      {...(size === 'md' ? { save: 'compact' as const, status: true, menu: <NotInterestedMenu resource={r} labelled /> } : {})}
+      {...(size === 'md'
+        ? {
+            save: 'compact' as const,
+            status: true,
+            menu: <NotInterestedMenu resource={r} labelled />,
+          }
+        : {})}
     />
   )
 
-  const panel = (reason: string, resources: Resource[]) => (
+  const panel = ({ reason, resources }: { reason?: string; resources: Resource[] }) => (
     <>
-      <p className="text-sm text-muted-foreground">{reason}</p>
+      {reason && <p className="text-sm text-muted-foreground">{reason}</p>}
       {resources.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Nothing new to suggest here right now.</p>
+        <p className="text-sm text-muted-foreground">
+          {filtered
+            ? 'Nothing here matches what you picked. Try another tab or fewer choices.'
+            : 'Nothing new to suggest here right now.'}
+        </p>
       ) : (
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
           {/* The first pick leads, as the full card. The rest follow as compact cards. */}
@@ -825,20 +992,23 @@ export function ExplorePicks({ data, cpId }: { data: DemoData; cpId: CommunityPa
           <h2 className="font-heading text-xl font-semibold tracking-tight">Picked for you</h2>
         </CardTitle>
         <CardAction>
-          <Button variant="ghost" size="sm" aria-expanded={open} aria-controls="explore-picks" onClick={() => setOpen(!open)}>
-            {open ? 'Hide' : 'Show'}
-            <ChevronDown data-icon="inline-end" className={cn('transition-transform', open && 'rotate-180')} />
+          {/* Every result for the picks, with all the filters. */}
+          <Button asChild variant="ghost" size="sm">
+            <Link to={{ pathname: explorePaths.resources, search: exploreSearch('browse', filters) }}>
+              All resources
+              <ArrowRight data-icon="inline-end" />
+            </Link>
           </Button>
         </CardAction>
       </CardHeader>
-      <CardContent id="explore-picks" hidden={!open}>
+      <CardContent>
         <div className="flex flex-col gap-4">
           <div
             role="group"
             aria-label="Show picks by type"
             className="-mx-1 flex gap-2 overflow-x-auto px-1 py-1 md:flex-wrap md:overflow-visible"
           >
-            {TABS.map((t) => (
+            {tabs.map((t) => (
               <Button
                 key={t.id}
                 variant={tab === t.id ? 'default' : 'outline'}
@@ -850,11 +1020,16 @@ export function ExplorePicks({ data, cpId }: { data: DemoData; cpId: CommunityPa
               </Button>
             ))}
           </div>
-          <div className="flex flex-col gap-4">
-            {tab === 'new'
-              ? panel('The latest resources on The Link, newest first.', newPicks(data, cpId))
-              : rows.filter((row) => row.id === tab).map((row) => panel(row.reason, row.resources))}
-          </div>
+          {/* The tiles picked above, as on Resources: they narrow every tab. */}
+          <FilterChips
+            chips={filterTags(filters).map((c) => ({
+              id: c.label,
+              label: c.label,
+              onRemove: () => onChange(c.clear),
+            }))}
+            onClearAll={() => onChange(noFilters())}
+          />
+          <div className="flex flex-col gap-4">{panel(shown())}</div>
         </div>
         {hidden > 0 && (
           <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
@@ -868,7 +1043,7 @@ export function ExplorePicks({ data, cpId }: { data: DemoData; cpId: CommunityPa
     </Card>
   )
 }
-`,An=`import { Compass } from 'lucide-react'
+`,jn=`import { Compass } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { FilterGroup, FilterLink } from '@/components/filters/filter-group'
 import {
@@ -895,7 +1070,7 @@ interface ExploreSidebarProps {
 }
 
 /**
- * Explore's filters, from the wireframe: resources by type
+ * The filters on Resources (from the wireframe for Explore, before the split): resources by type
  * (a picked type lists its subcategories), by community goal, who it's for and what it helps
  * with (user decision), and saved searches. All but saved searches are multi-select (user decision): picking one adds to the filters.
  * Every choice is a link to the Browse tab, so it goes into history.
@@ -1013,12 +1188,11 @@ export function ExploreSidebar({ data, filters, guidedSearches, bare = false, on
     </Card>
   )
 }
-`,jn=`import { ArrowRight, Check } from 'lucide-react'
+`,Mn=`import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { ChoiceTiles } from '@/components/explore/choice-tiles'
 import { COMMUNITY_GOALS, type CommunityGoal } from '@/domain/types'
-import { cn } from '@/lib/utils'
 
 interface GoalTilesProps {
   picked: readonly CommunityGoal[]
@@ -1026,66 +1200,34 @@ interface GoalTilesProps {
 }
 
 /**
- * Community goals as tiles, a shortcut to the community goal filter in All resources
- * (user decision): picking one only sets that filter, which the filter panel shows too.
+ * Community goals as tiles (user decision): picking one narrows Picked for you on Explore.
  * The last tile leads to Help me find a resource.
  */
 export function GoalTiles({ picked, onToggle }: GoalTilesProps) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>
-          <h2 className="font-heading text-xl font-semibold tracking-tight">What are you working on?</h2>
-        </CardTitle>
-        <CardDescription>Choose one or more community goals to narrow the resources in All resources.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {COMMUNITY_GOALS.map((goal) => {
-            const on = picked.includes(goal)
-            return (
-              <li key={goal} className="flex">
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => onToggle(goal)}
-                  className={cn(
-                    'relative flex min-h-24 w-full flex-col justify-end rounded-xl border bg-surface p-3 pr-9 text-left font-heading text-sm font-semibold transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
-                    on && 'border-primary bg-muted',
-                  )}
-                >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      'absolute top-3 right-3 flex size-5 items-center justify-center rounded-full border-2 border-muted-foreground/60 bg-card',
-                      on && 'border-primary bg-primary text-primary-foreground',
-                    )}
-                  >
-                    {on && <Check className="size-3" />}
-                  </span>
-                  {goal}
-                </button>
-              </li>
-            )
-          })}
-          <li className="col-span-2 flex">
-            <Link
-              to={explorePaths.find}
-              className="flex min-h-24 w-full flex-col justify-end gap-1 rounded-xl bg-primary p-4 text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-            >
-              <span className="font-heading text-sm font-semibold">Not sure what you’re looking for?</span>
-              <span className="flex items-center gap-1 text-sm font-semibold">
-                Get help finding it
-                <ArrowRight aria-hidden className="size-4" />
-              </span>
-            </Link>
-          </li>
-        </ul>
-      </CardContent>
-    </Card>
+    <ChoiceTiles
+      title="What do you want to achieve?"
+      description="Choose one or more community goals."
+      values={COMMUNITY_GOALS}
+      picked={picked}
+      onToggle={onToggle}
+    >
+      <li className="col-span-2 flex">
+        <Link
+          to={explorePaths.find}
+          className="flex min-h-24 w-full flex-col justify-end gap-1 rounded-xl bg-primary p-4 text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <span className="font-heading text-sm font-semibold">Not sure what you’re looking for?</span>
+          <span className="flex items-center gap-1 text-sm font-semibold">
+            Get help finding it
+            <ArrowRight aria-hidden className="size-4" />
+          </span>
+        </Link>
+      </li>
+    </ChoiceTiles>
   )
 }
-`,Mn=`import { EyeOff, MoreHorizontal } from 'lucide-react'
+`,Nn=`import { EyeOff, MoreHorizontal } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -1144,7 +1286,7 @@ export function NotInterestedMenu({ resource, labelled = false }: { resource: Pi
     </DropdownMenu>
   )
 }
-`,Nn=`import { Check } from 'lucide-react'
+`,Pn=`import { Check } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { pickedSubs, type ExploreFilters } from '@/domain/explore'
 import { CATEGORIES, type Category } from '@/domain/types'
@@ -1157,8 +1299,8 @@ interface TypeTilesProps {
 }
 
 /**
- * Resource types as tiles, each listing its subcategories: a shortcut to the type filter in
- * All resources, like the goal tiles. Picking a type, or one of its subcategories, only sets that filter.
+ * Resource types as tiles, each listing its subcategories. Like the goal tiles, picking a type
+ * or one of its subcategories narrows Picked for you on Explore.
  */
 export function TypeTiles({ filters, onToggleCategory, onToggleSub }: TypeTilesProps) {
   return (
@@ -1215,7 +1357,7 @@ export function TypeTiles({ filters, onToggleCategory, onToggleSub }: TypeTilesP
     </Card>
   )
 }
-`,Pn=`import { X } from 'lucide-react'
+`,Fn=`import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -1233,7 +1375,7 @@ interface FilterChipsProps {
   onMuted?: boolean
 }
 
-/** The filters that are on, each removable, with Clear all. Shared by Explore and My Network. */
+/** The filters that are on, each removable, with Clear all. Shared by Resources, Explore's picks and My Network. */
 export function FilterChips({ chips, onClearAll, onMuted = false }: FilterChipsProps) {
   if (!chips.length) return null
   return (
@@ -1262,7 +1404,7 @@ export function FilterChips({ chips, onClearAll, onMuted = false }: FilterChipsP
     </ul>
   )
 }
-`,Fn=`import { Check } from 'lucide-react'
+`,In=`import { Check } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -1344,7 +1486,7 @@ export function FilterLink({ to, selected, emphasis, check, count, onNavigate, s
     </Link>
   )
 }
-`,In=`import { SlidersHorizontal } from 'lucide-react'
+`,Ln=`import { SlidersHorizontal } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
@@ -1397,7 +1539,7 @@ export function FiltersLayout({ sidebar, description, activeCount, children, hea
     </>
   )
 }
-`,Ln=`import { Check } from 'lucide-react'
+`,Rn=`import { Check } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
@@ -1513,7 +1655,7 @@ export function OtherOption({ value, onChange, about, placeholder }: OtherOption
     </div>
   )
 }
-`,Rn=`import { useId, useState, type FormEvent } from 'react'
+`,zn=`import { useId, useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -1600,7 +1742,7 @@ function RequestForm({ answers, onClose }: { answers: FindAnswers; onClose: () =
     </form>
   )
 }
-`,zn=`import { Compass } from 'lucide-react'
+`,Bn=`import { Compass } from 'lucide-react'
 import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
 import { Button } from '@/components/ui/button'
@@ -1623,7 +1765,7 @@ export function FindPrompt({ className, onNavigate }: { className?: string; onNa
     </div>
   )
 }
-`,Bn=`import { Link } from 'react-router'
+`,Vn=`import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
 import { StarRating } from '@/components/resource/star-rating'
 import { Badge } from '@/components/ui/badge'
@@ -1704,7 +1846,7 @@ export function MatchCard({ data, resource, answers, rank }: { data: DemoData; r
     </Card>
   )
 }
-`,Vn=`import { cn } from '@/lib/utils'
+`,Hn=`import { cn } from '@/lib/utils'
 
 interface FlowProgressProps {
   /** One label per segment, for screen readers (no visible step names, user decision). */
@@ -1759,7 +1901,7 @@ export function FlowProgress({ labels, current, canJump, onJump }: FlowProgressP
     </nav>
   )
 }
-`,Hn=`import { ArrowLeft, ArrowRight } from 'lucide-react'
+`,Un=`import { ArrowLeft, ArrowRight } from 'lucide-react'
 import type { ReactNode, RefObject } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -1770,7 +1912,9 @@ interface FlowQuestionProps {
   /** Focused when a new question opens (the flows do this themselves). */
   headingRef: RefObject<HTMLHeadingElement | null>
   title: ReactNode
-  intro: ReactNode
+  intro?: ReactNode
+  /** A small heading, for a question that sits above a larger one. */
+  small?: boolean
   /** The answers. */
   children: ReactNode
   /** Help me find a resource is wider, for its answer cards. */
@@ -1782,13 +1926,15 @@ interface FlowQuestionProps {
   nextDisabled: boolean
   /** Shown before Next, such as Start over. */
   actions?: ReactNode
+  /** Centers Next, for a first question with no Back. */
+  centered?: boolean
 }
 
 /**
  * One question of a full-screen flow (Help me find a resource, Give feedback): a large centered
  * question and intro, the answers, then Back and Next.
  */
-export function FlowQuestion({ id, headingRef, title, intro, children, wide, onBack, onNext, nextLabel, nextDisabled, actions }: FlowQuestionProps) {
+export function FlowQuestion({ id, headingRef, title, intro, small, children, wide, onBack, onNext, nextLabel, nextDisabled, actions, centered }: FlowQuestionProps) {
   return (
     <section aria-labelledby={id} className={cn('mx-auto flex w-full flex-col gap-8 py-2 md:py-6', wide ? 'max-w-3xl' : 'max-w-2xl')}>
       <div className="flex flex-col gap-3 text-center">
@@ -1796,21 +1942,26 @@ export function FlowQuestion({ id, headingRef, title, intro, children, wide, onB
           id={id}
           ref={headingRef}
           tabIndex={-1}
-          className="font-heading text-3xl font-semibold tracking-tight text-balance outline-none md:text-4xl"
+          className={cn(
+            'font-heading font-semibold tracking-tight text-balance outline-none',
+            small ? 'text-lg' : 'text-3xl md:text-4xl',
+          )}
         >
           {title}
         </h1>
-        <p className="mx-auto max-w-xl text-base text-pretty">{intro}</p>
+        {intro && <p className="mx-auto max-w-xl text-base text-pretty">{intro}</p>}
       </div>
 
       {children}
 
       <div className="flex items-center justify-between gap-3">
-        <Button variant="ghost" onClick={onBack} disabled={!onBack} className={cn(!onBack && 'invisible')}>
-          <ArrowLeft data-icon="inline-start" />
-          Back
-        </Button>
-        <div className="flex flex-wrap items-center justify-end gap-2">
+        {!centered && (
+          <Button variant="ghost" onClick={onBack} disabled={!onBack} className={cn(!onBack && 'invisible')}>
+            <ArrowLeft data-icon="inline-start" />
+            Back
+          </Button>
+        )}
+        <div className={cn('flex flex-wrap items-center gap-2', centered ? 'w-full justify-center' : 'justify-end')}>
           {actions}
           <Button size="lg" onClick={onNext} disabled={nextDisabled} className="min-w-32">
             {nextLabel}
@@ -1821,7 +1972,7 @@ export function FlowQuestion({ id, headingRef, title, intro, children, wide, onB
     </section>
   )
 }
-`,Un=`import { useEffect, useId, useRef, useState } from 'react'
+`,Wn=`import { useEffect, useId, useRef, useState } from 'react'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
@@ -1874,7 +2025,7 @@ export function FlowTextarea({ label, hideLabel, value, onChange, placeholder, h
     </div>
   )
 }
-`,Wn=`import { ArrowRight } from 'lucide-react'
+`,Gn=`import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { explorePaths, myResourcesPaths } from '@/app/paths'
 import { TileHeading } from '@/components/home/tile-heading'
@@ -1968,7 +2119,7 @@ export function PickUp({ data, cpId, className }: { data: DemoData; cpId: Commun
     </Card>
   )
 }
-`,Gn=`import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react'
+`,Kn=`import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react'
 import { Link } from 'react-router'
 import { explorePaths, organizationPath } from '@/app/paths'
 import { Card } from '@/components/ui/card'
@@ -2056,7 +2207,7 @@ export function FeedbackHighlight({ data, cpId, className }: { data: DemoData; c
     </Card>
   )
 }
-`,Kn=`import { ArrowRight, Bookmark, Clock, Search } from 'lucide-react'
+`,qn=`import { ArrowRight, Bookmark, Clock, Search } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import { explorePaths } from '@/app/paths'
 import { Button } from '@/components/ui/button'
@@ -2065,7 +2216,7 @@ import type { CommunityPartner, DemoData } from '@/domain/types'
 
 /**
  * The greeting, the big search, and the partner's saved and recent searches (home feed
- * mockup). Search opens Explore's Browse tab, like the search in the top navigation.
+ * mockup). Search opens Resources, like the search in the top navigation.
  */
 export function HomeHero({ data, partner }: { data: DemoData; partner?: CommunityPartner }) {
   const navigate = useNavigate()
@@ -2088,7 +2239,7 @@ export function HomeHero({ data, partner }: { data: DemoData; partner?: Communit
         onSubmit={(event) => {
           event.preventDefault()
           const query = String(new FormData(event.currentTarget).get('q') ?? '').trim()
-          navigate({ pathname: explorePaths.home, search: exploreSearch('browse', { query }) })
+          navigate({ pathname: explorePaths.resources, search: exploreSearch('browse', { query }) })
         }}
       >
         <Search className="size-5 shrink-0 text-muted-foreground md:size-6" aria-hidden />
@@ -2128,7 +2279,7 @@ export function HomeHero({ data, partner }: { data: DemoData; partner?: Communit
             {recent && recentFilters && (
               <li className="min-w-0">
                 <Button asChild variant="outline" size="sm" className="max-w-full">
-                  <Link to={{ pathname: explorePaths.home, search: \`?\${recent.search}\` }} title={describeFilters(recentFilters)}>
+                  <Link to={{ pathname: explorePaths.resources, search: \`?\${recent.search}\` }} title={describeFilters(recentFilters)}>
                     <Clock data-icon="inline-start" />
                     <span className="sr-only">Recent: </span>
                     <span className="truncate">{describeFiltersShort(recentFilters)}</span>
@@ -2142,7 +2293,7 @@ export function HomeHero({ data, partner }: { data: DemoData; partner?: Communit
     </section>
   )
 }
-`,qn=`import { ArrowRight } from 'lucide-react'
+`,Jn=`import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { explorePaths, myResourcesPaths } from '@/app/paths'
 import { RateResource } from '@/components/resource/rate-resource'
@@ -2238,7 +2389,7 @@ export function AlsoWaitingRow({ row }: { row: SavedRow }) {
     />
   )
 }
-`,Jn=`import { ArrowRight } from 'lucide-react'
+`,Yn=`import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
@@ -2318,7 +2469,7 @@ export function Picks({ data, cpId, className }: { data: DemoData; cpId: Communi
         </Card>
 
         <section aria-labelledby="picks-title" className="flex min-w-0 flex-col gap-3 lg:col-span-3">
-          <TileHeading id="picks-title" title="Picked for you" to={explorePaths.home} linkLabel="All resources" className="px-1">
+          <TileHeading id="picks-title" title="Picked for you" to={explorePaths.resources} linkLabel="All resources" className="px-1">
             <p className="text-sm text-muted-foreground md:hidden">Swipe for all</p>
           </TileHeading>
           <ul className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-3 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:gap-6">
@@ -2342,7 +2493,7 @@ export function Picks({ data, cpId, className }: { data: DemoData; cpId: Communi
     </div>
   )
 }
-`,Yn=`import { ArrowRight } from 'lucide-react'
+`,Xn=`import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { cn } from '@/lib/utils'
@@ -2378,7 +2529,7 @@ export function TileHeading({
     </div>
   )
 }
-`,Xn=`import { Button } from '@/components/ui/button'
+`,Zn=`import { Button } from '@/components/ui/button'
 import { HOME_UPDATE_KINDS, type HomeUpdateKind } from '@/domain/home'
 
 export const FILTER_LABELS: Record<HomeUpdateKind, string> = {
@@ -2418,7 +2569,7 @@ export function UpdateTypeFilter({ picked, counts, total, onToggle, onClear }: U
     </div>
   )
 }
-`,Zn=`import { CircleCheck, FilePlus, MessageSquare, RefreshCw, Sparkles, Star, type LucideIcon } from 'lucide-react'
+`,Qn=`import { CircleCheck, FilePlus, MessageSquare, RefreshCw, Sparkles, Star, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { explorePaths, myResourcesPaths, organizationPath } from '@/app/paths'
@@ -2603,7 +2754,7 @@ function sentence(u: HomeUpdate, org: ReactNode, resource: ReactNode): ReactNode
 export function NewResourceBox({ resource }: { resource: Resource }) {
   return <ResourceCard size="sm" resource={resource} to={explorePaths.resource(resource.id)} tags description />
 }
-`,Qn=`import { useLayoutEffect, useRef } from 'react'
+`,$n=`import { useLayoutEffect, useRef } from 'react'
 import { Outlet, useLocation, useNavigationType } from 'react-router'
 import { isFocusedFlow } from '@/app/paths'
 import { useRecordVisit } from '@/app/visit-history'
@@ -2642,7 +2793,7 @@ function useScrollToTop() {
     if (navigationType !== 'POP') window.scrollTo({ top: 0 })
   }, [pathname, navigationType])
 }
-`,$n=`import { ArrowLeft } from 'lucide-react'
+`,er=`import { ArrowLeft } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import { usePreviousVisit } from '@/app/visit-history'
 
@@ -2684,7 +2835,7 @@ export function BackLink({ items }: BackLinkProps) {
     </Link>
   )
 }
-`,er=`import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+`,tr=`import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { cn } from '@/lib/utils'
 
 export function initials(name: string) {
@@ -2711,7 +2862,7 @@ export function OrgAvatar({ name, logoUrl, className }: OrgAvatarProps) {
     </Avatar>
   )
 }
-`,tr=`import type { ReactNode } from 'react'
+`,nr=`import type { ReactNode } from 'react'
 
 interface PageHeaderProps {
   title: string
@@ -2731,7 +2882,7 @@ export function PageHeader({ title, description, actions }: PageHeaderProps) {
     </header>
   )
 }
-`,nr=`import { ChevronDown, RotateCcw, UserRound } from 'lucide-react'
+`,rr=`import { ChevronDown, RotateCcw, UserRound } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
 import { ACCOUNT_TYPE_LABELS, homePath } from '@/app/navigation'
@@ -2850,7 +3001,7 @@ export function ProfileMenu({ profilePath, active = false, variant = 'text' }: P
     </DropdownMenu>
   )
 }
-`,rr=`import { ChevronRight } from 'lucide-react'
+`,ir=`import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@/components/ui/item'
 
@@ -2898,7 +3049,7 @@ export function ScreenLinks({ groups }: { groups: ScreenLinkGroup[] }) {
     </div>
   )
 }
-`,ir=`import { Search } from 'lucide-react'
+`,ar=`import { Search } from 'lucide-react'
 import { useState, type ComponentProps, type FocusEvent } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { explorePaths } from '@/app/paths'
@@ -2923,8 +3074,9 @@ export function SearchField({
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const [params] = useSearchParams()
-  const onExplore = pathname === explorePaths.home
-  const current = onExplore ? readFilters(params) : undefined
+  // Searching on Resources keeps its filters; anywhere else it starts afresh.
+  const onResources = pathname === explorePaths.resources
+  const current = onResources ? readFilters(params) : undefined
   const [open, setOpen] = useState(false)
   // The panel stays while focus is anywhere in the field or the panel.
   const leave = (event: FocusEvent<HTMLDivElement>) => {
@@ -2945,7 +3097,7 @@ export function SearchField({
           if (accountType !== 'community-partner') return
           const query = String(new FormData(event.currentTarget).get('q') ?? '').trim()
           navigate({
-            pathname: explorePaths.home,
+            pathname: explorePaths.resources,
             search: exploreSearch('browse', { ...current, query }),
           })
           onSearch?.()
@@ -2979,7 +3131,7 @@ export function SearchField({
     </div>
   )
 }
-`,ar=`import { Link2, Menu } from 'lucide-react'
+`,or=`import { Link2, Menu } from 'lucide-react'
 import { useState } from 'react'
 import { Link, matchPath, useLocation } from 'react-router'
 import { homePath, NAVIGATION, navPath, type NavItem } from '@/app/navigation'
@@ -2998,7 +3150,7 @@ import { SearchField } from './search-field'
 
 /**
  * The product's top navigation, from the low-fi wireframe.
- * Desktop: logo, Home and Explore, search, then My Resources, My Network and Profile.
+ * Desktop: logo, Home, Explore (and Resources for Community Partners), search, then My Resources, My Network and Profile.
  * Tablet: logo, centered search, Profile and a menu button.
  * Phone: logo mark, Explore, My Resources, Profile and a menu button; search is in the menu.
  * On tablet and phone every link is also in the menu Sheet. Profile is always a dropdown (ProfileMenu).
@@ -3113,7 +3265,7 @@ export function TopNav() {
     </header>
   )
 }
-`,or=`import { useId, useState, type FormEvent } from 'react'
+`,sr=`import { useId, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -3186,7 +3338,7 @@ function NameForm({
     </form>
   )
 }
-`,sr=`import { ArrowRight, ListFilter, MessageSquareWarning, MoreHorizontal, Pencil, Search, Trash2, X } from 'lucide-react'
+`,cr=`import { ArrowRight, ListFilter, MessageSquareWarning, MoreHorizontal, Pencil, Search, Trash2, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
@@ -3425,7 +3577,7 @@ function ListActions({ list, count }: { list: List; count: number }) {
     </>
   )
 }
-`,cr=`import { Plus } from 'lucide-react'
+`,lr=`import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { myResourcesPaths } from '@/app/paths'
@@ -3508,7 +3660,7 @@ export function MyListsPicker({ lists, counts, selectedId, className }: MyListsP
 
 const menuItems = (lists: List[], counts: Map<string, number>): SideMenuItem[] =>
   lists.map((l) => ({ id: l.id, label: l.name, count: counts.get(l.id) ?? 0, to: myResourcesPaths.list(l.id) }))
-`,lr=`import { MessageSquareText } from 'lucide-react'
+`,ur=`import { MessageSquareText } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router'
 import { explorePaths, myResourcesPaths } from '@/app/paths'
 import { StarRating } from '@/components/resource/star-rating'
@@ -3705,7 +3857,7 @@ function ReviewsTable({ rows, empty, dateLabel }: { rows: ReviewRow[]; empty: st
     </>
   )
 }
-`,ur=`import { StarRating } from '@/components/resource/star-rating'
+`,dr=`import { StarRating } from '@/components/resource/star-rating'
 
 interface RatingSummaryProps {
   rating: { average: number | null; count: number }
@@ -3732,7 +3884,7 @@ export function RatingSummary({ rating, ownRating }: RatingSummaryProps) {
     </div>
   )
 }
-`,dr=`import { BookmarkX, ExternalLink, FolderInput, MessageSquarePlus, MoreHorizontal, Plus } from 'lucide-react'
+`,fr=`import { BookmarkX, ExternalLink, FolderInput, MessageSquarePlus, MoreHorizontal, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
@@ -3828,7 +3980,7 @@ export function SavedResourceActions({ row }: { row: SavedRow }) {
     </>
   )
 }
-`,fr=`import { MessageSquarePlus } from 'lucide-react'
+`,pr=`import { MessageSquarePlus } from 'lucide-react'
 import { Link } from 'react-router'
 import { explorePaths, myResourcesPaths } from '@/app/paths'
 import { ResourceCard } from '@/components/resource/resource-card'
@@ -3860,7 +4012,7 @@ export function SavedResourceCard({ row }: { row: SavedRow }) {
     />
   )
 }
-`,pr=`import { Link } from 'react-router'
+`,mr=`import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
 import { Badge } from '@/components/ui/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -3964,7 +4116,7 @@ export function SavedResourcesTable({ rows, showList = false }: { rows: SavedRow
     </>
   )
 }
-`,mr=`import { Link } from 'react-router'
+`,hr=`import { Link } from 'react-router'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 
@@ -4043,7 +4195,7 @@ export function SideMenuPicker({
     </Select>
   )
 }
-`,hr=`import { ArrowRight, PackageOpen } from 'lucide-react'
+`,gr=`import { ArrowRight, PackageOpen } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { myResourcesPaths } from '@/app/paths'
@@ -4133,7 +4285,7 @@ export function StatusOverview({ rows }: { rows: SavedRow[] }) {
     </div>
   )
 }
-`,gr=`import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+`,_r=`import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { STATUSES, STATUS_LABELS, type ResourceId, type Status } from '@/domain/types'
 import { useDemoStore } from '@/store/demo-store'
 
@@ -4165,7 +4317,7 @@ export function StatusSelect({ resourceId, status, resourceName, size = 'default
     </Select>
   )
 }
-`,_r=`import { FilterGroup, FilterLink } from '@/components/filters/filter-group'
+`,vr=`import { FilterGroup, FilterLink } from '@/components/filters/filter-group'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   ORG_KIND_LABELS,
@@ -4255,7 +4407,7 @@ export function NetworkSidebar({ view, filters, orgs, states, bare = false, onNa
     </Card>
   )
 }
-`,vr=`import { MapPin, Sparkles } from 'lucide-react'
+`,yr=`import { MapPin, Sparkles } from 'lucide-react'
 import { Link } from 'react-router'
 import { organizationPath } from '@/app/paths'
 import { OrgAvatar } from '@/components/layout/org-avatar'
@@ -4354,7 +4506,7 @@ export function OrgCard({ org, accountType, onLinkChange, reason }: OrgCardProps
     </Card>
   )
 }
-`,yr=`import { MapPin } from 'lucide-react'
+`,br=`import { MapPin } from 'lucide-react'
 import { Link } from 'react-router'
 import { organizationPath } from '@/app/paths'
 import { OrgAvatar } from '@/components/layout/org-avatar'
@@ -4437,7 +4589,7 @@ export function OrgResult({ org, accountType, onLinkChange }: OrgResultProps) {
     </Card>
   )
 }
-`,br=`import { Network, Search, SlidersHorizontal } from 'lucide-react'
+`,xr=`import { Network, Search, SlidersHorizontal } from 'lucide-react'
 import { useMemo } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
@@ -4649,7 +4801,7 @@ function NoResults({ mode, filtered, onClear, onFind }: NoResultsProps) {
     </Empty>
   )
 }
-`,xr=`import { OrgCard } from '@/components/network/org-card'
+`,Sr=`import { OrgCard } from '@/components/network/org-card'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { NetworkOrg, OrgRecommendation } from '@/domain/network'
 import type { AccountType } from '@/domain/types'
@@ -4682,7 +4834,7 @@ export function RecommendedOrgs({ recommendations, accountType, onLinkChange }: 
     </Card>
   )
 }
-`,Sr=`import { Ban, Bookmark, CircleCheck, MessageSquare, Play, type LucideIcon } from 'lucide-react'
+`,Cr=`import { Ban, Bookmark, CircleCheck, MessageSquare, Play, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
@@ -4773,7 +4925,7 @@ export function ActivityFeed({ rows, pageSize = 10 }: { rows: ActivityRow[]; pag
     </div>
   )
 }
-`,Cr=`import { Check, ChevronDown, Plus, Unlink } from 'lucide-react'
+`,wr=`import { Check, ChevronDown, Plus, Unlink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -4838,7 +4990,7 @@ export function LinkButton({ organizationId, organizationName, size = 'default',
     </DropdownMenu>
   )
 }
-`,wr=`import { OrgStack } from '@/components/resource/org-stack'
+`,Tr=`import { OrgStack } from '@/components/resource/org-stack'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { plural } from '@/lib/format'
 
@@ -4881,7 +5033,7 @@ export function LinksCard({ groups }: { groups: LinkGroup[] }) {
     </Card>
   )
 }
-`,Tr=`import { Link } from 'react-router'
+`,Er=`import { Link } from 'react-router'
 import { OrgAvatar } from '@/components/layout/org-avatar'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { organizationPath } from '@/app/paths'
@@ -4912,7 +5064,7 @@ export function OrgAvatarLink({ organization: o, className }: OrgAvatarLinkProps
     </Tooltip>
   )
 }
-`,Er=`import { DetailList } from '@/components/resource/detail-list'
+`,Dr=`import { DetailList } from '@/components/resource/detail-list'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { CommunityPartner } from '@/domain/types'
 
@@ -4956,7 +5108,7 @@ export function OrgDetailsCard({ organization: o }: { organization: CommunityPar
     </Card>
   )
 }
-`,Dr=`import type { ReactNode } from 'react'
+`,Or=`import type { ReactNode } from 'react'
 import { OrgAvatar } from '@/components/layout/org-avatar'
 import { OrgStack } from '@/components/resource/org-stack'
 import { Badge } from '@/components/ui/badge'
@@ -5014,7 +5166,7 @@ export function OrgProfileHeader({ organization: o, typeLabel, links, action, st
     </Card>
   )
 }
-`,Or=`import { Link } from 'react-router'
+`,kr=`import { Link } from 'react-router'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 export interface ResourceRow {
@@ -5074,7 +5226,7 @@ function RowGroup({ heading, rows, empty }: { heading: string; rows: ResourceRow
     </section>
   )
 }
-`,kr=`import { DetailList } from '@/components/resource/detail-list'
+`,Ar=`import { DetailList } from '@/components/resource/detail-list'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { Provider } from '@/domain/types'
 
@@ -5116,7 +5268,7 @@ export function ProviderDetailsCard({ organization: o }: { organization: Provide
     </Card>
   )
 }
-`,Ar=`import { StarRating } from '@/components/resource/star-rating'
+`,jr=`import { StarRating } from '@/components/resource/star-rating'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { plural } from '@/lib/format'
 
@@ -5166,7 +5318,7 @@ export function ProviderStatsCard({ stats, className }: { stats: ProviderStats; 
     </Card>
   )
 }
-`,jr=`import type { ReactNode } from 'react'
+`,Mr=`import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 export interface Detail {
@@ -5207,7 +5359,7 @@ export function DetailList({ items, layout = 'columns', className }: DetailListP
     </dl>
   )
 }
-`,Mr=`import type { ReactNode } from 'react'
+`,Nr=`import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import type { Feedback } from '@/domain/types'
@@ -5268,7 +5420,7 @@ export function FeedbackEntry({ feedback: f, title, to, media }: FeedbackEntryPr
     </article>
   )
 }
-`,Nr=`import { OrgAvatarLink } from '@/components/organization/org-avatar-link'
+`,Pr=`import { OrgAvatarLink } from '@/components/organization/org-avatar-link'
 import { AvatarGroupCount } from '@/components/ui/avatar'
 
 interface OrgStackProps {
@@ -5296,7 +5448,7 @@ export function OrgStack({ orgs, max = 3 }: OrgStackProps) {
     </ul>
   )
 }
-`,Pr=`import { Star } from 'lucide-react'
+`,Fr=`import { Star } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { cn } from '@/lib/utils'
@@ -5347,7 +5499,7 @@ export function RateResource({ giveFeedbackPath, size = 'default', label }: Rate
     </div>
   )
 }
-`,Fr=`import { Star } from 'lucide-react'
+`,Ir=`import { Star } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router'
 import { organizationPath } from '@/app/paths'
@@ -5538,7 +5690,7 @@ export function ResourceCard({
         <div className={cn('flex gap-6', narrow ? 'flex-col' : 'flex-row')}>
           {/* Wide: the image fills whatever height the details make, without adding to it. */}
           <div className={cn('shrink-0', narrow ? '' : 'relative w-56')}>
-            <ResourceImage size="sm" className={narrow ? 'aspect-video' : 'absolute inset-0'} />
+            <ResourceImage src={resource.image_url} size="sm" className={narrow ? 'aspect-video' : 'absolute inset-0'} />
           </div>
           <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
             {label && (
@@ -5576,7 +5728,7 @@ export function ResourceCard({
     return (
       <Card className={cn(base, 'gap-0 rounded-2xl border bg-card p-0 shadow-none! hover:bg-muted', className)}>
         <div className="flex flex-wrap items-start gap-x-4 gap-y-3 p-4">
-          <ResourceImage size="sm" className="size-12 shrink-0 rounded-lg" />
+          <ResourceImage src={resource.image_url} size="sm" className="size-12 shrink-0 rounded-lg" />
           {details}
           {corner}
           {action && <div className="self-center">{action}</div>}
@@ -5590,7 +5742,7 @@ export function ResourceCard({
     return (
       <Card ref={cardRef} className={cn(base, 'gap-0 p-0 hover:shadow-md', className)}>
         <div className="relative p-4 pb-0">
-          <ResourceImage size="sm" className="aspect-video" />
+          <ResourceImage src={resource.image_url} size="sm" className="aspect-video" />
           {corner && <div className="absolute top-6 right-6 rounded-full bg-card shadow-sm">{corner}</div>}
         </div>
         <div className="flex flex-1 flex-col gap-3 p-4">{details}</div>
@@ -5605,7 +5757,7 @@ export function ResourceCard({
       <Card className={cn(base, 'gap-0 p-3 hover:shadow-md', className)}>
         <div className="flex flex-col gap-4 rounded-2xl bg-muted/60 p-4 md:flex-row md:gap-6 md:p-6">
           <div className="shrink-0 md:w-56">
-            <ResourceImage size="sm" className="aspect-video md:aspect-square" />
+            <ResourceImage src={resource.image_url} size="sm" className="aspect-video md:aspect-square" />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-3">{details}</div>
           {rail}
@@ -5851,21 +6003,28 @@ function LgRatings({ rating, ownRating }: { rating?: { average: number | null; c
     </>
   )
 }
-`,Ir=`import { ImageOff } from 'lucide-react'
+`,Lr=`import { ImageOff } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface ResourceImageProps {
+  /** The resource's \`image_url\`. Without it, a "No image yet" stand-in shows. */
+  src?: string
   /** Set the size and aspect ratio here, for example \`aspect-video\`. */
   className?: string
   /** \`sm\` drops the caption, for cards. */
   size?: 'default' | 'sm'
 }
 
-/**
- * Stand-in for a resource's image. The seed data names images but none exist yet,
- * so every resource shows this.
- */
-export function ResourceImage({ className, size = 'default' }: ResourceImageProps) {
+/** A resource's image, cropped to fill its box. Decorative: the resource's name is always beside it. */
+export function ResourceImage({ src, className, size = 'default' }: ResourceImageProps) {
+  if (src) {
+    return (
+      <div className={cn('relative overflow-hidden rounded-lg bg-muted', className)}>
+        <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+      </div>
+    )
+  }
+
   return (
     <div
       role="img"
@@ -5880,7 +6039,7 @@ export function ResourceImage({ className, size = 'default' }: ResourceImageProp
     </div>
   )
 }
-`,Lr=`import { Bookmark, BookmarkCheck, BookmarkX, ChevronDown, Plus } from 'lucide-react'
+`,Rr=`import { Bookmark, BookmarkCheck, BookmarkX, ChevronDown, Plus } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { Button } from '@/components/ui/button'
@@ -6061,7 +6220,7 @@ export function SaveToList({
     </>
   )
 }
-`,Rr=`import { Star } from 'lucide-react'
+`,zr=`import { Star } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface StarRatingProps {
@@ -6093,7 +6252,7 @@ export function StarRating({ value, size = 'default', className }: StarRatingPro
     </span>
   )
 }
-`,zr=`import { MessageSquareReply } from 'lucide-react'
+`,Br=`import { MessageSquareReply } from 'lucide-react'
 import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import type { ResourceUpdate } from '@/domain/types'
@@ -6136,7 +6295,7 @@ export function UpdateEntry({ update, resource }: UpdateEntryProps) {
     </article>
   )
 }
-`,Br=`import * as React from "react"
+`,Vr=`import * as React from "react"
 import { cn } from "cn"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react"
@@ -6214,7 +6373,7 @@ function AccordionContent({
 }
 
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }
-`,Vr=`import * as React from "react"
+`,Hr=`import * as React from "react"
 import { cn } from "cn"
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
@@ -6411,7 +6570,82 @@ export {
   AlertDialogTitle,
   AlertDialogTrigger,
 }
-`,Hr=`import * as React from "react"
+`,Ur=`import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "@/lib/utils"
+
+const alertVariants = cva(
+  "group/alert relative grid w-full gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
+  {
+    variants: {
+      variant: {
+        default: "bg-card text-card-foreground",
+        destructive:
+          "bg-card text-destructive *:data-[slot=alert-description]:text-destructive/90 *:[svg]:text-current",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+function Alert({
+  className,
+  variant,
+  ...props
+}: React.ComponentProps<"div"> & VariantProps<typeof alertVariants>) {
+  return (
+    <div
+      data-slot="alert"
+      role="alert"
+      className={cn(alertVariants({ variant }), className)}
+      {...props}
+    />
+  )
+}
+
+function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-title"
+      className={cn(
+        "font-medium group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AlertDescription({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-description"
+      className={cn(
+        "text-sm text-balance text-muted-foreground md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-action"
+      className={cn("absolute top-2 right-2", className)}
+      {...props}
+    />
+  )
+}
+
+export { Alert, AlertTitle, AlertDescription, AlertAction }
+`,Wr=`import * as React from "react"
 import { cn } from "cn"
 import { Avatar as AvatarPrimitive } from "radix-ui"
 
@@ -6520,7 +6754,7 @@ export {
   AvatarGroupCount,
   AvatarBadge,
 }
-`,Ur=`import * as React from "react"
+`,Gr=`import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
@@ -6568,7 +6802,7 @@ function Badge({
 }
 
 export { Badge, badgeVariants }
-`,Wr=`import * as React from "react"
+`,Kr=`import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
@@ -6632,7 +6866,7 @@ function Button({
 }
 
 export { Button, buttonVariants }
-`,Gr=`import * as React from "react"
+`,qr=`import * as React from "react"
 import { cn } from "cn"
 
 function Card({
@@ -6734,7 +6968,7 @@ export {
   CardDescription,
   CardContent,
 }
-`,Kr=`import * as React from "react"
+`,Jr=`import * as React from "react"
 import { cn } from "cn"
 import { Checkbox as CheckboxPrimitive } from "radix-ui"
 import { CheckIcon } from "lucide-react"
@@ -6764,7 +6998,7 @@ function Checkbox({
 }
 
 export { Checkbox }
-`,qr=`"use client"
+`,Yr=`"use client"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -6932,7 +7166,7 @@ export {
   DialogTitle,
   DialogTrigger,
 }
-`,Jr=`import * as React from "react"
+`,Xr=`import * as React from "react"
 import { cn } from "cn"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
@@ -7198,7 +7432,7 @@ export {
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
 }
-`,Yr=`import { cva, type VariantProps } from "class-variance-authority"
+`,Zr=`import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 function Empty({ className, ...props }: React.ComponentProps<"div">) {
@@ -7301,7 +7535,7 @@ export {
   EmptyContent,
   EmptyMedia,
 }
-`,Xr=`import * as React from "react"
+`,Qr=`import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
@@ -7455,7 +7689,7 @@ export {
   InputGroupInput,
   InputGroupTextarea,
 }
-`,Zr=`import * as React from "react"
+`,$r=`import * as React from "react"
 import { cn } from "cn"
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
@@ -7473,7 +7707,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
 }
 
 export { Input }
-`,Qr=`import * as React from "react"
+`,ei=`import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
@@ -7669,7 +7903,7 @@ export {
   ItemHeader,
   ItemFooter,
 }
-`,$r=`"use client"
+`,ti=`"use client"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -7692,7 +7926,7 @@ function Label({
 }
 
 export { Label }
-`,ei=`import * as React from "react"
+`,ni=`import * as React from "react"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
 import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui"
@@ -7855,7 +8089,7 @@ export {
   NavigationMenuViewport,
   navigationMenuTriggerStyle,
 }
-`,ti=`import * as React from "react"
+`,ri=`import * as React from "react"
 import { cn } from "cn"
 import { Select as SelectPrimitive } from "radix-ui"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
@@ -8044,7 +8278,7 @@ export {
   SelectTrigger,
   SelectValue,
 }
-`,ni=`import * as React from "react"
+`,ii=`import * as React from "react"
 import { cn } from "cn"
 import { Separator as SeparatorPrimitive } from "radix-ui"
 
@@ -8069,7 +8303,7 @@ function Separator({
 }
 
 export { Separator }
-`,ri=`"use client"
+`,ai=`"use client"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -8216,7 +8450,7 @@ export {
   SheetTitle,
   SheetDescription,
 }
-`,ii=`"use client"
+`,oi=`"use client"
 
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
@@ -8263,7 +8497,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
 }
 
 export { Toaster }
-`,ai=`"use client"
+`,si=`"use client"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -8378,7 +8612,7 @@ export {
   TableCell,
   TableCaption,
 }
-`,oi=`import * as React from "react"
+`,ci=`import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Tabs as TabsPrimitive } from "radix-ui"
@@ -8465,7 +8699,7 @@ function TabsContent({
 }
 
 export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
-`,si=`import * as React from "react"
+`,li=`import * as React from "react"
 import { cn } from "cn"
 
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
@@ -8482,7 +8716,7 @@ function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
 }
 
 export { Textarea }
-`,ci=`"use client"
+`,ui=`"use client"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -8538,7 +8772,7 @@ function TooltipContent({
 }
 
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger }
-`,li=`/** Minimal RFC 4180 parser: quoted fields, escaped quotes, commas and newlines in quotes. */
+`,di=`/** Minimal RFC 4180 parser: quoted fields, escaped quotes, commas and newlines in quotes. */
 export function parseCsv(text: string): Record<string, string>[] {
   const rows: string[][] = []
   let row: string[] = []
@@ -8581,7 +8815,7 @@ export function parseCsv(text: string): Record<string, string>[] {
     Object.fromEntries(header.map((key, i) => [key.trim(), (cells[i] ?? '').trim()])),
   )
 }
-`,ui=`// Seed data. The CSVs in /data are the source; they are bundled at build time.
+`,fi=`// Seed data. The CSVs in /data are the source; they are bundled at build time.
 // See scripts/generate-data.py (how they were made) and scripts/validate-data.mjs (rules).
 import providersCsv from '../../data/providers.csv?raw'
 import communityPartnersCsv from '../../data/community-partners.csv?raw'
@@ -8621,6 +8855,17 @@ const logoUrls = import.meta.glob('../../data/logos/*.svg', {
 /** Map a CSV \`logo_url\` such as \`logos/cp-001.svg\` to its bundled URL. */
 function logo(path: string): string {
   return logoUrls[\`../../data/\${path}\`] ?? ''
+}
+
+const imageUrls = import.meta.glob('../../data/resource images/*.{png,jpg,jpeg,JPG}', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>
+
+/** Map a CSV \`image_url\` such as \`resource images/teachers.png\` to its bundled URL. */
+function resourceImage(path: string): string {
+  return imageUrls[\`../../data/\${path}\`] ?? ''
 }
 
 const list = (value: string) =>
@@ -8663,6 +8908,7 @@ function toResource(r: Record<string, string>): Resource {
     tags: list(r.tags),
     description: r.description,
     link: r.link,
+    image_url: resourceImage(r.image_url),
     community_goals: list(r.community_goals) as Resource['community_goals'],
     audiences: list(r.audiences) as Resource['audiences'],
     barriers: list(r.barriers) as Resource['barriers'],
@@ -8733,7 +8979,7 @@ const SEED: DemoData = Object.freeze({
 export function createSeed(): DemoData {
   return structuredClone(SEED)
 }
-`,di=`// Explore: filtering, sorting and recommendations. Pure functions over DemoData.
+`,pi=`// Explore: filtering, sorting and recommendations. Pure functions over DemoData.
 import { toggle } from '@/lib/toggle'
 import { resourceRating, savedByCount } from './selectors'
 import {
@@ -8870,6 +9116,26 @@ export function toggleFilter<K extends ExploreListKey>(f: ExploreFilters, key: K
   return { [key]: toggle(f[key] as string[], value) }
 }
 
+/**
+ * The filters that are on, as removable tags (Resources and Explore's picks): each with the change
+ * that removes it. A type with subcategories picked shows only those; removing the last one removes the type too.
+ */
+export function filterTags(f: ExploreFilters): { label: string; clear: Partial<ExploreFilters> }[] {
+  const tags: { label: string; clear: Partial<ExploreFilters> }[] = []
+  if (f.query) tags.push({ label: \`“\${f.query}”\`, clear: { query: '' } })
+  for (const category of f.categories) {
+    const subs = pickedSubs(f, category)
+    if (!subs.length) tags.push({ label: category, clear: toggleCategory(f, category) })
+    for (const sub of subs) {
+      tags.push({ label: sub, clear: subs.length === 1 ? toggleCategory(f, category) : toggleSubcategory(f, sub) })
+    }
+  }
+  for (const key of ['goals', 'audiences', 'barriers'] as const) {
+    for (const value of f[key]) tags.push({ label: value, clear: toggleFilter(f, key, value) })
+  }
+  return tags
+}
+
 /** Picked subcategories within one type. */
 export const pickedSubs = (f: ExploreFilters, category: Category) =>
   f.subcategories.filter((s) => categoryOf(s) === category)
@@ -9004,13 +9270,11 @@ const ROW_SIZE = 5
  * "Recommended for you": three rows of up to five resources (user decision: simple rules).
  * Leaves out anything on the partner's lists or marked "Not interested", and never repeats a resource across rows.
  */
-export function recommendations(data: DemoData, cpId: CommunityPartnerId): RecommendationRow[] {
+export function recommendations(data: DemoData, cpId: CommunityPartnerId, filters?: ExploreFilters): RecommendationRow[] {
   const me = data.communityPartners.find((c) => c.id === cpId)
   if (!me) return []
-  const saved = new Set(data.listItems.filter((i) => i.community_partner_id === cpId).map((i) => i.resource_id))
-  const hidden = hiddenIds(data, cpId)
   const shown = new Set<string>()
-  const pool = data.resources.filter((r) => !saved.has(r.id) && !hidden.has(r.id))
+  const pool = picksPool(data, cpId, filters)
   const take = (ranked: { r: Resource; score: number[] }[]) => {
     const picked = ranked
       .filter((x) => !shown.has(x.r.id) && x.score[0] > 0)
@@ -9082,14 +9346,27 @@ export function recommendations(data: DemoData, cpId: CommunityPartnerId): Recom
  * "New" picks: the latest resources, newest first, leaving out anything on the partner's lists
  * or marked "Not interested" (the same rule as the other picks).
  */
-export function newPicks(data: DemoData, cpId: CommunityPartnerId, size = ROW_SIZE): Resource[] {
+export function newPicks(data: DemoData, cpId: CommunityPartnerId, filters?: ExploreFilters, size = ROW_SIZE): Resource[] {
+  return sortResources(data, picksPool(data, cpId, filters), 'newest').slice(0, size)
+}
+
+/**
+ * "Top matches" on Explore: the best matches for the tiles picked (most completed first, as
+ * Resources sorts by default), leaving out the partner's saved and hidden resources like the other picks.
+ */
+export function topMatches(data: DemoData, cpId: CommunityPartnerId, filters: ExploreFilters, size = ROW_SIZE): Resource[] {
+  return sortResources(data, picksPool(data, cpId, filters), DEFAULT_SORT).slice(0, size)
+}
+
+/**
+ * What picks are chosen from: resources not on the partner's lists or marked "Not interested",
+ * narrowed by Explore's tiles when any are picked.
+ */
+function picksPool(data: DemoData, cpId: CommunityPartnerId, filters?: ExploreFilters): Resource[] {
   const saved = new Set(data.listItems.filter((i) => i.community_partner_id === cpId).map((i) => i.resource_id))
   const hidden = hiddenIds(data, cpId)
-  return sortResources(
-    data,
-    data.resources.filter((r) => !saved.has(r.id) && !hidden.has(r.id)),
-    'newest',
-  ).slice(0, size)
+  const pool = filters && hasFilters(filters) ? filterResources(data, filters) : data.resources
+  return pool.filter((r) => !saved.has(r.id) && !hidden.has(r.id))
 }
 
 const orList = (items: string[]) =>
@@ -9128,20 +9405,18 @@ export function describeFilters(f: ExploreFilters): string {
   if (f.barriers.length) text += \` that help with \${orList(f.barriers.map((b) => b.toLowerCase()))}\`
   return text
 }
-`,fi=`// Give feedback (Community Partner): the question-by-question flow from the user story
+`,mi=`// Give feedback (Community Partner): the question-by-question flow from the user story
 // "Provide feedback on the resource". The step and answers live in the URL, so Back and a
 // refresh work. Pure functions; saving goes through workflow.saveFeedback.
 import type { Feedback, FeedbackUsed } from './types'
 
-/** Every question, in order. "reason" is only on the "No" path; the rest only on "Yes". */
-export const FEEDBACK_STEPS = ['used', 'reason', 'rating', 'goal', 'helped', 'fit', 'change', 'recommend', 'note'] as const
+/** Every question, in order. "Yes" answers the rating and "No" the reason on the "used" question itself; the rest are only on "Yes". */
+export const FEEDBACK_STEPS = ['used', 'goal', 'helped', 'fit', 'change', 'recommend', 'note'] as const
 export type FeedbackStep = (typeof FEEDBACK_STEPS)[number]
 
 /** Each question in a few words: for the progress bar and for where unfinished feedback stopped. */
 export const FEEDBACK_STEP_LABELS: Record<FeedbackStep, string> = {
   used: 'Did you use it',
-  reason: 'Why not',
-  rating: 'Overall rating',
   goal: 'Your goal',
   helped: 'How well it helped',
   fit: 'Fit for your community',
@@ -9150,8 +9425,8 @@ export const FEEDBACK_STEP_LABELS: Record<FeedbackStep, string> = {
   note: 'Anything else',
 }
 
-const YES_PATH: FeedbackStep[] = ['used', 'rating', 'goal', 'helped', 'fit', 'change', 'recommend', 'note']
-const NO_PATH: FeedbackStep[] = ['used', 'reason']
+const YES_PATH: FeedbackStep[] = ['used', 'goal', 'helped', 'fit', 'change', 'recommend', 'note']
+const NO_PATH: FeedbackStep[] = ['used']
 
 /** "No" covers "not yet" too, as one of its reasons (user decision: no separate "Not yet" answer). */
 export const NOT_YET = 'We haven’t used it yet'
@@ -9253,18 +9528,14 @@ export function feedbackSearch(step: FeedbackStep, a: FeedbackAnswers): string {
   return \`?\${p}\`
 }
 
-/** The questions on this person's path: "No" ends after the reason. Before an answer, the longer "Yes" path. */
+/** The questions on this person's path: "No" is one question, with the reason below it. Before an answer, the longer "Yes" path. */
 export const stepsFor = (a: FeedbackAnswers): FeedbackStep[] => (a.used === 'No' ? NO_PATH : YES_PATH)
 
 /** Whether Next can be pressed. Comments, the recommend reason and the private note are optional. */
 export function isAnswered(step: FeedbackStep, a: FeedbackAnswers): boolean {
   switch (step) {
     case 'used':
-      return a.used !== ''
-    case 'reason':
-      return a.reason !== ''
-    case 'rating':
-      return a.rating > 0
+      return a.used === 'No' ? a.reason !== '' : a.used === 'Yes' ? a.rating > 0 : false
     case 'goal':
       return a.goal.trim() !== ''
     case 'helped':
@@ -9349,7 +9620,7 @@ export function feedbackStoppedAt(f: Feedback): FeedbackStep | undefined {
   const a = fromFeedback(f)
   return stepsFor(a).find((s) => !isAnswered(s, a))
 }
-`,pi=`// Help me find a resource (Community Partner): a guided search, one question at a time.
+`,hi=`// Help me find a resource (Community Partner): a guided search, one question at a time.
 // From the user story and flow (Figma). Pure functions over DemoData; the answers and the
 // step live in the URL, so Back works and a saved search reopens where it was saved.
 import { categoryOf, completedCount, DEFAULT_SORT, noFilters, similarPartnerIds, type ExploreFilters } from './explore'
@@ -9666,7 +9937,7 @@ export function guidedSearchFilters(search: GuidedSearch): ExploreFilters {
   const { step, answers } = readFind(new URLSearchParams(search.search))
   return { ...findExploreFilters(step, answers), fromFind: search.id }
 }
-`,mi=`// Home (Community Partner): updates from the partner's network, and what its feedback changed.
+`,gi=`// Home (Community Partner): updates from the partner's network, and what its feedback changed.
 import { linkedOrganizationIds } from './selectors'
 import type { CommunityPartnerId, DemoData, OrganizationId, ResourceId, ResourceUpdate } from './types'
 
@@ -9757,7 +10028,7 @@ export function feedbackImpact(data: DemoData, cpId: CommunityPartnerId): Resour
     .filter((u) => u.prompted_by_feedback && mine.some((f) => f.resource_id === u.resource_id && f.submitted_on <= u.published_on))
     .sort((a, b) => b.published_on.localeCompare(a.published_on))
 }
-`,hi=`// My Network: finding organizations and listing your links. Pure functions over DemoData.
+`,_i=`// My Network: finding organizations and listing your links. Pure functions over DemoData.
 import { plural } from '@/lib/format'
 import { toggle } from '@/lib/toggle'
 import { linkedOrganizationIds, resourceRating } from './selectors'
@@ -10036,7 +10307,7 @@ export function recommendedOrgs(data: DemoData, viewerId: OrganizationId, orgs: 
         .join('. ') + '.',
     }))
 }
-`,gi=`// Derived values. Computed from state, never stored (see CLAUDE.md).
+`,vi=`// Derived values. Computed from state, never stored (see CLAUDE.md).
 import type {
   CommunityPartner,
   CommunityPartnerId,
@@ -10240,7 +10511,7 @@ export function myReviews(data: DemoData, communityPartnerId: CommunityPartnerId
     })
     .sort((a, b) => b.feedback.submitted_on.localeCompare(a.feedback.submitted_on))
 }
-`,_i=`// Data model. CSV-backed entities mirror the columns in /data one-to-one.
+`,yi=`// Data model. CSV-backed entities mirror the columns in /data one-to-one.
 // Generated entities (lists, list items, usage) have no CSV.
 
 export type ProviderId = \`pr-\${string}\`
@@ -10305,6 +10576,8 @@ export interface Resource {
   tags: string[]
   description: string
   link: string
+  /** Bundled URL of its image; empty if it has none. */
+  image_url: string
   /** One or two of COMMUNITY_GOALS. */
   community_goals: CommunityGoal[]
   /** Who it's for: one to three of AUDIENCES, filled in by the Provider (user decision). */
@@ -10534,7 +10807,7 @@ export interface DemoData {
   recentViews: RecentView[]
   notInterested: NotInterested[]
 }
-`,vi=`// Every state change in the demo. Pure functions: they take DemoData and
+`,bi=`// Every state change in the demo. Pure functions: they take DemoData and
 // return new DemoData, never mutating it. Rules are from claude/lists.md.
 import type {
   CommunityPartnerId,
@@ -10816,7 +11089,7 @@ export function saveFeedback(
   }
   return setStatus(next, communityPartnerId, resourceId, STATUS_AFTER_FEEDBACK[fields.used], 'feedback-prompt')
 }
-`,yi=`/** "Oct 6, 2026" from an ISO date (YYYY-MM-DD), read as a local date. */
+`,xi=`/** "Oct 6, 2026" from an ISO date (YYYY-MM-DD), read as a local date. */
 export function formatDate(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number)
   return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
@@ -10826,11 +11099,11 @@ export function formatDate(iso: string): string {
 export function plural(count: number, one: string, many = \`\${one}s\`): string {
   return \`\${count} \${count === 1 ? one : many}\`
 }
-`,bi=`/** Adds the value to the list, or removes it if it's there. Returns a new list. */
+`,Si=`/** Adds the value to the list, or removes it if it's there. Returns a new list. */
 export const toggle = <T,>(list: readonly T[], value: T): T[] =>
   list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
-`,xi=`export { cn } from "cn"
-`,Si=`import { StrictMode } from 'react'
+`,Ci=`export { cn } from "cn"
+`,wi=`import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
@@ -10840,52 +11113,25 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
-`,Ci=`import { ArrowLeft, Bookmark, ChevronDown, Compass, RotateCcw, SlidersHorizontal, X } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
-import { useShallow } from 'zustand/react/shallow'
-import { explorePaths, myResourcesPaths } from '@/app/paths'
+`,Ti=`import { useNavigate, useSearchParams } from 'react-router'
+import { AudienceTiles } from '@/components/explore/audience-tiles'
 import { ExplorePicks } from '@/components/explore/explore-picks'
 import { GoalTiles } from '@/components/explore/goal-tiles'
 import { TypeTiles } from '@/components/explore/type-tiles'
-import type { ScreenPageProps } from '@/pages/screen-page'
-import { ExploreSidebar } from '@/components/explore/explore-sidebar'
-import { FilterChips } from '@/components/filters/filter-chips'
-import { FiltersLayout } from '@/components/filters/filters-layout'
-import { ResourceCard } from '@/components/resource/resource-card'
 import { PageHeader } from '@/components/layout/page-header'
 import { OrganizationsView } from '@/components/network/organizations-view'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { Button } from '@/components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
   exploreSearch,
-  filterResources,
-  hasFilters,
-  pickedSubs,
+  noFilters,
   readExploreView,
   readFilters,
-  sameFilters,
-  sortResources,
   toggleCategory,
   toggleFilter,
   toggleSubcategory,
   type ExploreFilters,
-  type ExploreNavState,
 } from '@/domain/explore'
-import { guidedSearchFilters } from '@/domain/guided-search'
-import { resourceRating, savedByCount } from '@/domain/selectors'
-import { EXPLORE_SORTS, type DemoData, type ExploreSort, type GuidedSearch, type Resource } from '@/domain/types'
-import { plural } from '@/lib/format'
-import { cn } from '@/lib/utils'
+import type { ScreenPageProps } from '@/pages/screen-page'
 import { useDemoStore } from '@/store/demo-store'
 
 /**
@@ -10913,296 +11159,45 @@ export function ExplorePage({ accountType }: ScreenPageProps) {
 }
 
 /**
- * Explore for Community Partners, from the wireframes:
- * The Resources view: community goal tiles, a shelf of picks, then All resources with its
- * filters (type, community goal, audience, what it helps with, saved searches). Filters live in the URL.
+ * Explore's Resources view, for quick discovery (user decision, December 2026): tiles for
+ * community goals, types and who it's for, then Picked for you, narrowed by the tiles picked,
+ * with a link to Resources for every result and all the filters. The picks live in the URL.
  */
 function ResourcesView() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const data = useDemoStore((s) => s.data)
   const cpId = useDemoStore((s) => s.session.communityPartnerId)
-  const guidedSearches = useDemoStore(
-    useShallow((s) => s.data.guidedSearches.filter((x) => x.community_partner_id === s.session.communityPartnerId)),
-  )
-  const recordSearch = useDemoStore((s) => s.recordSearch)
+  const yours = data.communityPartners.find((c) => c.id === cpId)?.audiences ?? []
 
-  const filters = readFilters(params)
-  const go = (next: Partial<ExploreFilters> = {}, state?: ExploreNavState) =>
-    navigate({ search: exploreSearch('browse', { ...filters, ...next }) }, { state })
-
-  const pick = (next: Partial<ExploreFilters>, scroll: boolean) => {
-    go({ ...next, fromFind: '' }, filters.fromFind ? { findMoved: true } : undefined)
-    if (scroll) {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      document.getElementById('all-resources')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-    }
+  // Only the groups Explore has tiles for; the rest of the filters are on Resources.
+  const read = readFilters(params)
+  const filters: ExploreFilters = {
+    ...noFilters(),
+    categories: read.categories,
+    subcategories: read.subcategories,
+    goals: read.goals,
+    audiences: read.audiences,
   }
-
-  const sidebar = (bare: boolean, onNavigate?: () => void) => (
-    <ExploreSidebar data={data} filters={filters} guidedSearches={guidedSearches} bare={bare} onNavigate={onNavigate} />
-  )
-  // Remember the last filtered search, for "Continue your last search" on Home.
-  const search = hasFilters(filters) ? exploreSearch('browse', filters).slice(1) : null
-  useEffect(() => {
-    if (search) recordSearch(search)
-  }, [search, recordSearch])
-
-  const activeCount =
-    (filters.query ? 1 : 0) + filters.categories.length + filters.goals.length + filters.audiences.length + filters.barriers.length
+  const go = (next: Partial<ExploreFilters>) => navigate({ search: exploreSearch('browse', { ...filters, ...next }) }, { replace: true })
 
   return (
     <>
-      {/* The tiles are shortcuts to the filters below. Like the sidebar, picking one ends results from Help me find a resource,
-          and picking (not unpicking) takes you to the results (user decision). */}
-      <GoalTiles picked={filters.goals} onToggle={(goal) => pick(toggleFilter(filters, 'goals', goal), !filters.goals.includes(goal))} />
+      <GoalTiles picked={filters.goals} onToggle={(goal) => go(toggleFilter(filters, 'goals', goal))} />
 
       <TypeTiles
         filters={filters}
-        onToggleCategory={(category) => pick(toggleCategory(filters, category), !filters.categories.includes(category))}
-        onToggleSub={(sub) => pick(toggleSubcategory(filters, sub), !filters.subcategories.includes(sub))}
+        onToggleCategory={(category) => go(toggleCategory(filters, category))}
+        onToggleSub={(sub) => go(toggleSubcategory(filters, sub))}
       />
 
-      <ExplorePicks data={data} cpId={cpId} />
+      <AudienceTiles yours={yours} picked={filters.audiences} onToggle={(audience) => go(toggleFilter(filters, 'audiences', audience))} />
 
-      <FiltersLayout
-        header={(filtersButton) => (
-          <ResultsHeader data={data} filters={filters} guidedSearches={guidedSearches} go={go} filtersButton={filtersButton} />
-        )}
-        sidebar={sidebar} description="Filter by type, community goal, audience or a saved search." activeCount={activeCount}>
-        {() => <Browse data={data} filters={filters} guidedSearches={guidedSearches} go={go} />}
-      </FiltersLayout>
+      <ExplorePicks data={data} cpId={cpId} filters={filters} onChange={go} />
     </>
   )
 }
-
-interface BrowseProps {
-  data: DemoData
-  filters: ExploreFilters
-  guidedSearches: GuidedSearch[]
-  go: (next?: Partial<ExploreFilters>, state?: ExploreNavState) => void
-  filtersButton: ReactNode
-}
-
-/** The All resources heading, top left, with the count, sort and saved searches. */
-function ResultsHeader({ data, filters, guidedSearches, go, filtersButton }: BrowseProps) {
-  const location = useLocation()
-  const findMoved = Boolean((location.state as ExploreNavState | null)?.findMoved)
-  const count = filterResources(data, filters).length
-  return (
-    <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-      <div className="flex flex-col gap-1">
-        <h2 id="all-resources" className="scroll-mt-20 font-heading text-xl font-semibold tracking-tight">All resources</h2>
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          {plural(count, 'resource')}
-        </p>
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        {filtersButton}
-        <Select value={filters.sort} onValueChange={(v) => go({ sort: v as ExploreSort })}>
-          <SelectTrigger className="w-48" aria-label="Sort by">
-            <span className="text-muted-foreground">Sort:</span>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {(Object.keys(EXPLORE_SORTS) as ExploreSort[]).map((s) => (
-              <SelectItem key={s} value={s}>
-                {EXPLORE_SORTS[s]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            {/* The key replays the nudge each time a search moves here. */}
-            <Button key={findMoved ? location.key : 'still'} variant="outline" className={cn(findMoved && 'find-nudge')}>
-              <Bookmark data-icon="inline-start" />
-              Saved searches
-              <ChevronDown data-icon="inline-end" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
-            {/* Searches are saved only from Help me find a resource (user decision). */}
-            {guidedSearches.length === 0 ? (
-              <p className="px-2 py-1.5 text-sm text-muted-foreground">
-                No saved searches yet. Help me find a resource saves them.
-              </p>
-            ) : (
-              guidedSearches.map((g) => (
-                <DropdownMenuItem key={g.id} onSelect={() => go(guidedSearchFilters(g))}>
-                  <Compass />
-                  {g.name}
-                </DropdownMenuItem>
-              ))
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-    </div>
-  )
-}
-
-function Browse({ data, filters, guidedSearches, go }: Omit<BrowseProps, 'filtersButton'>) {
-  const location = useLocation()
-  // Results from Help me find a resource just ended: point to Saved searches (user decision).
-  const findMoved = Boolean((location.state as ExploreNavState | null)?.findMoved)
-  const fromFind = guidedSearches.find((g) => g.id === filters.fromFind)
-  const results = sortResources(data, filterResources(data, filters), filters.sort)
-  const chips: { label: string; clear: Partial<ExploreFilters> }[] = []
-  if (filters.query) chips.push({ label: \`“\${filters.query}”\`, clear: { query: '' } })
-  // A type with subcategories picked shows only those; removing the last one removes the type too.
-  for (const category of filters.categories) {
-    const subs = pickedSubs(filters, category)
-    if (!subs.length) chips.push({ label: category, clear: toggleCategory(filters, category) })
-    for (const sub of subs) {
-      chips.push({ label: sub, clear: subs.length === 1 ? toggleCategory(filters, category) : toggleSubcategory(filters, sub) })
-    }
-  }
-  for (const key of ['goals', 'audiences', 'barriers'] as const) {
-    for (const value of filters[key]) chips.push({ label: value, clear: toggleFilter(filters, key, value) })
-  }
-  const clearAll = { query: '', categories: [], subcategories: [], goals: [], audiences: [], barriers: [] }
-  /** The removable filter chips: on the page, or inside the Help me find a resource banner. */
-  const chipList = (inBanner: boolean) => (
-    <FilterChips
-      chips={chips.map((c) => ({ id: c.label, label: c.label, onRemove: () => go(c.clear) }))}
-      onClearAll={() => go(clearAll)}
-      onMuted={inBanner}
-    />
-  )
-
-  return (
-    <>
-      {findMoved && (
-        <p role="status" className="sr-only">
-          Your search from Help me find a resource is under Saved searches.
-        </p>
-      )}
-
-      {fromFind ? (
-        <FromFindBanner
-          search={fromFind}
-          filters={filters}
-          chips={chips.length > 0 && chipList(true)}
-          onReset={() => go({ ...guidedSearchFilters(fromFind), sort: filters.sort })}
-          onDismiss={() => go({ fromFind: '' }, { findMoved: true })}
-        />
-      ) : (
-        chipList(false)
-      )}
-
-      {results.length === 0 ? (
-        <Empty className="border border-dashed">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <SlidersHorizontal />
-            </EmptyMedia>
-            <EmptyTitle>No resources match</EmptyTitle>
-            <EmptyDescription>Try removing a filter or searching for something broader.</EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
-            <Button variant="outline" onClick={() => go(clearAll)}>
-              Clear filters
-            </Button>
-          </EmptyContent>
-        </Empty>
-      ) : (
-        <ResultList data={data} resources={results} />
-      )}
-    </>
-  )
-}
-
-interface FromFindBannerProps {
-  search: GuidedSearch
-  filters: ExploreFilters
-  chips: ReactNode
-  onReset: () => void
-  onDismiss: () => void
-}
-
-/**
- * Results opened from Help me find a resource (user decision): Refine search (back to that search), the
- * filters it set (folded away to start), Reset once they've changed, and Dismiss. It stays
- * while the partner edits those filters; picking one from the sidebar ends it.
- */
-function FromFindBanner({ search, filters, chips, onReset, onDismiss }: FromFindBannerProps) {
-  const original = guidedSearchFilters(search)
-  const changed = !sameFilters(filters, { ...original, sort: filters.sort })
-  const [open, setOpen] = useState('')
-  return (
-    <section aria-label="Your search" className="flex flex-col rounded-lg bg-muted">
-      <div className="flex items-start gap-2 p-3 sm:pl-4">
-        <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex items-start gap-2 text-sm">
-            <Compass aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-            <span>
-              Results from your search <span className="font-medium">{search.name}</span>
-            </span>
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button asChild variant="outline" size="sm" className="bg-background">
-              <Link to={\`\${explorePaths.find}?\${search.search}&saved=\${search.id}\`}>
-                <ArrowLeft data-icon="inline-start" />
-                Refine search
-              </Link>
-            </Button>
-          </div>
-        </div>
-        <Button variant="ghost" size="icon-sm" onClick={onDismiss} aria-label="Dismiss, your search stays under Saved searches">
-          <X />
-        </Button>
-      </div>
-      {chips && (
-        <Accordion type="single" collapsible value={open} onValueChange={setOpen} className="border-t border-background px-3 sm:px-4">
-          <AccordionItem value="filters">
-            <div className="flex items-center gap-2">
-              <AccordionTrigger className="flex-none">{open ? 'Hide filters' : 'Show filters'}
-                {changed && <span className="font-normal text-muted-foreground">(changed)</span>}</AccordionTrigger>
-              {changed && (
-                <Button variant="ghost" size="sm" className="motion-safe:animate-in motion-safe:fade-in" onClick={onReset}>
-                  <RotateCcw data-icon="inline-start" />
-                  Reset search
-                </Button>
-              )}
-            </div>
-            <AccordionContent className="pb-3">{chips}</AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      )}
-    </section>
-  )
-}
-
-function ResultList({ data, resources }: { data: DemoData; resources: Resource[] }) {
-  const cpId = useDemoStore((s) => s.session.communityPartnerId)
-  return (
-    <ul className="flex flex-col gap-4">
-      {resources.map((r) => (
-        <li key={r.id}>
-          <ResourceCard
-            size="lg"
-            resource={r}
-            provider={data.providers.find((p) => p.id === r.provider_id)}
-            rating={resourceRating(data, r.id)}
-            to={explorePaths.resource(r.id)}
-            savedBy={savedByCount(data, r.id)}
-            ownRating={data.feedback.find((f) => f.resource_id === r.id && f.community_partner_id === cpId)?.experience_rating ?? null}
-            save="full"
-            action={
-              <Button asChild>
-                <Link to={myResourcesPaths.review(r.id)}>
-                  Review resource<span className="sr-only"> {r.name}</span>
-                </Link>
-              </Button>
-            }
-          />
-        </li>
-      ))}
-    </ul>
-  )
-}
-`,wi=`import { CircleCheck, Lock, Star, X } from 'lucide-react'
+`,Ei=`import { CircleCheck, Lock, Star, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { explorePaths } from '@/app/paths'
@@ -11221,6 +11216,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
   FEEDBACK_STEP_LABELS,
@@ -11253,7 +11249,7 @@ const RATING_WORDS = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent']
  * Figma). Full screen and one question at a time, like Help me find a resource (user
  * decision). Stars elsewhere open it with their rating filled in and "Did you use it?" as
  * Yes; Review buttons open it empty. Earlier feedback opens to be edited (one per resource,
- * user decision). Exit saves what has been answered (user decision).
+ * user decision). Close asks to save what has been answered and exit, or discard it.
  */
 export function FeedbackPage() {
   const resourceId = (useParams().resourceId ?? '') as ResourceId
@@ -11264,7 +11260,7 @@ export function FeedbackPage() {
   const saveFeedback = useDemoStore((s) => s.saveFeedback)
   const resource = data.resources.find((r) => r.id === resourceId)
   const existing = data.feedback.find((f) => f.resource_id === resourceId && f.community_partner_id === cpId)
-  // A resource already marked Completed use skips "Did you use it?" (claude/lists.md).
+  // A resource already marked Completed use opens "Did you use it?" with Yes selected (claude/lists.md).
   const completed = useDemoStore((s) => savedPlacement(s.data, s.session.communityPartnerId, resourceId)?.item.status === 'completed_use')
   const origin = useOriginVisit()
   const exit = origin ?? { label: 'the resource', to: explorePaths.resource(resourceId) }
@@ -11272,7 +11268,7 @@ export function FeedbackPage() {
   const params = useMemo(() => new URLSearchParams(location.search), [location.search])
   const done = params.get('step') === 'done'
   const { step, answers, started } = readFeedback(params)
-  const [savedOnExit, setSavedOnExit] = useState(false)
+  const [confirmingCancel, setConfirmingCancel] = useState(false)
 
   const go = (to: FeedbackStep | 'done', next: FeedbackAnswers, replace = false) =>
     navigate(
@@ -11288,7 +11284,7 @@ export function FeedbackPage() {
     const fromStars = answers.rating > 0
     const base = existing ? { ...fromFeedback(existing), ...(fromStars ? { used: 'Yes' as const, rating: answers.rating } : {}) } : answers
     const start = completed && base.used === '' ? { ...base, used: 'Yes' as const } : base
-    go((existing && !fromStars) || completed ? resumeStep(start) : 'used', start, true)
+    go(existing && !fromStars ? resumeStep(start) : 'used', start, true)
   }, [started, done])
 
   // A new question starts at the top, with its heading focused.
@@ -11301,7 +11297,7 @@ export function FeedbackPage() {
   if (!resource || (!started && !done)) return null
   const provider = data.providers.find((p) => p.id === resource.provider_id)
 
-  const path = stepsFor(answers).filter((s) => !(completed && s === 'used' && answers.used === 'Yes'))
+  const path = stepsFor(answers)
   const following = nextFeedbackStep(step, answers)
   const next = () => {
     if (following !== 'done') return go(following, answers)
@@ -11312,14 +11308,13 @@ export function FeedbackPage() {
     const i = path.indexOf(step)
     if (i > 0) go(path[i - 1], answers)
   }
-  // Exit offers to publish what's been answered (user decision), or to carry on.
-  const leave = () => {
-    const fields = toFeedbackFields(answers)
-    const unchanged = existing && JSON.stringify({ ...existing, ...fields }) === JSON.stringify(existing)
-    if (done || !hasAnswers(answers) || unchanged) return navigate(exit.to)
-    setSavedOnExit(true)
+  // Close asks first, encouraging the person to save and finish later, unless there is nothing to lose.
+  const cancel = () => {
+    if (done || !hasAnswers(answers)) return navigate(exit.to)
+    setConfirmingCancel(true)
   }
-  const publishAndLeave = () => {
+  // Keeps what has been answered, to finish another time.
+  const saveForLater = () => {
     saveFeedback(resource.id, toFeedbackFields(answers))
     navigate(exit.to)
   }
@@ -11341,9 +11336,9 @@ export function FeedbackPage() {
           <p className="min-w-0 truncate text-sm text-muted-foreground">
             Feedback on <span className="font-medium text-foreground">{resource.name}</span>
           </p>
-          <Button variant="ghost" size="sm" onClick={leave}>
+          <Button variant="ghost" size="sm" onClick={cancel}>
             <X data-icon="inline-start" />
-            Exit
+            Close
             <span className="sr-only">, back to {exit.label}</span>
           </Button>
         </div>
@@ -11357,27 +11352,42 @@ export function FeedbackPage() {
           headingRef={heading}
           title={questionTitle(step, resource)}
           intro={INTROS[step]}
+          small={step === 'used'}
           onBack={step === 'used' ? undefined : back}
           onNext={next}
-          nextLabel={following === 'done' ? 'Send feedback' : 'Next'}
+          nextLabel={
+            following === 'done'
+              ? answers.used === 'No'
+                ? 'Finish'
+                : 'Send feedback'
+              : step === 'used'
+                ? 'Share detailed feedback'
+                : 'Next'
+          }
+          centered={step === 'used'}
           nextDisabled={!isAnswered(step, answers)}
         >
           <Question step={step} answers={answers} onAnswer={answer} />
         </FlowQuestion>
       )}
 
-      <AlertDialog open={savedOnExit} onOpenChange={setSavedOnExit}>
+      <AlertDialog open={confirmingCancel} onOpenChange={setConfirmingCancel}>
         <AlertDialogContent>
+          <Button variant="ghost" size="icon-sm" className="absolute top-2 right-2" onClick={() => setConfirmingCancel(false)}>
+            <X />
+            <span className="sr-only">Close, keep working on my feedback</span>
+          </Button>
           <AlertDialogHeader>
-            <AlertDialogTitle>Thanks for what you’ve shared so far</AlertDialogTitle>
+            <AlertDialogTitle>Save your progress?</AlertDialogTitle>
             <AlertDialogDescription>
-              Your feedback will be published. Your answers count toward the resource’s rating and the Provider can see them. The more detail you can provide, the better this resource can be improved for other organizations.
+              Your answers help the Provider improve this resource for other organizations, and the more detail you can share, the better.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            {/* Stays in the flow, saving nothing yet. */}
-            <AlertDialogCancel onClick={() => setSavedOnExit(false)}>Complete my review</AlertDialogCancel>
-            <AlertDialogAction onClick={publishAndLeave}>Publish feedback</AlertDialogAction>
+            <AlertDialogCancel variant="ghost" onClick={() => navigate(exit.to)}>
+              Discard progress
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={saveForLater}>Save and exit</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -11389,10 +11399,6 @@ function questionTitle(step: FeedbackStep, resource: Resource): string {
   switch (step) {
     case 'used':
       return \`Did you use \${resource.name}?\`
-    case 'reason':
-      return 'What got in the way?'
-    case 'rating':
-      return 'Overall, how would you rate your experience?'
     case 'goal':
       return 'What was your goal in using it?'
     case 'helped':
@@ -11409,10 +11415,7 @@ function questionTitle(step: FeedbackStep, resource: Resource): string {
 }
 
 /** The line under each question. */
-const INTROS: Record<FeedbackStep, ReactNode> = {
-  used: 'Your answers help Providers shape resources around communities like yours.',
-  reason: 'Pick the closest reason.',
-  rating: 'Think about the whole experience, from finding it to using it.',
+const INTROS: Partial<Record<FeedbackStep, ReactNode>> = {
   goal: 'A sentence or two is plenty.',
   helped: 'Be honest: low scores help Providers just as much as high ones.',
   fit: 'Think about language, culture and how people in your community live.',
@@ -11440,31 +11443,55 @@ function Question({ step, answers: a, onAnswer }: QuestionProps) {
   switch (step) {
     case 'used':
       return (
-        <div className={grid}>
-          {(['Yes', 'No'] as const).map((v) => (
-            <AnswerOption key={v} selected={a.used === v} onToggle={() => set({ used: a.used === v ? '' : v })}>
-              {v}
-            </AnswerOption>
-          ))}
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-wrap justify-center gap-3">
+            {(['Yes', 'No'] as const).map((v) => (
+              <AnswerOption key={v} className="w-auto pr-6" selected={a.used === v} onToggle={() => set({ used: a.used === v ? '' : v })}>
+                {v}
+              </AnswerOption>
+            ))}
+          </div>
+          {a.used === 'Yes' && (
+            <div className="mt-8 flex flex-col gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2">
+              <h2 className="text-center font-heading text-3xl font-semibold tracking-tight text-balance md:text-4xl">Overall, how would you rate your experience?</h2>
+              <p className="text-center text-base">Think about the whole experience, from finding it to using it.</p>
+              <StarAnswer value={a.rating} onChange={(rating) => set({ rating })} />
+              {a.rating > 0 && (
+                <Alert className="mt-4">
+                  <CircleCheck />
+                  <AlertTitle>Thank you for your feedback</AlertTitle>
+                  <AlertDescription>
+                    We’ve got your rating. The more detail you can provide, the better this resource can be improved for other organizations.
+                  </AlertDescription>
+                </Alert>
+              )}
+            </div>
+          )}
+          {a.used === 'No' && (
+            <div className="flex flex-col gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2">
+              <h2 className="text-center font-heading text-xl font-semibold tracking-tight">What got in the way?</h2>
+              <div className={grid}>
+                {NOT_USED_REASONS.map((r) => (
+                  <AnswerOption
+                    key={r}
+                    selected={a.reason === r}
+                    onToggle={() => set({ reason: a.reason === r ? '' : r })}
+                    hint={r === NOT_YET ? 'You can rate it once you have' : undefined}
+                  >
+                    {r}
+                  </AnswerOption>
+                ))}
+              </div>
+              {a.reason !== '' && a.reason !== NOT_YET && (
+                <Alert>
+                  <CircleCheck />
+                  <AlertDescription>Thanks for your feedback. It will be shared with the Provider.</AlertDescription>
+                </Alert>
+              )}
+            </div>
+          )}
         </div>
       )
-    case 'reason':
-      return (
-        <div className={grid}>
-          {NOT_USED_REASONS.map((r) => (
-            <AnswerOption
-              key={r}
-              selected={a.reason === r}
-              onToggle={() => set({ reason: a.reason === r ? '' : r })}
-              hint={r === NOT_YET ? 'You can rate it once you have' : undefined}
-            >
-              {r}
-            </AnswerOption>
-          ))}
-        </div>
-      )
-    case 'rating':
-      return <StarAnswer value={a.rating} onChange={(rating) => set({ rating })} />
     case 'goal':
       return (
         <FlowTextarea
@@ -11645,20 +11672,13 @@ function Done({ resource, providerName, exit, heading }: DoneProps) {
           </p>
         )}
       </div>
-      <div className="flex flex-wrap justify-center gap-2">
-        <Button asChild size="lg">
-          <Link to={exit.to}>Back to {exit.label}</Link>
-        </Button>
-        {exit.to !== explorePaths.resource(resource.id) && (
-          <Button asChild size="lg" variant="outline">
-            <Link to={explorePaths.resource(resource.id)}>View resource</Link>
-          </Button>
-        )}
-      </div>
+      <Button asChild size="lg">
+        <Link to={exit.to}>Done</Link>
+      </Button>
     </section>
   )
 }
-`,Ti=`import { ArrowRight, Check, ChevronDown, CircleCheck, LoaderCircle, MessageSquarePlus, Pencil, RotateCcw, X } from 'lucide-react'
+`,Di=`import { ArrowRight, Check, ChevronDown, CircleCheck, LoaderCircle, MessageSquarePlus, Pencil, RotateCcw, X } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { explorePaths } from '@/app/paths'
@@ -11788,17 +11808,17 @@ export function FindPage() {
   }, [step])
 
   /**
-   * Explore with the answers as filters (user decision). The search saves first, so Explore's
+   * Resources with the answers as filters (user decision). The search saves first, so the results'
    * banner can lead back to it.
    */
-  const toExplore = () => {
+  const toResources = () => {
     const id = store(step, answers)
-    navigate({ pathname: explorePaths.home, search: exploreSearch('browse', { ...findExploreFilters(step, answers), fromFind: id }) })
+    navigate({ pathname: explorePaths.resources, search: exploreSearch('browse', { ...findExploreFilters(step, answers), fromFind: id }) })
   }
   const next = () => {
     const to = nextStep(step, answers)
     // The end of the flow (the last question, "I don't know" or "None of these").
-    if (to === 'results') toExplore()
+    if (to === 'results') toResources()
     else go(to, answers)
   }
   // A fresh search (not the saved one being worked on), so saving later doesn't overwrite it.
@@ -11860,7 +11880,7 @@ export function FindPage() {
         <Options step={step} answers={answers} onAnswer={answer} onRequest={() => setRequestOpen(true)} />
       </FlowQuestion>
 
-      <LiveResults data={data} answers={answers} results={results} onAllResults={toExplore} />
+      <LiveResults data={data} answers={answers} results={results} onAllResults={toResources} />
 
       <RequestDialog open={requestOpen} onOpenChange={setRequestOpen} answers={answers} />
     </div>
@@ -12244,7 +12264,7 @@ function LiveResults({ data, answers, results, onAllResults }: LiveResultsProps)
     </>
   )
 }
-`,Ei=`import { useState } from 'react'
+`,Oi=`import { useState } from 'react'
 import { networkPath } from '@/app/paths'
 import { CurrentlyUsing, PickUp } from '@/components/home/currently-using'
 import { FeedbackHighlight } from '@/components/home/feedback-highlight'
@@ -12323,7 +12343,7 @@ function NetworkUpdates({ data, cpId, className }: { data: DemoData; cpId: Commu
     </Card>
   )
 }
-`,Di=`import { FolderPlus, MessageSquarePlus, PackageOpen, Plus } from 'lucide-react'
+`,ki=`import { FolderPlus, MessageSquarePlus, PackageOpen, Plus } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
@@ -12557,7 +12577,7 @@ export function PendingFeedbackPage({ accountType, trail }: ScreenPageProps) {
     </>
   )
 }
-`,Oi=`import { Navigate } from 'react-router'
+`,Ai=`import { Navigate } from 'react-router'
 import { networkPath } from '@/app/paths'
 import { PageHeader } from '@/components/layout/page-header'
 import { OrganizationsView } from '@/components/network/organizations-view'
@@ -12584,7 +12604,7 @@ export function NetworkRedirect({ accountType, trail }: ScreenPageProps) {
   const kinds = path === 'my-network/all/providers' ? ['provider' as const] : path === 'my-network/all/community-partners' ? ['community-partner' as const] : []
   return <Navigate to={\`/\${accountType}/explore\${networkSearch('all', { kinds }, 'organizations')}\`} replace />
 }
-`,ki=`import { PackageOpen } from 'lucide-react'
+`,ji=`import { PackageOpen } from 'lucide-react'
 import { useParams } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
 import { resourcePagePath } from '@/app/paths'
@@ -12657,7 +12677,7 @@ export function OrgResourcesPage({ accountType, trail }: ScreenPageProps) {
     </>
   )
 }
-`,Ai=`import { Pencil } from 'lucide-react'
+`,Mi=`import { Pencil } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
@@ -12828,7 +12848,7 @@ function CommunityPartnerProfile({ organizationId, crumbs }: { organizationId: C
     </>
   )
 }
-`,ji=`import { Construction, SearchX } from 'lucide-react'
+`,Ni=`import { Construction, SearchX } from 'lucide-react'
 import { Link } from 'react-router'
 import { PageHeader } from '@/components/layout/page-header'
 import { BackLink, type Crumb } from '@/components/layout/back-link'
@@ -12907,7 +12927,7 @@ export function NotFoundPage({ back }: NotFoundPageProps) {
     </Empty>
   )
 }
-`,Mi=`import { History, PackageOpen, Pencil } from 'lucide-react'
+`,Pi=`import { History, PackageOpen, Pencil } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
@@ -13087,7 +13107,7 @@ function ProviderProfile({ organizationId, crumbs }: { organizationId: ProviderI
     </>
   )
 }
-`,Ni=`import { ArrowUpRight, MessageSquare, History } from 'lucide-react'
+`,Fi=`import { ArrowUpRight, MessageSquare, History } from 'lucide-react'
 import { useEffect, useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
@@ -13203,7 +13223,7 @@ function ResourceDetail({ resource, data, communityPartnerId, crumbs, url }: Res
           aria-label="Save and rate"
           className="flex flex-col gap-4 md:sticky md:top-20 md:col-span-4 md:self-start lg:col-span-3"
         >
-          <ResourceImage className="aspect-video md:aspect-square" />
+          <ResourceImage src={resource.image_url} className="aspect-video md:aspect-square" />
           <div className="flex flex-col gap-2">
             <SaveToList resourceId={resource.id} />
             <p className="text-center text-sm text-muted-foreground">
@@ -13514,7 +13534,304 @@ function MoreResources({ title, resources, providerOf, ratingOf }: MoreResources
     </Card>
   )
 }
-`,Pi=`import { useParams } from 'react-router'
+`,Ii=`import { ArrowLeft, Bookmark, ChevronDown, Compass, RotateCcw, SlidersHorizontal, X } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
+import { useShallow } from 'zustand/react/shallow'
+import { explorePaths, myResourcesPaths } from '@/app/paths'
+import { ExploreSidebar } from '@/components/explore/explore-sidebar'
+import { FilterChips } from '@/components/filters/filter-chips'
+import { FiltersLayout } from '@/components/filters/filters-layout'
+import { PageHeader } from '@/components/layout/page-header'
+import { ResourceCard } from '@/components/resource/resource-card'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import {
+  exploreSearch,
+  filterResources,
+  filterTags,
+  hasFilters,
+  readFilters,
+  sameFilters,
+  sortResources,
+  type ExploreFilters,
+  type ExploreNavState,
+} from '@/domain/explore'
+import { guidedSearchFilters } from '@/domain/guided-search'
+import { resourceRating, savedByCount } from '@/domain/selectors'
+import { EXPLORE_SORTS, type DemoData, type ExploreSort, type GuidedSearch, type Resource } from '@/domain/types'
+import { plural } from '@/lib/format'
+import { cn } from '@/lib/utils'
+import { useDemoStore } from '@/store/demo-store'
+
+/**
+ * Resources for Community Partners: every resource with the full filters (type, community goal,
+ * audience, what it helps with, saved searches), sort and saved searches. Split from Explore
+ * (user decision, December 2026): Explore is for quick discovery, this is for people who know
+ * what to filter for. Filters live in the URL.
+ */
+export function ResourcesPage() {
+  const [params] = useSearchParams()
+  const navigate = useNavigate()
+  const data = useDemoStore((s) => s.data)
+  const guidedSearches = useDemoStore(
+    useShallow((s) => s.data.guidedSearches.filter((x) => x.community_partner_id === s.session.communityPartnerId)),
+  )
+  const recordSearch = useDemoStore((s) => s.recordSearch)
+
+  const filters = readFilters(params)
+  const go = (next: Partial<ExploreFilters> = {}, state?: ExploreNavState) =>
+    navigate({ search: exploreSearch('browse', { ...filters, ...next }) }, { state })
+
+  const sidebar = (bare: boolean, onNavigate?: () => void) => (
+    <ExploreSidebar data={data} filters={filters} guidedSearches={guidedSearches} bare={bare} onNavigate={onNavigate} />
+  )
+  // Remember the last filtered search, for "Continue your last search" on Home.
+  const search = hasFilters(filters) ? exploreSearch('browse', filters).slice(1) : null
+  useEffect(() => {
+    if (search) recordSearch(search)
+  }, [search, recordSearch])
+
+  const activeCount =
+    (filters.query ? 1 : 0) + filters.categories.length + filters.goals.length + filters.audiences.length + filters.barriers.length
+
+  return (
+    <>
+      <PageHeader title="Resources" description="Every resource on The Link. Filter, sort or open a saved search." />
+      <FiltersLayout
+        header={(filtersButton) => (
+          <ResultsHeader data={data} filters={filters} guidedSearches={guidedSearches} go={go} filtersButton={filtersButton} />
+        )}
+        sidebar={sidebar}
+        description="Filter by type, community goal, audience or a saved search."
+        activeCount={activeCount}
+      >
+        {() => <Browse data={data} filters={filters} guidedSearches={guidedSearches} go={go} />}
+      </FiltersLayout>
+    </>
+  )
+}
+
+interface BrowseProps {
+  data: DemoData
+  filters: ExploreFilters
+  guidedSearches: GuidedSearch[]
+  go: (next?: Partial<ExploreFilters>, state?: ExploreNavState) => void
+  filtersButton: ReactNode
+}
+
+/** The results heading (the count), top left, with sort and saved searches. */
+function ResultsHeader({ data, filters, guidedSearches, go, filtersButton }: BrowseProps) {
+  const location = useLocation()
+  const findMoved = Boolean((location.state as ExploreNavState | null)?.findMoved)
+  const count = filterResources(data, filters).length
+  return (
+    <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+      <h2 className="font-heading text-xl font-semibold tracking-tight" aria-live="polite">
+        {plural(count, 'resource')}
+      </h2>
+      <div className="flex flex-wrap items-center gap-2">
+        {filtersButton}
+        <Select value={filters.sort} onValueChange={(v) => go({ sort: v as ExploreSort })}>
+          <SelectTrigger className="w-48" aria-label="Sort by">
+            <span className="text-muted-foreground">Sort:</span>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {(Object.keys(EXPLORE_SORTS) as ExploreSort[]).map((s) => (
+              <SelectItem key={s} value={s}>
+                {EXPLORE_SORTS[s]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            {/* The key replays the nudge each time a search moves here. */}
+            <Button key={findMoved ? location.key : 'still'} variant="outline" className={cn(findMoved && 'find-nudge')}>
+              <Bookmark data-icon="inline-start" />
+              Saved searches
+              <ChevronDown data-icon="inline-end" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-56">
+            {/* Searches are saved only from Help me find a resource (user decision). */}
+            {guidedSearches.length === 0 ? (
+              <p className="px-2 py-1.5 text-sm text-muted-foreground">
+                No saved searches yet. Help me find a resource saves them.
+              </p>
+            ) : (
+              guidedSearches.map((g) => (
+                <DropdownMenuItem key={g.id} onSelect={() => go(guidedSearchFilters(g))}>
+                  <Compass />
+                  {g.name}
+                </DropdownMenuItem>
+              ))
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </div>
+  )
+}
+
+function Browse({ data, filters, guidedSearches, go }: Omit<BrowseProps, 'filtersButton'>) {
+  const location = useLocation()
+  // Results from Help me find a resource just ended: point to Saved searches (user decision).
+  const findMoved = Boolean((location.state as ExploreNavState | null)?.findMoved)
+  const fromFind = guidedSearches.find((g) => g.id === filters.fromFind)
+  const results = sortResources(data, filterResources(data, filters), filters.sort)
+  const chips = filterTags(filters)
+  const clearAll = { query: '', categories: [], subcategories: [], goals: [], audiences: [], barriers: [] }
+  /** The removable filter chips: on the page, or inside the Help me find a resource banner. */
+  const chipList = (inBanner: boolean) => (
+    <FilterChips
+      chips={chips.map((c) => ({ id: c.label, label: c.label, onRemove: () => go(c.clear) }))}
+      onClearAll={() => go(clearAll)}
+      onMuted={inBanner}
+    />
+  )
+
+  return (
+    <>
+      {findMoved && (
+        <p role="status" className="sr-only">
+          Your search from Help me find a resource is under Saved searches.
+        </p>
+      )}
+
+      {fromFind ? (
+        <FromFindBanner
+          search={fromFind}
+          filters={filters}
+          chips={chips.length > 0 && chipList(true)}
+          onReset={() => go({ ...guidedSearchFilters(fromFind), sort: filters.sort })}
+          onDismiss={() => go({ fromFind: '' }, { findMoved: true })}
+        />
+      ) : (
+        chipList(false)
+      )}
+
+      {results.length === 0 ? (
+        <Empty className="border border-dashed">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <SlidersHorizontal />
+            </EmptyMedia>
+            <EmptyTitle>No resources match</EmptyTitle>
+            <EmptyDescription>Try removing a filter or searching for something broader.</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button variant="outline" onClick={() => go(clearAll)}>
+              Clear filters
+            </Button>
+          </EmptyContent>
+        </Empty>
+      ) : (
+        <ResultList data={data} resources={results} />
+      )}
+    </>
+  )
+}
+
+interface FromFindBannerProps {
+  search: GuidedSearch
+  filters: ExploreFilters
+  chips: ReactNode
+  onReset: () => void
+  onDismiss: () => void
+}
+
+/**
+ * Results opened from Help me find a resource (user decision): Refine search (back to that search), the
+ * filters it set (folded away to start), Reset once they've changed, and Dismiss. It stays
+ * while the partner edits those filters; picking one from the sidebar ends it.
+ */
+function FromFindBanner({ search, filters, chips, onReset, onDismiss }: FromFindBannerProps) {
+  const original = guidedSearchFilters(search)
+  const changed = !sameFilters(filters, { ...original, sort: filters.sort })
+  const [open, setOpen] = useState('')
+  return (
+    <section aria-label="Your search" className="flex flex-col rounded-lg bg-muted">
+      <div className="flex items-start gap-2 p-3 sm:pl-4">
+        <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-start gap-2 text-sm">
+            <Compass aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+            <span>
+              Results from your search <span className="font-medium">{search.name}</span>
+            </span>
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button asChild variant="outline" size="sm" className="bg-background">
+              <Link to={\`\${explorePaths.find}?\${search.search}&saved=\${search.id}\`}>
+                <ArrowLeft data-icon="inline-start" />
+                Refine search
+              </Link>
+            </Button>
+          </div>
+        </div>
+        <Button variant="ghost" size="icon-sm" onClick={onDismiss} aria-label="Dismiss, your search stays under Saved searches">
+          <X />
+        </Button>
+      </div>
+      {chips && (
+        <Accordion type="single" collapsible value={open} onValueChange={setOpen} className="border-t border-background px-3 sm:px-4">
+          <AccordionItem value="filters">
+            <div className="flex items-center gap-2">
+              <AccordionTrigger className="flex-none">{open ? 'Hide filters' : 'Show filters'}
+                {changed && <span className="font-normal text-muted-foreground">(changed)</span>}</AccordionTrigger>
+              {changed && (
+                <Button variant="ghost" size="sm" className="motion-safe:animate-in motion-safe:fade-in" onClick={onReset}>
+                  <RotateCcw data-icon="inline-start" />
+                  Reset search
+                </Button>
+              )}
+            </div>
+            <AccordionContent className="pb-3">{chips}</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      )}
+    </section>
+  )
+}
+
+function ResultList({ data, resources }: { data: DemoData; resources: Resource[] }) {
+  const cpId = useDemoStore((s) => s.session.communityPartnerId)
+  return (
+    <ul className="flex flex-col gap-4">
+      {resources.map((r) => (
+        <li key={r.id}>
+          <ResourceCard
+            size="lg"
+            resource={r}
+            provider={data.providers.find((p) => p.id === r.provider_id)}
+            rating={resourceRating(data, r.id)}
+            to={explorePaths.resource(r.id)}
+            savedBy={savedByCount(data, r.id)}
+            ownRating={data.feedback.find((f) => f.resource_id === r.id && f.community_partner_id === cpId)?.experience_rating ?? null}
+            save="full"
+            action={
+              <Button asChild>
+                <Link to={myResourcesPaths.review(r.id)}>
+                  Review resource<span className="sr-only"> {r.name}</span>
+                </Link>
+              </Button>
+            }
+          />
+        </li>
+      ))}
+    </ul>
+  )
+}
+`,Li=`import { useParams } from 'react-router'
 import { screenCrumbs } from '@/app/screen-crumbs'
 import { paramSamples } from '@/app/screen-params'
 import type { Screen } from '@/app/sitemap'
@@ -13571,7 +13888,7 @@ export function ScreenPage({ accountType, trail }: ScreenPageProps) {
     />
   )
 }
-`,Fi=`import { create } from 'zustand'
+`,Ri=`import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { createSeed } from '@/data/seed'
 import type {
@@ -13590,7 +13907,7 @@ import * as workflow from '@/domain/workflow'
  * Bump whenever the shape of DemoData or the seed data changes (including CSV edits).
  * Saved data with any other version is discarded and the seed is loaded.
  */
-export const SCHEMA_VERSION = 15
+export const SCHEMA_VERSION = 16
 export const STORAGE_KEY = 'htlink-demo'
 
 export interface Session {
@@ -13745,7 +14062,7 @@ export const useDemoStore = create<DemoState>()(
     },
   ),
 )
-`,Ii=`// Turns any CSS colour the browser understands into sRGB, so the guide can show
+`,zi=`// Turns any CSS colour the browser understands into sRGB, so the guide can show
 // hex values and WCAG contrast ratios for the live stylesheet.
 
 export type Rgba = [number, number, number, number]
@@ -13805,7 +14122,7 @@ export function contrastRatio(foreground: Rgba, background: Rgba): number {
   const bg = luminance(background)
   return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
 }
-`,Li=`import { Badge } from '@/components/ui/badge'
+`,Bi=`import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { contrastRatio, resolveToken, toHex, toRgba } from './color'
 import { Code, Section, useMeasured } from './parts'
@@ -13995,7 +14312,7 @@ function TokenCard({ base, foreground, rgba }: { base: string; foreground?: stri
     </Card>
   )
 }
-`,Ri=`// One entry per shadcn component the prototype uses. Variant and size names are
+`,Vi=`// One entry per shadcn component the prototype uses. Variant and size names are
 // read from each component's source file, so a new variant shows up here by itself.
 import type { ComponentProps, ReactNode } from 'react'
 import { Bookmark, ChevronRight, Inbox, MoreHorizontal, Plus, Trash2, Search } from 'lucide-react'
@@ -14912,7 +15229,7 @@ const ENTRIES: ComponentEntry[] = [
 
 /** Every entry, in alphabetical order. */
 export const COMPONENTS = [...ENTRIES].sort((a, b) => a.name.localeCompare(b.name))
-`,zi=`import { useRef, useState } from 'react'
+`,Hi=`import { useRef, useState } from 'react'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { COMPONENTS, type ComponentEntry } from './component-demos'
 import { ClassNames, Code, DeviceFrame, OverlayFrame, SubHeading } from './parts'
@@ -15009,7 +15326,7 @@ export function ComponentsTab() {
     </div>
   )
 }
-`,Bi=`// Shows hover, focus and pressed states without a pointer.
+`,Ui=`// Shows hover, focus and pressed states without a pointer.
 //
 // It copies the app's own stylesheet and rewrites each \`:hover\`, \`:focus\`,
 // \`:focus-visible\`, \`:focus-within\` and \`:active\` so the same rule also matches
@@ -15054,7 +15371,7 @@ export async function installForcedStates() {
   el.textContent = css
   window.dispatchEvent(new Event(STYLES_CHANGED))
 }
-`,Vi=`import { useRef } from 'react'
+`,Wi=`import { useRef } from 'react'
 import { Code, Section, useMeasured } from './parts'
 import { appSources, radiusTokens, utilityUsage } from './source'
 
@@ -15224,7 +15541,7 @@ function ElevationSample({ className, label, note }: { className: string; label:
     </div>
   )
 }
-`,Hi=`import { StrictMode } from 'react'
+`,Gi=`import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 // The prototype's own stylesheet: the style guide has no CSS of its own.
 import '@/index.css'
@@ -15244,7 +15561,7 @@ createRoot(document.getElementById('root')!).render(
 void installForcedStates()
 // Keep the forced states and measured values in step when the stylesheet changes in dev.
 import.meta.hot?.on('vite:afterUpdate', () => void installForcedStates())
-`,Ui=`import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+`,Ki=`import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { STYLES_CHANGED, type ForcedState } from './forced-states'
@@ -15509,7 +15826,7 @@ export function ClassNames({ target }: { target: React.RefObject<HTMLElement | n
     </details>
   )
 }
-`,Wi=`import { useState, type ReactNode } from 'react'
+`,qi=`import { useState, type ReactNode } from 'react'
 import { MemoryRouter } from 'react-router'
 import { AlsoWaitingRow, NextToReview } from '@/components/home/pending-banner'
 import { NotInterestedMenu } from '@/components/explore/not-interested-menu'
@@ -16008,7 +16325,7 @@ export function ResourceCardsTab() {
     </MemoryRouter>
   )
 }
-`,Gi=`import { useEffect, useState } from 'react'
+`,Ji=`import { useEffect, useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ColourTab } from './colour-tab'
 import { COMPONENTS } from './component-demos'
@@ -16083,7 +16400,7 @@ export function FrameView({ id, open }: { id: string; open: boolean }) {
     </div>
   )
 }
-`,Ki=`import { useRef } from 'react'
+`,Yi=`import { useRef } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Code, Section, useMeasured } from './parts'
 import { fontTokens, utilityUsage } from './source'
@@ -16277,8 +16594,8 @@ export function TypographyTab() {
     </div>
   )
 }
-`,qi=`/// <reference types="vite/client" />
-`,Ji=`@import "tailwindcss";
+`,Xi=`/// <reference types="vite/client" />
+`,Zi=`@import "tailwindcss";
 @import "tw-animate-css";
 @import "./components/ui/shadcn.css";
 @import "@fontsource-variable/inter";
@@ -16454,4 +16771,4 @@ export function TypographyTab() {
     }
   }
 }
-`,W=Object.fromEntries(Object.entries(Object.assign({"/src/App.tsx":xn,"/src/app/navigation.ts":Sn,"/src/app/paths.ts":Cn,"/src/app/router.tsx":wn,"/src/app/screen-crumbs.ts":Tn,"/src/app/screen-params.ts":En,"/src/app/sitemap.ts":Dn,"/src/app/visit-history.ts":On,"/src/components/explore/explore-picks.tsx":kn,"/src/components/explore/explore-sidebar.tsx":An,"/src/components/explore/goal-tiles.tsx":jn,"/src/components/explore/not-interested-menu.tsx":Mn,"/src/components/explore/type-tiles.tsx":Nn,"/src/components/filters/filter-chips.tsx":Pn,"/src/components/filters/filter-group.tsx":Fn,"/src/components/filters/filters-layout.tsx":In,"/src/components/find/answer-option.tsx":Ln,"/src/components/find/find-dialogs.tsx":Rn,"/src/components/find/find-prompt.tsx":zn,"/src/components/find/match-card.tsx":Bn,"/src/components/flow/flow-progress.tsx":Vn,"/src/components/flow/flow-question.tsx":Hn,"/src/components/flow/flow-textarea.tsx":Un,"/src/components/home/currently-using.tsx":Wn,"/src/components/home/feedback-highlight.tsx":Gn,"/src/components/home/home-hero.tsx":Kn,"/src/components/home/pending-banner.tsx":qn,"/src/components/home/picks.tsx":Jn,"/src/components/home/tile-heading.tsx":Yn,"/src/components/home/update-type-filter.tsx":Xn,"/src/components/home/updates-feed.tsx":Zn,"/src/components/layout/app-shell.tsx":Qn,"/src/components/layout/back-link.tsx":$n,"/src/components/layout/org-avatar.tsx":er,"/src/components/layout/page-header.tsx":tr,"/src/components/layout/profile-menu.tsx":nr,"/src/components/layout/screen-links.tsx":rr,"/src/components/layout/search-field.tsx":ir,"/src/components/layout/top-nav.tsx":ar,"/src/components/my-resources/list-name-dialog.tsx":or,"/src/components/my-resources/list-panel.tsx":sr,"/src/components/my-resources/my-lists.tsx":cr,"/src/components/my-resources/my-reviews.tsx":lr,"/src/components/my-resources/rating-summary.tsx":ur,"/src/components/my-resources/saved-resource-actions.tsx":dr,"/src/components/my-resources/saved-resource-card.tsx":fr,"/src/components/my-resources/saved-resources-table.tsx":pr,"/src/components/my-resources/side-menu.tsx":mr,"/src/components/my-resources/status-overview.tsx":hr,"/src/components/my-resources/status-select.tsx":gr,"/src/components/network/network-sidebar.tsx":_r,"/src/components/network/org-card.tsx":vr,"/src/components/network/org-result.tsx":yr,"/src/components/network/organizations-view.tsx":br,"/src/components/network/recommended-orgs.tsx":xr,"/src/components/organization/activity-feed.tsx":Sr,"/src/components/organization/link-button.tsx":Cr,"/src/components/organization/links-card.tsx":wr,"/src/components/organization/org-avatar-link.tsx":Tr,"/src/components/organization/org-details-card.tsx":Er,"/src/components/organization/org-profile-header.tsx":Dr,"/src/components/organization/org-resources-card.tsx":Or,"/src/components/organization/provider-details-card.tsx":kr,"/src/components/organization/provider-stats-card.tsx":Ar,"/src/components/resource/detail-list.tsx":jr,"/src/components/resource/feedback-entry.tsx":Mr,"/src/components/resource/org-stack.tsx":Nr,"/src/components/resource/rate-resource.tsx":Pr,"/src/components/resource/resource-card.tsx":Fr,"/src/components/resource/resource-image.tsx":Ir,"/src/components/resource/save-to-list.tsx":Lr,"/src/components/resource/star-rating.tsx":Rr,"/src/components/resource/update-entry.tsx":zr,"/src/components/ui/accordion.tsx":Br,"/src/components/ui/alert-dialog.tsx":Vr,"/src/components/ui/avatar.tsx":Hr,"/src/components/ui/badge.tsx":Ur,"/src/components/ui/button.tsx":Wr,"/src/components/ui/card.tsx":Gr,"/src/components/ui/checkbox.tsx":Kr,"/src/components/ui/dialog.tsx":qr,"/src/components/ui/dropdown-menu.tsx":Jr,"/src/components/ui/empty.tsx":Yr,"/src/components/ui/input-group.tsx":Xr,"/src/components/ui/input.tsx":Zr,"/src/components/ui/item.tsx":Qr,"/src/components/ui/label.tsx":$r,"/src/components/ui/navigation-menu.tsx":ei,"/src/components/ui/select.tsx":ti,"/src/components/ui/separator.tsx":ni,"/src/components/ui/sheet.tsx":ri,"/src/components/ui/sonner.tsx":ii,"/src/components/ui/table.tsx":ai,"/src/components/ui/tabs.tsx":oi,"/src/components/ui/textarea.tsx":si,"/src/components/ui/tooltip.tsx":ci,"/src/data/csv.ts":li,"/src/data/seed.ts":ui,"/src/domain/explore.ts":di,"/src/domain/feedback-flow.ts":fi,"/src/domain/guided-search.ts":pi,"/src/domain/home.ts":mi,"/src/domain/network.ts":hi,"/src/domain/selectors.ts":gi,"/src/domain/types.ts":_i,"/src/domain/workflow.ts":vi,"/src/lib/format.ts":yi,"/src/lib/toggle.ts":bi,"/src/lib/utils.ts":xi,"/src/main.tsx":Si,"/src/pages/explore-page.tsx":Ci,"/src/pages/feedback-page.tsx":wi,"/src/pages/find-page.tsx":Ti,"/src/pages/home-page.tsx":Ei,"/src/pages/my-resources-page.tsx":Di,"/src/pages/network-page.tsx":Oi,"/src/pages/org-resources-page.tsx":ki,"/src/pages/organization-page.tsx":Ai,"/src/pages/placeholder-page.tsx":ji,"/src/pages/provider-profile-page.tsx":Mi,"/src/pages/resource-page.tsx":Ni,"/src/pages/screen-page.tsx":Pi,"/src/store/demo-store.ts":Fi,"/src/style-guide/color.ts":Ii,"/src/style-guide/colour-tab.tsx":Li,"/src/style-guide/component-demos.tsx":Ri,"/src/style-guide/components-tab.tsx":zi,"/src/style-guide/forced-states.ts":Bi,"/src/style-guide/layout-tab.tsx":Vi,"/src/style-guide/main.tsx":Hi,"/src/style-guide/parts.tsx":Ui,"/src/style-guide/resource-cards-tab.tsx":Wi,"/src/style-guide/style-guide.tsx":Gi,"/src/style-guide/typography-tab.tsx":Ki,"/src/vite-env.d.ts":qi})).filter(([e])=>!e.startsWith(`/src/style-guide/`)).map(([e,t])=>[e.slice(1),t])),Yi=`src/index.css`;function Xi(e,t){let n=e.indexOf(`${t} {`);if(n<0)return``;let r=e.indexOf(`{`,n),i=0;for(let t=r;t<e.length;t++)if(e[t]===`{`)i++;else if(e[t]===`}`&&--i===0)return e.slice(r+1,t);return``}function Zi(e){return[...e.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(e=>({name:e[1],value:e[2].trim()}))}var Qi=Zi(Xi(Ji,`:root`)),$i=Zi(Xi(Ji,`@theme inline`)),ea=Qi.filter(e=>/^(oklch|oklab|lab|lch|rgb|hsl|#)/.test(e.value)),ta=Ji.includes(`.dark {`),na=[...Qi.filter(e=>e.name===`radius`),...$i.filter(e=>e.name.startsWith(`radius-`))],ra=$i.filter(e=>e.name.startsWith(`font-`));function G(e,t,n=0){let r=e.indexOf(`variants: {`,n);if(r<0)return[];let i=e.slice(r).search(RegExp(`\\b${t}:\\s*\\{`));return i<0?[]:ia(e,e.indexOf(`{`,r+i))}function ia(e,t){let n=[],r=0;for(let i=t;i<e.length;i++){let t=e[i];if(t===`"`||t===`'`||t==="`"){let a=i+1;for(;a<e.length&&(e[a]!==t||e[a-1]===`\\`);)a++;r===1&&/^\s*:/.test(e.slice(a+1,a+4))&&n.push(e.slice(i+1,a)),i=a}else if(t===`{`)r++;else if(t===`}`&&--r===0)break;else if(r===1&&/[A-Za-z_$]/.test(t)&&/[{,\s]/.test(e[i-1])){let t=/^([\w$]+)\s*:/.exec(e.slice(i,i+40));t&&(n.push(t[1]),i+=t[1].length-1)}}return n}function K(e){return W[`src/components/ui/${e}.tsx`]??``}function aa(e){return Object.entries(W).filter(([t,n])=>!t.startsWith(`src/components/ui/`)&&n.includes(`@/components/ui/${e}'`)).map(([e])=>e.replace(/^src\//,``)).sort()}function q(e){let t=new Map;for(let n of Object.values(W))for(let r of n.matchAll(e)){let e=r[1]??``;t.set(e,(t.get(e)??0)+1)}return t}var oa=ea.map(e=>e.name),sa=e=>oa.includes(e),ca=e=>e===`background`?`foreground`:`${e}-foreground`,la=oa.filter(e=>!e.endsWith(`foreground`)).map(e=>({base:e,foreground:sa(ca(e))?ca(e):void 0})),ua=[{title:`Surfaces`,description:`Page, card and popover backgrounds, each with its text colour.`,match:e=>[`background`,`card`,`popover`].includes(e)},{title:`Actions and emphasis`,description:`Buttons, badges, selected and muted areas.`,match:e=>[`primary`,`secondary`,`muted`,`accent`,`destructive`].includes(e)},{title:`Lines and focus`,description:`Borders, input outlines and the focus ring.`,match:e=>[`border`,`input`,`ring`].includes(e)},{title:`Charts`,description:`Defined by the theme. No charts in the prototype yet.`,match:e=>e.startsWith(`chart-`)}],da=ua.map(e=>({...e,families:la.filter(t=>e.match(t.base))})),fa=la.filter(e=>!ua.some(t=>t.match(e.base)));fa.length&&da.push({title:`Other`,description:`Tokens not yet placed in a group.`,match:()=>!1,families:fa});var pa=[...la.filter(e=>e.foreground).map(e=>({fg:e.foreground,bg:e.base,kind:`text`,note:`Text on ${e.base}`})),{fg:`muted-foreground`,bg:`background`,kind:`text`,note:`Secondary text on the page`},{fg:`muted-foreground`,bg:`card`,kind:`text`,note:`Secondary text in cards`},{fg:`foreground`,bg:`muted`,kind:`text`,note:`Text in muted panels`},{fg:`destructive`,bg:`background`,kind:`text`,note:`Error messages`},{fg:`primary`,bg:`background`,kind:`text`,note:`Links`},{fg:`ring`,bg:`background`,kind:`non-text`,note:`Focus ring (needs 3:1)`},{fg:`input`,bg:`background`,kind:`non-text`,note:`Input outline (needs 3:1 to identify a field)`},{fg:`border`,bg:`background`,kind:`non-text`,note:`Decorative dividers (no minimum)`}].filter(e=>sa(e.fg)&&sa(e.bg)),ma=q(/\b(?:bg|text|border|ring|fill|stroke|outline|decoration|from|to|via)-([a-z]+(?:-[a-z0-9]+)*)(?:\/\d+)?\b/g),ha=e=>ma.get(e)??0;function ga(e,t){return t===`non-text`?e>=3?{label:`3:1 pass`,pass:!0}:{label:`Under 3:1`,pass:!1}:e>=7?{label:`AAA`,pass:!0}:e>=4.5?{label:`AA`,pass:!0}:e>=3?{label:`AA large only`,pass:!1}:{label:`Fail`,pass:!1}}function _a(){return R(()=>Object.fromEntries(oa.map(e=>[e,sn(on(e))])))}function va(){let e=_a();return(0,P.jsxs)(`div`,{className:`flex flex-col gap-12`,children:[(0,P.jsxs)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:[`Every colour token in `,(0,P.jsx)(V,{children:Yi}),`, read from the stylesheet the prototype loads. Values and contrast ratios are measured live in the browser, so a change to the theme shows here straight away. The theme has no separate primitive palette yet: each token holds its own value.`,ta&&` The stylesheet also defines dark values; the prototype doesn’t use dark mode, so they aren’t shown.`]}),da.filter(e=>e.families.length).map(t=>(0,P.jsx)(z,{title:t.title,description:t.description,children:(0,P.jsx)(`div`,{className:`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`,children:t.families.map(t=>(0,P.jsx)(Sa,{base:t.base,foreground:t.foreground,rgba:e},t.base))})},t.title)),(0,P.jsx)(z,{title:`Contrast`,description:`WCAG 2 contrast for each text and background pairing, measured from the live tokens. Body text needs 4.5:1 (AA); large text (18px, or 14px bold) and non-text parts like focus rings need 3:1.`,children:(0,P.jsx)(`div`,{className:`overflow-x-auto rounded-xl border`,children:(0,P.jsxs)(`table`,{className:`w-full text-left text-sm`,children:[(0,P.jsx)(`thead`,{className:`bg-muted/50 text-xs text-muted-foreground`,children:(0,P.jsxs)(`tr`,{children:[(0,P.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Sample`}),(0,P.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Foreground`}),(0,P.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Background`}),(0,P.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Used for`}),(0,P.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Ratio`}),(0,P.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Result`})]})}),(0,P.jsx)(`tbody`,{children:pa.map(t=>{let n=e?dn(e[t.fg],e[t.bg]):void 0,r=n===void 0?void 0:ga(n,t.kind);return(0,P.jsxs)(`tr`,{className:`border-t`,children:[(0,P.jsx)(`td`,{className:`px-3 py-2`,children:(0,P.jsx)(xa,{fg:t.fg,bg:t.bg,kind:t.kind})}),(0,P.jsx)(`td`,{className:`px-3 py-2`,children:(0,P.jsx)(V,{children:t.fg})}),(0,P.jsx)(`td`,{className:`px-3 py-2`,children:(0,P.jsx)(V,{children:t.bg})}),(0,P.jsx)(`td`,{className:`px-3 py-2 text-muted-foreground`,children:t.note}),(0,P.jsxs)(`td`,{className:`px-3 py-2 font-medium tabular-nums`,children:[n?.toFixed(2),`:1`]}),(0,P.jsx)(`td`,{className:`px-3 py-2`,children:r&&(0,P.jsx)(w,{variant:r.pass?`secondary`:`destructive`,className:`whitespace-nowrap`,children:r.label})})]},`${t.fg}/${t.bg}`)})})]})})})]})}var ya=e=>({background:`var(--${e})`}),ba=e=>({color:`var(--${e})`});function xa({fg:e,bg:t,kind:n}){return(0,P.jsx)(`div`,{className:`flex h-10 w-24 items-center justify-center rounded-md ring-1 ring-foreground/10`,style:ya(t),children:n===`non-text`?(0,P.jsx)(`span`,{className:`h-5 w-14 rounded-sm border-2 border-current`,style:ba(e)}):(0,P.jsx)(`span`,{className:`text-base font-medium`,style:ba(e),children:`Aa text`})})}function Sa({base:e,foreground:t,rgba:n}){let r=t?[e,t]:[e],i=n&&t?dn(n[t],n[e]):void 0;return(0,P.jsxs)(Le,{className:`gap-0 py-0`,children:[(0,P.jsx)(`div`,{className:`flex h-24 items-end justify-between border-b p-3`,style:ya(e),children:t&&(0,P.jsxs)(`span`,{className:`text-sm font-medium`,style:ba(t),children:[`Aa `,i!==void 0&&`${i.toFixed(1)}:1`]})}),(0,P.jsx)(wt,{className:`flex flex-col gap-3 py-3`,children:r.map(e=>{let t=ea.find(t=>t.name===e).value;return(0,P.jsxs)(`div`,{className:`flex items-start gap-2`,children:[(0,P.jsx)(`span`,{className:`mt-0.5 size-4 shrink-0 rounded-sm ring-1 ring-foreground/10`,style:ya(e)}),(0,P.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-0.5`,children:[(0,P.jsxs)(`span`,{className:`text-sm font-medium`,children:[`--`,e]}),(0,P.jsx)(`span`,{className:`font-mono text-xs text-muted-foreground`,children:n?cn(n[e]):`…`}),(0,P.jsx)(`span`,{className:`font-mono text-xs break-all text-muted-foreground`,children:t}),(0,P.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[`Classes: `,(0,P.jsxs)(V,{children:[`bg-`,e]}),` `,(0,P.jsxs)(V,{children:[`text-`,e]}),` · used `,ha(e),`×`]})]})]},e)})})]})}function Ca(e,t){let n=RegExp(`${t}\\?:\\s*([^\\n]+)`).exec(K(e));return n?[...n[1].matchAll(/"([\w-]+)"/g)].map(e=>e[1]):[]}function J({title:e,children:t}){return(0,P.jsxs)(`div`,{className:`flex flex-col gap-3`,children:[(0,P.jsx)(B,{children:e}),(0,P.jsx)(`div`,{className:`min-w-0 rounded-xl border p-4`,children:t})]})}var Y=()=>{},X=e=>e.preventDefault(),wa=G(K(`button`),`variant`),Ta=G(K(`button`),`size`);function Ea(){return(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)(J,{title:`Variants × sizes`,children:(0,P.jsx)(yn,{rows:wa,columns:Ta,render:(e,t)=>(0,P.jsx)(C,{variant:e,size:t,"aria-label":t.startsWith(`icon`)?`Add`:void 0,children:t.startsWith(`icon`)?(0,P.jsx)(bt,{}):`Button`})})}),(0,P.jsx)(J,{title:`With an icon`,children:(0,P.jsx)(`div`,{className:`flex flex-wrap gap-3`,children:wa.map(e=>(0,P.jsxs)(C,{variant:e,children:[(0,P.jsx)(We,{"data-icon":`inline-start`}),` Save to list`]},e))})}),(0,P.jsx)(J,{title:`States`,children:(0,P.jsx)(H,{rows:wa,states:[`live`,`default`,`hover`,`focus`,`pressed`,`disabled`],render:(e,{disabled:t})=>(0,P.jsx)(C,{variant:e,disabled:t,children:`Button`})})})]})}var Da=G(K(`badge`),`variant`);function Oa(){return(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)(J,{title:`Variants`,children:(0,P.jsx)(yn,{rows:[`badge`],columns:Da,render:(e,t)=>(0,P.jsx)(w,{variant:t,children:`Housing`})})}),(0,P.jsx)(J,{title:`States (only when the badge is a link)`,children:(0,P.jsx)(H,{rows:Da,states:[`live`,`default`,`hover`,`focus`],render:e=>(0,P.jsx)(w,{asChild:!0,variant:e,children:(0,P.jsx)(`a`,{href:`#badge`,onClick:X,children:`Housing`})})})})]})}var ka=Ca(`avatar`,`size`);function Aa(){return(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)(J,{title:`Sizes (initials fallback; no logo image)`,children:(0,P.jsx)(`div`,{className:`flex items-end gap-6`,children:ka.map(e=>(0,P.jsx)(U,{label:e,children:(0,P.jsx)(o,{size:e,children:(0,P.jsx)(j,{children:`PU`})})},e))})}),(0,P.jsx)(J,{title:`Organizations (as the app styles them: square corners)`,children:(0,P.jsxs)(`div`,{className:`flex items-end gap-6`,children:[(0,P.jsx)(U,{label:`rounded-md`,children:(0,P.jsx)(o,{className:`size-10 rounded-md after:rounded-md`,children:(0,P.jsx)(j,{className:`rounded-md text-xs`,children:`PU`})})}),(0,P.jsx)(U,{label:`AvatarGroup + count`,children:(0,P.jsxs)(_e,{children:[[`PU`,`NW`,`HF`].map(e=>(0,P.jsx)(o,{className:`size-9 rounded-md after:rounded-md`,children:(0,P.jsx)(j,{className:`rounded-md text-xs`,children:e})},e)),(0,P.jsx)(u,{className:`size-9 rounded-md text-xs`,children:`+6`})]})})]})})]})}var ja=Ca(`card`,`size`);function Ma(){return(0,P.jsx)(J,{title:`Sizes`,children:(0,P.jsx)(`div`,{className:`grid gap-4 md:grid-cols-2`,children:ja.map(e=>(0,P.jsx)(U,{label:`size="${e}"`,children:(0,P.jsxs)(Le,{size:e,className:`w-full`,children:[(0,P.jsxs)(pt,{children:[(0,P.jsx)(ot,{children:`Organization details`}),(0,P.jsx)(Be,{children:`Who they serve and how to reach them.`}),(0,P.jsx)(it,{children:(0,P.jsx)(C,{variant:`outline`,size:`sm`,children:`Edit`})})]}),(0,P.jsx)(wt,{children:`Card content: detail lists, rows and text.`}),(0,P.jsx)(Ge,{children:(0,P.jsx)(C,{size:`sm`,children:`Save`})})]})},e))})})}var Na=G(K(`tabs`),`variant`);function Pa(){return(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)(J,{title:`Variants`,children:(0,P.jsx)(`div`,{className:`grid gap-6 md:grid-cols-2`,children:Na.map(e=>(0,P.jsx)(U,{label:e,children:(0,P.jsxs)(x,{defaultValue:`about`,children:[(0,P.jsxs)(le,{variant:e,children:[(0,P.jsx)(d,{value:`about`,children:`About`}),(0,P.jsx)(d,{value:`feedback`,children:`Feedback`}),(0,P.jsx)(d,{value:`updates`,children:`Updates`})]}),(0,P.jsx)(S,{value:`about`,className:`pt-2 text-sm text-muted-foreground`,children:`About this resource…`}),(0,P.jsx)(S,{value:`feedback`,className:`pt-2 text-sm text-muted-foreground`,children:`Feedback…`}),(0,P.jsx)(S,{value:`updates`,className:`pt-2 text-sm text-muted-foreground`,children:`Updates…`})]})},e))})}),(0,P.jsx)(J,{title:`Trigger states`,children:(0,P.jsx)(H,{rows:Na,states:[`default`,`hover`,`focus`,`selected`,`disabled`],render:(e,{selected:t,disabled:n})=>(0,P.jsx)(x,{value:t?`tab`:`other`,children:(0,P.jsx)(le,{variant:e,children:(0,P.jsx)(d,{value:`tab`,disabled:n,children:`Feedback`})})})})})]})}var Fa=G(K(`item`),`variant`),Ia=G(K(`item`),`size`);function La({variant:e,size:t,link:n}){let r=(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)(Ue,{variant:`icon`,children:(0,P.jsx)(We,{})}),(0,P.jsxs)(nt,{children:[(0,P.jsx)(dt,{children:`Saved Local Campaign Coaching`}),(0,P.jsx)(Ct,{children:`Oct 6, 2026 · Language access list`})]}),(0,P.jsx)(Fe,{children:(0,P.jsx)(rt,{className:`size-4 text-muted-foreground`})})]});return n?(0,P.jsx)(yt,{variant:e,size:t,asChild:!0,children:(0,P.jsx)(`a`,{href:`#item`,onClick:X,children:r})}):(0,P.jsx)(yt,{variant:e,size:t,children:r})}function Ra(){return(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)(J,{title:`Variants × sizes`,children:(0,P.jsx)(`div`,{className:`grid gap-4 lg:grid-cols-3`,children:Fa.flatMap(e=>Ia.map(t=>(0,P.jsx)(U,{label:`${e} · ${t}`,children:(0,P.jsx)(La,{variant:e,size:t})},`${e}-${t}`)))})}),(0,P.jsx)(J,{title:`States (rows that are links)`,children:(0,P.jsx)(H,{rows:[`outline`],states:[`live`,`default`,`hover`,`focus`],render:e=>(0,P.jsx)(`div`,{className:`w-80`,children:(0,P.jsx)(La,{variant:e,link:!0})})})})]})}function za(){return(0,P.jsx)(J,{title:`As used in the app (dashed border, icon)`,children:(0,P.jsx)(g,{className:`border border-dashed`,children:(0,P.jsxs)(Mt,{children:[(0,P.jsx)(r,{variant:`icon`,children:(0,P.jsx)(Ft,{})}),(0,P.jsx)(xe,{children:`No feedback yet`}),(0,P.jsx)(pe,{children:`When organizations share feedback on this resource, it shows here.`})]})})})}var Ba=[`live`,`default`,`filled`,`hover`,`focus`,`disabled`,`error`];function Va(){return(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)(J,{title:`With a label`,children:(0,P.jsxs)(`div`,{className:`flex max-w-sm flex-col gap-2`,children:[(0,P.jsx)(Ce,{htmlFor:`sg-list-name`,children:`List name`}),(0,P.jsx)(M,{id:`sg-list-name`,placeholder:`e.g. Language access`})]})}),(0,P.jsx)(J,{title:`States`,children:(0,P.jsx)(H,{rows:[`input`],states:[...Ba],render:(e,{disabled:t,invalid:n,filled:r})=>(0,P.jsx)(M,{className:`w-48`,"aria-label":`List name`,placeholder:`List name`,defaultValue:r?`Language access`:void 0,disabled:t,"aria-invalid":n||void 0})})})]})}function Ha(){return(0,P.jsx)(J,{title:`States (the search field in the top bar)`,children:(0,P.jsx)(H,{rows:[`search`],states:[...Ba],render:(e,{disabled:t,invalid:n,filled:r})=>(0,P.jsxs)(Me,{className:`w-56`,"data-disabled":t||void 0,children:[(0,P.jsx)(Et,{children:(0,P.jsx)(ut,{"aria-hidden":!0})}),(0,P.jsx)(jt,{type:`search`,placeholder:`Search`,"aria-label":`Search`,defaultValue:r?`housing`:void 0,disabled:t,"aria-invalid":n||void 0})]})})})}var Ua=Ca(`select`,`size`),Wa=Object.values(_t);function Ga({size:e,disabled:t,invalid:n,open:r}){return(0,P.jsxs)(He,{defaultValue:`Want to use`,disabled:t,open:r,onOpenChange:r?Y:void 0,children:[(0,P.jsx)(vt,{size:e,"aria-label":`Status`,"aria-invalid":n||void 0,className:`w-44`,children:(0,P.jsx)(Qe,{})}),(0,P.jsx)(St,{children:Wa.map(e=>(0,P.jsx)(lt,{value:e,children:e},e))})]})}function Ka(){return(0,P.jsx)(J,{title:`Sizes and states (the status picker under Save to list)`,children:(0,P.jsx)(H,{rows:Ua,states:[`live`,`default`,`hover`,`focus`,`disabled`,`error`],render:(e,{disabled:t,invalid:n})=>(0,P.jsx)(Ga,{size:e,disabled:t,invalid:n})})})}function qa(){return(0,P.jsx)(J,{title:`Default`,children:(0,P.jsxs)(`div`,{className:`flex max-w-sm flex-col gap-2`,children:[(0,P.jsx)(Ce,{htmlFor:`sg-label`,children:`Organization name`}),(0,P.jsx)(M,{id:`sg-label`,placeholder:`Promotoras Unidas of Merced`})]})})}function Ja({open:e}){return(0,P.jsxs)(f,{open:e,onOpenChange:e?Y:void 0,children:[(0,P.jsx)(de,{asChild:!0,children:(0,P.jsx)(C,{variant:`outline`,children:`New list…`})}),(0,P.jsxs)(mt,{children:[(0,P.jsxs)(Ee,{children:[(0,P.jsx)(Ae,{children:`New list`}),(0,P.jsx)(_,{children:`The resource is saved to the new list.`})]}),(0,P.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,P.jsx)(Ce,{htmlFor:`sg-new-list`,children:`List name`}),(0,P.jsx)(M,{id:`sg-new-list`,placeholder:`e.g. Language access`})]}),(0,P.jsxs)(Oe,{children:[(0,P.jsx)(y,{asChild:!0,children:(0,P.jsx)(C,{variant:`outline`,children:`Cancel`})}),(0,P.jsx)(C,{children:`Create list`})]})]})]})}function Ya({open:e}){return(0,P.jsxs)(c,{open:e,onOpenChange:e?Y:void 0,modal:!e,children:[(0,P.jsx)(me,{asChild:!0,children:(0,P.jsxs)(C,{children:[(0,P.jsx)(We,{"data-icon":`inline-start`}),` Save to list`]})}),(0,P.jsxs)(tt,{align:`start`,className:`w-56`,children:[(0,P.jsx)(et,{children:`Save to`}),(0,P.jsxs)(ae,{value:`lst-1`,children:[(0,P.jsx)(se,{value:`lst-1`,children:`Language access`}),(0,P.jsx)(se,{value:`lst-2`,"data-force":e?`focus`:void 0,children:`Youth programs`}),(0,P.jsx)(se,{value:`lst-3`,disabled:!0,children:`Archived list`})]}),(0,P.jsx)(ue,{}),(0,P.jsxs)(n,{children:[(0,P.jsx)(bt,{}),` New list…`]}),(0,P.jsxs)(n,{variant:`destructive`,children:[(0,P.jsx)(Ze,{}),` Remove from My Resources`]})]})]})}function Xa({open:e}){return(0,P.jsxs)(Nt,{open:e,onOpenChange:e?Y:void 0,children:[(0,P.jsx)(Te,{asChild:!0,children:(0,P.jsx)(C,{variant:`ghost`,size:`icon`,"aria-label":`Menu`,children:(0,P.jsx)(Ie,{})})}),(0,P.jsxs)(i,{side:`right`,children:[(0,P.jsxs)(ee,{children:[(0,P.jsx)(be,{children:`Menu`}),(0,P.jsx)(Se,{children:`Every section of the prototype.`})]}),(0,P.jsx)(`nav`,{className:`flex flex-col gap-1 px-4 text-sm`,children:[`Home`,`Explore`,`My Resources`,`My Network`].map(e=>(0,P.jsx)(`a`,{href:`#sheet`,onClick:X,className:`rounded-md px-2 py-1.5 hover:bg-muted`,children:e},e))})]})]})}function Za({active:e=`Explore`}){return(0,P.jsx)(m,{viewport:!1,"aria-label":`Example navigation`,children:(0,P.jsx)(v,{className:`gap-1`,children:[`Home`,`Explore`,`My Resources`].map(t=>(0,P.jsx)(b,{children:(0,P.jsx)(gt,{href:`#nav`,onClick:X,active:t===e,children:t})},t))})})}function Qa(){return(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)(J,{title:`Default styling (the top bar adds an underline for the active link)`,children:(0,P.jsx)(Za,{})}),(0,P.jsx)(J,{title:`Link states`,children:(0,P.jsx)(H,{rows:[`link`],states:[`live`,`default`,`hover`,`focus`,`selected`],render:(e,{selected:t})=>(0,P.jsx)(m,{viewport:!1,"aria-label":`Example`,children:(0,P.jsx)(v,{children:(0,P.jsx)(b,{children:(0,P.jsx)(gt,{href:`#nav`,onClick:X,active:t,children:`Explore`})})})})})})]})}function $a(){return(0,P.jsx)(J,{title:`Orientations`,children:(0,P.jsxs)(`div`,{className:`flex max-w-sm flex-col gap-3 text-sm`,children:[(0,P.jsx)(`span`,{children:`Feedback from Promotoras Unidas`}),(0,P.jsx)(at,{}),(0,P.jsxs)(`div`,{className:`flex h-5 items-center gap-3`,children:[(0,P.jsx)(`span`,{children:`4 links`}),(0,P.jsx)(at,{orientation:`vertical`}),(0,P.jsx)(`span`,{children:`1 in common`})]})]})})}function eo({open:e}){return(0,P.jsxs)(ye,{open:e,children:[(0,P.jsx)(ne,{asChild:!0,children:(0,P.jsx)(o,{className:`size-9 rounded-md after:rounded-md`,children:(0,P.jsx)(j,{className:`rounded-md text-xs`,children:`PU`})})}),(0,P.jsx)(we,{children:`Promotoras Unidas of Merced`})]})}function to(){return(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)(J,{title:`Status groups on a list (several can be open)`,children:(0,P.jsxs)(ce,{type:`multiple`,defaultValue:[`want`],className:`max-w-xl`,children:[(0,P.jsxs)(t,{value:`want`,children:[(0,P.jsx)(E,{children:`Want to use (3)`}),(0,P.jsx)(D,{children:`The list's resources with this status.`})]}),(0,P.jsxs)(t,{value:`using`,children:[(0,P.jsx)(E,{children:`Currently using (1)`}),(0,P.jsx)(D,{children:`The list's resources with this status.`})]}),(0,P.jsxs)(t,{value:`stopped`,children:[(0,P.jsx)(E,{disabled:!0,children:`Did not finish (0)`}),(0,P.jsx)(D,{})]})]})}),(0,P.jsx)(J,{title:`Trigger states`,children:(0,P.jsx)(H,{rows:[`trigger`],states:[`default`,`hover`,`focus`,`disabled`],render:(e,{disabled:n})=>(0,P.jsx)(ce,{type:`single`,collapsible:!0,className:`w-56`,children:(0,P.jsxs)(t,{value:`a`,children:[(0,P.jsx)(E,{disabled:n,children:`Completed use (7)`}),(0,P.jsx)(D,{})]})})})})]})}function no(){return(0,P.jsx)(J,{title:`Default (rows highlight on hover)`,children:(0,P.jsxs)(xt,{children:[(0,P.jsx)(Ne,{children:(0,P.jsxs)(O,{children:[(0,P.jsx)(T,{children:`Name`}),(0,P.jsx)(T,{children:`Provider`}),(0,P.jsx)(T,{children:`Category`})]})}),(0,P.jsx)(st,{children:[[`Talking About Vaccines in Rural Communities`,`Rural Health Message Center`,`Education`],[`Local Campaign Coaching`,`Rural Health Message Center`,`Consultation`],[`Plain Language Medication Guides`,`Plain Words Health Studio`,`Materials`]].map(([e,t,n])=>(0,P.jsxs)(O,{children:[(0,P.jsx)(k,{className:`font-medium`,children:e}),(0,P.jsx)(k,{className:`text-muted-foreground`,children:t}),(0,P.jsx)(k,{children:n})]},e))})]})})}function ro({open:e}){return(0,P.jsxs)(At,{open:e,onOpenChange:e?Y:void 0,children:[(0,P.jsx)(s,{asChild:!0,children:(0,P.jsxs)(C,{variant:`destructive`,children:[(0,P.jsx)(Ze,{"data-icon":`inline-start`}),` Delete list`]})}),(0,P.jsxs)(he,{children:[(0,P.jsxs)(ge,{children:[(0,P.jsx)(l,{children:`Delete “Language access”?`}),(0,P.jsx)(a,{children:`Its 4 resources will be removed from My Resources. Your usage history and feedback are kept.`})]}),(0,P.jsxs)(Dt,{children:[(0,P.jsx)(Ot,{children:`Cancel`}),(0,P.jsx)(Pe,{variant:`destructive`,children:`Delete list`})]})]})]})}function Z({hint:e,children:t}){return(0,P.jsx)(J,{title:`Live (try it)`,children:(0,P.jsxs)(`div`,{className:`flex items-center gap-3`,children:[t,(0,P.jsx)(`span`,{className:`text-sm text-muted-foreground`,children:e})]})})}var io=e=>(0,P.jsx)(`div`,{className:`flex justify-center p-8`,children:e}),ao=e=>(0,P.jsx)(`div`,{className:`p-4`,children:e}),Q=[{id:`accordion`,name:`Accordion`,file:`accordion`,usage:`Sections that open and close in place, like the status groups on a list in My Resources. Empty groups are disabled.`,Demo:to},{id:`table`,name:`Table`,file:`table`,usage:`Rows of resources with several columns to compare. On phones, the app shows the same rows stacked instead.`,Demo:no},{id:`alert-dialog`,name:`Alert dialog`,file:`alert-dialog`,usage:`Confirming something that can’t be undone, like deleting a list. Say what will happen in plain words.`,Demo:()=>(0,P.jsx)(Z,{hint:`Opens the confirmation.`,children:(0,P.jsx)(ro,{})}),Open:()=>io((0,P.jsx)(ro,{open:!0})),openHeight:340},{id:`button`,name:`Button`,file:`button`,usage:`Any action. Use the default (filled) variant for the one main action in a view, outline or secondary for others, ghost for actions in a toolbar or bar, link for inline text actions, destructive for removing things.`,Demo:Ea},{id:`badge`,name:`Badge (chip)`,file:`badge`,usage:`Short labels: a resource’s category and tags, an organization type, a status. Not for actions; use a button.`,Demo:Oa},{id:`input`,name:`Input`,file:`input`,usage:`Single-line text, always with a visible label. Error state comes from aria-invalid on the field.`,Demo:Va},{id:`input-group`,name:`Input group`,file:`input-group`,usage:`An input with an icon or button attached. Used for the search field in the top bar.`,Demo:Ha},{id:`select`,name:`Select`,file:`select`,usage:`Picking one value from a short fixed list, like a saved resource’s status.`,Demo:Ka,Open:()=>ao((0,P.jsx)(Ga,{open:!0})),openHeight:260},{id:`label`,name:`Label`,file:`label`,usage:`The visible name of a form field, linked to it with htmlFor.`,Demo:qa},{id:`card`,name:`Card`,file:`card`,usage:`Groups related content into a block: page sections, profile panels, resource cards.`,Demo:Ma},{id:`item`,name:`Item (list row)`,file:`item`,usage:`A row in a list: activity, screen links. Make it a link (asChild) when the whole row opens something.`,Demo:Ra},{id:`avatar`,name:`Avatar`,file:`avatar`,usage:`An organization’s logo, falling back to its initials. Organizations use square corners; groups overlap with a +N count.`,Demo:Aa},{id:`tabs`,name:`Tabs`,file:`tabs`,usage:`Switching between views of the same thing. The app uses the line variant on resource and profile pages.`,Demo:Pa},{id:`navigation-menu`,name:`Navigation menu`,file:`navigation-menu`,usage:`The top bar’s links on desktop. The current section is marked active.`,Demo:Qa},{id:`dropdown-menu`,name:`Dropdown menu`,file:`dropdown-menu`,usage:`A short list of actions or choices from a button: Save to list, the Profile menu, Unlink.`,Demo:()=>(0,P.jsx)(Z,{hint:`Opens the menu.`,children:(0,P.jsx)(Ya,{})}),Open:()=>ao((0,P.jsx)(Ya,{open:!0})),openHeight:300},{id:`dialog`,name:`Dialog (modal)`,file:`dialog`,usage:`A focused task that needs input before going back, such as naming a new list. Keep them rare.`,Demo:()=>(0,P.jsx)(Z,{hint:`Opens the dialog.`,children:(0,P.jsx)(Ja,{})}),Open:()=>io((0,P.jsx)(Ja,{open:!0})),openHeight:380},{id:`sheet`,name:`Sheet`,file:`sheet`,usage:`A panel that slides in from the edge. The app uses it for the menu on phones and tablets.`,Demo:()=>(0,P.jsx)(Z,{hint:`Opens the sheet.`,children:(0,P.jsx)(Xa,{})}),Open:()=>ao((0,P.jsx)(Xa,{open:!0})),openHeight:380},{id:`tooltip`,name:`Tooltip`,file:`tooltip`,usage:`The full name behind an avatar or icon, on hover or keyboard focus. Never the only place for important information.`,Demo:()=>(0,P.jsx)(Z,{hint:`Hover or tab to the avatar.`,children:(0,P.jsx)(eo,{})}),Open:()=>io((0,P.jsx)(eo,{open:!0})),openHeight:140},{id:`empty`,name:`Empty state`,file:`empty`,usage:`When a list or tab has nothing in it yet: say what will appear and, if possible, how to get there.`,Demo:za},{id:`separator`,name:`Separator`,file:`separator`,usage:`A thin line between groups of content.`,Demo:$a}].sort((e,t)=>e.name.localeCompare(t.name)),oo=(e,t=!1)=>`style-guide.html?frame=${e}${t?`&open`:``}`,so=Object.keys(W).filter(e=>/^src\/components\/ui\/[\w-]+\.tsx$/.test(e)).map(e=>e.slice(18,-4)).filter(e=>!Q.some(t=>t.file===e)||!aa(e).length);function co({entry:e}){return(0,P.jsxs)(`div`,{className:`flex flex-col gap-8`,children:[(0,P.jsx)(e.Demo,{}),e.Open&&(0,P.jsxs)(`div`,{className:`flex flex-col gap-3`,children:[(0,P.jsx)(B,{children:`Open`}),(0,P.jsx)(mn,{src:oo(e.id,!0),height:e.openHeight})]})]})}function lo({entry:e}){let[t,n]=(0,N.useState)(`web`),r=(0,N.useRef)(null),i=aa(e.file);return(0,P.jsxs)(`section`,{id:e.id,className:`flex scroll-mt-28 flex-col gap-6 border-t pt-16 first:border-t-0 first:pt-0`,children:[(0,P.jsxs)(`div`,{className:`flex flex-col gap-4 md:flex-row md:items-start md:justify-between`,children:[(0,P.jsxs)(`div`,{className:`flex max-w-3xl flex-col gap-2`,children:[(0,P.jsx)(`h1`,{className:`font-heading text-2xl font-semibold tracking-tight`,children:e.name}),(0,P.jsx)(`p`,{className:`text-sm`,children:e.usage}),(0,P.jsxs)(`p`,{className:`text-xs text-muted-foreground`,children:[(0,P.jsxs)(V,{children:[`@/components/ui/`,e.file]}),` · used in `,i.length?i.join(`, `):`no app screens`]})]}),(0,P.jsx)(x,{value:t,onValueChange:n,children:(0,P.jsxs)(le,{"aria-label":`${e.name} preview size`,children:[(0,P.jsx)(d,{value:`web`,children:`Web`}),(0,P.jsx)(d,{value:`mobile`,children:`Mobile (375)`})]})})]}),t===`web`?(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)(`div`,{ref:r,children:(0,P.jsx)(co,{entry:e})}),(0,P.jsx)(bn,{target:r})]}):(0,P.jsx)(pn,{src:oo(e.id)})]})}function uo(){return(0,P.jsxs)(`div`,{className:`grid gap-10 lg:grid-cols-12`,children:[(0,P.jsx)(`nav`,{"aria-label":`Components`,className:`lg:col-span-3 xl:col-span-2`,children:(0,P.jsx)(`ul`,{className:`flex flex-wrap gap-x-4 gap-y-1 text-sm lg:sticky lg:top-32 lg:flex-col`,children:Q.map(e=>(0,P.jsx)(`li`,{children:(0,P.jsx)(`a`,{href:`#${e.id}`,className:`text-muted-foreground hover:text-foreground hover:underline`,children:e.name})},e.id))})}),(0,P.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-16 lg:col-span-9 xl:col-span-10`,children:[(0,P.jsxs)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:[`The shadcn components the prototype uses, rendered from the real code. “Live” cells respond to the pointer and keyboard; the other state cells are frozen so you can compare them. Mobile renders the component in a 375px frame, where the app’s phone breakpoints apply.`,so.length>0&&(0,P.jsxs)(P.Fragment,{children:[` `,`In the codebase but not used by any screen, so not shown: `,so.map(e=>e).join(`, `),`.`]})]}),Q.map(e=>(0,P.jsx)(lo,{entry:e},e.id))]})]})}var fo=q(/(?<![\w-])-?(?:gap(?:-[xy])?|space-[xy]|[pm][xytblrse]?|inset(?:-[xy])?|top|left|right|bottom)-(\d+(?:\.5)?)\b/g),po=[...fo.keys()].map(Number).sort((e,t)=>e-t),mo=q(/\brounded(?:-[tblrse]{1,2})?-(none|xs|sm|md|lg|xl|2xl|3xl|4xl|full)\b/g),ho=Object.values(W).reduce((e,t)=>e+(t.match(/\brounded\b(?!-)/g)?.length??0),0),go=q(/\bshadow(-(?:2xs|xs|sm|md|lg|xl|2xl))?\b(?![-/])/g),_o=[`shadow-xs`,`shadow-sm`,`shadow`,`shadow-md`,`shadow-lg`,`shadow-xl`],vo=e=>go.get(e.replace(`shadow`,``))??0,yo=_o.filter(e=>vo(e)>0),bo=e=>e===`none`?`none`:e.split(/,(?![^(]*\))/).map(e=>e.trim()).filter(e=>!/^rgba\(0, 0, 0, 0\)|0px 0px 0px 0px$/.test(e)).join(`, `)||`none`,xo=[{prefix:`sm`,min:640,note:`Large phones: two-column grids start`},{prefix:`md`,min:768,note:`Tablet: the top bar shows search; profile pages go to two columns`},{prefix:`lg`,min:1024,note:`Desktop: full navigation, three-column profile pages`},{prefix:`xl`,min:1280,note:`Wide desktop`}],So=q(/\b(sm|md|lg|xl|2xl):/g),Co=e=>({width:`calc(var(--spacing) * ${e})`}),wo=e=>({borderRadius:e}),To=e=>`${Math.round(parseFloat(e)*100)/100}px`;function Eo(){let e=R(()=>getComputedStyle(document.documentElement).getPropertyValue(`--spacing`).trim()),t=R(()=>{let e=document.createElement(`div`);e.style.width=`var(--spacing)`,document.body.appendChild(e);let t=getComputedStyle(e).width;return e.remove(),parseFloat(t)});return(0,P.jsxs)(`div`,{className:`flex flex-col gap-12`,children:[(0,P.jsx)(z,{title:`Spacing`,description:(0,P.jsxs)(P.Fragment,{children:[`Tailwind spacing: every step is a multiple of `,(0,P.jsx)(V,{children:`--spacing`}),` (`,e||`…`,t?` = ${t}px`:``,`), so `,(0,P.jsx)(V,{children:`gap-4`}),` is 4 × `,t??`…`,`px. These are the steps the app uses in padding, margins and gaps, with how often each appears.`]}),children:(0,P.jsx)(`div`,{className:`flex flex-col gap-2`,children:po.map(e=>(0,P.jsxs)(`div`,{className:`grid grid-cols-12 items-center gap-3`,children:[(0,P.jsx)(`span`,{className:`col-span-3 flex gap-2 sm:col-span-2`,children:(0,P.jsx)(V,{children:e})}),(0,P.jsx)(`span`,{className:`col-span-2 font-mono text-xs text-muted-foreground sm:col-span-1`,children:t?`${e*t}px`:``}),(0,P.jsx)(`div`,{className:`col-span-5 sm:col-span-7`,children:(0,P.jsx)(`div`,{className:`h-3 rounded-sm bg-primary`,style:Co(e)})}),(0,P.jsxs)(`span`,{className:`col-span-2 text-right text-xs text-muted-foreground`,children:[`used `,fo.get(String(e)),`×`]})]},e))})}),(0,P.jsx)(z,{title:`Breakpoints`,description:`Where the layout changes. The app is built phone-first: unprefixed classes apply to phones, prefixed ones from that width up.`,children:(0,P.jsx)(`div`,{className:`overflow-x-auto rounded-xl border`,children:(0,P.jsxs)(`table`,{className:`w-full text-left text-sm`,children:[(0,P.jsx)(`thead`,{className:`bg-muted/50 text-xs text-muted-foreground`,children:(0,P.jsxs)(`tr`,{children:[(0,P.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Prefix`}),(0,P.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`From`}),(0,P.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`In the prototype`}),(0,P.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Uses`})]})}),(0,P.jsx)(`tbody`,{children:xo.map(e=>(0,P.jsxs)(`tr`,{className:`border-t`,children:[(0,P.jsx)(`td`,{className:`px-3 py-2`,children:(0,P.jsxs)(V,{children:[e.prefix,`:`]})}),(0,P.jsxs)(`td`,{className:`px-3 py-2 tabular-nums`,children:[e.min,`px`]}),(0,P.jsx)(`td`,{className:`px-3 py-2 text-muted-foreground`,children:e.note}),(0,P.jsx)(`td`,{className:`px-3 py-2 tabular-nums`,children:So.get(e.prefix)??0})]},e.prefix))})]})})}),(0,P.jsx)(z,{title:`Radius`,description:(0,P.jsxs)(P.Fragment,{children:[`Radius tokens from the stylesheet. All are calculated from `,(0,P.jsx)(V,{children:`--radius`}),`, so changing that one value rounds everything in step. Plain `,(0,P.jsx)(V,{children:`rounded`}),` is used `,ho,`×.`]}),children:(0,P.jsxs)(`div`,{className:`grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-8`,children:[na.map(e=>(0,P.jsx)(Do,{name:e.name,expression:e.value},e.name)),mo.has(`full`)&&(0,P.jsx)(Do,{name:`full`,expression:`9999px`})]})}),(0,P.jsx)(z,{title:`Elevation`,description:`The prototype is mostly flat. Cards use a 1px ring instead of a shadow; shadows are kept for things that float above the page: menus, popovers, dialogs and sheets.`,children:(0,P.jsxs)(`div`,{className:`grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5`,children:[(0,P.jsx)(Oo,{className:`shadow-tile`,label:`shadow-tile`,note:`Cards (Card): white tiles on the light page background`}),yo.map(e=>(0,P.jsx)(Oo,{className:e,label:e,note:`used ${vo(e)}×`},e))]})})]})}function Do({name:e,expression:t}){let n=(0,N.useRef)(null),r=R(()=>n.current?To(getComputedStyle(n.current).borderTopLeftRadius):void 0),i=e.startsWith(`radius-`)?mo.get(e.slice(7)):void 0;return(0,P.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,P.jsx)(`div`,{ref:n,className:`aspect-square w-full border-2 border-primary bg-muted`,style:wo(e===`full`?`9999px`:t)}),(0,P.jsx)(`span`,{className:`text-sm font-medium`,children:e===`full`?`rounded-full`:`--${e}`}),(0,P.jsx)(`span`,{className:`font-mono text-xs text-muted-foreground`,children:r}),(0,P.jsx)(`span`,{className:`font-mono text-xs break-words text-muted-foreground`,children:t}),e.startsWith(`radius-`)&&(0,P.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[(0,P.jsxs)(V,{children:[`rounded-`,e.slice(7)]}),` · used `,i??0,`×`]})]})}function Oo({className:e,label:t,note:n}){let r=(0,N.useRef)(null),i=R(()=>r.current?bo(getComputedStyle(r.current).boxShadow):void 0);return(0,P.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,P.jsx)(`div`,{ref:r,className:`h-24 rounded-xl bg-card ${e}`}),(0,P.jsx)(V,{className:`w-fit`,children:t}),(0,P.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:n}),(0,P.jsx)(`span`,{className:`font-mono text-xs break-words text-muted-foreground`,children:i})]})}function ko({className:e,...t}){return(0,P.jsx)(Gt,{"data-slot":`checkbox`,className:A(`peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input transition-colors outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary`,e),...t,children:(0,P.jsx)(qt,{"data-slot":`checkbox-indicator`,className:`grid place-content-center text-current transition-none [&>svg]:size-3.5`,children:(0,P.jsx)(ze,{})})})}function Ao({title:e,description:t,options:n,width:r,widths:i,children:a}){let[o,s]=(0,N.useState)(()=>Object.fromEntries(n.map(e=>[e.key,e.on]))),c=(e,t)=>s(n=>({...n,...Object.fromEntries((e.excludes??[]).map(e=>[e,!1])),[e.key]:t})),l=t=>`${e}-${t}`.replace(/\W+/g,`-`);return(0,P.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-3`,children:[(0,P.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,P.jsx)(B,{children:e}),(0,P.jsx)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:t})]}),(0,P.jsxs)(`div`,{className:`grid min-w-0 grid-cols-1 gap-4 rounded-xl border bg-surface p-4 lg:grid-cols-4`,children:[(0,P.jsxs)(`fieldset`,{className:`flex flex-col gap-3 lg:col-span-1`,children:[(0,P.jsx)(`legend`,{className:`mb-3 text-sm font-semibold`,children:`Parts`}),n.map(e=>(0,P.jsxs)(`div`,{className:`flex items-center gap-2`,children:[(0,P.jsx)(ko,{id:l(e.key),checked:o[e.key],onCheckedChange:t=>c(e,t===!0)}),(0,P.jsxs)(Ce,{htmlFor:l(e.key),className:`font-normal`,children:[e.label,` `,(0,P.jsx)(V,{children:e.prop})]})]},e.key))]}),(0,P.jsx)(`div`,{className:`min-w-0 lg:col-span-3`,children:i?(0,P.jsx)(`div`,{className:`flex flex-wrap items-start gap-6`,children:i.map(e=>(0,P.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,P.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:e.label}),(0,P.jsx)(`div`,{className:e.className,children:a(o)})]},e.label))}):(0,P.jsx)(`div`,{className:r,children:a(o)})})]})]})}var jo=[{place:`Explore: Picked for you`,size:`M`,on:`Provider, tags, rating, Save to list (button), Not interested button in the footer, status. The first pick stretches to two rows.`},{place:`Home: Picked for you`,size:`M`,on:`The same, plus Why this? with Not interested inside it, in place of the footer button.`},{place:`Provider profile: Published resources`,size:`M`,on:`Tags and rating. No provider, since the page is theirs.`},{place:`Organization resources list, Related on the resource page`,size:`M`,on:`Provider, tags and rating. Nothing the person can change.`},{place:`Explore: All resources`,size:`L`,on:`Provider, tags, rating, Provider, tags, community rating and your review, published date, Review resource, and in the rail Save to list, saved-by count and status.`},{place:`My Resources: Latest added`,size:`S`,on:`Provider, category and list name; the footer holds Save to list, the status and Review.`},{place:`Home: Currently using, Pick up where you left off`,size:`S`,on:`Provider only.`},{place:`Home: Updates, new resource`,size:`S`,on:`Category and description. The update already names the provider.`},{place:`Home: Feedback waiting, Next to review`,size:`Feature`,on:`Label, provider, completed date and Your rating stars. Stacks under 540px.`},{place:`Home: Feedback waiting, Also waiting`,size:`S`,on:`Completed date and Give feedback.`}];function Mo(){let e=re(e=>e.data),t=e.resources.find(t=>Re(e,t.id).average!==null)??e.resources[0],n=e.providers.find(e=>e.id===t.provider_id),r=Re(e,t.id),i=re(e=>e.session.communityPartnerId),a=Ye(e,i).find(e=>e.pendingFeedback),o=e=>e.saveButton?`compact`:e.saveIcon?`icon`:void 0;return(0,P.jsx)(kt,{children:(0,P.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-12`,children:[(0,P.jsx)(z,{title:`Resource cards`,description:(0,P.jsxs)(P.Fragment,{children:[`One component, `,(0,P.jsx)(V,{children:`ResourceCard`}),`, in three sizes. S is a row for lists and feeds, M is a portrait card for grids, and L is a wide card for search results that stacks into M below 768px. The image and title are always there. Turn the other parts on and off to see what each placement can show. Parts always appear in the same order: title, provider, tags, rating, then the reason and controls.`]}),children:(0,P.jsxs)(`div`,{className:`flex flex-col gap-10`,children:[(0,P.jsx)(Ao,{title:`S: row`,description:`For lists and feeds: My Resources, Currently using, Pick up where you left off, new resources in Updates, Also waiting.`,width:`max-w-md`,options:[{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`tags`,label:`Category chip`,prop:`tags`,on:!1},{key:`rating`,label:`Rating`,prop:`rating`,on:!1},{key:`description`,label:`Description`,prop:`description`,on:!1},{key:`meta`,label:`Note line`,prop:`meta`,on:!1},{key:`status`,label:`Status dropdown (footer, with the list button)`,prop:`status`,on:!1},{key:`saveIcon`,label:`Save to list icon`,prop:`save="icon"`,on:!1},{key:`saveButton`,label:`Save to list button`,prop:`save="compact"`,on:!1,excludes:[`saveIcon`]},{key:`action`,label:`Button at the end`,prop:`action`,on:!1}],children:e=>(0,P.jsx)(h,{size:`sm`,resource:t,to:`/`,provider:e.provider?n:void 0,tags:e.tags,rating:e.rating?r:void 0,description:e.description,meta:e.meta?`Completed use Dec 3`:void 0,status:e.status,save:o(e),action:e.action?(0,P.jsx)(C,{variant:`outline`,size:`sm`,className:`relative z-10 shrink-0`,children:`Give feedback`}):void 0})}),(0,P.jsx)(Ao,{title:`M: portrait`,description:`For grids: Explore and Home picks, a provider's resources, Related. The image, the title and the tags, then Why this? with Not interested inside it, the provider beside the community rating, a full-width Review resource button, and a footer with Save to list and the status. A long list name is cut short to fit. Under 360px wide the provider and community feedback stack, one above the other, with larger type.`,widths:[{label:`360px and wider`,className:`w-90`},{label:`Under 360px: mobile`,className:`w-72`}],options:[{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`tags`,label:`Two category chips`,prop:`tags`,on:!0},{key:`rating`,label:`Rating`,prop:`rating`,on:!0},{key:`reason`,label:`Why this?`,prop:`reason`,on:!0},{key:`menu`,label:`Not interested button (in the reason, or the footer)`,prop:`menu`,on:!0},{key:`saveIcon`,label:`Save to list icon`,prop:`save="icon"`,on:!1,excludes:[`saveButton`]},{key:`saveButton`,label:`Save to list button`,prop:`save="compact"`,on:!0,excludes:[`saveIcon`]},{key:`status`,label:`Status dropdown`,prop:`status`,on:!0},{key:`action`,label:`Review resource button (below the provider)`,prop:`action`,on:!0}],children:e=>(0,P.jsx)(h,{size:`md`,resource:t,to:`/`,provider:e.provider?n:void 0,tags:e.tags,rating:e.rating?r:void 0,reason:e.reason?`Serves communities you serve.`:void 0,menu:e.menu?(0,P.jsx)(qe,{resource:t,labelled:!0}):void 0,status:e.status,save:o(e),action:e.action?(0,P.jsx)(C,{children:`Review resource`}):void 0})}),(0,P.jsx)(Ao,{title:`L: wide`,description:`For search results: All resources on Explore. A tinted top panel holds the image, provider, title and tags, with Save to list, the saved-by count and the status on the right. A bottom bar holds the published date, the community rating, your review and Review resource.`,options:[{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`tags`,label:`Two category chips`,prop:`tags`,on:!0},{key:`rating`,label:`Rating`,prop:`rating`,on:!0},{key:`savedBy`,label:`Saved-by count`,prop:`savedBy`,on:!0},{key:`saveFull`,label:`Save to list and status`,prop:`save="full"`,on:!0},{key:`menu`,label:`Not interested button (bottom of the rail)`,prop:`menu`,on:!1},{key:`meta`,label:`Published date`,prop:`meta`,on:!0},{key:`ownRating`,label:`Your review`,prop:`ownRating`,on:!0},{key:`action`,label:`Review resource button`,prop:`action`,on:!0}],children:i=>(0,P.jsx)(h,{size:`lg`,resource:t,to:`/`,provider:i.provider?n:void 0,tags:i.tags,rating:i.rating?r:void 0,savedBy:i.savedBy?ft(e,t.id):void 0,menu:i.menu?(0,P.jsx)(qe,{resource:t,labelled:!0}):void 0,save:i.saveFull?`full`:void 0,meta:i.meta?void 0:!1,ownRating:i.ownRating?4:void 0,action:i.action?(0,P.jsx)(C,{children:`Review resource`}):void 0})}),(0,P.jsx)(Ao,{title:`Feature: next to review`,description:`One resource leading a section: Next to review on the Home feedback banner. An image beside the label, title, provider and five stars to rate it. Under 540px wide the image moves above the details.`,widths:[{label:`540px and wider`,className:`w-full max-w-xl`},{label:`Under 540px: stacked`,className:`w-80`}],options:[{key:`label`,label:`Label chip`,prop:`label`,on:!0},{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`meta`,label:`Note line`,prop:`meta`,on:!1},{key:`action`,label:`Your rating stars`,prop:`action`,on:!0}],children:e=>(0,P.jsx)(h,{size:`feature`,resource:t,to:`/`,label:e.label?`Next to review`:void 0,provider:e.provider?n:void 0,meta:e.meta?`Completed use Nov 27, 2026`:void 0,action:e.action?(0,P.jsx)(Tt,{giveFeedbackPath:`/`,size:`lg`,label:`Your rating`}):void 0})})]})}),a&&(0,P.jsx)(z,{title:`Home: feedback banner`,description:`Next to review is the feature card. The other resources waiting are small cards with Give feedback at the end of the row.`,children:(0,P.jsxs)(`div`,{className:`grid grid-cols-1 gap-3 rounded-3xl bg-primary p-5 lg:grid-cols-5`,children:[(0,P.jsx)(Ke,{row:a}),(0,P.jsx)(`div`,{className:`lg:col-span-2`,children:(0,P.jsx)(Je,{row:a})})]})}),(0,P.jsx)(z,{title:`Save to list`,description:(0,P.jsxs)(P.Fragment,{children:[`Three forms of the same control, by how much the list matters on that card. `,(0,P.jsx)(V,{children:`full`}),` is on the resource page and the wide card, `,(0,P.jsx)(V,{children:`compact`}),` shows the list's name in a card footer, and `,(0,P.jsx)(V,{children:`icon`}),` is a bookmark button for small cards or where the list is secondary.`]}),children:(0,P.jsx)(`div`,{className:`grid grid-cols-1 gap-8 md:grid-cols-3`,children:[`full`,`compact`,`icon`].map(e=>(0,P.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-3`,children:[(0,P.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,P.jsx)(B,{children:e}),(0,P.jsx)(`p`,{className:`text-sm text-muted-foreground`,children:e===`full`?`A button, and the status picker once it is saved.`:e===`compact`?`A smaller button, with the list name once saved.`:`An icon button. A filled bookmark means it is saved.`})]}),(0,P.jsx)(`div`,{className:`flex max-w-56 flex-col gap-2 rounded-xl border bg-surface p-4`,children:(0,P.jsx)(ve,{resourceId:t.id,resourceName:t.name,display:e})})]},e))})}),(0,P.jsx)(z,{title:`Where each size is used`,description:`The rules for each placement. Turning a part on elsewhere means changing this table first.`,children:(0,P.jsx)(`div`,{className:`min-w-0 overflow-x-auto rounded-xl border bg-card`,children:(0,P.jsxs)(xt,{children:[(0,P.jsx)(Ne,{children:(0,P.jsxs)(O,{children:[(0,P.jsx)(T,{children:`Placement`}),(0,P.jsx)(T,{children:`Size`}),(0,P.jsx)(T,{children:`Shows`})]})}),(0,P.jsx)(st,{children:jo.map(e=>(0,P.jsxs)(O,{children:[(0,P.jsx)(k,{className:`font-medium whitespace-normal`,children:e.place}),(0,P.jsx)(k,{children:e.size}),(0,P.jsx)(k,{className:`whitespace-normal`,children:e.on})]},e.place))})]})})})]})})}var No=`Find, save and share community health resources`,Po=[{name:`Page title`,usage:`The h1 on every screen (PageHeader, resource and profile pages).`,code:`font-heading text-2xl font-semibold tracking-tight lg:text-3xl`,phone:`font-heading text-2xl font-semibold tracking-tight`,web:`font-heading text-3xl font-semibold tracking-tight`},{name:`Page section title`,usage:`Headings that divide a long page into sections, below a rule (My Resources).`,code:`font-heading text-2xl font-semibold tracking-tight`,phone:`font-heading text-2xl font-semibold tracking-tight`},{name:`Panel title`,usage:`The name of what is selected in a section, above its card: a list, a review view, a status.`,code:`font-heading text-xl font-semibold tracking-tight`,phone:`font-heading text-xl font-semibold tracking-tight`},{name:`Section title`,usage:`Card and section headings (h2).`,code:`font-heading text-lg font-semibold`,phone:`font-heading text-lg font-semibold`},{name:`Card title`,usage:`shadcn CardTitle default: resource card names.`,code:`font-heading text-base leading-snug font-medium`,phone:`font-heading text-base leading-snug font-medium`},{name:`Body`,usage:`Default text inside cards, lists and menus.`,code:`text-sm`,phone:`text-sm`},{name:`Long-form body`,usage:`Descriptions and paragraphs of feedback.`,code:`text-sm leading-relaxed`,phone:`text-sm leading-relaxed`},{name:`Emphasis`,usage:`Names and labels in lists; buttons and nav links.`,code:`text-sm font-medium`,phone:`text-sm font-medium`},{name:`Secondary text`,usage:`Supporting details, counts, empty-state copy.`,code:`text-sm text-muted-foreground`,phone:`text-sm text-muted-foreground`},{name:`Caption`,usage:`Dates, meta lines, helper text.`,code:`text-xs text-muted-foreground`,phone:`text-xs text-muted-foreground`},{name:`Field label`,usage:`Labels above values in detail lists.`,code:`text-xs font-medium text-muted-foreground`,phone:`text-xs font-medium text-muted-foreground`},{name:`Badge`,usage:`Categories, tags and status chips.`,code:`text-xs font-medium`,phone:`text-xs font-medium`},{name:`Form input`,usage:`Text typed into inputs and the search field. 16px on phones stops iOS zooming in.`,code:`text-base md:text-sm`,phone:`text-base`,web:`text-sm`}],Fo=[`xs`,`sm`,`base`,`lg`,`xl`,`2xl`,`3xl`,`4xl`,`5xl`],Io=q(/\btext-(xs|sm|base|lg|xl|[2-9]xl)\b/g),Lo=q(/\bfont-(thin|light|normal|medium|semibold|bold|extrabold)\b/g),Ro={normal:`font-normal`,medium:`font-medium`,semibold:`font-semibold`,bold:`font-bold`},zo={xs:`text-xs`,sm:`text-sm`,base:`text-base`,lg:`text-lg`,xl:`text-xl`,"2xl":`text-2xl`,"3xl":`text-3xl`,"4xl":`text-4xl`,"5xl":`text-5xl`},Bo=e=>`${Math.round(parseFloat(e)*100)/100}px`;function Vo(e){return R(()=>{if(!e.current)return;let t=getComputedStyle(e.current);return{family:t.fontFamily.split(`,`)[0].replace(/['"]/g,``),size:Bo(t.fontSize),weight:t.fontWeight,lineHeight:t.lineHeight===`normal`?`normal`:Bo(t.lineHeight),tracking:t.letterSpacing===`normal`?`0`:t.letterSpacing}})}function Ho({m:e}){return e?(0,P.jsxs)(`span`,{className:`font-mono text-xs text-muted-foreground`,children:[e.size,` / `,e.lineHeight,` · weight `,e.weight,` · tracking `,e.tracking,` · `,e.family]}):null}function $({className:e,label:t}){let n=(0,N.useRef)(null),r=Vo(n);return(0,P.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-1`,children:[t&&(0,P.jsx)(w,{variant:`outline`,children:t}),(0,P.jsx)(`p`,{ref:n,className:e,children:No}),(0,P.jsx)(Ho,{m:r})]})}function Uo(){return(0,P.jsxs)(`div`,{className:`flex flex-col gap-12`,children:[(0,P.jsx)(z,{title:`Typefaces`,description:`Font tokens from the @theme block of the stylesheet.`,children:(0,P.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[ra.map(e=>(0,P.jsxs)(`p`,{className:`text-sm`,children:[(0,P.jsxs)(V,{children:[`--`,e.name]}),` `,(0,P.jsx)(`span`,{className:`text-muted-foreground`,children:e.value})]},e.name)),(0,P.jsx)(`p`,{className:`font-heading text-3xl font-semibold tracking-tight`,children:`Poppins and Inter Aa Bb Cc 0123456789`})]})}),(0,P.jsx)(z,{title:`Type styles`,description:`Each style as the prototype uses it, at its real size, weight and line height. Where phone and web differ, both are shown: phone is below 768px for inputs (md) and below 1024px for page titles (lg).`,children:(0,P.jsx)(`div`,{className:`flex flex-col divide-y rounded-xl border`,children:Po.map(e=>(0,P.jsxs)(`div`,{className:`grid gap-4 p-4 lg:grid-cols-12`,children:[(0,P.jsxs)(`div`,{className:`flex flex-col gap-1 lg:col-span-4`,children:[(0,P.jsx)(`span`,{className:`text-sm font-medium`,children:e.name}),(0,P.jsx)(`span`,{className:`text-sm text-muted-foreground`,children:e.usage}),(0,P.jsx)(V,{className:`w-fit`,children:e.code})]}),(0,P.jsx)(`div`,{className:`grid gap-4 sm:grid-cols-2 lg:col-span-8`,children:e.web?(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)($,{className:e.phone,label:`Phone`}),(0,P.jsx)($,{className:e.web,label:`Web`})]}):(0,P.jsx)(`div`,{className:`sm:col-span-2`,children:(0,P.jsx)($,{className:e.phone,label:`Phone and web`})})})]},e.name))})}),(0,P.jsx)(z,{title:`Size scale`,description:`Tailwind's text sizes. The count is how often each appears in the app's class names.`,children:(0,P.jsx)(`div`,{className:`flex flex-col gap-4`,children:Fo.filter(e=>Io.has(e)).map(e=>(0,P.jsxs)(`div`,{className:`grid items-baseline gap-2 sm:grid-cols-12`,children:[(0,P.jsxs)(`div`,{className:`flex gap-2 sm:col-span-3`,children:[(0,P.jsxs)(V,{children:[`text-`,e]}),(0,P.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[`used `,Io.get(e),`×`]})]}),(0,P.jsx)(`div`,{className:`sm:col-span-9`,children:(0,P.jsx)($,{className:zo[e]})})]},e))})}),(0,P.jsx)(z,{title:`Weights`,description:`Font weights used in the app.`,children:(0,P.jsxs)(`div`,{className:`flex flex-col gap-3`,children:[(0,P.jsx)(`p`,{className:`text-xs font-medium text-muted-foreground`,children:`Weight · class · uses`}),Object.keys(Ro).filter(e=>Lo.has(e)).map(e=>(0,P.jsxs)(`div`,{className:`flex flex-wrap items-baseline gap-3`,children:[(0,P.jsx)(`span`,{className:`${Ro[e]} text-lg`,children:`The Link`}),(0,P.jsx)(V,{children:Ro[e]}),(0,P.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[`used `,Lo.get(e),`×`]})]},e))]})})]})}var Wo=[{id:`colour`,label:`Colour`,Content:va},{id:`typography`,label:`Typography`,Content:Uo},{id:`layout`,label:`Spacing, radius, elevation`,Content:Eo},{id:`components`,label:`Components`,Content:uo},{id:`resource-cards`,label:`Resource cards`,Content:Mo}];function Go(){let[e]=location.hash.slice(1).split(`/`);return Wo.some(t=>t.id===e)?e:Q.some(t=>t.id===e)?`components`:`colour`}function Ko(){let[e,t]=(0,N.useState)(Go);return(0,N.useEffect)(()=>{let e=()=>t(Go());return window.addEventListener(`hashchange`,e),()=>window.removeEventListener(`hashchange`,e)},[]),(0,P.jsxs)(x,{value:e,onValueChange:e=>{t(e),history.replaceState(null,``,`#${e}`),window.scrollTo({top:0})},className:`min-h-screen gap-0`,children:[(0,P.jsx)(`header`,{className:`sticky top-0 z-40 border-b bg-background`,children:(0,P.jsxs)(`div`,{className:`mx-auto flex max-w-screen-2xl flex-col gap-3 px-4 pt-5 md:px-8`,children:[(0,P.jsxs)(`div`,{className:`flex flex-wrap items-baseline justify-between gap-2`,children:[(0,P.jsx)(`h1`,{className:`font-heading text-2xl font-semibold tracking-tight`,children:`The Link: style guide`}),(0,P.jsx)(`a`,{href:`./`,className:`text-sm text-muted-foreground hover:text-foreground hover:underline`,children:`Open the prototype`})]}),(0,P.jsx)(le,{variant:`line`,className:`-mb-px flex-wrap justify-start gap-x-1 gap-y-2 pb-1 group-data-horizontal/tabs:h-auto`,children:Wo.map(e=>(0,P.jsx)(d,{value:e.id,className:`flex-none`,children:e.label},e.id))})]})}),Wo.map(e=>(0,P.jsx)(S,{value:e.id,className:`mx-auto w-full min-w-0 max-w-screen-2xl px-4 py-8 md:px-8`,children:(0,P.jsx)(e.Content,{})},e.id))]})}function qo({id:e,open:t}){let n=Q.find(t=>t.id===e);return n?t&&n.Open?(0,P.jsx)(n.Open,{}):(0,P.jsx)(`div`,{className:`p-4`,children:(0,P.jsx)(co,{entry:n})}):(0,P.jsxs)(`p`,{className:`p-4 text-sm`,children:[`Unknown component: `,e]})}var Jo=new URLSearchParams(location.search),Yo=Jo.get(`frame`);(0,Qt.createRoot)(document.getElementById(`root`)).render((0,P.jsx)(N.StrictMode,{children:(0,P.jsx)(p,{children:Yo?(0,P.jsx)(qo,{id:Yo,open:Jo.has(`open`)}):(0,P.jsx)(Ko,{})})})),nn();
+`,G=Object.fromEntries(Object.entries(Object.assign({"/src/App.tsx":bn,"/src/app/navigation.ts":xn,"/src/app/paths.ts":Sn,"/src/app/router.tsx":Cn,"/src/app/screen-crumbs.ts":wn,"/src/app/screen-params.ts":Tn,"/src/app/sitemap.ts":En,"/src/app/visit-history.ts":Dn,"/src/components/explore/audience-tiles.tsx":On,"/src/components/explore/choice-tiles.tsx":kn,"/src/components/explore/explore-picks.tsx":An,"/src/components/explore/explore-sidebar.tsx":jn,"/src/components/explore/goal-tiles.tsx":Mn,"/src/components/explore/not-interested-menu.tsx":Nn,"/src/components/explore/type-tiles.tsx":Pn,"/src/components/filters/filter-chips.tsx":Fn,"/src/components/filters/filter-group.tsx":In,"/src/components/filters/filters-layout.tsx":Ln,"/src/components/find/answer-option.tsx":Rn,"/src/components/find/find-dialogs.tsx":zn,"/src/components/find/find-prompt.tsx":Bn,"/src/components/find/match-card.tsx":Vn,"/src/components/flow/flow-progress.tsx":Hn,"/src/components/flow/flow-question.tsx":Un,"/src/components/flow/flow-textarea.tsx":Wn,"/src/components/home/currently-using.tsx":Gn,"/src/components/home/feedback-highlight.tsx":Kn,"/src/components/home/home-hero.tsx":qn,"/src/components/home/pending-banner.tsx":Jn,"/src/components/home/picks.tsx":Yn,"/src/components/home/tile-heading.tsx":Xn,"/src/components/home/update-type-filter.tsx":Zn,"/src/components/home/updates-feed.tsx":Qn,"/src/components/layout/app-shell.tsx":$n,"/src/components/layout/back-link.tsx":er,"/src/components/layout/org-avatar.tsx":tr,"/src/components/layout/page-header.tsx":nr,"/src/components/layout/profile-menu.tsx":rr,"/src/components/layout/screen-links.tsx":ir,"/src/components/layout/search-field.tsx":ar,"/src/components/layout/top-nav.tsx":or,"/src/components/my-resources/list-name-dialog.tsx":sr,"/src/components/my-resources/list-panel.tsx":cr,"/src/components/my-resources/my-lists.tsx":lr,"/src/components/my-resources/my-reviews.tsx":ur,"/src/components/my-resources/rating-summary.tsx":dr,"/src/components/my-resources/saved-resource-actions.tsx":fr,"/src/components/my-resources/saved-resource-card.tsx":pr,"/src/components/my-resources/saved-resources-table.tsx":mr,"/src/components/my-resources/side-menu.tsx":hr,"/src/components/my-resources/status-overview.tsx":gr,"/src/components/my-resources/status-select.tsx":_r,"/src/components/network/network-sidebar.tsx":vr,"/src/components/network/org-card.tsx":yr,"/src/components/network/org-result.tsx":br,"/src/components/network/organizations-view.tsx":xr,"/src/components/network/recommended-orgs.tsx":Sr,"/src/components/organization/activity-feed.tsx":Cr,"/src/components/organization/link-button.tsx":wr,"/src/components/organization/links-card.tsx":Tr,"/src/components/organization/org-avatar-link.tsx":Er,"/src/components/organization/org-details-card.tsx":Dr,"/src/components/organization/org-profile-header.tsx":Or,"/src/components/organization/org-resources-card.tsx":kr,"/src/components/organization/provider-details-card.tsx":Ar,"/src/components/organization/provider-stats-card.tsx":jr,"/src/components/resource/detail-list.tsx":Mr,"/src/components/resource/feedback-entry.tsx":Nr,"/src/components/resource/org-stack.tsx":Pr,"/src/components/resource/rate-resource.tsx":Fr,"/src/components/resource/resource-card.tsx":Ir,"/src/components/resource/resource-image.tsx":Lr,"/src/components/resource/save-to-list.tsx":Rr,"/src/components/resource/star-rating.tsx":zr,"/src/components/resource/update-entry.tsx":Br,"/src/components/ui/accordion.tsx":Vr,"/src/components/ui/alert-dialog.tsx":Hr,"/src/components/ui/alert.tsx":Ur,"/src/components/ui/avatar.tsx":Wr,"/src/components/ui/badge.tsx":Gr,"/src/components/ui/button.tsx":Kr,"/src/components/ui/card.tsx":qr,"/src/components/ui/checkbox.tsx":Jr,"/src/components/ui/dialog.tsx":Yr,"/src/components/ui/dropdown-menu.tsx":Xr,"/src/components/ui/empty.tsx":Zr,"/src/components/ui/input-group.tsx":Qr,"/src/components/ui/input.tsx":$r,"/src/components/ui/item.tsx":ei,"/src/components/ui/label.tsx":ti,"/src/components/ui/navigation-menu.tsx":ni,"/src/components/ui/select.tsx":ri,"/src/components/ui/separator.tsx":ii,"/src/components/ui/sheet.tsx":ai,"/src/components/ui/sonner.tsx":oi,"/src/components/ui/table.tsx":si,"/src/components/ui/tabs.tsx":ci,"/src/components/ui/textarea.tsx":li,"/src/components/ui/tooltip.tsx":ui,"/src/data/csv.ts":di,"/src/data/seed.ts":fi,"/src/domain/explore.ts":pi,"/src/domain/feedback-flow.ts":mi,"/src/domain/guided-search.ts":hi,"/src/domain/home.ts":gi,"/src/domain/network.ts":_i,"/src/domain/selectors.ts":vi,"/src/domain/types.ts":yi,"/src/domain/workflow.ts":bi,"/src/lib/format.ts":xi,"/src/lib/toggle.ts":Si,"/src/lib/utils.ts":Ci,"/src/main.tsx":wi,"/src/pages/explore-page.tsx":Ti,"/src/pages/feedback-page.tsx":Ei,"/src/pages/find-page.tsx":Di,"/src/pages/home-page.tsx":Oi,"/src/pages/my-resources-page.tsx":ki,"/src/pages/network-page.tsx":Ai,"/src/pages/org-resources-page.tsx":ji,"/src/pages/organization-page.tsx":Mi,"/src/pages/placeholder-page.tsx":Ni,"/src/pages/provider-profile-page.tsx":Pi,"/src/pages/resource-page.tsx":Fi,"/src/pages/resources-page.tsx":Ii,"/src/pages/screen-page.tsx":Li,"/src/store/demo-store.ts":Ri,"/src/style-guide/color.ts":zi,"/src/style-guide/colour-tab.tsx":Bi,"/src/style-guide/component-demos.tsx":Vi,"/src/style-guide/components-tab.tsx":Hi,"/src/style-guide/forced-states.ts":Ui,"/src/style-guide/layout-tab.tsx":Wi,"/src/style-guide/main.tsx":Gi,"/src/style-guide/parts.tsx":Ki,"/src/style-guide/resource-cards-tab.tsx":qi,"/src/style-guide/style-guide.tsx":Ji,"/src/style-guide/typography-tab.tsx":Yi,"/src/vite-env.d.ts":Xi})).filter(([e])=>!e.startsWith(`/src/style-guide/`)).map(([e,t])=>[e.slice(1),t])),Qi=`src/index.css`;function $i(e,t){let n=e.indexOf(`${t} {`);if(n<0)return``;let r=e.indexOf(`{`,n),i=0;for(let t=r;t<e.length;t++)if(e[t]===`{`)i++;else if(e[t]===`}`&&--i===0)return e.slice(r+1,t);return``}function ea(e){return[...e.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(e=>({name:e[1],value:e[2].trim()}))}var ta=ea($i(Zi,`:root`)),na=ea($i(Zi,`@theme inline`)),ra=ta.filter(e=>/^(oklch|oklab|lab|lch|rgb|hsl|#)/.test(e.value)),ia=Zi.includes(`.dark {`),aa=[...ta.filter(e=>e.name===`radius`),...na.filter(e=>e.name.startsWith(`radius-`))],oa=na.filter(e=>e.name.startsWith(`font-`));function K(e,t,n=0){let r=e.indexOf(`variants: {`,n);if(r<0)return[];let i=e.slice(r).search(RegExp(`\\b${t}:\\s*\\{`));return i<0?[]:sa(e,e.indexOf(`{`,r+i))}function sa(e,t){let n=[],r=0;for(let i=t;i<e.length;i++){let t=e[i];if(t===`"`||t===`'`||t==="`"){let a=i+1;for(;a<e.length&&(e[a]!==t||e[a-1]===`\\`);)a++;r===1&&/^\s*:/.test(e.slice(a+1,a+4))&&n.push(e.slice(i+1,a)),i=a}else if(t===`{`)r++;else if(t===`}`&&--r===0)break;else if(r===1&&/[A-Za-z_$]/.test(t)&&/[{,\s]/.test(e[i-1])){let t=/^([\w$]+)\s*:/.exec(e.slice(i,i+40));t&&(n.push(t[1]),i+=t[1].length-1)}}return n}function q(e){return G[`src/components/ui/${e}.tsx`]??``}function ca(e){return Object.entries(G).filter(([t,n])=>!t.startsWith(`src/components/ui/`)&&n.includes(`@/components/ui/${e}'`)).map(([e])=>e.replace(/^src\//,``)).sort()}function J(e){let t=new Map;for(let n of Object.values(G))for(let r of n.matchAll(e)){let e=r[1]??``;t.set(e,(t.get(e)??0)+1)}return t}var la=ra.map(e=>e.name),ua=e=>la.includes(e),da=e=>e===`background`?`foreground`:`${e}-foreground`,fa=la.filter(e=>!e.endsWith(`foreground`)).map(e=>({base:e,foreground:ua(da(e))?da(e):void 0})),pa=[{title:`Surfaces`,description:`Page, card and popover backgrounds, each with its text colour.`,match:e=>[`background`,`card`,`popover`].includes(e)},{title:`Actions and emphasis`,description:`Buttons, badges, selected and muted areas.`,match:e=>[`primary`,`secondary`,`muted`,`accent`,`destructive`].includes(e)},{title:`Lines and focus`,description:`Borders, input outlines and the focus ring.`,match:e=>[`border`,`input`,`ring`].includes(e)},{title:`Charts`,description:`Defined by the theme. No charts in the prototype yet.`,match:e=>e.startsWith(`chart-`)}],ma=pa.map(e=>({...e,families:fa.filter(t=>e.match(t.base))})),ha=fa.filter(e=>!pa.some(t=>t.match(e.base)));ha.length&&ma.push({title:`Other`,description:`Tokens not yet placed in a group.`,match:()=>!1,families:ha});var ga=[...fa.filter(e=>e.foreground).map(e=>({fg:e.foreground,bg:e.base,kind:`text`,note:`Text on ${e.base}`})),{fg:`muted-foreground`,bg:`background`,kind:`text`,note:`Secondary text on the page`},{fg:`muted-foreground`,bg:`card`,kind:`text`,note:`Secondary text in cards`},{fg:`foreground`,bg:`muted`,kind:`text`,note:`Text in muted panels`},{fg:`destructive`,bg:`background`,kind:`text`,note:`Error messages`},{fg:`primary`,bg:`background`,kind:`text`,note:`Links`},{fg:`ring`,bg:`background`,kind:`non-text`,note:`Focus ring (needs 3:1)`},{fg:`input`,bg:`background`,kind:`non-text`,note:`Input outline (needs 3:1 to identify a field)`},{fg:`border`,bg:`background`,kind:`non-text`,note:`Decorative dividers (no minimum)`}].filter(e=>ua(e.fg)&&ua(e.bg)),_a=J(/\b(?:bg|text|border|ring|fill|stroke|outline|decoration|from|to|via)-([a-z]+(?:-[a-z0-9]+)*)(?:\/\d+)?\b/g),va=e=>_a.get(e)??0;function ya(e,t){return t===`non-text`?e>=3?{label:`3:1 pass`,pass:!0}:{label:`Under 3:1`,pass:!1}:e>=7?{label:`AAA`,pass:!0}:e>=4.5?{label:`AA`,pass:!0}:e>=3?{label:`AA large only`,pass:!1}:{label:`Fail`,pass:!1}}function ba(){return z(()=>Object.fromEntries(la.map(e=>[e,on(an(e))])))}function xa(){let e=ba();return(0,F.jsxs)(`div`,{className:`flex flex-col gap-12`,children:[(0,F.jsxs)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:[`Every colour token in `,(0,F.jsx)(H,{children:Qi}),`, read from the stylesheet the prototype loads. Values and contrast ratios are measured live in the browser, so a change to the theme shows here straight away. The theme has no separate primitive palette yet: each token holds its own value.`,ia&&` The stylesheet also defines dark values; the prototype doesn’t use dark mode, so they aren’t shown.`]}),ma.filter(e=>e.families.length).map(t=>(0,F.jsx)(B,{title:t.title,description:t.description,children:(0,F.jsx)(`div`,{className:`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`,children:t.families.map(t=>(0,F.jsx)(Ta,{base:t.base,foreground:t.foreground,rgba:e},t.base))})},t.title)),(0,F.jsx)(B,{title:`Contrast`,description:`WCAG 2 contrast for each text and background pairing, measured from the live tokens. Body text needs 4.5:1 (AA); large text (18px, or 14px bold) and non-text parts like focus rings need 3:1.`,children:(0,F.jsx)(`div`,{className:`overflow-x-auto rounded-xl border`,children:(0,F.jsxs)(`table`,{className:`w-full text-left text-sm`,children:[(0,F.jsx)(`thead`,{className:`bg-muted/50 text-xs text-muted-foreground`,children:(0,F.jsxs)(`tr`,{children:[(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Sample`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Foreground`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Background`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Used for`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Ratio`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Result`})]})}),(0,F.jsx)(`tbody`,{children:ga.map(t=>{let n=e?un(e[t.fg],e[t.bg]):void 0,r=n===void 0?void 0:ya(n,t.kind);return(0,F.jsxs)(`tr`,{className:`border-t`,children:[(0,F.jsx)(`td`,{className:`px-3 py-2`,children:(0,F.jsx)(wa,{fg:t.fg,bg:t.bg,kind:t.kind})}),(0,F.jsx)(`td`,{className:`px-3 py-2`,children:(0,F.jsx)(H,{children:t.fg})}),(0,F.jsx)(`td`,{className:`px-3 py-2`,children:(0,F.jsx)(H,{children:t.bg})}),(0,F.jsx)(`td`,{className:`px-3 py-2 text-muted-foreground`,children:t.note}),(0,F.jsxs)(`td`,{className:`px-3 py-2 font-medium tabular-nums`,children:[n?.toFixed(2),`:1`]}),(0,F.jsx)(`td`,{className:`px-3 py-2`,children:r&&(0,F.jsx)(E,{variant:r.pass?`secondary`:`destructive`,className:`whitespace-nowrap`,children:r.label})})]},`${t.fg}/${t.bg}`)})})]})})})]})}var Sa=e=>({background:`var(--${e})`}),Ca=e=>({color:`var(--${e})`});function wa({fg:e,bg:t,kind:n}){return(0,F.jsx)(`div`,{className:`flex h-10 w-24 items-center justify-center rounded-md ring-1 ring-foreground/10`,style:Sa(t),children:n===`non-text`?(0,F.jsx)(`span`,{className:`h-5 w-14 rounded-sm border-2 border-current`,style:Ca(e)}):(0,F.jsx)(`span`,{className:`text-base font-medium`,style:Ca(e),children:`Aa text`})})}function Ta({base:e,foreground:t,rgba:n}){let r=t?[e,t]:[e],i=n&&t?un(n[t],n[e]):void 0;return(0,F.jsxs)(nt,{className:`gap-0 py-0`,children:[(0,F.jsx)(`div`,{className:`flex h-24 items-end justify-between border-b p-3`,style:Sa(e),children:t&&(0,F.jsxs)(`span`,{className:`text-sm font-medium`,style:Ca(t),children:[`Aa `,i!==void 0&&`${i.toFixed(1)}:1`]})}),(0,F.jsx)(Re,{className:`flex flex-col gap-3 py-3`,children:r.map(e=>{let t=ra.find(t=>t.name===e).value;return(0,F.jsxs)(`div`,{className:`flex items-start gap-2`,children:[(0,F.jsx)(`span`,{className:`mt-0.5 size-4 shrink-0 rounded-sm ring-1 ring-foreground/10`,style:Sa(e)}),(0,F.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-0.5`,children:[(0,F.jsxs)(`span`,{className:`text-sm font-medium`,children:[`--`,e]}),(0,F.jsx)(`span`,{className:`font-mono text-xs text-muted-foreground`,children:n?sn(n[e]):`…`}),(0,F.jsx)(`span`,{className:`font-mono text-xs break-all text-muted-foreground`,children:t}),(0,F.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[`Classes: `,(0,F.jsxs)(H,{children:[`bg-`,e]}),` `,(0,F.jsxs)(H,{children:[`text-`,e]}),` · used `,va(e),`×`]})]})]},e)})})]})}function Ea(e,t){let n=RegExp(`${t}\\?:\\s*([^\\n]+)`).exec(q(e));return n?[...n[1].matchAll(/"([\w-]+)"/g)].map(e=>e[1]):[]}function Y({title:e,children:t}){return(0,F.jsxs)(`div`,{className:`flex flex-col gap-3`,children:[(0,F.jsx)(V,{children:e}),(0,F.jsx)(`div`,{className:`min-w-0 rounded-xl border p-4`,children:t})]})}var X=()=>{},Z=e=>e.preventDefault(),Da=K(q(`button`),`variant`),Oa=K(q(`button`),`size`);function ka(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Variants × sizes`,children:(0,F.jsx)(vn,{rows:Da,columns:Oa,render:(e,t)=>(0,F.jsx)(T,{variant:e,size:t,"aria-label":t.startsWith(`icon`)?`Add`:void 0,children:t.startsWith(`icon`)?(0,F.jsx)(Ie,{}):`Button`})})}),(0,F.jsx)(Y,{title:`With an icon`,children:(0,F.jsx)(`div`,{className:`flex flex-wrap gap-3`,children:Da.map(e=>(0,F.jsxs)(T,{variant:e,children:[(0,F.jsx)(ut,{"data-icon":`inline-start`}),` Save to list`]},e))})}),(0,F.jsx)(Y,{title:`States`,children:(0,F.jsx)(U,{rows:Da,states:[`live`,`default`,`hover`,`focus`,`pressed`,`disabled`],render:(e,{disabled:t})=>(0,F.jsx)(T,{variant:e,disabled:t,children:`Button`})})})]})}var Aa=K(q(`badge`),`variant`);function ja(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Variants`,children:(0,F.jsx)(vn,{rows:[`badge`],columns:Aa,render:(e,t)=>(0,F.jsx)(E,{variant:t,children:`Housing`})})}),(0,F.jsx)(Y,{title:`States (only when the badge is a link)`,children:(0,F.jsx)(U,{rows:Aa,states:[`live`,`default`,`hover`,`focus`],render:e=>(0,F.jsx)(E,{asChild:!0,variant:e,children:(0,F.jsx)(`a`,{href:`#badge`,onClick:Z,children:`Housing`})})})})]})}var Ma=Ea(`avatar`,`size`);function Na(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Sizes (initials fallback; no logo image)`,children:(0,F.jsx)(`div`,{className:`flex items-end gap-6`,children:Ma.map(e=>(0,F.jsx)(W,{label:e,children:(0,F.jsx)(o,{size:e,children:(0,F.jsx)(M,{children:`PU`})})},e))})}),(0,F.jsx)(Y,{title:`Organizations (as the app styles them: square corners)`,children:(0,F.jsxs)(`div`,{className:`flex items-end gap-6`,children:[(0,F.jsx)(W,{label:`rounded-md`,children:(0,F.jsx)(o,{className:`size-10 rounded-md after:rounded-md`,children:(0,F.jsx)(M,{className:`rounded-md text-xs`,children:`PU`})})}),(0,F.jsx)(W,{label:`AvatarGroup + count`,children:(0,F.jsxs)(ve,{children:[[`PU`,`NW`,`HF`].map(e=>(0,F.jsx)(o,{className:`size-9 rounded-md after:rounded-md`,children:(0,F.jsx)(M,{className:`rounded-md text-xs`,children:e})},e)),(0,F.jsx)(u,{className:`size-9 rounded-md text-xs`,children:`+6`})]})})]})})]})}var Pa=Ea(`card`,`size`);function Fa(){return(0,F.jsx)(Y,{title:`Sizes`,children:(0,F.jsx)(`div`,{className:`grid gap-4 md:grid-cols-2`,children:Pa.map(e=>(0,F.jsx)(W,{label:`size="${e}"`,children:(0,F.jsxs)(nt,{size:e,className:`w-full`,children:[(0,F.jsxs)(at,{children:[(0,F.jsx)(Ye,{children:`Organization details`}),(0,F.jsx)(We,{children:`Who they serve and how to reach them.`}),(0,F.jsx)(wt,{children:(0,F.jsx)(T,{variant:`outline`,size:`sm`,children:`Edit`})})]}),(0,F.jsx)(Re,{children:`Card content: detail lists, rows and text.`}),(0,F.jsx)(dt,{children:(0,F.jsx)(T,{size:`sm`,children:`Save`})})]})},e))})})}var Ia=K(q(`tabs`),`variant`);function La(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Variants`,children:(0,F.jsx)(`div`,{className:`grid gap-6 md:grid-cols-2`,children:Ia.map(e=>(0,F.jsx)(W,{label:e,children:(0,F.jsxs)(x,{defaultValue:`about`,children:[(0,F.jsxs)(C,{variant:e,children:[(0,F.jsx)(d,{value:`about`,children:`About`}),(0,F.jsx)(d,{value:`feedback`,children:`Feedback`}),(0,F.jsx)(d,{value:`updates`,children:`Updates`})]}),(0,F.jsx)(S,{value:`about`,className:`pt-2 text-sm text-muted-foreground`,children:`About this resource…`}),(0,F.jsx)(S,{value:`feedback`,className:`pt-2 text-sm text-muted-foreground`,children:`Feedback…`}),(0,F.jsx)(S,{value:`updates`,className:`pt-2 text-sm text-muted-foreground`,children:`Updates…`})]})},e))})}),(0,F.jsx)(Y,{title:`Trigger states`,children:(0,F.jsx)(U,{rows:Ia,states:[`default`,`hover`,`focus`,`selected`,`disabled`],render:(e,{selected:t,disabled:n})=>(0,F.jsx)(x,{value:t?`tab`:`other`,children:(0,F.jsx)(C,{variant:e,children:(0,F.jsx)(d,{value:`tab`,disabled:n,children:`Feedback`})})})})})]})}var Ra=K(q(`item`),`variant`),za=K(q(`item`),`size`);function Ba({variant:e,size:t,link:n}){let r=(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Ve,{variant:`icon`,children:(0,F.jsx)(ut,{})}),(0,F.jsxs)(et,{children:[(0,F.jsx)(lt,{children:`Saved Local Campaign Coaching`}),(0,F.jsx)(St,{children:`Oct 6, 2026 · Language access list`})]}),(0,F.jsx)(Fe,{children:(0,F.jsx)(Ct,{className:`size-4 text-muted-foreground`})})]});return n?(0,F.jsx)(_t,{variant:e,size:t,asChild:!0,children:(0,F.jsx)(`a`,{href:`#item`,onClick:Z,children:r})}):(0,F.jsx)(_t,{variant:e,size:t,children:r})}function Va(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Variants × sizes`,children:(0,F.jsx)(`div`,{className:`grid gap-4 lg:grid-cols-3`,children:Ra.flatMap(e=>za.map(t=>(0,F.jsx)(W,{label:`${e} · ${t}`,children:(0,F.jsx)(Ba,{variant:e,size:t})},`${e}-${t}`)))})}),(0,F.jsx)(Y,{title:`States (rows that are links)`,children:(0,F.jsx)(U,{rows:[`outline`],states:[`live`,`default`,`hover`,`focus`],render:e=>(0,F.jsx)(`div`,{className:`w-80`,children:(0,F.jsx)(Ba,{variant:e,link:!0})})})})]})}function Ha(){return(0,F.jsx)(Y,{title:`As used in the app (dashed border, icon)`,children:(0,F.jsx)(g,{className:`border border-dashed`,children:(0,F.jsxs)(jt,{children:[(0,F.jsx)(r,{variant:`icon`,children:(0,F.jsx)(Pt,{})}),(0,F.jsx)(xe,{children:`No feedback yet`}),(0,F.jsx)(pe,{children:`When organizations share feedback on this resource, it shows here.`})]})})})}var Ua=[`live`,`default`,`filled`,`hover`,`focus`,`disabled`,`error`];function Wa(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`With a label`,children:(0,F.jsxs)(`div`,{className:`flex max-w-sm flex-col gap-2`,children:[(0,F.jsx)(w,{htmlFor:`sg-list-name`,children:`List name`}),(0,F.jsx)(N,{id:`sg-list-name`,placeholder:`e.g. Language access`})]})}),(0,F.jsx)(Y,{title:`States`,children:(0,F.jsx)(U,{rows:[`input`],states:[...Ua],render:(e,{disabled:t,invalid:n,filled:r})=>(0,F.jsx)(N,{className:`w-48`,"aria-label":`List name`,placeholder:`List name`,defaultValue:r?`Language access`:void 0,disabled:t,"aria-invalid":n||void 0})})})]})}function Ga(){return(0,F.jsx)(Y,{title:`States (the search field in the top bar)`,children:(0,F.jsx)(U,{rows:[`search`],states:[...Ua],render:(e,{disabled:t,invalid:n,filled:r})=>(0,F.jsxs)(je,{className:`w-56`,"data-disabled":t||void 0,children:[(0,F.jsx)(Et,{children:(0,F.jsx)(vt,{"aria-hidden":!0})}),(0,F.jsx)(At,{type:`search`,placeholder:`Search`,"aria-label":`Search`,defaultValue:r?`housing`:void 0,disabled:t,"aria-invalid":n||void 0})]})})})}var Ka=Ea(`select`,`size`),qa=Object.values(Xe);function Ja({size:e,disabled:t,invalid:n,open:r}){return(0,F.jsxs)(Be,{defaultValue:`Want to use`,disabled:t,open:r,onOpenChange:r?X:void 0,children:[(0,F.jsx)(gt,{size:e,"aria-label":`Status`,"aria-invalid":n||void 0,className:`w-44`,children:(0,F.jsx)(Ze,{})}),(0,F.jsx)(xt,{children:qa.map(e=>(0,F.jsx)(st,{value:e,children:e},e))})]})}function Ya(){return(0,F.jsx)(Y,{title:`Sizes and states (the status picker under Save to list)`,children:(0,F.jsx)(U,{rows:Ka,states:[`live`,`default`,`hover`,`focus`,`disabled`,`error`],render:(e,{disabled:t,invalid:n})=>(0,F.jsx)(Ja,{size:e,disabled:t,invalid:n})})})}function Xa(){return(0,F.jsx)(Y,{title:`Default`,children:(0,F.jsxs)(`div`,{className:`flex max-w-sm flex-col gap-2`,children:[(0,F.jsx)(w,{htmlFor:`sg-label`,children:`Organization name`}),(0,F.jsx)(N,{id:`sg-label`,placeholder:`Promotoras Unidas of Merced`})]})})}function Za({open:e}){return(0,F.jsxs)(ee,{open:e,onOpenChange:e?X:void 0,children:[(0,F.jsx)(de,{asChild:!0,children:(0,F.jsx)(T,{variant:`outline`,children:`New list…`})}),(0,F.jsxs)(ft,{children:[(0,F.jsxs)(Te,{children:[(0,F.jsx)(ke,{children:`New list`}),(0,F.jsx)(_,{children:`The resource is saved to the new list.`})]}),(0,F.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,F.jsx)(w,{htmlFor:`sg-new-list`,children:`List name`}),(0,F.jsx)(N,{id:`sg-new-list`,placeholder:`e.g. Language access`})]}),(0,F.jsxs)(De,{children:[(0,F.jsx)(y,{asChild:!0,children:(0,F.jsx)(T,{variant:`outline`,children:`Cancel`})}),(0,F.jsx)(T,{children:`Create list`})]})]})]})}function Qa({open:e}){return(0,F.jsxs)(c,{open:e,onOpenChange:e?X:void 0,modal:!e,children:[(0,F.jsx)(me,{asChild:!0,children:(0,F.jsxs)(T,{children:[(0,F.jsx)(ut,{"data-icon":`inline-start`}),` Save to list`]})}),(0,F.jsxs)($e,{align:`start`,className:`w-56`,children:[(0,F.jsx)(Qe,{children:`Save to`}),(0,F.jsxs)(ie,{value:`lst-1`,children:[(0,F.jsx)(se,{value:`lst-1`,children:`Language access`}),(0,F.jsx)(se,{value:`lst-2`,"data-force":e?`focus`:void 0,children:`Youth programs`}),(0,F.jsx)(se,{value:`lst-3`,disabled:!0,children:`Archived list`})]}),(0,F.jsx)(ue,{}),(0,F.jsxs)(n,{children:[(0,F.jsx)(Ie,{}),` New list…`]}),(0,F.jsxs)(n,{variant:`destructive`,children:[(0,F.jsx)(Ne,{}),` Remove from My Resources`]})]})]})}function $a({open:e}){return(0,F.jsxs)(Mt,{open:e,onOpenChange:e?X:void 0,children:[(0,F.jsx)(we,{asChild:!0,children:(0,F.jsx)(T,{variant:`ghost`,size:`icon`,"aria-label":`Menu`,children:(0,F.jsx)(tt,{})})}),(0,F.jsxs)(i,{side:`right`,children:[(0,F.jsxs)(h,{children:[(0,F.jsx)(be,{children:`Menu`}),(0,F.jsx)(Se,{children:`Every section of the prototype.`})]}),(0,F.jsx)(`nav`,{className:`flex flex-col gap-1 px-4 text-sm`,children:[`Home`,`Explore`,`My Resources`,`My Network`].map(e=>(0,F.jsx)(`a`,{href:`#sheet`,onClick:Z,className:`rounded-md px-2 py-1.5 hover:bg-muted`,children:e},e))})]})]})}function eo({active:e=`Explore`}){return(0,F.jsx)(p,{viewport:!1,"aria-label":`Example navigation`,children:(0,F.jsx)(v,{className:`gap-1`,children:[`Home`,`Explore`,`My Resources`].map(t=>(0,F.jsx)(ne,{children:(0,F.jsx)(mt,{href:`#nav`,onClick:Z,active:t===e,children:t})},t))})})}function to(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Default styling (the top bar adds an underline for the active link)`,children:(0,F.jsx)(eo,{})}),(0,F.jsx)(Y,{title:`Link states`,children:(0,F.jsx)(U,{rows:[`link`],states:[`live`,`default`,`hover`,`focus`,`selected`],render:(e,{selected:t})=>(0,F.jsx)(p,{viewport:!1,"aria-label":`Example`,children:(0,F.jsx)(v,{children:(0,F.jsx)(ne,{children:(0,F.jsx)(mt,{href:`#nav`,onClick:Z,active:t,children:`Explore`})})})})})})]})}function no(){return(0,F.jsx)(Y,{title:`Orientations`,children:(0,F.jsxs)(`div`,{className:`flex max-w-sm flex-col gap-3 text-sm`,children:[(0,F.jsx)(`span`,{children:`Feedback from Promotoras Unidas`}),(0,F.jsx)(rt,{}),(0,F.jsxs)(`div`,{className:`flex h-5 items-center gap-3`,children:[(0,F.jsx)(`span`,{children:`4 links`}),(0,F.jsx)(rt,{orientation:`vertical`}),(0,F.jsx)(`span`,{children:`1 in common`})]})]})})}function ro({open:e}){return(0,F.jsxs)(Ce,{open:e,children:[(0,F.jsx)(pt,{asChild:!0,children:(0,F.jsx)(o,{className:`size-9 rounded-md after:rounded-md`,children:(0,F.jsx)(M,{className:`rounded-md text-xs`,children:`PU`})})}),(0,F.jsx)(f,{children:`Promotoras Unidas of Merced`})]})}function io(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Status groups on a list (several can be open)`,children:(0,F.jsxs)(ce,{type:`multiple`,defaultValue:[`want`],className:`max-w-xl`,children:[(0,F.jsxs)(t,{value:`want`,children:[(0,F.jsx)(O,{children:`Want to use (3)`}),(0,F.jsx)(k,{children:`The list's resources with this status.`})]}),(0,F.jsxs)(t,{value:`using`,children:[(0,F.jsx)(O,{children:`Currently using (1)`}),(0,F.jsx)(k,{children:`The list's resources with this status.`})]}),(0,F.jsxs)(t,{value:`stopped`,children:[(0,F.jsx)(O,{disabled:!0,children:`Did not finish (0)`}),(0,F.jsx)(k,{})]})]})}),(0,F.jsx)(Y,{title:`Trigger states`,children:(0,F.jsx)(U,{rows:[`trigger`],states:[`default`,`hover`,`focus`,`disabled`],render:(e,{disabled:n})=>(0,F.jsx)(ce,{type:`single`,collapsible:!0,className:`w-56`,children:(0,F.jsxs)(t,{value:`a`,children:[(0,F.jsx)(O,{disabled:n,children:`Completed use (7)`}),(0,F.jsx)(k,{})]})})})})]})}function ao(){return(0,F.jsx)(Y,{title:`Default (rows highlight on hover)`,children:(0,F.jsxs)(yt,{children:[(0,F.jsx)(Me,{children:(0,F.jsxs)(ct,{children:[(0,F.jsx)(D,{children:`Name`}),(0,F.jsx)(D,{children:`Provider`}),(0,F.jsx)(D,{children:`Category`})]})}),(0,F.jsx)(ot,{children:[[`Talking About Vaccines in Rural Communities`,`Rural Health Message Center`,`Education`],[`Local Campaign Coaching`,`Rural Health Message Center`,`Consultation`],[`Plain Language Medication Guides`,`Plain Words Health Studio`,`Materials`]].map(([e,t,n])=>(0,F.jsxs)(ct,{children:[(0,F.jsx)(j,{className:`font-medium`,children:e}),(0,F.jsx)(j,{className:`text-muted-foreground`,children:t}),(0,F.jsx)(j,{children:n})]},e))})]})})}function oo({open:e}){return(0,F.jsxs)(kt,{open:e,onOpenChange:e?X:void 0,children:[(0,F.jsx)(s,{asChild:!0,children:(0,F.jsxs)(T,{variant:`destructive`,children:[(0,F.jsx)(Ne,{"data-icon":`inline-start`}),` Delete list`]})}),(0,F.jsxs)(he,{children:[(0,F.jsxs)(_e,{children:[(0,F.jsx)(l,{children:`Delete “Language access”?`}),(0,F.jsx)(a,{children:`Its 4 resources will be removed from My Resources. Your usage history and feedback are kept.`})]}),(0,F.jsxs)(Dt,{children:[(0,F.jsx)(Ot,{children:`Cancel`}),(0,F.jsx)(Pe,{variant:`destructive`,children:`Delete list`})]})]})]})}function Q({hint:e,children:t}){return(0,F.jsx)(Y,{title:`Live (try it)`,children:(0,F.jsxs)(`div`,{className:`flex items-center gap-3`,children:[t,(0,F.jsx)(`span`,{className:`text-sm text-muted-foreground`,children:e})]})})}var so=e=>(0,F.jsx)(`div`,{className:`flex justify-center p-8`,children:e}),co=e=>(0,F.jsx)(`div`,{className:`p-4`,children:e}),$=[{id:`accordion`,name:`Accordion`,file:`accordion`,usage:`Sections that open and close in place, like the status groups on a list in My Resources. Empty groups are disabled.`,Demo:io},{id:`table`,name:`Table`,file:`table`,usage:`Rows of resources with several columns to compare. On phones, the app shows the same rows stacked instead.`,Demo:ao},{id:`alert-dialog`,name:`Alert dialog`,file:`alert-dialog`,usage:`Confirming something that can’t be undone, like deleting a list. Say what will happen in plain words.`,Demo:()=>(0,F.jsx)(Q,{hint:`Opens the confirmation.`,children:(0,F.jsx)(oo,{})}),Open:()=>so((0,F.jsx)(oo,{open:!0})),openHeight:340},{id:`button`,name:`Button`,file:`button`,usage:`Any action. Use the default (filled) variant for the one main action in a view, outline or secondary for others, ghost for actions in a toolbar or bar, link for inline text actions, destructive for removing things.`,Demo:ka},{id:`badge`,name:`Badge (chip)`,file:`badge`,usage:`Short labels: a resource’s category and tags, an organization type, a status. Not for actions; use a button.`,Demo:ja},{id:`input`,name:`Input`,file:`input`,usage:`Single-line text, always with a visible label. Error state comes from aria-invalid on the field.`,Demo:Wa},{id:`input-group`,name:`Input group`,file:`input-group`,usage:`An input with an icon or button attached. Used for the search field in the top bar.`,Demo:Ga},{id:`select`,name:`Select`,file:`select`,usage:`Picking one value from a short fixed list, like a saved resource’s status.`,Demo:Ya,Open:()=>co((0,F.jsx)(Ja,{open:!0})),openHeight:260},{id:`label`,name:`Label`,file:`label`,usage:`The visible name of a form field, linked to it with htmlFor.`,Demo:Xa},{id:`card`,name:`Card`,file:`card`,usage:`Groups related content into a block: page sections, profile panels, resource cards.`,Demo:Fa},{id:`item`,name:`Item (list row)`,file:`item`,usage:`A row in a list: activity, screen links. Make it a link (asChild) when the whole row opens something.`,Demo:Va},{id:`avatar`,name:`Avatar`,file:`avatar`,usage:`An organization’s logo, falling back to its initials. Organizations use square corners; groups overlap with a +N count.`,Demo:Na},{id:`tabs`,name:`Tabs`,file:`tabs`,usage:`Switching between views of the same thing. The app uses the line variant on resource and profile pages.`,Demo:La},{id:`navigation-menu`,name:`Navigation menu`,file:`navigation-menu`,usage:`The top bar’s links on desktop. The current section is marked active.`,Demo:to},{id:`dropdown-menu`,name:`Dropdown menu`,file:`dropdown-menu`,usage:`A short list of actions or choices from a button: Save to list, the Profile menu, Unlink.`,Demo:()=>(0,F.jsx)(Q,{hint:`Opens the menu.`,children:(0,F.jsx)(Qa,{})}),Open:()=>co((0,F.jsx)(Qa,{open:!0})),openHeight:300},{id:`dialog`,name:`Dialog (modal)`,file:`dialog`,usage:`A focused task that needs input before going back, such as naming a new list. Keep them rare.`,Demo:()=>(0,F.jsx)(Q,{hint:`Opens the dialog.`,children:(0,F.jsx)(Za,{})}),Open:()=>so((0,F.jsx)(Za,{open:!0})),openHeight:380},{id:`sheet`,name:`Sheet`,file:`sheet`,usage:`A panel that slides in from the edge. The app uses it for the menu on phones and tablets.`,Demo:()=>(0,F.jsx)(Q,{hint:`Opens the sheet.`,children:(0,F.jsx)($a,{})}),Open:()=>co((0,F.jsx)($a,{open:!0})),openHeight:380},{id:`tooltip`,name:`Tooltip`,file:`tooltip`,usage:`The full name behind an avatar or icon, on hover or keyboard focus. Never the only place for important information.`,Demo:()=>(0,F.jsx)(Q,{hint:`Hover or tab to the avatar.`,children:(0,F.jsx)(ro,{})}),Open:()=>so((0,F.jsx)(ro,{open:!0})),openHeight:140},{id:`empty`,name:`Empty state`,file:`empty`,usage:`When a list or tab has nothing in it yet: say what will appear and, if possible, how to get there.`,Demo:Ha},{id:`separator`,name:`Separator`,file:`separator`,usage:`A thin line between groups of content.`,Demo:no}].sort((e,t)=>e.name.localeCompare(t.name)),lo=(e,t=!1)=>`style-guide.html?frame=${e}${t?`&open`:``}`,uo=Object.keys(G).filter(e=>/^src\/components\/ui\/[\w-]+\.tsx$/.test(e)).map(e=>e.slice(18,-4)).filter(e=>!$.some(t=>t.file===e)||!ca(e).length);function fo({entry:e}){return(0,F.jsxs)(`div`,{className:`flex flex-col gap-8`,children:[(0,F.jsx)(e.Demo,{}),e.Open&&(0,F.jsxs)(`div`,{className:`flex flex-col gap-3`,children:[(0,F.jsx)(V,{children:`Open`}),(0,F.jsx)(pn,{src:lo(e.id,!0),height:e.openHeight})]})]})}function po({entry:e}){let[t,n]=(0,P.useState)(`web`),r=(0,P.useRef)(null),i=ca(e.file);return(0,F.jsxs)(`section`,{id:e.id,className:`flex scroll-mt-28 flex-col gap-6 border-t pt-16 first:border-t-0 first:pt-0`,children:[(0,F.jsxs)(`div`,{className:`flex flex-col gap-4 md:flex-row md:items-start md:justify-between`,children:[(0,F.jsxs)(`div`,{className:`flex max-w-3xl flex-col gap-2`,children:[(0,F.jsx)(`h1`,{className:`font-heading text-2xl font-semibold tracking-tight`,children:e.name}),(0,F.jsx)(`p`,{className:`text-sm`,children:e.usage}),(0,F.jsxs)(`p`,{className:`text-xs text-muted-foreground`,children:[(0,F.jsxs)(H,{children:[`@/components/ui/`,e.file]}),` · used in `,i.length?i.join(`, `):`no app screens`]})]}),(0,F.jsx)(x,{value:t,onValueChange:n,children:(0,F.jsxs)(C,{"aria-label":`${e.name} preview size`,children:[(0,F.jsx)(d,{value:`web`,children:`Web`}),(0,F.jsx)(d,{value:`mobile`,children:`Mobile (375)`})]})})]}),t===`web`?(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(`div`,{ref:r,children:(0,F.jsx)(fo,{entry:e})}),(0,F.jsx)(yn,{target:r})]}):(0,F.jsx)(fn,{src:lo(e.id)})]})}function mo(){return(0,F.jsxs)(`div`,{className:`grid gap-10 lg:grid-cols-12`,children:[(0,F.jsx)(`nav`,{"aria-label":`Components`,className:`lg:col-span-3 xl:col-span-2`,children:(0,F.jsx)(`ul`,{className:`flex flex-wrap gap-x-4 gap-y-1 text-sm lg:sticky lg:top-32 lg:flex-col`,children:$.map(e=>(0,F.jsx)(`li`,{children:(0,F.jsx)(`a`,{href:`#${e.id}`,className:`text-muted-foreground hover:text-foreground hover:underline`,children:e.name})},e.id))})}),(0,F.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-16 lg:col-span-9 xl:col-span-10`,children:[(0,F.jsxs)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:[`The shadcn components the prototype uses, rendered from the real code. “Live” cells respond to the pointer and keyboard; the other state cells are frozen so you can compare them. Mobile renders the component in a 375px frame, where the app’s phone breakpoints apply.`,uo.length>0&&(0,F.jsxs)(F.Fragment,{children:[` `,`In the codebase but not used by any screen, so not shown: `,uo.map(e=>e).join(`, `),`.`]})]}),$.map(e=>(0,F.jsx)(po,{entry:e},e.id))]})]})}var ho=J(/(?<![\w-])-?(?:gap(?:-[xy])?|space-[xy]|[pm][xytblrse]?|inset(?:-[xy])?|top|left|right|bottom)-(\d+(?:\.5)?)\b/g),go=[...ho.keys()].map(Number).sort((e,t)=>e-t),_o=J(/\brounded(?:-[tblrse]{1,2})?-(none|xs|sm|md|lg|xl|2xl|3xl|4xl|full)\b/g),vo=Object.values(G).reduce((e,t)=>e+(t.match(/\brounded\b(?!-)/g)?.length??0),0),yo=J(/\bshadow(-(?:2xs|xs|sm|md|lg|xl|2xl))?\b(?![-/])/g),bo=[`shadow-xs`,`shadow-sm`,`shadow`,`shadow-md`,`shadow-lg`,`shadow-xl`],xo=e=>yo.get(e.replace(`shadow`,``))??0,So=bo.filter(e=>xo(e)>0),Co=e=>e===`none`?`none`:e.split(/,(?![^(]*\))/).map(e=>e.trim()).filter(e=>!/^rgba\(0, 0, 0, 0\)|0px 0px 0px 0px$/.test(e)).join(`, `)||`none`,wo=[{prefix:`sm`,min:640,note:`Large phones: two-column grids start`},{prefix:`md`,min:768,note:`Tablet: the top bar shows search; profile pages go to two columns`},{prefix:`lg`,min:1024,note:`Desktop: full navigation, three-column profile pages`},{prefix:`xl`,min:1280,note:`Wide desktop`}],To=J(/\b(sm|md|lg|xl|2xl):/g),Eo=e=>({width:`calc(var(--spacing) * ${e})`}),Do=e=>({borderRadius:e}),Oo=e=>`${Math.round(parseFloat(e)*100)/100}px`;function ko(){let e=z(()=>getComputedStyle(document.documentElement).getPropertyValue(`--spacing`).trim()),t=z(()=>{let e=document.createElement(`div`);e.style.width=`var(--spacing)`,document.body.appendChild(e);let t=getComputedStyle(e).width;return e.remove(),parseFloat(t)});return(0,F.jsxs)(`div`,{className:`flex flex-col gap-12`,children:[(0,F.jsx)(B,{title:`Spacing`,description:(0,F.jsxs)(F.Fragment,{children:[`Tailwind spacing: every step is a multiple of `,(0,F.jsx)(H,{children:`--spacing`}),` (`,e||`…`,t?` = ${t}px`:``,`), so `,(0,F.jsx)(H,{children:`gap-4`}),` is 4 × `,t??`…`,`px. These are the steps the app uses in padding, margins and gaps, with how often each appears.`]}),children:(0,F.jsx)(`div`,{className:`flex flex-col gap-2`,children:go.map(e=>(0,F.jsxs)(`div`,{className:`grid grid-cols-12 items-center gap-3`,children:[(0,F.jsx)(`span`,{className:`col-span-3 flex gap-2 sm:col-span-2`,children:(0,F.jsx)(H,{children:e})}),(0,F.jsx)(`span`,{className:`col-span-2 font-mono text-xs text-muted-foreground sm:col-span-1`,children:t?`${e*t}px`:``}),(0,F.jsx)(`div`,{className:`col-span-5 sm:col-span-7`,children:(0,F.jsx)(`div`,{className:`h-3 rounded-sm bg-primary`,style:Eo(e)})}),(0,F.jsxs)(`span`,{className:`col-span-2 text-right text-xs text-muted-foreground`,children:[`used `,ho.get(String(e)),`×`]})]},e))})}),(0,F.jsx)(B,{title:`Breakpoints`,description:`Where the layout changes. The app is built phone-first: unprefixed classes apply to phones, prefixed ones from that width up.`,children:(0,F.jsx)(`div`,{className:`overflow-x-auto rounded-xl border`,children:(0,F.jsxs)(`table`,{className:`w-full text-left text-sm`,children:[(0,F.jsx)(`thead`,{className:`bg-muted/50 text-xs text-muted-foreground`,children:(0,F.jsxs)(`tr`,{children:[(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Prefix`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`From`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`In the prototype`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Uses`})]})}),(0,F.jsx)(`tbody`,{children:wo.map(e=>(0,F.jsxs)(`tr`,{className:`border-t`,children:[(0,F.jsx)(`td`,{className:`px-3 py-2`,children:(0,F.jsxs)(H,{children:[e.prefix,`:`]})}),(0,F.jsxs)(`td`,{className:`px-3 py-2 tabular-nums`,children:[e.min,`px`]}),(0,F.jsx)(`td`,{className:`px-3 py-2 text-muted-foreground`,children:e.note}),(0,F.jsx)(`td`,{className:`px-3 py-2 tabular-nums`,children:To.get(e.prefix)??0})]},e.prefix))})]})})}),(0,F.jsx)(B,{title:`Radius`,description:(0,F.jsxs)(F.Fragment,{children:[`Radius tokens from the stylesheet. All are calculated from `,(0,F.jsx)(H,{children:`--radius`}),`, so changing that one value rounds everything in step. Plain `,(0,F.jsx)(H,{children:`rounded`}),` is used `,vo,`×.`]}),children:(0,F.jsxs)(`div`,{className:`grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-8`,children:[aa.map(e=>(0,F.jsx)(Ao,{name:e.name,expression:e.value},e.name)),_o.has(`full`)&&(0,F.jsx)(Ao,{name:`full`,expression:`9999px`})]})}),(0,F.jsx)(B,{title:`Elevation`,description:`The prototype is mostly flat. Cards use a 1px ring instead of a shadow; shadows are kept for things that float above the page: menus, popovers, dialogs and sheets.`,children:(0,F.jsxs)(`div`,{className:`grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5`,children:[(0,F.jsx)(jo,{className:`shadow-tile`,label:`shadow-tile`,note:`Cards (Card): white tiles on the light page background`}),So.map(e=>(0,F.jsx)(jo,{className:e,label:e,note:`used ${xo(e)}×`},e))]})})]})}function Ao({name:e,expression:t}){let n=(0,P.useRef)(null),r=z(()=>n.current?Oo(getComputedStyle(n.current).borderTopLeftRadius):void 0),i=e.startsWith(`radius-`)?_o.get(e.slice(7)):void 0;return(0,F.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,F.jsx)(`div`,{ref:n,className:`aspect-square w-full border-2 border-primary bg-muted`,style:Do(e===`full`?`9999px`:t)}),(0,F.jsx)(`span`,{className:`text-sm font-medium`,children:e===`full`?`rounded-full`:`--${e}`}),(0,F.jsx)(`span`,{className:`font-mono text-xs text-muted-foreground`,children:r}),(0,F.jsx)(`span`,{className:`font-mono text-xs break-words text-muted-foreground`,children:t}),e.startsWith(`radius-`)&&(0,F.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[(0,F.jsxs)(H,{children:[`rounded-`,e.slice(7)]}),` · used `,i??0,`×`]})]})}function jo({className:e,label:t,note:n}){let r=(0,P.useRef)(null),i=z(()=>r.current?Co(getComputedStyle(r.current).boxShadow):void 0);return(0,F.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,F.jsx)(`div`,{ref:r,className:`h-24 rounded-xl bg-card ${e}`}),(0,F.jsx)(H,{className:`w-fit`,children:t}),(0,F.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:n}),(0,F.jsx)(`span`,{className:`font-mono text-xs break-words text-muted-foreground`,children:i})]})}function Mo({className:e,...t}){return(0,F.jsx)(Wt,{"data-slot":`checkbox`,className:A(`peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input transition-colors outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary`,e),...t,children:(0,F.jsx)(Kt,{"data-slot":`checkbox-indicator`,className:`grid place-content-center text-current transition-none [&>svg]:size-3.5`,children:(0,F.jsx)(Ue,{})})})}function No({title:e,description:t,options:n,width:r,widths:i,children:a}){let[o,s]=(0,P.useState)(()=>Object.fromEntries(n.map(e=>[e.key,e.on]))),c=(e,t)=>s(n=>({...n,...Object.fromEntries((e.excludes??[]).map(e=>[e,!1])),[e.key]:t})),l=t=>`${e}-${t}`.replace(/\W+/g,`-`);return(0,F.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-3`,children:[(0,F.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,F.jsx)(V,{children:e}),(0,F.jsx)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:t})]}),(0,F.jsxs)(`div`,{className:`grid min-w-0 grid-cols-1 gap-4 rounded-xl border bg-surface p-4 lg:grid-cols-4`,children:[(0,F.jsxs)(`fieldset`,{className:`flex flex-col gap-3 lg:col-span-1`,children:[(0,F.jsx)(`legend`,{className:`mb-3 text-sm font-semibold`,children:`Parts`}),n.map(e=>(0,F.jsxs)(`div`,{className:`flex items-center gap-2`,children:[(0,F.jsx)(Mo,{id:l(e.key),checked:o[e.key],onCheckedChange:t=>c(e,t===!0)}),(0,F.jsxs)(w,{htmlFor:l(e.key),className:`font-normal`,children:[e.label,` `,(0,F.jsx)(H,{children:e.prop})]})]},e.key))]}),(0,F.jsx)(`div`,{className:`min-w-0 lg:col-span-3`,children:i?(0,F.jsx)(`div`,{className:`flex flex-wrap items-start gap-6`,children:i.map(e=>(0,F.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,F.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:e.label}),(0,F.jsx)(`div`,{className:e.className,children:a(o)})]},e.label))}):(0,F.jsx)(`div`,{className:r,children:a(o)})})]})]})}var Po=[{place:`Explore: Picked for you`,size:`M`,on:`Provider, tags, rating, Save to list (button), Not interested button in the footer, status. The first pick stretches to two rows.`},{place:`Home: Picked for you`,size:`M`,on:`The same, plus Why this? with Not interested inside it, in place of the footer button.`},{place:`Provider profile: Published resources`,size:`M`,on:`Tags and rating. No provider, since the page is theirs.`},{place:`Organization resources list, Related on the resource page`,size:`M`,on:`Provider, tags and rating. Nothing the person can change.`},{place:`Explore: All resources`,size:`L`,on:`Provider, tags, rating, Provider, tags, community rating and your review, published date, Review resource, and in the rail Save to list, saved-by count and status.`},{place:`My Resources: Latest added`,size:`S`,on:`Provider, category and list name; the footer holds Save to list, the status and Review.`},{place:`Home: Currently using, Pick up where you left off`,size:`S`,on:`Provider only.`},{place:`Home: Updates, new resource`,size:`S`,on:`Category and description. The update already names the provider.`},{place:`Home: Feedback waiting, Next to review`,size:`Feature`,on:`Label, provider, completed date and Your rating stars. Stacks under 540px.`},{place:`Home: Feedback waiting, Also waiting`,size:`S`,on:`Completed date and Give feedback.`}];function Fo(){let e=ae(e=>e.data),t=e.resources.find(t=>He(e,t.id).average!==null)??e.resources[0],n=e.providers.find(e=>e.id===t.provider_id),r=He(e,t.id),i=ae(e=>e.session.communityPartnerId),a=Ke(e,i).find(e=>e.pendingFeedback),o=e=>e.saveButton?`compact`:e.saveIcon?`icon`:void 0;return(0,F.jsx)(ge,{children:(0,F.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-12`,children:[(0,F.jsx)(B,{title:`Resource cards`,description:(0,F.jsxs)(F.Fragment,{children:[`One component, `,(0,F.jsx)(H,{children:`ResourceCard`}),`, in three sizes. S is a row for lists and feeds, M is a portrait card for grids, and L is a wide card for search results that stacks into M below 768px. The image and title are always there. Turn the other parts on and off to see what each placement can show. Parts always appear in the same order: title, provider, tags, rating, then the reason and controls.`]}),children:(0,F.jsxs)(`div`,{className:`flex flex-col gap-10`,children:[(0,F.jsx)(No,{title:`S: row`,description:`For lists and feeds: My Resources, Currently using, Pick up where you left off, new resources in Updates, Also waiting.`,width:`max-w-md`,options:[{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`tags`,label:`Category chip`,prop:`tags`,on:!1},{key:`rating`,label:`Rating`,prop:`rating`,on:!1},{key:`description`,label:`Description`,prop:`description`,on:!1},{key:`meta`,label:`Note line`,prop:`meta`,on:!1},{key:`status`,label:`Status dropdown (footer, with the list button)`,prop:`status`,on:!1},{key:`saveIcon`,label:`Save to list icon`,prop:`save="icon"`,on:!1},{key:`saveButton`,label:`Save to list button`,prop:`save="compact"`,on:!1,excludes:[`saveIcon`]},{key:`action`,label:`Button at the end`,prop:`action`,on:!1}],children:e=>(0,F.jsx)(m,{size:`sm`,resource:t,to:`/`,provider:e.provider?n:void 0,tags:e.tags,rating:e.rating?r:void 0,description:e.description,meta:e.meta?`Completed use Dec 3`:void 0,status:e.status,save:o(e),action:e.action?(0,F.jsx)(T,{variant:`outline`,size:`sm`,className:`relative z-10 shrink-0`,children:`Give feedback`}):void 0})}),(0,F.jsx)(No,{title:`M: portrait`,description:`For grids: Explore and Home picks, a provider's resources, Related. The image, the title and the tags, then Why this? with Not interested inside it, the provider beside the community rating, a full-width Review resource button, and a footer with Save to list and the status. A long list name is cut short to fit. Under 360px wide the provider and community feedback stack, one above the other, with larger type.`,widths:[{label:`360px and wider`,className:`w-90`},{label:`Under 360px: mobile`,className:`w-72`}],options:[{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`tags`,label:`Two category chips`,prop:`tags`,on:!0},{key:`rating`,label:`Rating`,prop:`rating`,on:!0},{key:`reason`,label:`Why this?`,prop:`reason`,on:!0},{key:`menu`,label:`Not interested button (in the reason, or the footer)`,prop:`menu`,on:!0},{key:`saveIcon`,label:`Save to list icon`,prop:`save="icon"`,on:!1,excludes:[`saveButton`]},{key:`saveButton`,label:`Save to list button`,prop:`save="compact"`,on:!0,excludes:[`saveIcon`]},{key:`status`,label:`Status dropdown`,prop:`status`,on:!0},{key:`action`,label:`Review resource button (below the provider)`,prop:`action`,on:!0}],children:e=>(0,F.jsx)(m,{size:`md`,resource:t,to:`/`,provider:e.provider?n:void 0,tags:e.tags,rating:e.rating?r:void 0,reason:e.reason?`Serves communities you serve.`:void 0,menu:e.menu?(0,F.jsx)(Le,{resource:t,labelled:!0}):void 0,status:e.status,save:o(e),action:e.action?(0,F.jsx)(T,{children:`Review resource`}):void 0})}),(0,F.jsx)(No,{title:`L: wide`,description:`For search results: All resources on Explore. A tinted top panel holds the image, provider, title and tags, with Save to list, the saved-by count and the status on the right. A bottom bar holds the published date, the community rating, your review and Review resource.`,options:[{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`tags`,label:`Two category chips`,prop:`tags`,on:!0},{key:`rating`,label:`Rating`,prop:`rating`,on:!0},{key:`savedBy`,label:`Saved-by count`,prop:`savedBy`,on:!0},{key:`saveFull`,label:`Save to list and status`,prop:`save="full"`,on:!0},{key:`menu`,label:`Not interested button (bottom of the rail)`,prop:`menu`,on:!1},{key:`meta`,label:`Published date`,prop:`meta`,on:!0},{key:`ownRating`,label:`Your review`,prop:`ownRating`,on:!0},{key:`action`,label:`Review resource button`,prop:`action`,on:!0}],children:i=>(0,F.jsx)(m,{size:`lg`,resource:t,to:`/`,provider:i.provider?n:void 0,tags:i.tags,rating:i.rating?r:void 0,savedBy:i.savedBy?it(e,t.id):void 0,menu:i.menu?(0,F.jsx)(Le,{resource:t,labelled:!0}):void 0,save:i.saveFull?`full`:void 0,meta:i.meta?void 0:!1,ownRating:i.ownRating?4:void 0,action:i.action?(0,F.jsx)(T,{children:`Review resource`}):void 0})}),(0,F.jsx)(No,{title:`Feature: next to review`,description:`One resource leading a section: Next to review on the Home feedback banner. An image beside the label, title, provider and five stars to rate it. Under 540px wide the image moves above the details.`,widths:[{label:`540px and wider`,className:`w-full max-w-xl`},{label:`Under 540px: stacked`,className:`w-80`}],options:[{key:`label`,label:`Label chip`,prop:`label`,on:!0},{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`meta`,label:`Note line`,prop:`meta`,on:!1},{key:`action`,label:`Your rating stars`,prop:`action`,on:!0}],children:e=>(0,F.jsx)(m,{size:`feature`,resource:t,to:`/`,label:e.label?`Next to review`:void 0,provider:e.provider?n:void 0,meta:e.meta?`Completed use Nov 27, 2026`:void 0,action:e.action?(0,F.jsx)(Tt,{giveFeedbackPath:`/`,size:`lg`,label:`Your rating`}):void 0})})]})}),a&&(0,F.jsx)(B,{title:`Home: feedback banner`,description:`Next to review is the feature card. The other resources waiting are small cards with Give feedback at the end of the row.`,children:(0,F.jsxs)(`div`,{className:`grid grid-cols-1 gap-3 rounded-3xl bg-primary p-5 lg:grid-cols-5`,children:[(0,F.jsx)(Ge,{row:a}),(0,F.jsx)(`div`,{className:`lg:col-span-2`,children:(0,F.jsx)(Je,{row:a})})]})}),(0,F.jsx)(B,{title:`Save to list`,description:(0,F.jsxs)(F.Fragment,{children:[`Three forms of the same control, by how much the list matters on that card. `,(0,F.jsx)(H,{children:`full`}),` is on the resource page and the wide card, `,(0,F.jsx)(H,{children:`compact`}),` shows the list's name in a card footer, and `,(0,F.jsx)(H,{children:`icon`}),` is a bookmark button for small cards or where the list is secondary.`]}),children:(0,F.jsx)(`div`,{className:`grid grid-cols-1 gap-8 md:grid-cols-3`,children:[`full`,`compact`,`icon`].map(e=>(0,F.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-3`,children:[(0,F.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,F.jsx)(V,{children:e}),(0,F.jsx)(`p`,{className:`text-sm text-muted-foreground`,children:e===`full`?`A button, and the status picker once it is saved.`:e===`compact`?`A smaller button, with the list name once saved.`:`An icon button. A filled bookmark means it is saved.`})]}),(0,F.jsx)(`div`,{className:`flex max-w-56 flex-col gap-2 rounded-xl border bg-surface p-4`,children:(0,F.jsx)(ye,{resourceId:t.id,resourceName:t.name,display:e})})]},e))})}),(0,F.jsx)(B,{title:`Where each size is used`,description:`The rules for each placement. Turning a part on elsewhere means changing this table first.`,children:(0,F.jsx)(`div`,{className:`min-w-0 overflow-x-auto rounded-xl border bg-card`,children:(0,F.jsxs)(yt,{children:[(0,F.jsx)(Me,{children:(0,F.jsxs)(ct,{children:[(0,F.jsx)(D,{children:`Placement`}),(0,F.jsx)(D,{children:`Size`}),(0,F.jsx)(D,{children:`Shows`})]})}),(0,F.jsx)(ot,{children:Po.map(e=>(0,F.jsxs)(ct,{children:[(0,F.jsx)(j,{className:`font-medium whitespace-normal`,children:e.place}),(0,F.jsx)(j,{children:e.size}),(0,F.jsx)(j,{className:`whitespace-normal`,children:e.on})]},e.place))})]})})})]})})}var Io=`Find, save and share community health resources`,Lo=[{name:`Page title`,usage:`The h1 on every screen (PageHeader, resource and profile pages).`,code:`font-heading text-2xl font-semibold tracking-tight lg:text-3xl`,phone:`font-heading text-2xl font-semibold tracking-tight`,web:`font-heading text-3xl font-semibold tracking-tight`},{name:`Page section title`,usage:`Headings that divide a long page into sections, below a rule (My Resources).`,code:`font-heading text-2xl font-semibold tracking-tight`,phone:`font-heading text-2xl font-semibold tracking-tight`},{name:`Panel title`,usage:`The name of what is selected in a section, above its card: a list, a review view, a status.`,code:`font-heading text-xl font-semibold tracking-tight`,phone:`font-heading text-xl font-semibold tracking-tight`},{name:`Section title`,usage:`Card and section headings (h2).`,code:`font-heading text-lg font-semibold`,phone:`font-heading text-lg font-semibold`},{name:`Card title`,usage:`shadcn CardTitle default: resource card names.`,code:`font-heading text-base leading-snug font-medium`,phone:`font-heading text-base leading-snug font-medium`},{name:`Body`,usage:`Default text inside cards, lists and menus.`,code:`text-sm`,phone:`text-sm`},{name:`Long-form body`,usage:`Descriptions and paragraphs of feedback.`,code:`text-sm leading-relaxed`,phone:`text-sm leading-relaxed`},{name:`Emphasis`,usage:`Names and labels in lists; buttons and nav links.`,code:`text-sm font-medium`,phone:`text-sm font-medium`},{name:`Secondary text`,usage:`Supporting details, counts, empty-state copy.`,code:`text-sm text-muted-foreground`,phone:`text-sm text-muted-foreground`},{name:`Caption`,usage:`Dates, meta lines, helper text.`,code:`text-xs text-muted-foreground`,phone:`text-xs text-muted-foreground`},{name:`Field label`,usage:`Labels above values in detail lists.`,code:`text-xs font-medium text-muted-foreground`,phone:`text-xs font-medium text-muted-foreground`},{name:`Badge`,usage:`Categories, tags and status chips.`,code:`text-xs font-medium`,phone:`text-xs font-medium`},{name:`Form input`,usage:`Text typed into inputs and the search field. 16px on phones stops iOS zooming in.`,code:`text-base md:text-sm`,phone:`text-base`,web:`text-sm`}],Ro=[`xs`,`sm`,`base`,`lg`,`xl`,`2xl`,`3xl`,`4xl`,`5xl`],zo=J(/\btext-(xs|sm|base|lg|xl|[2-9]xl)\b/g),Bo=J(/\bfont-(thin|light|normal|medium|semibold|bold|extrabold)\b/g),Vo={normal:`font-normal`,medium:`font-medium`,semibold:`font-semibold`,bold:`font-bold`},Ho={xs:`text-xs`,sm:`text-sm`,base:`text-base`,lg:`text-lg`,xl:`text-xl`,"2xl":`text-2xl`,"3xl":`text-3xl`,"4xl":`text-4xl`,"5xl":`text-5xl`},Uo=e=>`${Math.round(parseFloat(e)*100)/100}px`;function Wo(e){return z(()=>{if(!e.current)return;let t=getComputedStyle(e.current);return{family:t.fontFamily.split(`,`)[0].replace(/['"]/g,``),size:Uo(t.fontSize),weight:t.fontWeight,lineHeight:t.lineHeight===`normal`?`normal`:Uo(t.lineHeight),tracking:t.letterSpacing===`normal`?`0`:t.letterSpacing}})}function Go({m:e}){return e?(0,F.jsxs)(`span`,{className:`font-mono text-xs text-muted-foreground`,children:[e.size,` / `,e.lineHeight,` · weight `,e.weight,` · tracking `,e.tracking,` · `,e.family]}):null}function Ko({className:e,label:t}){let n=(0,P.useRef)(null),r=Wo(n);return(0,F.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-1`,children:[t&&(0,F.jsx)(E,{variant:`outline`,children:t}),(0,F.jsx)(`p`,{ref:n,className:e,children:Io}),(0,F.jsx)(Go,{m:r})]})}function qo(){return(0,F.jsxs)(`div`,{className:`flex flex-col gap-12`,children:[(0,F.jsx)(B,{title:`Typefaces`,description:`Font tokens from the @theme block of the stylesheet.`,children:(0,F.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[oa.map(e=>(0,F.jsxs)(`p`,{className:`text-sm`,children:[(0,F.jsxs)(H,{children:[`--`,e.name]}),` `,(0,F.jsx)(`span`,{className:`text-muted-foreground`,children:e.value})]},e.name)),(0,F.jsx)(`p`,{className:`font-heading text-3xl font-semibold tracking-tight`,children:`Poppins and Inter Aa Bb Cc 0123456789`})]})}),(0,F.jsx)(B,{title:`Type styles`,description:`Each style as the prototype uses it, at its real size, weight and line height. Where phone and web differ, both are shown: phone is below 768px for inputs (md) and below 1024px for page titles (lg).`,children:(0,F.jsx)(`div`,{className:`flex flex-col divide-y rounded-xl border`,children:Lo.map(e=>(0,F.jsxs)(`div`,{className:`grid gap-4 p-4 lg:grid-cols-12`,children:[(0,F.jsxs)(`div`,{className:`flex flex-col gap-1 lg:col-span-4`,children:[(0,F.jsx)(`span`,{className:`text-sm font-medium`,children:e.name}),(0,F.jsx)(`span`,{className:`text-sm text-muted-foreground`,children:e.usage}),(0,F.jsx)(H,{className:`w-fit`,children:e.code})]}),(0,F.jsx)(`div`,{className:`grid gap-4 sm:grid-cols-2 lg:col-span-8`,children:e.web?(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Ko,{className:e.phone,label:`Phone`}),(0,F.jsx)(Ko,{className:e.web,label:`Web`})]}):(0,F.jsx)(`div`,{className:`sm:col-span-2`,children:(0,F.jsx)(Ko,{className:e.phone,label:`Phone and web`})})})]},e.name))})}),(0,F.jsx)(B,{title:`Size scale`,description:`Tailwind's text sizes. The count is how often each appears in the app's class names.`,children:(0,F.jsx)(`div`,{className:`flex flex-col gap-4`,children:Ro.filter(e=>zo.has(e)).map(e=>(0,F.jsxs)(`div`,{className:`grid items-baseline gap-2 sm:grid-cols-12`,children:[(0,F.jsxs)(`div`,{className:`flex gap-2 sm:col-span-3`,children:[(0,F.jsxs)(H,{children:[`text-`,e]}),(0,F.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[`used `,zo.get(e),`×`]})]}),(0,F.jsx)(`div`,{className:`sm:col-span-9`,children:(0,F.jsx)(Ko,{className:Ho[e]})})]},e))})}),(0,F.jsx)(B,{title:`Weights`,description:`Font weights used in the app.`,children:(0,F.jsxs)(`div`,{className:`flex flex-col gap-3`,children:[(0,F.jsx)(`p`,{className:`text-xs font-medium text-muted-foreground`,children:`Weight · class · uses`}),Object.keys(Vo).filter(e=>Bo.has(e)).map(e=>(0,F.jsxs)(`div`,{className:`flex flex-wrap items-baseline gap-3`,children:[(0,F.jsx)(`span`,{className:`${Vo[e]} text-lg`,children:`The Link`}),(0,F.jsx)(H,{children:Vo[e]}),(0,F.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[`used `,Bo.get(e),`×`]})]},e))]})})]})}var Jo=[{id:`colour`,label:`Colour`,Content:xa},{id:`typography`,label:`Typography`,Content:qo},{id:`layout`,label:`Spacing, radius, elevation`,Content:ko},{id:`components`,label:`Components`,Content:mo},{id:`resource-cards`,label:`Resource cards`,Content:Fo}];function Yo(){let[e]=location.hash.slice(1).split(`/`);return Jo.some(t=>t.id===e)?e:$.some(t=>t.id===e)?`components`:`colour`}function Xo(){let[e,t]=(0,P.useState)(Yo);return(0,P.useEffect)(()=>{let e=()=>t(Yo());return window.addEventListener(`hashchange`,e),()=>window.removeEventListener(`hashchange`,e)},[]),(0,F.jsxs)(x,{value:e,onValueChange:e=>{t(e),history.replaceState(null,``,`#${e}`),window.scrollTo({top:0})},className:`min-h-screen gap-0`,children:[(0,F.jsx)(`header`,{className:`sticky top-0 z-40 border-b bg-background`,children:(0,F.jsxs)(`div`,{className:`mx-auto flex max-w-screen-2xl flex-col gap-3 px-4 pt-5 md:px-8`,children:[(0,F.jsxs)(`div`,{className:`flex flex-wrap items-baseline justify-between gap-2`,children:[(0,F.jsx)(`h1`,{className:`font-heading text-2xl font-semibold tracking-tight`,children:`The Link: style guide`}),(0,F.jsx)(`a`,{href:`./`,className:`text-sm text-muted-foreground hover:text-foreground hover:underline`,children:`Open the prototype`})]}),(0,F.jsx)(C,{variant:`line`,className:`-mb-px flex-wrap justify-start gap-x-1 gap-y-2 pb-1 group-data-horizontal/tabs:h-auto`,children:Jo.map(e=>(0,F.jsx)(d,{value:e.id,className:`flex-none`,children:e.label},e.id))})]})}),Jo.map(e=>(0,F.jsx)(S,{value:e.id,className:`mx-auto w-full min-w-0 max-w-screen-2xl px-4 py-8 md:px-8`,children:(0,F.jsx)(e.Content,{})},e.id))]})}function Zo({id:e,open:t}){let n=$.find(t=>t.id===e);return n?t&&n.Open?(0,F.jsx)(n.Open,{}):(0,F.jsx)(`div`,{className:`p-4`,children:(0,F.jsx)(fo,{entry:n})}):(0,F.jsxs)(`p`,{className:`p-4 text-sm`,children:[`Unknown component: `,e]})}var Qo=new URLSearchParams(location.search),$o=Qo.get(`frame`);(0,Zt.createRoot)(document.getElementById(`root`)).render((0,F.jsx)(P.StrictMode,{children:(0,F.jsx)(b,{children:$o?(0,F.jsx)(Zo,{id:$o,open:Qo.has(`open`)}):(0,F.jsx)(Xo,{})})})),tn();
