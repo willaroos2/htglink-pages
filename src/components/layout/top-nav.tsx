@@ -32,9 +32,7 @@ export function TopNav() {
 
   // Active only on the section's own screen, not on its sub pages (user decision).
   const isActive = (item: NavItem) =>
-    [item.path, ...(item.sameScreen ?? [])].some(
-      (path) => matchPath({ path: `/${accountType}/${path}`, end: true }, pathname) !== null,
-    )
+    matchPath({ path: `/${accountType}/${item.path}`, end: true }, pathname) !== null
 
   const linkGroup = (label: string, groupItems: NavItem[]) => (
     <NavigationMenu viewport={false} aria-label={label}>

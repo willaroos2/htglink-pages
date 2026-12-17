@@ -1,12 +1,16 @@
-import { useId, useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
 interface ListNameDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
+  /** The button that opens it. Focus returns there when it closes. */
+  trigger?: ReactNode
+  /** Without a trigger: runs after it closes, to put focus back where it was. */
+  onClosed?: () => void
   title: string
   description?: string
   /** The name to start from, when renaming. */
@@ -16,10 +20,11 @@ interface ListNameDialogProps {
 }
 
 /** Ask for a list name: creating a list, or renaming one. */
-export function ListNameDialog({ open, onOpenChange, ...form }: ListNameDialogProps) {
+export function ListNameDialog({ open, onOpenChange, trigger, onClosed, ...form }: ListNameDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
+      <DialogContent className="sm:max-w-md" onCloseAutoFocus={onClosed}>
         {/* Remounts each time the dialog opens, so the field starts fresh. */}
         {open && <NameForm {...form} onCancel={() => onOpenChange(false)} />}
       </DialogContent>
@@ -34,7 +39,7 @@ function NameForm({
   submitLabel,
   onSubmit,
   onCancel,
-}: Omit<ListNameDialogProps, 'open' | 'onOpenChange'> & { onCancel: () => void }) {
+}: Omit<ListNameDialogProps, 'open' | 'onOpenChange' | 'trigger' | 'onClosed'> & { onCancel: () => void }) {
   const [name, setName] = useState(initialName)
   const id = useId()
   const trimmed = name.trim()

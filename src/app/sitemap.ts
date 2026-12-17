@@ -141,7 +141,7 @@ export const SITEMAP: Record<AccountType, Section[]> = {
           title: 'All lists',
           description: 'Your lists. Each saved resource is on exactly one list.',
           children: [
-            { path: ':listId', param: 'listId', title: 'View a list', description: 'Resources on this list, grouped by status.' },
+            { path: ':listId', param: 'listId', title: 'View a list', description: 'Resources on this list with their progress, in tabs by status.' },
           ],
         },
         {

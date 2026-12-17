@@ -20,13 +20,13 @@ const ROLES: { name: string; usage: string; code: string; phone: string; web?: s
   },
   {
     name: 'Page section title',
-    usage: 'Headings that divide a long page into sections, below a rule (My Resources).',
+    usage: 'Headings that divide a long page into sections.',
     code: 'font-heading text-2xl font-semibold tracking-tight',
     phone: 'font-heading text-2xl font-semibold tracking-tight',
   },
   {
     name: 'Panel title',
-    usage: 'The name of what is selected in a section, above its card: a list, a review view, a status.',
+    usage: 'My Resources: section headings, list names and the quote that leads a review.',
     code: 'font-heading text-xl font-semibold tracking-tight',
     phone: 'font-heading text-xl font-semibold tracking-tight',
   },

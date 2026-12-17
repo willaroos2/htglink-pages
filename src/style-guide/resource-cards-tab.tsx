@@ -253,7 +253,7 @@ export function ResourceCardsTab() {
 
             <CardRow
               title="M: portrait"
-              description="For grids: Explore and Home picks, a provider's resources, Related. The image, the title and the tags, then Why this? with Not interested inside it, the provider beside the community rating, a full-width Review resource button, and a footer with Save to list and the status. A long list name is cut short to fit. Under 360px wide the provider and community feedback stack, one above the other, with larger type."
+              description="For grids: Explore and Home picks, a provider's resources, Related. The image, the title and the tags, then Why this? with Not interested inside it, the provider beside the community rating, a full-width Review resource button, and a footer with Save to list and the status. A long list name is cut short to fit. A title longer than three lines is cut off with an ellipsis. Under 360px wide the title is one size smaller, and the provider and community feedback stack, one above the other, with larger type."
               widths={[
                 { label: '360px and wider', className: 'w-90' },
                 { label: 'Under 360px: mobile', className: 'w-72' },

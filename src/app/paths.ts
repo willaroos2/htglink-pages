@@ -22,8 +22,13 @@ export function resourcePagePath(session: Session, resource: Pick<Resource, 'id'
 export const myResourcesPaths = {
   home: '/community-partner/my-resources',
   list: (listId: string) => `/community-partner/my-resources/lists/${listId}`,
+  /** View list, open on the tab for one status. */
+  listStatus: (listId: string, status: Status) => `/community-partner/my-resources/lists/${listId}?status=${status}`,
   status: (status: Status) => `/community-partner/my-resources/status/${status}`,
-  pending: '/community-partner/my-resources/pending-feedback',
+  /** The Reviews tab: reviews still to write, then reviews left. */
+  reviews: '/community-partner/my-resources?view=reviews',
+  /** The Reviews tab with one review open. */
+  readReview: (feedbackId: string) => `/community-partner/my-resources?view=reviews&review=${feedbackId}`,
   /** The feedback flow for a resource pending feedback (placeholder until the flow is built). */
   pendingReview: (resourceId: ResourceId) => `/community-partner/my-resources/pending-feedback/${resourceId}`,
   /** Give feedback on any resource (placeholder until the flow is built). */

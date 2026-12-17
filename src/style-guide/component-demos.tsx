@@ -43,6 +43,7 @@ import { Input } from '@/components/ui/input'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import { Label } from '@/components/ui/label'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '@/components/ui/navigation-menu'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
@@ -709,6 +710,23 @@ function TableDemo() {
   )
 }
 
+/* Radio group ------------------------------------------------------------- */
+
+function RadioGroupDemo() {
+  return (
+    <Block title="Live (try it)">
+      <RadioGroup defaultValue="want_to_use" aria-label="Status">
+        {Object.entries(STATUS_LABELS).map(([value, label]) => (
+          <Label key={value} className="font-normal">
+            <RadioGroupItem value={value} />
+            {label}
+          </Label>
+        ))}
+      </RadioGroup>
+    </Block>
+  )
+}
+
 /* Alert dialog ------------------------------------------------------------ */
 
 function DeleteListDialog({ open }: { open?: boolean }) {
@@ -754,7 +772,7 @@ const ENTRIES: ComponentEntry[] = [
     id: 'accordion',
     name: 'Accordion',
     file: 'accordion',
-    usage: 'Sections that open and close in place, like the status groups on a list in My Resources. Empty groups are disabled.',
+    usage: 'Sections that open and close in place, like the full answers of a review on My Resources.',
     Demo: AccordionDemo,
   },
   {
@@ -841,7 +859,7 @@ const ENTRIES: ComponentEntry[] = [
     id: 'tabs',
     name: 'Tabs',
     file: 'tabs',
-    usage: 'Switching between views of the same thing. The app uses the line variant on resource and profile pages.',
+    usage: 'Switching between views of the same thing. The app uses the line variant on resource and profile pages and My Resources; View list has large folder tabs.',
     Demo: TabsDemo,
   },
   {
@@ -909,6 +927,13 @@ const ENTRIES: ComponentEntry[] = [
     file: 'empty',
     usage: 'When a list or tab has nothing in it yet: say what will appear and, if possible, how to get there.',
     Demo: EmptyDemo,
+  },
+  {
+    id: 'radio-group',
+    name: 'Radio group',
+    file: 'radio-group',
+    usage: 'Picking one of a few options when each needs room for a note, as in Change status and Move or remove on My Resources.',
+    Demo: RadioGroupDemo,
   },
   { id: 'separator', name: 'Separator', file: 'separator', usage: 'A thin line between groups of content.', Demo: SeparatorDemo },
 ]

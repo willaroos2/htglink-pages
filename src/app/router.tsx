@@ -8,7 +8,8 @@ import { FeedbackPage } from '@/pages/feedback-page'
 import { FindPage } from '@/pages/find-page'
 import { HomePage } from '@/pages/home-page'
 import { OrganizationPage, OwnProfilePage } from '@/pages/organization-page'
-import { MyResourcesPage, MyResourcesRedirect, PendingFeedbackPage, StatusPage } from '@/pages/my-resources-page'
+import { ListPage } from '@/pages/list-page'
+import { MyResourcesPage, MyResourcesRedirect, ReviewsRedirect, StatusPage } from '@/pages/my-resources-page'
 import { NetworkPage, NetworkRedirect } from '@/pages/network-page'
 import { OrgResourcesPage } from '@/pages/org-resources-page'
 import { OwnProviderProfilePage, ProviderOrganizationPage } from '@/pages/provider-profile-page'
@@ -62,11 +63,11 @@ const BUILT_SCREENS: Partial<Record<string, ComponentType<ScreenPageProps>>> = {
   'community-partner/explore/:resourceId': ResourcePage,
   'community-partner/explore/:resourceId/give-feedback': FeedbackPage,
   'community-partner/my-resources': MyResourcesPage,
-  'community-partner/my-resources/lists': MyResourcesPage,
-  'community-partner/my-resources/lists/:listId': MyResourcesPage,
+  'community-partner/my-resources/lists': MyResourcesRedirect,
+  'community-partner/my-resources/lists/:listId': ListPage,
   'community-partner/my-resources/status': MyResourcesRedirect,
   'community-partner/my-resources/status/:status': StatusPage,
-  'community-partner/my-resources/pending-feedback': PendingFeedbackPage,
+  'community-partner/my-resources/pending-feedback': ReviewsRedirect,
   'community-partner/my-resources/pending-feedback/:resourceId': FeedbackPage,
   'community-partner/profile': OwnProfilePage,
   'provider/profile': OwnProviderProfilePage,

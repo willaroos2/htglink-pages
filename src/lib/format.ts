@@ -8,3 +8,10 @@ export function formatDate(iso: string): string {
 export function plural(count: number, one: string, many = `${one}s`): string {
   return `${count} ${count === 1 ? one : many}`
 }
+
+/** "Oct 6" from an ISO date this year, "Oct 6, 2025" from any other year. */
+export function formatShortDate(iso: string): string {
+  const full = formatDate(iso)
+  const thisYear = `, ${new Date().getFullYear()}`
+  return full.endsWith(thisYear) ? full.slice(0, -thisYear.length) : full
+}

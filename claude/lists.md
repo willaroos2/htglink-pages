@@ -35,7 +35,14 @@ Basic principles and functionality for lists and status. Read with `app-fundamen
 
 ## My Resources
 
-**Resources pending feedback** lists every resource with the status "Completed use" that the organisation has not yet given feedback on. Each one opens the feedback flow. Moving a resource resets its status, so it leaves this list.
+My Resources has two tabs (user decision, December 2026):
+
+- **Resources:** everything in use, in a grid, then every list as its own card. "View all" opens a list's page, with tabs by status and each resource's progress.
+- **Reviews:** Reviews still to write, then Reviews you've left. Reviews left part-way are included, marked "In progress".
+
+"Provider made a change" shows on a review when the Provider published an update prompted by feedback after the review's date. Updates don't record which review prompted them.
+
+**Reviews still to write** (Resources pending feedback) lists every resource with the status "Completed use" that the organisation has not yet given feedback on. Each one opens the feedback flow. Moving a resource resets its status, so it leaves this list.
 
 ## Feedback
 

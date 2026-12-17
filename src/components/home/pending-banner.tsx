@@ -35,7 +35,7 @@ export function PendingBanner({ rows }: { rows: SavedRow[] }) {
             </span>
           </h2>
         </div>
-        <Link to={myResourcesPaths.pending} className="hidden items-center gap-1.5 font-semibold hover:underline md:inline-flex">
+        <Link to={myResourcesPaths.reviews} className="hidden items-center gap-1.5 font-semibold hover:underline md:inline-flex">
           See Resources pending feedback
           <ArrowRight className="size-4" aria-hidden />
         </Link>

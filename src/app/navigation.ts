@@ -17,8 +17,6 @@ export interface NavItem {
   menu?: boolean
   /** Also shown in the phone top bar. Every item is in the menu Sheet on phone and tablet. */
   phone?: boolean
-  /** Other paths that show the same screen (for example, another list selected), so the item stays active there. */
-  sameScreen?: string[]
 }
 
 /**
@@ -34,14 +32,7 @@ export const NAVIGATION: Record<AccountType, NavItem[]> = {
     { label: 'Home', path: 'home', icon: House, group: 'start' },
     { label: 'Explore', path: 'explore', icon: Compass, group: 'start', phone: true },
     { label: 'Resources', path: 'resources', icon: LibraryBig, group: 'start' },
-    {
-      label: 'My Resources',
-      path: 'my-resources',
-      icon: Library,
-      group: 'end',
-      phone: true,
-      sameScreen: ['my-resources/lists', 'my-resources/lists/:listId'],
-    },
+    { label: 'My Resources', path: 'my-resources', icon: Library, group: 'end', phone: true },
     { label: 'My Network', path: 'my-network', icon: Network, group: 'end' },
     { label: 'Profile', path: 'profile', icon: UserRound, group: 'end', menu: true },
   ],

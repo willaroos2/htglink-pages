@@ -1,23 +1,24 @@
-import { FolderPlus, MessageSquarePlus, PackageOpen, Plus } from 'lucide-react'
+import { PackageOpen, Plus } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Link, Navigate, useParams } from 'react-router'
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
-import { explorePaths, myResourcesPaths } from '@/app/paths'
+import { myResourcesPaths } from '@/app/paths'
 import { screenCrumbs } from '@/app/screen-crumbs'
-import { PageHeader } from '@/components/layout/page-header'
 import { BackLink } from '@/components/layout/back-link'
-import { ListPanel } from '@/components/my-resources/list-panel'
-import { MyReviews } from '@/components/my-resources/my-reviews'
-import { MyLists, MyListsPicker, useNewList } from '@/components/my-resources/my-lists'
+import { PageHeader } from '@/components/layout/page-header'
+import { InUsePanel } from '@/components/my-resources/in-use-panel'
+import { ListCard } from '@/components/my-resources/list-card'
+import { NewListDialog } from '@/components/my-resources/list-dialogs'
+import { ReviewQueue } from '@/components/my-resources/review-queue'
+import { ReviewsLeft } from '@/components/my-resources/reviews-left'
 import { SavedResourcesTable } from '@/components/my-resources/saved-resources-table'
-import { StatusOverview } from '@/components/my-resources/status-overview'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { myReviews, savedRows } from '@/domain/selectors'
 import { STATUS_LABELS, type Status } from '@/domain/types'
-import { formatDate, plural } from '@/lib/format'
+import { plural } from '@/lib/format'
 import { useDemoStore } from '@/store/demo-store'
 import { NotFoundPage } from './placeholder-page'
 import type { ScreenPageProps } from './screen-page'
@@ -29,101 +30,89 @@ function useSaved() {
 }
 
 /**
- * My Resources: status totals with the latest of
- * each, then My Lists beside the selected list. Also serves "View a list"
- * (`lists/:listId`), which is the same page with that list selected.
+ * My Resources, in two tabs (user decision, December 2026). Resources: what's in use, then every list.
+ * Reviews: reviews still to write, then reviews left. The tab, and a review to open, live in the
+ * URL (?view=reviews&review=).
  */
-export function MyResourcesPage({ accountType, trail }: ScreenPageProps) {
-  const params = useParams()
+export function MyResourcesPage() {
   const { data, session, rows } = useSaved()
-  const resolved = screenCrumbs(accountType, trail, params, data, session)
-  const newList = useNewList()
-  if ('notFound' in resolved) return <NotFoundPage back={resolved.notFound} />
-
+  const [params] = useSearchParams()
+  const navigate = useNavigate()
+  const view = params.get('view') === 'reviews' ? 'reviews' : 'resources'
+  const reviewId = params.get('review') ?? undefined
+  const organization = data.communityPartners.find((o) => o.id === session.communityPartnerId)
   const lists = data.lists.filter((l) => l.community_partner_id === session.communityPartnerId)
-  const selected = lists.find((l) => l.id === params.listId) ?? lists[0]
-  const counts = new Map(lists.map((l) => [l.id, rows.filter((r) => r.list.id === l.id).length]))
+  const inUse = rows.filter((r) => r.item.status === 'currently_using')
   const reviews = myReviews(data, session.communityPartnerId)
 
   return (
     <>
-      <PageHeader title="My Resources" description="Everything on your organization’s lists." />
-      {/* Three sections, each with its own heading, divided by a rule and generous space (layout pass). */}
-      <div className="flex flex-col gap-10">
-        <PageSection id="by-status" title="By status">
-          <StatusOverview rows={rows} />
-        </PageSection>
+      <PageHeader title="My Resources" description={organization?.name} />
+      <Tabs value={view} onValueChange={(v) => navigate({ search: v === 'reviews' ? '?view=reviews' : '' })} className="gap-6">
+        <TabsList variant="line" className="w-full justify-start gap-6 border-b px-0 group-data-horizontal/tabs:h-11">
+          <TabsTrigger value="resources" className="flex-none px-0 text-base">
+            Resources
+          </TabsTrigger>
+          <TabsTrigger value="reviews" className="flex-none px-0 text-base">
+            Reviews
+          </TabsTrigger>
+        </TabsList>
 
-        <PageSection id="my-lists" title="My Lists">
-          {selected ? (
-            <div className="grid items-start gap-6 lg:grid-cols-12">
-              <MyLists
-                lists={lists}
-                counts={counts}
-                selectedId={selected.id}
-                inSection
-                className="hidden lg:col-span-3 lg:flex"
-              />
-              <div className="flex min-w-0 flex-col gap-4 lg:col-span-9">
-                {/* Phones and tablets: the lists as a dropdown, with New list beside it. */}
-                <div className="flex gap-2 lg:hidden">
-                  <MyListsPicker lists={lists} counts={counts} selectedId={selected.id} className="min-w-0 flex-1" />
-                  <Button variant="outline" onClick={newList.open}>
-                    <Plus data-icon="inline-start" />
-                    New list
-                  </Button>
-                </div>
-                <ListPanel key={selected.id} list={selected} rows={rows.filter((r) => r.list.id === selected.id)} />
-              </div>
+        <TabsContent value="resources" className="flex flex-col gap-10">
+          <InUsePanel rows={inUse} />
+          <Section id="my-lists" title="My lists" count={`${plural(lists.length, 'list')}, ${plural(rows.length, 'resource')}`}>
+            {lists.map((list) => (
+              <ListCard key={list.id} list={list} rows={rows.filter((r) => r.list.id === list.id)} />
+            ))}
+            <div className="flex flex-col items-start gap-x-5 gap-y-3 rounded-3xl border border-dashed border-muted-foreground px-6 py-4 sm:flex-row sm:items-center">
+              <NewListDialog>
+                <Button variant="outline">
+                  <Plus data-icon="inline-start" />
+                  New list
+                </Button>
+              </NewListDialog>
+              <p className="text-muted-foreground">
+                {lists.length ? 'Group resources by project, season or need.' : 'You don’t have any lists yet. Create one to start saving resources.'}
+              </p>
             </div>
-          ) : (
-            <Empty className="border border-dashed">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <FolderPlus />
-                </EmptyMedia>
-                <EmptyTitle>You don’t have any lists yet</EmptyTitle>
-                <EmptyDescription>Lists keep your saved resources organized. Create one to start saving.</EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
-                <Button onClick={newList.open}>Create a list</Button>
-              </EmptyContent>
-            </Empty>
-          )}
-          {newList.dialog}
-        </PageSection>
+          </Section>
+        </TabsContent>
 
-        {reviews.length > 0 && (
-          <PageSection id="my-reviews" title="My reviews">
-            <MyReviews rows={reviews} />
-          </PageSection>
-        )}
-      </div>
+        <TabsContent value="reviews" className="flex flex-col gap-10">
+          <ReviewQueue rows={rows} />
+          <Section id="reviews-left" title="Reviews you’ve left" count={plural(reviews.length, 'review')}>
+            {/* Starts again for each linked review, so it opens and scrolls into view. */}
+            <ReviewsLeft key={reviewId} rows={reviews} openId={reviewId} />
+          </Section>
+        </TabsContent>
+      </Tabs>
     </>
   )
 }
 
-/**
- * One of My Resources' sections: a heading a step below the page title, an optional action,
- * then its content. A rule and generous space above set each section apart.
- */
-function PageSection({ id, title, action, children }: { id: string; title: string; action?: ReactNode; children: ReactNode }) {
+/** A section of a tab: its heading with a count beside it, then its content. */
+function Section({ id, title, count, children }: { id: string; title: string; count: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-6 border-t pt-8">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id={id} className="font-heading text-2xl font-semibold tracking-tight">
+    <section aria-labelledby={id} className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-baseline gap-x-3">
+        <h2 id={id} className="font-heading text-xl font-semibold tracking-tight">
           {title}
         </h2>
-        {action}
+        <p className="text-muted-foreground">{count}</p>
       </div>
       {children}
     </section>
   )
 }
 
-/** "My Resources → Resources by status" has no page of its own: the overview is on My Resources. */
+/** "All lists" and "Resources by status" have no page of their own: both are on My Resources. */
 export function MyResourcesRedirect() {
   return <Navigate to={myResourcesPaths.home} replace />
+}
+
+/** "Resources pending feedback" is Reviews still to write, at the top of the Reviews tab (user decision). */
+export function ReviewsRedirect() {
+  return <Navigate to={myResourcesPaths.reviews} replace />
 }
 
 function Nothing({ text }: { text: string }) {
@@ -163,71 +152,6 @@ export function StatusPage({ accountType, trail }: ScreenPageProps) {
         </Card>
       ) : (
         <Nothing text={`None of your saved resources are “${STATUS_LABELS[status]}”.`} />
-      )}
-    </>
-  )
-}
-
-/** Completed resources this organization hasn't given feedback on. Each opens the feedback flow. */
-export function PendingFeedbackPage({ accountType, trail }: ScreenPageProps) {
-  const params = useParams()
-  const { data, session, rows } = useSaved()
-  const resolved = screenCrumbs(accountType, trail, params, data, session)
-  if ('notFound' in resolved) return <NotFoundPage back={resolved.notFound} />
-  const pending = rows
-    .filter((r) => r.pendingFeedback)
-    .sort((a, b) => b.item.status_changed_on.localeCompare(a.item.status_changed_on))
-  return (
-    <>
-      <div className="flex flex-col gap-3">
-        <BackLink items={resolved.crumbs} />
-        <PageHeader
-          title="Resources pending feedback"
-          description="You’ve completed these. Tell other organizations how they went."
-        />
-      </div>
-      {pending.length ? (
-        <Card>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead className="hidden md:table-cell">Provider</TableHead>
-                  <TableHead className="hidden sm:table-cell">List</TableHead>
-                  <TableHead className="hidden md:table-cell">Completed</TableHead>
-                  <TableHead className="text-right">
-                    <span className="sr-only">Action</span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {pending.map((r) => (
-                  <TableRow key={r.item.id}>
-                    <TableCell className="font-medium whitespace-normal">
-                      <Link to={explorePaths.resource(r.resource.id)} className="hover:underline">
-                        {r.resource.name}
-                      </Link>
-                    </TableCell>
-                    <TableCell className="hidden whitespace-normal text-muted-foreground md:table-cell">{r.providerName}</TableCell>
-                    <TableCell className="hidden whitespace-normal sm:table-cell">{r.list.name}</TableCell>
-                    <TableCell className="hidden text-muted-foreground md:table-cell">{formatDate(r.item.status_changed_on)}</TableCell>
-                    <TableCell className="text-right">
-                      <Button asChild size="sm">
-                        <Link to={myResourcesPaths.pendingReview(r.resource.id)}>
-                          <MessageSquarePlus data-icon="inline-start" />
-                          Give feedback
-                        </Link>
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-      ) : (
-        <Nothing text="You’ve given feedback on everything you’ve completed." />
       )}
     </>
   )

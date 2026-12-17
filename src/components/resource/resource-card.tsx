@@ -147,7 +147,7 @@ export function ResourceCard({
           <SaveToList resourceId={resource.id} resourceName={resource.name} display={footerSave} />
         </div>
       )}
-      {showStatus && <CardStatus resource={resource} className="w-auto min-w-0 flex-1 basis-20" />}
+      {showStatus && <CardStatus resource={resource} className="w-auto min-w-0 flex-1 basis-36" />}
       {menuInTray && menu}
       {tray}
     </div>
@@ -321,7 +321,7 @@ function Details({
     <h3
       className={cn(
         'font-heading leading-snug font-semibold',
-        lg ? 'text-xl leading-tight' : md ? 'line-clamp-3 text-xl leading-tight' : 'line-clamp-2 text-sm',
+        lg ? 'text-xl leading-tight' : md ? cn('line-clamp-3', stacked ? 'text-lg' : 'text-xl', 'leading-tight') : 'line-clamp-2 text-sm',
       )}
     >
       {to ? (

@@ -39,3 +39,8 @@ Open items that need a decision or an action from the team. Claude adds to this 
 
 - [ ] **How linking works.** Link and Unlink are immediate and mutual, with no request or approval step. Should a link need the other organization to accept it, and should they be told?
 - [ ] **Provider My Network.** Providers get the same page and filters for now, including the Provider-only ones (what they offer). What should a Provider be looking for when it browses organizations?
+
+## My Resources (redesigned December 2026)
+
+- [ ] **"Provider made a change".** Updates don't say which review prompted them, so a review shows this when a feedback-prompted update came out after it. Should Providers link an update to the feedback it answers?
+- [ ] **Search within a list.** The redesign drops list search and the tag filter. Check in testing whether long lists need them back.

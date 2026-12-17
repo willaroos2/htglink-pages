@@ -176,6 +176,8 @@ export interface SavedRow {
   rating: { average: number | null; count: number }
   /** This partner's own experience rating, if its feedback has one. */
   ownRating: number | null
+  /** This partner's own feedback, finished or not. */
+  review: Feedback | null
   /** Completed use, with no feedback from this partner yet. */
   pendingFeedback: boolean
 }
@@ -199,6 +201,7 @@ export function savedRows(data: DemoData, communityPartnerId: CommunityPartnerId
           providerName: data.providers.find((p) => p.id === resource.provider_id)?.name ?? '',
           rating: resourceRating(data, resource.id),
           ownRating: own.get(resource.id)?.experience_rating ?? null,
+          review: own.get(resource.id) ?? null,
           pendingFeedback: item.status === 'completed_use' && !own.has(resource.id),
         },
       ]
@@ -211,6 +214,20 @@ export interface ReviewRow {
   resource: Resource
   providerName: string
   complete: boolean
+  /** The Provider's first feedback-prompted update after this review ("Provider made a change"). */
+  providerChange: ResourceUpdate | null
+}
+
+/**
+ * The first update prompted by feedback that the Provider published after a review (user decision).
+ * Updates don't record which review prompted them, so this goes by date.
+ */
+export function providerChangeAfter(data: DemoData, feedback: Feedback): ResourceUpdate | null {
+  return (
+    resourceUpdates(data, feedback.resource_id)
+      .filter((u) => u.prompted_by_feedback && u.published_on > feedback.submitted_on)
+      .at(-1) ?? null
+  )
 }
 
 /** A partner's feedback (My reviews on My Resources), newest first, split by whether it was finished. */
@@ -221,7 +238,7 @@ export function myReviews(data: DemoData, communityPartnerId: CommunityPartnerId
       const resource = data.resources.find((r) => r.id === feedback.resource_id)
       if (!resource) return []
       const providerName = data.providers.find((p) => p.id === resource.provider_id)?.name ?? ''
-      return [{ feedback, resource, providerName, complete: isFeedbackComplete(feedback) }]
+      return [{ feedback, resource, providerName, complete: isFeedbackComplete(feedback), providerChange: providerChangeAfter(data, feedback) }]
     })
     .sort((a, b) => b.feedback.submitted_on.localeCompare(a.feedback.submitted_on))
 }
