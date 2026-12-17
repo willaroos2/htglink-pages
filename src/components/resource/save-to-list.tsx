@@ -44,6 +44,8 @@ interface SaveToListProps {
   between?: ReactNode
   /** full only: show the status picker before the resource is saved too, disabled. */
   alwaysShowStatus?: boolean
+  /** full only: a large filled button, where saving is the page's main action. */
+  prominent?: boolean
 }
 
 export function SaveToList({
@@ -52,6 +54,7 @@ export function SaveToList({
   display = 'full',
   between,
   alwaysShowStatus = false,
+  prominent = false,
 }: SaveToListProps) {
   const compact = display !== 'full'
   const communityPartnerId = useDemoStore((s) => s.session.communityPartnerId)
@@ -115,8 +118,8 @@ export function SaveToList({
             </Button>
           ) : (
             <Button
-              variant={placement ? 'secondary' : 'outline'}
-              size={compact ? 'sm' : 'default'}
+              variant={placement ? 'secondary' : prominent ? 'default' : 'outline'}
+              size={compact ? 'sm' : prominent ? 'lg' : 'default'}
               className="w-full"
               aria-label={compact && placement ? `List for ${resourceName ?? 'this resource'}: ${placement.list.name}` : undefined}
             >

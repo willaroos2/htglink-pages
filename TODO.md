@@ -15,6 +15,9 @@ Open items that need a decision or an action from the team. Claude adds to this 
 
 - [ ] **Resource-category fields.** The wireframe says "Description and details, resource category specific fields". The categories and subcategories are set (from the example rows), but no file says which *extra fields* each category has, for example session length for Training or Coaching, or turnaround time for Expert Help. Is that what the wireframe means, and if so which fields? Until then the page shows category and subcategory only.
 
+- [ ] **Next step for "Want to use".** The page leads with Save to list for a new resource and with Review resource once it's Currently using, Completed use or Did not finish. For Want to use (saved, not used yet) it shows the list and status with the rating stars below, and View resource is in the fit card. Should it lead with the review instead?
+- [ ] **Audiences and barriers on the page.** "Is it a fit for your community?" now shows who a resource is for and what it helps with, and marks the audiences the partner serves. These weren't in the wireframe. Is that wanted?
+
 ## Organization profile
 
 

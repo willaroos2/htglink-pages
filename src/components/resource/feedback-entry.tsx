@@ -1,8 +1,11 @@
-import type { ReactNode } from 'react'
+import { ChevronDown } from 'lucide-react'
+import { useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import type { Feedback } from '@/domain/types'
 import { formatDate } from '@/lib/format'
+import { cn } from '@/lib/utils'
 import { DetailList, type Detail } from './detail-list'
 import { StarRating } from './star-rating'
 
@@ -14,6 +17,8 @@ interface FeedbackEntryProps {
   to?: string
   /** Shown before the title, for example the partner's avatar. */
   media?: ReactNode
+  /** Show their goal and one comment, with every answer behind "See full feedback". */
+  condensed?: boolean
 }
 
 const withComment = (main: string | number | null, comment: string | null) =>
@@ -23,7 +28,7 @@ const outOfFive = (score: number | null, comment: string | null) =>
   score === null ? comment : withComment(`${score} out of 5`, comment)
 
 /** One Community Partner's feedback on a resource. The private note is never shown. */
-export function FeedbackEntry({ feedback: f, title, to, media }: FeedbackEntryProps) {
+export function FeedbackEntry({ feedback: f, title, to, media, condensed = false }: FeedbackEntryProps) {
   const details: Detail[] =
     f.used === 'Yes'
       ? [
@@ -34,6 +39,12 @@ export function FeedbackEntry({ feedback: f, title, to, media }: FeedbackEntryPr
           { label: 'Would recommend', value: withComment(f.would_recommend, f.recommend_reason) },
         ]
       : [{ label: f.used === 'No' ? "Why they didn't use it" : 'Not used yet', value: f.not_used_reason }]
+
+  const [open, setOpen] = useState(false)
+  const answersId = useId()
+  const comment = f.recommend_reason ?? f.goal_helpfulness_comment ?? f.community_fit_comment
+  // Nothing to fold away when there's no comment to lead with, or only a reason for not using it.
+  const folds = condensed && f.used === 'Yes' && !!comment
 
   return (
     <article className="flex flex-col gap-3">
@@ -55,7 +66,29 @@ export function FeedbackEntry({ feedback: f, title, to, media }: FeedbackEntryPr
           <Badge variant="outline">{f.used === 'No' ? "Didn't use it" : 'Not used yet'}</Badge>
         )}
       </header>
-      <DetailList items={details} />
+      {folds && !open && (
+        <div className="flex flex-col gap-1">
+          <p className="max-w-prose text-base leading-relaxed">“{comment}”</p>
+          {f.goal && <p className="text-sm text-muted-foreground">Their goal: {f.goal}</p>}
+        </div>
+      )}
+      <div id={answersId} hidden={folds && !open}>
+        <DetailList items={details} />
+      </div>
+      {folds && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="-mt-1 -ml-4 w-fit"
+          aria-expanded={open}
+          aria-controls={answersId}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? 'Show less' : 'See full feedback'}
+          <span className="sr-only"> from {title}</span>
+          <ChevronDown className={cn('transition-transform motion-reduce:transition-none', open && 'rotate-180')} />
+        </Button>
+      )}
     </article>
   )
 }

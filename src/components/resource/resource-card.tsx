@@ -9,6 +9,7 @@ import type { Provider, Resource } from '@/domain/types'
 import { formatDate, plural } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useDemoStore } from '@/store/demo-store'
+import { CategoryIcon } from './category-icon'
 import { ResourceImage } from './resource-image'
 import { StatusSelect } from '@/components/my-resources/status-select'
 import { savedPlacement } from '@/domain/selectors'
@@ -334,10 +335,12 @@ function Details({ size, resource, to, provider, rating, tags, description, meta
   const tagList = tags && (
     <div className="flex flex-wrap gap-1.5">
       <Badge variant="secondary" className={cn('max-w-full', lg && 'bg-card')}>
+        <CategoryIcon category={resource.category} />
         <span className="truncate">{resource.category}</span>
       </Badge>
       {!sm && (
         <Badge variant="secondary" className={cn('max-w-full', lg && 'bg-card')}>
+          <CategoryIcon category={resource.category} />
           <span className="truncate">{resource.subcategory}</span>
         </Badge>
       )}

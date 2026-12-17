@@ -67,6 +67,28 @@ export function resourceRating(data: DemoData, resourceId: ResourceId): { averag
   return { average: ratings.reduce((a, b) => a + b, 0) / ratings.length, count: ratings.length }
 }
 
+export interface FeedbackSummary {
+  /** Average "helped with the goal" and "fit for their community" scores, out of 5. Null with no answers. */
+  helped: number | null
+  fit: number | null
+  recommendYes: number
+  recommendAnswers: number
+}
+
+/** The scores in a resource's feedback, averaged over the partners who answered each question. */
+export function feedbackSummary(feedback: Feedback[]): FeedbackSummary {
+  const average = (scores: (number | null)[]) => {
+    const given = scores.filter((n) => n !== null)
+    return given.length ? given.reduce((a, b) => a + b, 0) / given.length : null
+  }
+  return {
+    helped: average(feedback.map((f) => f.goal_helpfulness)),
+    fit: average(feedback.map((f) => f.community_fit)),
+    recommendYes: feedback.filter((f) => f.would_recommend === 'Yes').length,
+    recommendAnswers: feedback.filter((f) => f.would_recommend !== null).length,
+  }
+}
+
 /** A resource's updates (changelog), newest first. */
 export function resourceUpdates(data: DemoData, resourceId: ResourceId): ResourceUpdate[] {
   return data.resourceUpdates

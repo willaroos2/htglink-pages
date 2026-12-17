@@ -10,13 +10,17 @@ interface RateResourceProps {
   size?: 'default' | 'sm' | 'lg'
   /** A label in line with the stars, on their left, such as "Your rating". Without it the stars are centered over "Share your feedback". */
   label?: string
+  /** "Share your feedback" under the stars. Turn off where a heading already asks. */
+  caption?: boolean
+  /** Unfilled stars in the full text color, not muted: for the dark card, where muted reads as gray. */
+  strong?: boolean
 }
 
 /**
  * "Share your feedback": five stars that start the feedback flow.
  * Hovering or focusing a star fills the stars up to it.
  */
-export function RateResource({ giveFeedbackPath, size = 'default', label }: RateResourceProps) {
+export function RateResource({ giveFeedbackPath, size = 'default', label, caption = true, strong = false }: RateResourceProps) {
   const [hovered, setHovered] = useState(0)
   return (
     <div className={cn('flex gap-1', label ? 'flex-row flex-wrap items-center gap-x-4 gap-y-1' : 'flex-col items-center')}>
@@ -38,14 +42,14 @@ export function RateResource({ giveFeedbackPath, size = 'default', label }: Rate
                 aria-hidden
                 className={cn(
                   size === 'sm' ? 'size-5 transition-colors' : size === 'lg' ? 'size-9 transition-colors' : 'size-7 transition-colors',
-                  rating <= hovered ? 'fill-foreground text-foreground' : 'text-muted-foreground/40',
+                  rating <= hovered ? 'fill-foreground text-foreground' : strong ? 'text-foreground' : 'text-muted-foreground',
                 )}
               />
             </Link>
           )
         })}
       </div>
-      {!label && <span className={cn('text-muted-foreground', size === 'sm' ? 'text-xs' : 'text-sm')}>Share your feedback</span>}
+      {!label && caption && <span className={cn('text-muted-foreground', size === 'sm' ? 'text-xs' : 'text-sm')}>Share your feedback</span>}
     </div>
   )
 }

@@ -33,6 +33,7 @@ const ROLES: { name: string; usage: string; code: string; phone: string; web?: s
   { name: 'Section title', usage: 'Card and section headings (h2).', code: 'font-heading text-lg font-semibold', phone: 'font-heading text-lg font-semibold' },
   { name: 'Card title', usage: 'shadcn CardTitle default: resource card names.', code: 'font-heading text-base leading-snug font-medium', phone: 'font-heading text-base leading-snug font-medium' },
   { name: 'Body', usage: 'Default text inside cards, lists and menus.', code: 'text-sm', phone: 'text-sm' },
+  { name: 'Lead text', usage: 'A resource’s description and quoted feedback on its page.', code: 'text-base leading-relaxed', phone: 'text-base leading-relaxed' },
   { name: 'Long-form body', usage: 'Descriptions and paragraphs of feedback.', code: 'text-sm leading-relaxed', phone: 'text-sm leading-relaxed' },
   { name: 'Emphasis', usage: 'Names and labels in lists; buttons and nav links.', code: 'text-sm font-medium', phone: 'text-sm font-medium' },
   { name: 'Secondary text', usage: 'Supporting details, counts, empty-state copy.', code: 'text-sm text-muted-foreground', phone: 'text-sm text-muted-foreground' },

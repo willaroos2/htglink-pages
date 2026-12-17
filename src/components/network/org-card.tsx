@@ -6,6 +6,7 @@ import { LinkButton } from '@/components/organization/link-button'
 import { StarRating } from '@/components/resource/star-rating'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
+import { CategoryIcon } from '@/components/resource/category-icon'
 import type { NetworkOrg } from '@/domain/network'
 import type { AccountType } from '@/domain/types'
 import { plural } from '@/lib/format'
@@ -51,7 +52,10 @@ export function OrgCard({ org, accountType, onLinkChange, reason }: OrgCardProps
           <ul className="flex flex-wrap gap-1.5">
             {tags.map((t) => (
               <li key={t}>
-                <Badge variant="secondary">{t}</Badge>
+                <Badge variant="secondary">
+                  {isProvider && <CategoryIcon category={t} />}
+                  {t}
+                </Badge>
               </li>
             ))}
           </ul>

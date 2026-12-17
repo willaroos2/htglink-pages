@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react'
+import { CategoryIcon } from '@/components/resource/category-icon'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { pickedSubs, type ExploreFilters } from '@/domain/explore'
 import { CATEGORIES, type Category } from '@/domain/types'
@@ -30,6 +31,7 @@ export function TypeTiles({ filters, onToggleCategory, onToggleSub }: TypeTilesP
             return (
               <li key={category} className="flex">
                 <div className={cn('flex w-full flex-col gap-3 rounded-xl border bg-surface p-4', picked && 'border-primary')}>
+                  <CategoryIcon category={category} size="lg" className="size-14" />
                   <button
                     type="button"
                     aria-pressed={picked && subs.length === 0}

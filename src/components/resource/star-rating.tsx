@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 interface StarRatingProps {
   /** 0 to 5. Shown to the nearest whole star. Null shows five empty stars. */
   value: number | null
-  size?: 'default' | 'sm'
+  size?: 'default' | 'sm' | 'lg'
   className?: string
 }
 
@@ -22,7 +22,7 @@ export function StarRating({ value, size = 'default', className }: StarRatingPro
           key={i}
           aria-hidden
           className={cn(
-            size === 'sm' ? 'size-3.5' : 'size-5',
+            size === 'sm' ? 'size-3.5' : size === 'lg' ? 'size-7' : 'size-5',
             i < filled ? 'fill-foreground text-foreground' : 'text-muted-foreground/40',
           )}
         />
