@@ -225,7 +225,7 @@ export function ResourceCard({
 
   if (size === 'sm') {
     return (
-      <Card className={cn(base, 'gap-0 rounded-2xl border bg-surface/60 p-0 shadow-none! hover:bg-muted', className)}>
+      <Card className={cn(base, 'gap-0 rounded-2xl border bg-card p-0 shadow-none! hover:bg-muted', className)}>
         <div className="flex flex-wrap items-start gap-x-4 gap-y-3 p-4">
           <ResourceImage size="sm" className="size-12 shrink-0 rounded-lg" />
           {details}
@@ -332,11 +332,11 @@ function Details({ size, resource, to, provider, rating, tags, description, meta
 
   const tagList = tags && (
     <div className="flex flex-wrap gap-1.5">
-      <Badge variant="secondary" className={cn('max-w-full', (lg || sm) && 'bg-card')}>
+      <Badge variant="secondary" className={cn('max-w-full', lg && 'bg-card')}>
         <span className="truncate">{resource.category}</span>
       </Badge>
       {!sm && (
-        <Badge variant="secondary" className={cn('max-w-full', (lg || sm) && 'bg-card')}>
+        <Badge variant="secondary" className={cn('max-w-full', lg && 'bg-card')}>
           <span className="truncate">{resource.subcategory}</span>
         </Badge>
       )}

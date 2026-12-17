@@ -3,15 +3,13 @@
 // refresh work. Pure functions; saving goes through workflow.saveFeedback.
 import type { Feedback, FeedbackUsed } from './types'
 
-/** Every question, in order. "reason" is only on the "No" path; the rest only on "Yes". */
-export const FEEDBACK_STEPS = ['used', 'reason', 'rating', 'goal', 'helped', 'fit', 'change', 'recommend', 'note'] as const
+/** Every question, in order. "Yes" answers the rating and "No" the reason on the "used" question itself; the rest are only on "Yes". */
+export const FEEDBACK_STEPS = ['used', 'goal', 'helped', 'fit', 'change', 'recommend', 'note'] as const
 export type FeedbackStep = (typeof FEEDBACK_STEPS)[number]
 
 /** Each question in a few words: for the progress bar and for where unfinished feedback stopped. */
 export const FEEDBACK_STEP_LABELS: Record<FeedbackStep, string> = {
   used: 'Did you use it',
-  reason: 'Why not',
-  rating: 'Overall rating',
   goal: 'Your goal',
   helped: 'How well it helped',
   fit: 'Fit for your community',
@@ -20,8 +18,8 @@ export const FEEDBACK_STEP_LABELS: Record<FeedbackStep, string> = {
   note: 'Anything else',
 }
 
-const YES_PATH: FeedbackStep[] = ['used', 'rating', 'goal', 'helped', 'fit', 'change', 'recommend', 'note']
-const NO_PATH: FeedbackStep[] = ['used', 'reason']
+const YES_PATH: FeedbackStep[] = ['used', 'goal', 'helped', 'fit', 'change', 'recommend', 'note']
+const NO_PATH: FeedbackStep[] = ['used']
 
 /** "No" covers "not yet" too, as one of its reasons (user decision: no separate "Not yet" answer). */
 export const NOT_YET = 'We haven’t used it yet'
@@ -123,18 +121,14 @@ export function feedbackSearch(step: FeedbackStep, a: FeedbackAnswers): string {
   return `?${p}`
 }
 
-/** The questions on this person's path: "No" ends after the reason. Before an answer, the longer "Yes" path. */
+/** The questions on this person's path: "No" is one question, with the reason below it. Before an answer, the longer "Yes" path. */
 export const stepsFor = (a: FeedbackAnswers): FeedbackStep[] => (a.used === 'No' ? NO_PATH : YES_PATH)
 
 /** Whether Next can be pressed. Comments, the recommend reason and the private note are optional. */
 export function isAnswered(step: FeedbackStep, a: FeedbackAnswers): boolean {
   switch (step) {
     case 'used':
-      return a.used !== ''
-    case 'reason':
-      return a.reason !== ''
-    case 'rating':
-      return a.rating > 0
+      return a.used === 'No' ? a.reason !== '' : a.used === 'Yes' ? a.rating > 0 : false
     case 'goal':
       return a.goal.trim() !== ''
     case 'helped':

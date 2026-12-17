@@ -17,6 +17,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
   FEEDBACK_STEP_LABELS,
@@ -49,7 +50,7 @@ const RATING_WORDS = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent']
  * Figma). Full screen and one question at a time, like Help me find a resource (user
  * decision). Stars elsewhere open it with their rating filled in and "Did you use it?" as
  * Yes; Review buttons open it empty. Earlier feedback opens to be edited (one per resource,
- * user decision). Exit saves what has been answered (user decision).
+ * user decision). Close asks to save what has been answered and exit, or discard it.
  */
 export function FeedbackPage() {
   const resourceId = (useParams().resourceId ?? '') as ResourceId
@@ -60,7 +61,7 @@ export function FeedbackPage() {
   const saveFeedback = useDemoStore((s) => s.saveFeedback)
   const resource = data.resources.find((r) => r.id === resourceId)
   const existing = data.feedback.find((f) => f.resource_id === resourceId && f.community_partner_id === cpId)
-  // A resource already marked Completed use skips "Did you use it?" (claude/lists.md).
+  // A resource already marked Completed use opens "Did you use it?" with Yes selected (claude/lists.md).
   const completed = useDemoStore((s) => savedPlacement(s.data, s.session.communityPartnerId, resourceId)?.item.status === 'completed_use')
   const origin = useOriginVisit()
   const exit = origin ?? { label: 'the resource', to: explorePaths.resource(resourceId) }
@@ -68,7 +69,7 @@ export function FeedbackPage() {
   const params = useMemo(() => new URLSearchParams(location.search), [location.search])
   const done = params.get('step') === 'done'
   const { step, answers, started } = readFeedback(params)
-  const [savedOnExit, setSavedOnExit] = useState(false)
+  const [confirmingCancel, setConfirmingCancel] = useState(false)
 
   const go = (to: FeedbackStep | 'done', next: FeedbackAnswers, replace = false) =>
     navigate(
@@ -84,7 +85,7 @@ export function FeedbackPage() {
     const fromStars = answers.rating > 0
     const base = existing ? { ...fromFeedback(existing), ...(fromStars ? { used: 'Yes' as const, rating: answers.rating } : {}) } : answers
     const start = completed && base.used === '' ? { ...base, used: 'Yes' as const } : base
-    go((existing && !fromStars) || completed ? resumeStep(start) : 'used', start, true)
+    go(existing && !fromStars ? resumeStep(start) : 'used', start, true)
   }, [started, done])
 
   // A new question starts at the top, with its heading focused.
@@ -97,7 +98,7 @@ export function FeedbackPage() {
   if (!resource || (!started && !done)) return null
   const provider = data.providers.find((p) => p.id === resource.provider_id)
 
-  const path = stepsFor(answers).filter((s) => !(completed && s === 'used' && answers.used === 'Yes'))
+  const path = stepsFor(answers)
   const following = nextFeedbackStep(step, answers)
   const next = () => {
     if (following !== 'done') return go(following, answers)
@@ -108,14 +109,13 @@ export function FeedbackPage() {
     const i = path.indexOf(step)
     if (i > 0) go(path[i - 1], answers)
   }
-  // Exit offers to publish what's been answered (user decision), or to carry on.
-  const leave = () => {
-    const fields = toFeedbackFields(answers)
-    const unchanged = existing && JSON.stringify({ ...existing, ...fields }) === JSON.stringify(existing)
-    if (done || !hasAnswers(answers) || unchanged) return navigate(exit.to)
-    setSavedOnExit(true)
+  // Close asks first, encouraging the person to save and finish later, unless there is nothing to lose.
+  const cancel = () => {
+    if (done || !hasAnswers(answers)) return navigate(exit.to)
+    setConfirmingCancel(true)
   }
-  const publishAndLeave = () => {
+  // Keeps what has been answered, to finish another time.
+  const saveForLater = () => {
     saveFeedback(resource.id, toFeedbackFields(answers))
     navigate(exit.to)
   }
@@ -137,9 +137,9 @@ export function FeedbackPage() {
           <p className="min-w-0 truncate text-sm text-muted-foreground">
             Feedback on <span className="font-medium text-foreground">{resource.name}</span>
           </p>
-          <Button variant="ghost" size="sm" onClick={leave}>
+          <Button variant="ghost" size="sm" onClick={cancel}>
             <X data-icon="inline-start" />
-            Exit
+            Close
             <span className="sr-only">, back to {exit.label}</span>
           </Button>
         </div>
@@ -153,27 +153,42 @@ export function FeedbackPage() {
           headingRef={heading}
           title={questionTitle(step, resource)}
           intro={INTROS[step]}
+          small={step === 'used'}
           onBack={step === 'used' ? undefined : back}
           onNext={next}
-          nextLabel={following === 'done' ? 'Send feedback' : 'Next'}
+          nextLabel={
+            following === 'done'
+              ? answers.used === 'No'
+                ? 'Finish'
+                : 'Send feedback'
+              : step === 'used'
+                ? 'Share detailed feedback'
+                : 'Next'
+          }
+          centered={step === 'used'}
           nextDisabled={!isAnswered(step, answers)}
         >
           <Question step={step} answers={answers} onAnswer={answer} />
         </FlowQuestion>
       )}
 
-      <AlertDialog open={savedOnExit} onOpenChange={setSavedOnExit}>
+      <AlertDialog open={confirmingCancel} onOpenChange={setConfirmingCancel}>
         <AlertDialogContent>
+          <Button variant="ghost" size="icon-sm" className="absolute top-2 right-2" onClick={() => setConfirmingCancel(false)}>
+            <X />
+            <span className="sr-only">Close, keep working on my feedback</span>
+          </Button>
           <AlertDialogHeader>
-            <AlertDialogTitle>Thanks for what you’ve shared so far</AlertDialogTitle>
+            <AlertDialogTitle>Save your progress?</AlertDialogTitle>
             <AlertDialogDescription>
-              Your feedback will be published. Your answers count toward the resource’s rating and the Provider can see them. The more detail you can provide, the better this resource can be improved for other organizations.
+              Your answers help the Provider improve this resource for other organizations, and the more detail you can share, the better.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            {/* Stays in the flow, saving nothing yet. */}
-            <AlertDialogCancel onClick={() => setSavedOnExit(false)}>Complete my review</AlertDialogCancel>
-            <AlertDialogAction onClick={publishAndLeave}>Publish feedback</AlertDialogAction>
+            <AlertDialogCancel variant="ghost" onClick={() => navigate(exit.to)}>
+              Discard progress
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={saveForLater}>Save and exit</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -185,10 +200,6 @@ function questionTitle(step: FeedbackStep, resource: Resource): string {
   switch (step) {
     case 'used':
       return `Did you use ${resource.name}?`
-    case 'reason':
-      return 'What got in the way?'
-    case 'rating':
-      return 'Overall, how would you rate your experience?'
     case 'goal':
       return 'What was your goal in using it?'
     case 'helped':
@@ -205,10 +216,7 @@ function questionTitle(step: FeedbackStep, resource: Resource): string {
 }
 
 /** The line under each question. */
-const INTROS: Record<FeedbackStep, ReactNode> = {
-  used: 'Your answers help Providers shape resources around communities like yours.',
-  reason: 'Pick the closest reason.',
-  rating: 'Think about the whole experience, from finding it to using it.',
+const INTROS: Partial<Record<FeedbackStep, ReactNode>> = {
   goal: 'A sentence or two is plenty.',
   helped: 'Be honest: low scores help Providers just as much as high ones.',
   fit: 'Think about language, culture and how people in your community live.',
@@ -236,31 +244,55 @@ function Question({ step, answers: a, onAnswer }: QuestionProps) {
   switch (step) {
     case 'used':
       return (
-        <div className={grid}>
-          {(['Yes', 'No'] as const).map((v) => (
-            <AnswerOption key={v} selected={a.used === v} onToggle={() => set({ used: a.used === v ? '' : v })}>
-              {v}
-            </AnswerOption>
-          ))}
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-wrap justify-center gap-3">
+            {(['Yes', 'No'] as const).map((v) => (
+              <AnswerOption key={v} className="w-auto pr-6" selected={a.used === v} onToggle={() => set({ used: a.used === v ? '' : v })}>
+                {v}
+              </AnswerOption>
+            ))}
+          </div>
+          {a.used === 'Yes' && (
+            <div className="mt-8 flex flex-col gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2">
+              <h2 className="text-center font-heading text-3xl font-semibold tracking-tight text-balance md:text-4xl">Overall, how would you rate your experience?</h2>
+              <p className="text-center text-base">Think about the whole experience, from finding it to using it.</p>
+              <StarAnswer value={a.rating} onChange={(rating) => set({ rating })} />
+              {a.rating > 0 && (
+                <Alert className="mt-4">
+                  <CircleCheck />
+                  <AlertTitle>Thank you for your feedback</AlertTitle>
+                  <AlertDescription>
+                    We’ve got your rating. The more detail you can provide, the better this resource can be improved for other organizations.
+                  </AlertDescription>
+                </Alert>
+              )}
+            </div>
+          )}
+          {a.used === 'No' && (
+            <div className="flex flex-col gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2">
+              <h2 className="text-center font-heading text-xl font-semibold tracking-tight">What got in the way?</h2>
+              <div className={grid}>
+                {NOT_USED_REASONS.map((r) => (
+                  <AnswerOption
+                    key={r}
+                    selected={a.reason === r}
+                    onToggle={() => set({ reason: a.reason === r ? '' : r })}
+                    hint={r === NOT_YET ? 'You can rate it once you have' : undefined}
+                  >
+                    {r}
+                  </AnswerOption>
+                ))}
+              </div>
+              {a.reason !== '' && a.reason !== NOT_YET && (
+                <Alert>
+                  <CircleCheck />
+                  <AlertDescription>Thanks for your feedback. It will be shared with the Provider.</AlertDescription>
+                </Alert>
+              )}
+            </div>
+          )}
         </div>
       )
-    case 'reason':
-      return (
-        <div className={grid}>
-          {NOT_USED_REASONS.map((r) => (
-            <AnswerOption
-              key={r}
-              selected={a.reason === r}
-              onToggle={() => set({ reason: a.reason === r ? '' : r })}
-              hint={r === NOT_YET ? 'You can rate it once you have' : undefined}
-            >
-              {r}
-            </AnswerOption>
-          ))}
-        </div>
-      )
-    case 'rating':
-      return <StarAnswer value={a.rating} onChange={(rating) => set({ rating })} />
     case 'goal':
       return (
         <FlowTextarea
@@ -441,16 +473,9 @@ function Done({ resource, providerName, exit, heading }: DoneProps) {
           </p>
         )}
       </div>
-      <div className="flex flex-wrap justify-center gap-2">
-        <Button asChild size="lg">
-          <Link to={exit.to}>Back to {exit.label}</Link>
-        </Button>
-        {exit.to !== explorePaths.resource(resource.id) && (
-          <Button asChild size="lg" variant="outline">
-            <Link to={explorePaths.resource(resource.id)}>View resource</Link>
-          </Button>
-        )}
-      </div>
+      <Button asChild size="lg">
+        <Link to={exit.to}>Done</Link>
+      </Button>
     </section>
   )
 }

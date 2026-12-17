@@ -218,12 +218,6 @@ export function ResourceCardsTab() {
                   prop: 'action',
                   on: false,
                 },
-                {
-                  key: 'tray',
-                  label: 'More controls in the footer',
-                  prop: 'tray',
-                  on: false,
-                },
               ]}
             >
               {(on) => (
@@ -245,7 +239,6 @@ export function ResourceCardsTab() {
                       </Button>
                     ) : undefined
                   }
-                  tray={on.tray ? <p className="text-sm text-muted-foreground">Status and other controls</p> : undefined}
                 />
               )}
             </CardRow>
@@ -309,12 +302,6 @@ export function ResourceCardsTab() {
                   prop: 'action',
                   on: true,
                 },
-                {
-                  key: 'tray',
-                  label: 'More controls in the footer',
-                  prop: 'tray',
-                  on: false,
-                },
               ]}
             >
               {(on) => (
@@ -330,7 +317,6 @@ export function ResourceCardsTab() {
                   status={on.status}
                   save={saveFor(on)}
                   action={on.action ? <Button>Review resource</Button> : undefined}
-                  tray={on.tray ? <p className="text-sm text-muted-foreground">Other controls</p> : undefined}
                 />
               )}
             </CardRow>
