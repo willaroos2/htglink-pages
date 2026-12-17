@@ -7,7 +7,7 @@ interface RateResourceProps {
   /** The Give feedback screen. Each star links there with its rating. */
   giveFeedbackPath: string
   /** `sm` for result cards, `lg` for the feature card. */
-  size?: 'default' | 'sm' | 'lg'
+  size?: 'default' | 'xs' | 'sm' | 'lg'
   /** A label in line with the stars, on their left, such as "Your rating". Without it the stars are centered over "Share your feedback". */
   label?: string
   /** "Share your feedback" under the stars. Turn off where a heading already asks. */
@@ -41,7 +41,13 @@ export function RateResource({ giveFeedbackPath, size = 'default', label, captio
               <Star
                 aria-hidden
                 className={cn(
-                  size === 'sm' ? 'size-5 transition-colors' : size === 'lg' ? 'size-9 transition-colors' : 'size-7 transition-colors',
+                  size === 'xs'
+                    ? 'size-3.5 transition-colors'
+                    : size === 'sm'
+                      ? 'size-5 transition-colors'
+                      : size === 'lg'
+                        ? 'size-9 transition-colors'
+                        : 'size-7 transition-colors',
                   rating <= hovered ? 'fill-foreground text-foreground' : strong ? 'text-foreground' : 'text-muted-foreground',
                 )}
               />

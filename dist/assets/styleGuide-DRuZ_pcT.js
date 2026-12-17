@@ -1,5 +1,5 @@
-import{$n as e,A as t,At as n,B as r,Bt as i,C as a,Ct as o,D as s,Dt as c,E as l,Et as u,F as d,G as ee,Gn as f,Gt as p,H as m,Ht as h,I as g,J as _,Jn as te,Jt as v,K as y,Kn as b,Kt as ne,M as x,Mr as re,Mt as ie,N as S,Nn as ae,Nr as oe,Nt as se,O as ce,P as C,Pr as le,Pt as ue,Q as de,Qn as fe,R as pe,Rt as me,S as he,Sr as ge,T as _e,Tt as ve,U as ye,Ut as be,V as xe,Vt as Se,W as w,Wn as Ce,Wt as we,X as Te,Xn as Ee,Xt as T,Y as De,Yn as Oe,Z as ke,Zn as Ae,_t as je,a as Me,ar as Ne,b as Pe,c as Fe,cr as Ie,ct as Le,dt as Re,er as ze,et as Be,f as Ve,fn as He,fr as Ue,ft as We,g as Ge,gn as Ke,gr as qe,gt as E,h as Je,ht as Ye,i as D,in as Xe,it as Ze,j as O,jt as Qe,k,kt as $e,l as et,lr as tt,lt as nt,m as rt,mn as it,mt as at,n as ot,nr as A,nt as st,o as ct,p as lt,pr as ut,pt as dt,q as ft,qn as pt,qt as mt,r as j,rr as ht,rt as gt,s as _t,sr as vt,t as yt,tr as bt,tt as xt,u as St,ur as Ct,ut as wt,v as Tt,vt as Et,w as Dt,wt as M,x as Ot,xt as N,y as kt,yt as At,z as jt,zt as Mt}from"./table-Bc_Z79z0.js";var Nt={name:`inbox`,size:24,node:[[`polyline`,{points:`22 12 16 12 14 15 10 15 8 12 2 12`,key:`o97t9d`}],[`path`,{d:`M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11`,key:`1gpv7n`}]]};Nt.node;var Pt=qe(Nt),P=le(oe(),1),F=ht(),Ft=Object.defineProperty,I=(e,t)=>Ft(e,`name`,{value:t,configurable:!0}),It=`Checkbox`,[Lt,Rt]=e(It),[zt,Bt]=Lt(It);function Vt(e){let{__scopeCheckbox:t,checked:n,children:r,defaultChecked:i,disabled:a,form:o,name:s,onCheckedChange:c,required:l,value:u=`on`,internal_do_not_use_render:d}=e,[ee,f]=Ae({prop:n,defaultProp:i??!1,onChange:c,caller:It}),[p,m]=P.useState(null),[h,g]=P.useState(null),[_,te]=P.useState(null),v=Oe(),y=p?!!o||!!p.closest(`form`):!v,b={checked:ee,disabled:a,setChecked:f,control:p,setControl:m,name:s,form:o,value:u,userClick:_,onUserClick:te,required:l,defaultChecked:!L(i)&&i,isFormControl:y,bubbleInput:h,setBubbleInput:g};return(0,F.jsx)(zt,{scope:t,...b,children:Yt(d)?d(b):r})}I(Vt,`CheckboxProvider`);var Ht=`CheckboxTrigger`,Ut=P.forwardRef(I(function({__scopeCheckbox:e,onKeyDown:t,onClick:n,...r},i){let{control:a,value:o,disabled:s,checked:c,required:l,setControl:u,setChecked:d,onUserClick:ee,isFormControl:f,bubbleInput:p}=Bt(Ht,e),m=bt(i,u),h=P.useRef(c);return P.useEffect(()=>{let e=a?.form;if(e){let t=I(()=>d(h.current),`reset`);return e.addEventListener(`reset`,t),()=>e.removeEventListener(`reset`,t)}},[a,d]),(0,F.jsx)(ze.button,{type:`button`,role:`checkbox`,"aria-checked":L(c)?`mixed`:c,"aria-required":l,"data-state":Xt(c),"data-disabled":s?``:void 0,disabled:s,value:o,...r,ref:m,onKeyDown:fe(t,e=>{e.key===`Enter`&&e.preventDefault()}),onClick:fe(n,e=>{let t=e.isPropagationStopped();ee({requestedChecked:L(c)?!0:!c,hasConsumerStoppedPropagation:t}),d(e=>L(e)?!0:!e),p&&f&&(t||e.stopPropagation())})})},`CheckboxTrigger`)),Wt=P.forwardRef(I(function(e,t){let{__scopeCheckbox:n,name:r,checked:i,defaultChecked:a,required:o,disabled:s,value:c,onCheckedChange:l,form:u,...d}=e;return(0,F.jsx)(Vt,{__scopeCheckbox:n,checked:i,defaultChecked:a,disabled:s,required:o,onCheckedChange:l,name:r,form:u,value:c,internal_do_not_use_render:({isFormControl:e})=>(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Ut,{...d,ref:t,__scopeCheckbox:n}),e&&(0,F.jsx)(Jt,{__scopeCheckbox:n})]})})},`Checkbox`)),Gt=`CheckboxIndicator`,Kt=P.forwardRef(I(function(e,t){let{__scopeCheckbox:n,forceMount:r,...i}=e,a=Bt(Gt,n);return(0,F.jsx)(Ee,{present:r||L(a.checked)||a.checked===!0,children:(0,F.jsx)(ze.span,{"data-state":Xt(a.checked),"data-disabled":a.disabled?``:void 0,...i,ref:t,style:{pointerEvents:`none`,...e.style}})})},`CheckboxIndicator`)),qt=`CheckboxBubbleInput`,Jt=P.forwardRef(I(function({__scopeCheckbox:e,onClick:t,...n},r){let{control:i,userClick:a,checked:o,defaultChecked:s,required:c,disabled:l,name:u,value:d,form:ee,bubbleInput:f,setBubbleInput:p}=Bt(qt,e),m=bt(r,p),h=te(i),g=P.useRef(!1),_=P.useRef(o),v=P.useRef(a),y=P.useRef(null);P.useEffect(()=>{let e=f;if(!e)return;let t=window.HTMLInputElement.prototype,n=Object.getOwnPropertyDescriptor(t,`checked`).set;if(!n)return;let r=_.current!==o;_.current=o;let i=a!==null&&a!==v.current;if(v.current=a,i)y.current=r?null:a,r&&(e.indeterminate=L(o),n.call(e,!L(o)&&o)),e.dispatchEvent(new Event(`click`,{bubbles:!a.hasConsumerStoppedPropagation}));else if(r){let t=y.current;y.current=null;let r=t?.requestedChecked===o;g.current=!0,e.indeterminate=L(o),n.call(e,!L(o)&&o),e.dispatchEvent(new Event(`click`,{bubbles:!(r&&t.hasConsumerStoppedPropagation)})),g.current=!1}},[f,o,a]);let b=P.useRef(!L(o)&&o);return(0,F.jsx)(ze.input,{type:`checkbox`,"aria-hidden":!0,defaultChecked:s??b.current,required:c,disabled:l,name:u,value:d,form:ee,...n,tabIndex:-1,ref:m,onClick:fe(t,e=>{g.current&&e.stopPropagation()}),style:{...n.style,...h,position:`absolute`,pointerEvents:`none`,opacity:0,margin:0,transform:`translateX(-100%)`}})},`CheckboxBubbleInput`));function Yt(e){return typeof e==`function`}I(Yt,`isFunction`);function L(e){return e===`indeterminate`}I(L,`isIndeterminate`);function Xt(e){return L(e)?`indeterminate`:e?`checked`:`unchecked`}I(Xt,`getState`);var Zt=re(),R=e=>`:is([data-force~="${e}"], [data-force~="${e}"] *)`;function Qt(e){return e.replace(/:focus-visible(?![-\w])/g,R(`focus`)).replace(/:focus-within(?![-\w])/g,R(`focus`)).replace(/:focus(?![-\w])/g,R(`focus`)).replace(/(?<!\(hover\s?):hover(?![-\w])/g,R(`hover`)).replace(/:active(?![-\w])/g,R(`pressed`))}async function $t(){let e=[...document.querySelectorAll(`style:not(#forced-states)`)].map(e=>e.textContent??``),t=await Promise.all([...document.querySelectorAll(`link[rel="stylesheet"]`)].map(e=>fetch(e.href).then(e=>e.ok?e.text():``)));return[...e,...t].join(`
-`)}var en=`style-guide:styles-changed`;async function tn(){let e=Qt(await $t()),t=document.getElementById(`forced-states`);t||(t=document.createElement(`style`),t.id=`forced-states`,document.head.appendChild(t)),t.textContent=e,window.dispatchEvent(new Event(en))}var nn=null;function rn(){if(!nn){let e=document.createElement(`canvas`);e.width=e.height=1,nn=e.getContext(`2d`,{willReadFrequently:!0})}return nn}function an(e,t=document.body){let n=document.createElement(`span`);n.style.color=`var(--${e})`,t.appendChild(n);let r=getComputedStyle(n).color;return n.remove(),r}function on(e){let t=rn();t.clearRect(0,0,1,1),t.fillStyle=e,t.fillRect(0,0,1,1);let[n,r,i,a]=t.getImageData(0,0,1,1).data;return[n,r,i,a/255]}function sn([e,t,n,r]){return`#${[e,t,n].map(e=>e.toString(16).padStart(2,`0`)).join(``)}${r<1?Math.round(r*255).toString(16).padStart(2,`0`):``}`.toUpperCase()}function cn([e,t,n,r],[i,a,o]){return[e*r+i*(1-r),t*r+a*(1-r),n*r+o*(1-r),1]}function ln([e,t,n]){let r=e=>{let t=e/255;return t<=.04045?t/12.92:((t+.055)/1.055)**2.4};return .2126*r(e)+.7152*r(t)+.0722*r(n)}function un(e,t){let n=ln(cn(e,t)),r=ln(t);return(Math.max(n,r)+.05)/(Math.min(n,r)+.05)}function dn(){let[e,t]=(0,P.useState)(0);return(0,P.useEffect)(()=>{let e=()=>t(e=>e+1);return window.addEventListener(en,e),()=>window.removeEventListener(en,e)},[]),e}function z(e,t=[]){let n=dn(),[r,i]=(0,P.useState)();return(0,P.useLayoutEffect)(()=>i(e()),[n,...t]),r}function B({title:e,description:t,children:n,id:r}){return(0,F.jsxs)(`section`,{id:r,className:`flex min-w-0 scroll-mt-28 flex-col gap-4`,children:[(0,F.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,F.jsx)(`h2`,{className:`font-heading text-lg font-semibold`,children:e}),t&&(0,F.jsx)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:t})]}),n]})}function V({children:e}){return(0,F.jsx)(`h2`,{className:`text-base font-semibold text-foreground`,children:e})}function H({children:e,className:t}){return(0,F.jsx)(`code`,{className:A(`rounded-sm bg-muted px-1 py-0.5 font-mono text-xs break-words`,t),children:e})}function fn({src:e,width:t=375,height:n}){let r=(0,P.useRef)(null),[i,a]=(0,P.useState)(n??200);return(0,P.useEffect)(()=>{if(n)return;let e=r.current;if(!e)return;let t,i=()=>{let n=e.contentDocument;n?.body&&(t?.disconnect(),t=new ResizeObserver(()=>a(n.documentElement.scrollHeight)),t.observe(n.body))};return e.addEventListener(`load`,i),i(),()=>{e.removeEventListener(`load`,i),t?.disconnect()}},[n,e]),(0,F.jsx)(`div`,{className:`w-fit rounded-4xl border-8 border-foreground bg-background p-1 shadow-lg`,children:(0,F.jsx)(`iframe`,{ref:r,src:e,width:t,height:n??i,title:`Phone preview`,className:`block rounded-3xl`})})}function pn({src:e,height:t=360}){return(0,F.jsx)(`iframe`,{src:e,height:t,title:`Open preview`,className:`block w-full rounded-xl border border-dashed bg-background`})}var mn={live:`Live (try it)`,default:`Default`,hover:`Hover`,focus:`Focus`,pressed:`Pressed`,disabled:`Disabled`,error:`Error`,selected:`Selected`,filled:`Filled`};function hn({state:e,children:t}){return(0,F.jsx)(`div`,{"data-force":e===`hover`||e===`focus`||e===`pressed`?e:void 0,className:A(`flex w-fit`,e!==`live`&&e!==`disabled`&&`pointer-events-none`),inert:e!==`live`||void 0,children:t})}var gn=e=>({disabled:e===`disabled`,invalid:e===`error`,selected:e===`selected`,filled:e===`filled`||e===`error`}),_n=`text-xs font-medium whitespace-nowrap text-muted-foreground`;function U({rows:e,states:t,render:n}){return e.length===1?(0,F.jsx)(`div`,{className:`flex flex-wrap gap-x-6 gap-y-5`,children:t.map(t=>(0,F.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,F.jsx)(`span`,{className:_n,children:mn[t]}),(0,F.jsx)(hn,{state:t,children:n(e[0],gn(t))})]},t))}):(0,F.jsx)(vn,{rows:e,columns:t,columnLabel:e=>mn[e],render:(e,t)=>(0,F.jsx)(hn,{state:t,children:n(e,gn(t))})})}function vn({rows:e,columns:t,render:n,columnLabel:r=e=>e,rowHeading:i=`Variant`}){let a=e.length>1;return(0,F.jsx)(`div`,{className:`overflow-x-auto`,children:(0,F.jsxs)(`table`,{className:`border-separate border-spacing-x-0 border-spacing-y-0 text-left`,children:[(0,F.jsx)(`thead`,{children:(0,F.jsxs)(`tr`,{children:[a&&(0,F.jsx)(`th`,{className:A(_n,`pr-6 pb-3`),children:i}),t.map(e=>(0,F.jsx)(`th`,{className:A(_n,`pr-6 pb-3 align-bottom`),children:r(e)},e))]})}),(0,F.jsx)(`tbody`,{children:e.map(e=>(0,F.jsxs)(`tr`,{children:[a&&(0,F.jsx)(`th`,{className:`py-3 pr-6 align-middle text-xs font-normal whitespace-nowrap`,children:(0,F.jsx)(H,{children:e})}),t.map(t=>(0,F.jsx)(`td`,{className:`py-3 pr-6 align-middle`,children:n(e,t)},t))]},e))})]})})}function W({label:e,children:t}){return(0,F.jsxs)(`div`,{className:`flex flex-col items-start gap-2`,children:[t,e&&(0,F.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:e})]})}function yn({target:e}){let t=z(()=>{let t=new Map;return e.current?.querySelectorAll(`[data-slot]`).forEach(e=>{let n=e.dataset.slot,r=[e.dataset.variant,e.dataset.size].filter(Boolean).join(` · `),i=r?`${n} (${r})`:n;t.has(i)||t.set(i,typeof e.className==`string`?e.className:``)}),[...t]});return t?.length?(0,F.jsxs)(`details`,{className:`rounded-lg border`,children:[(0,F.jsxs)(`summary`,{className:`cursor-pointer px-3 py-2 text-sm font-medium`,children:[`Class names used (`,t.length,`)`]}),(0,F.jsx)(`dl`,{className:`flex flex-col gap-3 border-t px-3 py-3`,children:t.map(([e,t])=>(0,F.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,F.jsx)(`dt`,{children:(0,F.jsx)(E,{variant:`outline`,className:`font-mono`,children:e})}),(0,F.jsx)(`dd`,{className:`font-mono text-xs break-words text-muted-foreground`,children:t})]},e))})]}):null}var bn=`import { RouterProvider } from 'react-router'
+import{$n as e,A as t,At as n,B as r,Bt as i,C as a,D as o,Dt as s,E as c,Et as l,F as u,Fn as d,Fr as f,Ft as p,G as m,Gt as h,H as ee,Ht as g,Ir as te,J as ne,Jn as _,Jt as re,K as ie,Kn as ae,Kt as oe,L as se,M as v,Mt as ce,N as y,Nt as le,O as b,Ot as ue,P as x,Pr as de,Pt as fe,Q as pe,Qn as me,R as he,S as ge,St as S,T as _e,Tt as C,U as w,Ut as ve,V as ye,Vt as be,W as xe,Wt as Se,X as Ce,Xn as we,Y as Te,Yn as Ee,Yt as De,Z as Oe,Zn as ke,Zt as T,_t as E,a as Ae,an as je,ar as Me,b as Ne,bt as Pe,c as Fe,dr as Ie,dt as Le,er as Re,et as ze,f as Be,fr as Ve,ft as He,g as Ue,gn as We,gt as Ge,h as Ke,hr as qe,ht as Je,i as D,ir as O,it as Ye,j as Xe,jt as Ze,k as Qe,l as $e,lr as et,lt as tt,m as nt,mn as rt,mr as it,mt as at,n as ot,nr as st,nt as ct,o as k,p as lt,pt as ut,q as dt,qn as ft,qt as pt,r as A,rr as mt,rt as ht,s as gt,sr as _t,t as vt,tr as yt,tt as bt,u as xt,ur as St,ut as Ct,v as wt,vn as Tt,vr as Et,vt as Dt,w as Ot,wr as kt,wt as j,x as At,y as jt,yt as Mt,z as Nt,zt as Pt}from"./table-CmvCoeK5.js";var Ft={name:`inbox`,size:24,node:[[`polyline`,{points:`22 12 16 12 14 15 10 15 8 12 2 12`,key:`o97t9d`}],[`path`,{d:`M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11`,key:`1gpv7n`}]]};Ft.node;var It=Et(Ft),M=te(f(),1),N=Me(),Lt=Object.defineProperty,P=(e,t)=>Lt(e,`name`,{value:t,configurable:!0}),Rt=`Checkbox`,[zt,Bt]=yt(Rt),[Vt,Ht]=zt(Rt);function Ut(t){let{__scopeCheckbox:n,checked:r,children:i,defaultChecked:a,disabled:o,form:s,name:c,onCheckedChange:l,required:u,value:d=`on`,internal_do_not_use_render:f}=t,[p,m]=e({prop:r,defaultProp:a??!1,onChange:l,caller:Rt}),[h,ee]=M.useState(null),[g,te]=M.useState(null),[ne,_]=M.useState(null),re=ke(),ie=h?!!s||!!h.closest(`form`):!re,ae={checked:p,disabled:o,setChecked:m,control:h,setControl:ee,name:c,form:s,value:d,userClick:ne,onUserClick:_,required:u,defaultChecked:!F(a)&&a,isFormControl:ie,bubbleInput:g,setBubbleInput:te};return(0,N.jsx)(Vt,{scope:n,...ae,children:Zt(f)?f(ae):i})}P(Ut,`CheckboxProvider`);var Wt=`CheckboxTrigger`,Gt=M.forwardRef(P(function({__scopeCheckbox:e,onKeyDown:t,onClick:n,...r},i){let{control:a,value:o,disabled:s,checked:c,required:l,setControl:u,setChecked:d,onUserClick:f,isFormControl:p,bubbleInput:m}=Ht(Wt,e),h=mt(i,u),ee=M.useRef(c);return M.useEffect(()=>{let e=a?.form;if(e){let t=P(()=>d(ee.current),`reset`);return e.addEventListener(`reset`,t),()=>e.removeEventListener(`reset`,t)}},[a,d]),(0,N.jsx)(st.button,{type:`button`,role:`checkbox`,"aria-checked":F(c)?`mixed`:c,"aria-required":l,"data-state":Qt(c),"data-disabled":s?``:void 0,disabled:s,value:o,...r,ref:h,onKeyDown:Re(t,e=>{e.key===`Enter`&&e.preventDefault()}),onClick:Re(n,e=>{let t=e.isPropagationStopped();f({requestedChecked:F(c)?!0:!c,hasConsumerStoppedPropagation:t}),d(e=>F(e)?!0:!e),m&&p&&(t||e.stopPropagation())})})},`CheckboxTrigger`)),Kt=M.forwardRef(P(function(e,t){let{__scopeCheckbox:n,name:r,checked:i,defaultChecked:a,required:o,disabled:s,value:c,onCheckedChange:l,form:u,...d}=e;return(0,N.jsx)(Ut,{__scopeCheckbox:n,checked:i,defaultChecked:a,disabled:s,required:o,onCheckedChange:l,name:r,form:u,value:c,internal_do_not_use_render:({isFormControl:e})=>(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(Gt,{...d,ref:t,__scopeCheckbox:n}),e&&(0,N.jsx)(Xt,{__scopeCheckbox:n})]})})},`Checkbox`)),qt=`CheckboxIndicator`,Jt=M.forwardRef(P(function(e,t){let{__scopeCheckbox:n,forceMount:r,...i}=e,a=Ht(qt,n);return(0,N.jsx)(me,{present:r||F(a.checked)||a.checked===!0,children:(0,N.jsx)(st.span,{"data-state":Qt(a.checked),"data-disabled":a.disabled?``:void 0,...i,ref:t,style:{pointerEvents:`none`,...e.style}})})},`CheckboxIndicator`)),Yt=`CheckboxBubbleInput`,Xt=M.forwardRef(P(function({__scopeCheckbox:e,onClick:t,...n},r){let{control:i,userClick:a,checked:o,defaultChecked:s,required:c,disabled:l,name:u,value:d,form:f,bubbleInput:p,setBubbleInput:m}=Ht(Yt,e),h=mt(r,m),ee=we(i),g=M.useRef(!1),te=M.useRef(o),ne=M.useRef(a),_=M.useRef(null);M.useEffect(()=>{let e=p;if(!e)return;let t=window.HTMLInputElement.prototype,n=Object.getOwnPropertyDescriptor(t,`checked`).set;if(!n)return;let r=te.current!==o;te.current=o;let i=a!==null&&a!==ne.current;if(ne.current=a,i)_.current=r?null:a,r&&(e.indeterminate=F(o),n.call(e,!F(o)&&o)),e.dispatchEvent(new Event(`click`,{bubbles:!a.hasConsumerStoppedPropagation}));else if(r){let t=_.current;_.current=null;let r=t?.requestedChecked===o;g.current=!0,e.indeterminate=F(o),n.call(e,!F(o)&&o),e.dispatchEvent(new Event(`click`,{bubbles:!(r&&t.hasConsumerStoppedPropagation)})),g.current=!1}},[p,o,a]);let re=M.useRef(!F(o)&&o);return(0,N.jsx)(st.input,{type:`checkbox`,"aria-hidden":!0,defaultChecked:s??re.current,required:c,disabled:l,name:u,value:d,form:f,...n,tabIndex:-1,ref:h,onClick:Re(t,e=>{g.current&&e.stopPropagation()}),style:{...n.style,...ee,position:`absolute`,pointerEvents:`none`,opacity:0,margin:0,transform:`translateX(-100%)`}})},`CheckboxBubbleInput`));function Zt(e){return typeof e==`function`}P(Zt,`isFunction`);function F(e){return e===`indeterminate`}P(F,`isIndeterminate`);function Qt(e){return F(e)?`indeterminate`:e?`checked`:`unchecked`}P(Qt,`getState`);var $t=de(),I=e=>`:is([data-force~="${e}"], [data-force~="${e}"] *)`;function en(e){return e.replace(/:focus-visible(?![-\w])/g,I(`focus`)).replace(/:focus-within(?![-\w])/g,I(`focus`)).replace(/:focus(?![-\w])/g,I(`focus`)).replace(/(?<!\(hover\s?):hover(?![-\w])/g,I(`hover`)).replace(/:active(?![-\w])/g,I(`pressed`))}async function tn(){let e=[...document.querySelectorAll(`style:not(#forced-states)`)].map(e=>e.textContent??``),t=await Promise.all([...document.querySelectorAll(`link[rel="stylesheet"]`)].map(e=>fetch(e.href).then(e=>e.ok?e.text():``)));return[...e,...t].join(`
+`)}var nn=`style-guide:styles-changed`;async function rn(){let e=en(await tn()),t=document.getElementById(`forced-states`);t||(t=document.createElement(`style`),t.id=`forced-states`,document.head.appendChild(t)),t.textContent=e,window.dispatchEvent(new Event(nn))}var an=null;function on(){if(!an){let e=document.createElement(`canvas`);e.width=e.height=1,an=e.getContext(`2d`,{willReadFrequently:!0})}return an}function sn(e,t=document.body){let n=document.createElement(`span`);n.style.color=`var(--${e})`,t.appendChild(n);let r=getComputedStyle(n).color;return n.remove(),r}function cn(e){let t=on();t.clearRect(0,0,1,1),t.fillStyle=e,t.fillRect(0,0,1,1);let[n,r,i,a]=t.getImageData(0,0,1,1).data;return[n,r,i,a/255]}function ln([e,t,n,r]){return`#${[e,t,n].map(e=>e.toString(16).padStart(2,`0`)).join(``)}${r<1?Math.round(r*255).toString(16).padStart(2,`0`):``}`.toUpperCase()}function un([e,t,n,r],[i,a,o]){return[e*r+i*(1-r),t*r+a*(1-r),n*r+o*(1-r),1]}function dn([e,t,n]){let r=e=>{let t=e/255;return t<=.04045?t/12.92:((t+.055)/1.055)**2.4};return .2126*r(e)+.7152*r(t)+.0722*r(n)}function fn(e,t){let n=dn(un(e,t)),r=dn(t);return(Math.max(n,r)+.05)/(Math.min(n,r)+.05)}function pn(){let[e,t]=(0,M.useState)(0);return(0,M.useEffect)(()=>{let e=()=>t(e=>e+1);return window.addEventListener(nn,e),()=>window.removeEventListener(nn,e)},[]),e}function L(e,t=[]){let n=pn(),[r,i]=(0,M.useState)();return(0,M.useLayoutEffect)(()=>i(e()),[n,...t]),r}function R({title:e,description:t,children:n,id:r}){return(0,N.jsxs)(`section`,{id:r,className:`flex min-w-0 scroll-mt-28 flex-col gap-4`,children:[(0,N.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,N.jsx)(`h2`,{className:`font-heading text-lg font-semibold`,children:e}),t&&(0,N.jsx)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:t})]}),n]})}function z({children:e}){return(0,N.jsx)(`h2`,{className:`text-base font-semibold text-foreground`,children:e})}function B({children:e,className:t}){return(0,N.jsx)(`code`,{className:O(`rounded-sm bg-muted px-1 py-0.5 font-mono text-xs break-words`,t),children:e})}function mn({src:e,width:t=375,height:n}){let r=(0,M.useRef)(null),[i,a]=(0,M.useState)(n??200);return(0,M.useEffect)(()=>{if(n)return;let e=r.current;if(!e)return;let t,i=()=>{let n=e.contentDocument;n?.body&&(t?.disconnect(),t=new ResizeObserver(()=>a(n.documentElement.scrollHeight)),t.observe(n.body))};return e.addEventListener(`load`,i),i(),()=>{e.removeEventListener(`load`,i),t?.disconnect()}},[n,e]),(0,N.jsx)(`div`,{className:`w-fit rounded-4xl border-8 border-foreground bg-background p-1 shadow-lg`,children:(0,N.jsx)(`iframe`,{ref:r,src:e,width:t,height:n??i,title:`Phone preview`,className:`block rounded-3xl`})})}function hn({src:e,height:t=360}){return(0,N.jsx)(`iframe`,{src:e,height:t,title:`Open preview`,className:`block w-full rounded-xl border border-dashed bg-background`})}var gn={live:`Live (try it)`,default:`Default`,hover:`Hover`,focus:`Focus`,pressed:`Pressed`,disabled:`Disabled`,error:`Error`,selected:`Selected`,filled:`Filled`};function _n({state:e,children:t}){return(0,N.jsx)(`div`,{"data-force":e===`hover`||e===`focus`||e===`pressed`?e:void 0,className:O(`flex w-fit`,e!==`live`&&e!==`disabled`&&`pointer-events-none`),inert:e!==`live`||void 0,children:t})}var vn=e=>({disabled:e===`disabled`,invalid:e===`error`,selected:e===`selected`,filled:e===`filled`||e===`error`}),yn=`text-xs font-medium whitespace-nowrap text-muted-foreground`;function V({rows:e,states:t,render:n}){return e.length===1?(0,N.jsx)(`div`,{className:`flex flex-wrap gap-x-6 gap-y-5`,children:t.map(t=>(0,N.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,N.jsx)(`span`,{className:yn,children:gn[t]}),(0,N.jsx)(_n,{state:t,children:n(e[0],vn(t))})]},t))}):(0,N.jsx)(bn,{rows:e,columns:t,columnLabel:e=>gn[e],render:(e,t)=>(0,N.jsx)(_n,{state:t,children:n(e,vn(t))})})}function bn({rows:e,columns:t,render:n,columnLabel:r=e=>e,rowHeading:i=`Variant`}){let a=e.length>1;return(0,N.jsx)(`div`,{className:`overflow-x-auto`,children:(0,N.jsxs)(`table`,{className:`border-separate border-spacing-x-0 border-spacing-y-0 text-left`,children:[(0,N.jsx)(`thead`,{children:(0,N.jsxs)(`tr`,{children:[a&&(0,N.jsx)(`th`,{className:O(yn,`pr-6 pb-3`),children:i}),t.map(e=>(0,N.jsx)(`th`,{className:O(yn,`pr-6 pb-3 align-bottom`),children:r(e)},e))]})}),(0,N.jsx)(`tbody`,{children:e.map(e=>(0,N.jsxs)(`tr`,{children:[a&&(0,N.jsx)(`th`,{className:`py-3 pr-6 align-middle text-xs font-normal whitespace-nowrap`,children:(0,N.jsx)(B,{children:e})}),t.map(t=>(0,N.jsx)(`td`,{className:`py-3 pr-6 align-middle`,children:n(e,t)},t))]},e))})]})})}function H({label:e,children:t}){return(0,N.jsxs)(`div`,{className:`flex flex-col items-start gap-2`,children:[t,e&&(0,N.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:e})]})}function xn({target:e}){let t=L(()=>{let t=new Map;return e.current?.querySelectorAll(`[data-slot]`).forEach(e=>{let n=e.dataset.slot,r=[e.dataset.variant,e.dataset.size].filter(Boolean).join(` · `),i=r?`${n} (${r})`:n;t.has(i)||t.set(i,typeof e.className==`string`?e.className:``)}),[...t]});return t?.length?(0,N.jsxs)(`details`,{className:`rounded-lg border`,children:[(0,N.jsxs)(`summary`,{className:`cursor-pointer px-3 py-2 text-sm font-medium`,children:[`Class names used (`,t.length,`)`]}),(0,N.jsx)(`dl`,{className:`flex flex-col gap-3 border-t px-3 py-3`,children:t.map(([e,t])=>(0,N.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,N.jsx)(`dt`,{children:(0,N.jsx)(E,{variant:`outline`,className:`font-mono`,children:e})}),(0,N.jsx)(`dd`,{className:`font-mono text-xs break-words text-muted-foreground`,children:t})]},e))})]}):null}var Sn=`import { RouterProvider } from 'react-router'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { router } from '@/app/router'
@@ -12,7 +12,7 @@ export default function App() {
     </TooltipProvider>
   )
 }
-`,xn=`import { Compass, House, Library, LibraryBig, Network, UserRound, type LucideIcon } from 'lucide-react'
+`,Cn=`import { Compass, House, Library, LibraryBig, Network, UserRound, type LucideIcon } from 'lucide-react'
 import type { AccountType } from '@/domain/types'
 
 export const ACCOUNT_TYPE_LABELS: Record<AccountType, string> = {
@@ -70,7 +70,7 @@ export const NAVIGATION: Record<AccountType, NavItem[]> = {
 
 export const homePath = (accountType: AccountType) => \`/\${accountType}/home\`
 export const navPath = (accountType: AccountType, item: NavItem) => \`/\${accountType}/\${item.path}\`
-`,Sn=`// URLs to records, for the signed-in account type. The two account types are
+`,wn=`// URLs to records, for the signed-in account type. The two account types are
 // siloed, so some records have no page for one of them (undefined).
 import type { AccountType, OrganizationId, Resource, ResourceId, Status } from '@/domain/types'
 import type { Session } from '@/store/demo-store'
@@ -127,7 +127,7 @@ export function isFocusedFlow(pathname: string): boolean {
     /^\\/community-partner\\/my-resources\\/pending-feedback\\/[^/]+$/.test(pathname)
   )
 }
-`,Cn=`import { useEffect, type ComponentType } from 'react'
+`,Tn=`import { useEffect, type ComponentType } from 'react'
 import { createHashRouter, Navigate, Outlet, useLocation, type RouteObject } from 'react-router'
 import { AppShell } from '@/components/layout/app-shell'
 import type { AccountType } from '@/domain/types'
@@ -252,7 +252,7 @@ export const routes: RouteObject[] = [
 
 // Hash routing: GitHub Pages serves only index.html, so refreshes must not hit the server.
 export const router = createHashRouter(routes)
-`,wn=`import type { Crumb } from '@/components/layout/back-link'
+`,En=`import type { Crumb } from '@/components/layout/back-link'
 import type { AccountType, DemoData } from '@/domain/types'
 import type { Session } from '@/store/demo-store'
 import { paramLabel } from './screen-params'
@@ -286,7 +286,7 @@ export function screenCrumbs(
   }
   return { crumbs, url }
 }
-`,Tn=`// Sample values and labels for URL parameters, so placeholder screens can
+`,Dn=`// Sample values and labels for URL parameters, so placeholder screens can
 // link to real seed data and show what they are about.
 import { pendingFeedback } from '@/domain/selectors'
 import { STATUSES, STATUS_LABELS, type DemoData, type Status } from '@/domain/types'
@@ -391,7 +391,7 @@ function lookupAll(kind: ParamKind, value: string, data: DemoData, session: Sess
       return undefined
   }
 }
-`,En=`import type { AccountType } from '@/domain/types'
+`,On=`import type { AccountType } from '@/domain/types'
 
 /**
  * Every screen in the two sitemaps in claude/app-fundamentals.md.
@@ -645,7 +645,7 @@ export const SITEMAP: Record<AccountType, Section[]> = {
     },
   ],
 }
-`,Dn=`import { useEffect } from 'react'
+`,kn=`import { useEffect } from 'react'
 import { useLocation, useMatches, useNavigationType } from 'react-router'
 import { create } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
@@ -765,7 +765,7 @@ export function useOriginVisit(): Crumb | undefined {
     return undefined
   })
 }
-`,On=`import { ChoiceTiles } from '@/components/explore/choice-tiles'
+`,An=`import { ChoiceTiles } from '@/components/explore/choice-tiles'
 import { AUDIENCES, type Audience } from '@/domain/types'
 
 interface AudienceTilesProps {
@@ -789,7 +789,7 @@ export function AudienceTiles({ picked, onToggle, yours }: AudienceTilesProps) {
     />
   )
 }
-`,kn=`import { Check } from 'lucide-react'
+`,jn=`import { Check } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -871,7 +871,7 @@ export function ChoiceTiles<T extends string>({
     </Card>
   )
 }
-`,An=`import { ArrowRight } from 'lucide-react'
+`,Mn=`import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
@@ -1037,7 +1037,7 @@ export function ExplorePicks({ data, cpId, filters, onChange }: ExplorePicksProp
     </Card>
   )
 }
-`,jn=`import { Compass } from 'lucide-react'
+`,Nn=`import { Compass } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { FilterGroup, FilterLink } from '@/components/filters/filter-group'
 import {
@@ -1182,7 +1182,7 @@ export function ExploreSidebar({ data, filters, guidedSearches, bare = false, on
     </Card>
   )
 }
-`,Mn=`import { ArrowRight } from 'lucide-react'
+`,Pn=`import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
 import { ChoiceTiles } from '@/components/explore/choice-tiles'
@@ -1221,7 +1221,7 @@ export function GoalTiles({ picked, onToggle }: GoalTilesProps) {
     </ChoiceTiles>
   )
 }
-`,Nn=`import { EyeOff, MoreHorizontal } from 'lucide-react'
+`,Fn=`import { EyeOff, MoreHorizontal } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -1280,7 +1280,8 @@ export function NotInterestedMenu({ resource, labelled = false }: { resource: Pi
     </DropdownMenu>
   )
 }
-`,Pn=`import { Check } from 'lucide-react'
+`,In=`import { Check } from 'lucide-react'
+import { CategoryIcon } from '@/components/resource/category-icon'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { pickedSubs, type ExploreFilters } from '@/domain/explore'
 import { CATEGORIES, type Category } from '@/domain/types'
@@ -1312,6 +1313,7 @@ export function TypeTiles({ filters, onToggleCategory, onToggleSub }: TypeTilesP
             return (
               <li key={category} className="flex">
                 <div className={cn('flex w-full flex-col gap-3 rounded-xl border bg-surface p-4', picked && 'border-primary')}>
+                  <CategoryIcon category={category} size="lg" className="size-14" />
                   <button
                     type="button"
                     aria-pressed={picked && subs.length === 0}
@@ -1351,7 +1353,7 @@ export function TypeTiles({ filters, onToggleCategory, onToggleSub }: TypeTilesP
     </Card>
   )
 }
-`,Fn=`import { X } from 'lucide-react'
+`,Ln=`import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -1398,7 +1400,7 @@ export function FilterChips({ chips, onClearAll, onMuted = false }: FilterChipsP
     </ul>
   )
 }
-`,In=`import { Check } from 'lucide-react'
+`,Rn=`import { Check } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -1480,7 +1482,7 @@ export function FilterLink({ to, selected, emphasis, check, count, onNavigate, s
     </Link>
   )
 }
-`,Ln=`import { SlidersHorizontal } from 'lucide-react'
+`,zn=`import { SlidersHorizontal } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
@@ -1533,7 +1535,7 @@ export function FiltersLayout({ sidebar, description, activeCount, children, hea
     </>
   )
 }
-`,Rn=`import { Check } from 'lucide-react'
+`,Bn=`import { Check } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
@@ -1649,7 +1651,7 @@ export function OtherOption({ value, onChange, about, placeholder }: OtherOption
     </div>
   )
 }
-`,zn=`import { useId, useState, type FormEvent } from 'react'
+`,Vn=`import { useId, useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -1736,7 +1738,7 @@ function RequestForm({ answers, onClose }: { answers: FindAnswers; onClose: () =
     </form>
   )
 }
-`,Bn=`import { Compass } from 'lucide-react'
+`,Hn=`import { Compass } from 'lucide-react'
 import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
 import { Button } from '@/components/ui/button'
@@ -1759,7 +1761,7 @@ export function FindPrompt({ className, onNavigate }: { className?: string; onNa
     </div>
   )
 }
-`,Vn=`import { Link } from 'react-router'
+`,Un=`import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
 import { StarRating } from '@/components/resource/star-rating'
 import { Badge } from '@/components/ui/badge'
@@ -1840,7 +1842,7 @@ export function MatchCard({ data, resource, answers, rank }: { data: DemoData; r
     </Card>
   )
 }
-`,Hn=`import { cn } from '@/lib/utils'
+`,Wn=`import { cn } from '@/lib/utils'
 
 interface FlowProgressProps {
   /** One label per segment, for screen readers (no visible step names, user decision). */
@@ -1895,7 +1897,7 @@ export function FlowProgress({ labels, current, canJump, onJump }: FlowProgressP
     </nav>
   )
 }
-`,Un=`import { ArrowLeft, ArrowRight } from 'lucide-react'
+`,Gn=`import { ArrowLeft, ArrowRight } from 'lucide-react'
 import type { ReactNode, RefObject } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -1966,7 +1968,7 @@ export function FlowQuestion({ id, headingRef, title, intro, small, children, wi
     </section>
   )
 }
-`,Wn=`import { useEffect, useId, useRef, useState } from 'react'
+`,Kn=`import { useEffect, useId, useRef, useState } from 'react'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
@@ -2019,7 +2021,7 @@ export function FlowTextarea({ label, hideLabel, value, onChange, placeholder, h
     </div>
   )
 }
-`,Gn=`import { ArrowRight } from 'lucide-react'
+`,qn=`import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { explorePaths, myResourcesPaths } from '@/app/paths'
 import { TileHeading } from '@/components/home/tile-heading'
@@ -2113,7 +2115,7 @@ export function PickUp({ data, cpId, className }: { data: DemoData; cpId: Commun
     </Card>
   )
 }
-`,Kn=`import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react'
+`,Jn=`import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react'
 import { Link } from 'react-router'
 import { explorePaths, organizationPath } from '@/app/paths'
 import { Card } from '@/components/ui/card'
@@ -2201,7 +2203,7 @@ export function FeedbackHighlight({ data, cpId, className }: { data: DemoData; c
     </Card>
   )
 }
-`,qn=`import { ArrowRight, Bookmark, Clock, Search } from 'lucide-react'
+`,Yn=`import { ArrowRight, Bookmark, Clock, Search } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import { explorePaths } from '@/app/paths'
 import { Button } from '@/components/ui/button'
@@ -2287,7 +2289,7 @@ export function HomeHero({ data, partner }: { data: DemoData; partner?: Communit
     </section>
   )
 }
-`,Jn=`import { ArrowRight } from 'lucide-react'
+`,Xn=`import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { explorePaths, myResourcesPaths } from '@/app/paths'
 import { RateResource } from '@/components/resource/rate-resource'
@@ -2383,7 +2385,7 @@ export function AlsoWaitingRow({ row }: { row: SavedRow }) {
     />
   )
 }
-`,Yn=`import { ArrowRight } from 'lucide-react'
+`,Zn=`import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
@@ -2487,7 +2489,7 @@ export function Picks({ data, cpId, className }: { data: DemoData; cpId: Communi
     </div>
   )
 }
-`,Xn=`import { ArrowRight } from 'lucide-react'
+`,Qn=`import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { cn } from '@/lib/utils'
@@ -2523,7 +2525,7 @@ export function TileHeading({
     </div>
   )
 }
-`,Zn=`import { Button } from '@/components/ui/button'
+`,$n=`import { Button } from '@/components/ui/button'
 import { HOME_UPDATE_KINDS, type HomeUpdateKind } from '@/domain/home'
 
 export const FILTER_LABELS: Record<HomeUpdateKind, string> = {
@@ -2563,7 +2565,7 @@ export function UpdateTypeFilter({ picked, counts, total, onToggle, onClear }: U
     </div>
   )
 }
-`,Qn=`import { CircleCheck, FilePlus, MessageSquare, RefreshCw, Sparkles, Star, type LucideIcon } from 'lucide-react'
+`,er=`import { CircleCheck, FilePlus, MessageSquare, RefreshCw, Sparkles, Star, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { explorePaths, myResourcesPaths, organizationPath } from '@/app/paths'
@@ -2748,7 +2750,7 @@ function sentence(u: HomeUpdate, org: ReactNode, resource: ReactNode): ReactNode
 export function NewResourceBox({ resource }: { resource: Resource }) {
   return <ResourceCard size="sm" resource={resource} to={explorePaths.resource(resource.id)} tags description />
 }
-`,$n=`import { useLayoutEffect, useRef } from 'react'
+`,tr=`import { useLayoutEffect, useRef } from 'react'
 import { Outlet, useLocation, useNavigationType } from 'react-router'
 import { isFocusedFlow } from '@/app/paths'
 import { useRecordVisit } from '@/app/visit-history'
@@ -2787,7 +2789,7 @@ function useScrollToTop() {
     if (navigationType !== 'POP') window.scrollTo({ top: 0 })
   }, [pathname, navigationType])
 }
-`,er=`import { ArrowLeft } from 'lucide-react'
+`,nr=`import { ArrowLeft } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import { usePreviousVisit } from '@/app/visit-history'
 
@@ -2829,7 +2831,7 @@ export function BackLink({ items }: BackLinkProps) {
     </Link>
   )
 }
-`,tr=`import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+`,rr=`import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { cn } from '@/lib/utils'
 
 export function initials(name: string) {
@@ -2856,7 +2858,7 @@ export function OrgAvatar({ name, logoUrl, className }: OrgAvatarProps) {
     </Avatar>
   )
 }
-`,nr=`import type { ReactNode } from 'react'
+`,ir=`import type { ReactNode } from 'react'
 
 interface PageHeaderProps {
   title: string
@@ -2876,7 +2878,7 @@ export function PageHeader({ title, description, actions }: PageHeaderProps) {
     </header>
   )
 }
-`,rr=`import { ChevronDown, RotateCcw, UserRound } from 'lucide-react'
+`,ar=`import { ChevronDown, RotateCcw, UserRound } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
 import { ACCOUNT_TYPE_LABELS, homePath } from '@/app/navigation'
@@ -2995,7 +2997,7 @@ export function ProfileMenu({ profilePath, active = false, variant = 'text' }: P
     </DropdownMenu>
   )
 }
-`,ir=`import { ChevronRight } from 'lucide-react'
+`,or=`import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@/components/ui/item'
 
@@ -3043,7 +3045,7 @@ export function ScreenLinks({ groups }: { groups: ScreenLinkGroup[] }) {
     </div>
   )
 }
-`,ar=`import { Search } from 'lucide-react'
+`,sr=`import { Search } from 'lucide-react'
 import { useState, type ComponentProps, type FocusEvent } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { explorePaths } from '@/app/paths'
@@ -3125,7 +3127,7 @@ export function SearchField({
     </div>
   )
 }
-`,or=`import { Link2, Menu } from 'lucide-react'
+`,cr=`import { Link2, Menu } from 'lucide-react'
 import { useState } from 'react'
 import { Link, matchPath, useLocation } from 'react-router'
 import { homePath, NAVIGATION, navPath, type NavItem } from '@/app/navigation'
@@ -3259,7 +3261,7 @@ export function TopNav() {
     </header>
   )
 }
-`,sr=`import { useId, useState, type FormEvent } from 'react'
+`,lr=`import { useId, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -3332,7 +3334,7 @@ function NameForm({
     </form>
   )
 }
-`,cr=`import { ArrowRight, ListFilter, MessageSquareWarning, MoreHorizontal, Pencil, Search, Trash2, X } from 'lucide-react'
+`,ur=`import { ArrowRight, ListFilter, MessageSquareWarning, MoreHorizontal, Pencil, Search, Trash2, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
@@ -3571,7 +3573,7 @@ function ListActions({ list, count }: { list: List; count: number }) {
     </>
   )
 }
-`,lr=`import { Plus } from 'lucide-react'
+`,dr=`import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { myResourcesPaths } from '@/app/paths'
@@ -3654,7 +3656,7 @@ export function MyListsPicker({ lists, counts, selectedId, className }: MyListsP
 
 const menuItems = (lists: List[], counts: Map<string, number>): SideMenuItem[] =>
   lists.map((l) => ({ id: l.id, label: l.name, count: counts.get(l.id) ?? 0, to: myResourcesPaths.list(l.id) }))
-`,ur=`import { MessageSquareText } from 'lucide-react'
+`,fr=`import { MessageSquareText } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router'
 import { explorePaths, myResourcesPaths } from '@/app/paths'
 import { StarRating } from '@/components/resource/star-rating'
@@ -3851,7 +3853,7 @@ function ReviewsTable({ rows, empty, dateLabel }: { rows: ReviewRow[]; empty: st
     </>
   )
 }
-`,dr=`import { StarRating } from '@/components/resource/star-rating'
+`,pr=`import { StarRating } from '@/components/resource/star-rating'
 
 interface RatingSummaryProps {
   rating: { average: number | null; count: number }
@@ -3878,7 +3880,7 @@ export function RatingSummary({ rating, ownRating }: RatingSummaryProps) {
     </div>
   )
 }
-`,fr=`import { BookmarkX, ExternalLink, FolderInput, MessageSquarePlus, MoreHorizontal, Plus } from 'lucide-react'
+`,mr=`import { BookmarkX, ExternalLink, FolderInput, MessageSquarePlus, MoreHorizontal, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
@@ -3974,7 +3976,7 @@ export function SavedResourceActions({ row }: { row: SavedRow }) {
     </>
   )
 }
-`,pr=`import { MessageSquarePlus } from 'lucide-react'
+`,hr=`import { MessageSquarePlus } from 'lucide-react'
 import { Link } from 'react-router'
 import { explorePaths, myResourcesPaths } from '@/app/paths'
 import { ResourceCard } from '@/components/resource/resource-card'
@@ -4006,7 +4008,7 @@ export function SavedResourceCard({ row }: { row: SavedRow }) {
     />
   )
 }
-`,mr=`import { Link } from 'react-router'
+`,gr=`import { Link } from 'react-router'
 import { explorePaths } from '@/app/paths'
 import { Badge } from '@/components/ui/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -4110,7 +4112,7 @@ export function SavedResourcesTable({ rows, showList = false }: { rows: SavedRow
     </>
   )
 }
-`,hr=`import { Link } from 'react-router'
+`,_r=`import { Link } from 'react-router'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 
@@ -4189,7 +4191,7 @@ export function SideMenuPicker({
     </Select>
   )
 }
-`,gr=`import { ArrowRight, PackageOpen } from 'lucide-react'
+`,vr=`import { ArrowRight, PackageOpen } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { myResourcesPaths } from '@/app/paths'
@@ -4279,7 +4281,7 @@ export function StatusOverview({ rows }: { rows: SavedRow[] }) {
     </div>
   )
 }
-`,_r=`import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+`,yr=`import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { STATUSES, STATUS_LABELS, type ResourceId, type Status } from '@/domain/types'
 import { useDemoStore } from '@/store/demo-store'
 
@@ -4311,7 +4313,7 @@ export function StatusSelect({ resourceId, status, resourceName, size = 'default
     </Select>
   )
 }
-`,vr=`import { FilterGroup, FilterLink } from '@/components/filters/filter-group'
+`,br=`import { FilterGroup, FilterLink } from '@/components/filters/filter-group'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   ORG_KIND_LABELS,
@@ -4401,7 +4403,7 @@ export function NetworkSidebar({ view, filters, orgs, states, bare = false, onNa
     </Card>
   )
 }
-`,yr=`import { MapPin, Sparkles } from 'lucide-react'
+`,xr=`import { MapPin, Sparkles } from 'lucide-react'
 import { Link } from 'react-router'
 import { organizationPath } from '@/app/paths'
 import { OrgAvatar } from '@/components/layout/org-avatar'
@@ -4409,6 +4411,7 @@ import { LinkButton } from '@/components/organization/link-button'
 import { StarRating } from '@/components/resource/star-rating'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
+import { CategoryIcon } from '@/components/resource/category-icon'
 import type { NetworkOrg } from '@/domain/network'
 import type { AccountType } from '@/domain/types'
 import { plural } from '@/lib/format'
@@ -4454,7 +4457,10 @@ export function OrgCard({ org, accountType, onLinkChange, reason }: OrgCardProps
           <ul className="flex flex-wrap gap-1.5">
             {tags.map((t) => (
               <li key={t}>
-                <Badge variant="secondary">{t}</Badge>
+                <Badge variant="secondary">
+                  {isProvider && <CategoryIcon category={t} />}
+                  {t}
+                </Badge>
               </li>
             ))}
           </ul>
@@ -4500,7 +4506,7 @@ export function OrgCard({ org, accountType, onLinkChange, reason }: OrgCardProps
     </Card>
   )
 }
-`,br=`import { MapPin } from 'lucide-react'
+`,Sr=`import { MapPin } from 'lucide-react'
 import { Link } from 'react-router'
 import { organizationPath } from '@/app/paths'
 import { OrgAvatar } from '@/components/layout/org-avatar'
@@ -4508,6 +4514,7 @@ import { LinkButton } from '@/components/organization/link-button'
 import { StarRating } from '@/components/resource/star-rating'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
+import { CategoryIcon } from '@/components/resource/category-icon'
 import type { NetworkOrg } from '@/domain/network'
 import type { AccountType } from '@/domain/types'
 import { plural } from '@/lib/format'
@@ -4550,7 +4557,10 @@ export function OrgResult({ org, accountType, onLinkChange }: OrgResultProps) {
             <ul className="flex flex-wrap gap-1.5">
               {tags.map((t) => (
                 <li key={t}>
-                  <Badge variant="secondary">{t}</Badge>
+                  <Badge variant="secondary">
+                    {isProvider && <CategoryIcon category={t} />}
+                    {t}
+                  </Badge>
                 </li>
               ))}
             </ul>
@@ -4583,7 +4593,7 @@ export function OrgResult({ org, accountType, onLinkChange }: OrgResultProps) {
     </Card>
   )
 }
-`,xr=`import { Network, Search, SlidersHorizontal } from 'lucide-react'
+`,Cr=`import { Network, Search, SlidersHorizontal } from 'lucide-react'
 import { useMemo } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
@@ -4795,7 +4805,7 @@ function NoResults({ mode, filtered, onClear, onFind }: NoResultsProps) {
     </Empty>
   )
 }
-`,Sr=`import { OrgCard } from '@/components/network/org-card'
+`,wr=`import { OrgCard } from '@/components/network/org-card'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { NetworkOrg, OrgRecommendation } from '@/domain/network'
 import type { AccountType } from '@/domain/types'
@@ -4828,7 +4838,7 @@ export function RecommendedOrgs({ recommendations, accountType, onLinkChange }: 
     </Card>
   )
 }
-`,Cr=`import { Ban, Bookmark, CircleCheck, MessageSquare, Play, type LucideIcon } from 'lucide-react'
+`,Tr=`import { Ban, Bookmark, CircleCheck, MessageSquare, Play, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
@@ -4919,7 +4929,7 @@ export function ActivityFeed({ rows, pageSize = 10 }: { rows: ActivityRow[]; pag
     </div>
   )
 }
-`,wr=`import { Check, ChevronDown, Plus, Unlink } from 'lucide-react'
+`,Er=`import { Check, ChevronDown, Plus, Unlink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -4984,7 +4994,7 @@ export function LinkButton({ organizationId, organizationName, size = 'default',
     </DropdownMenu>
   )
 }
-`,Tr=`import { OrgStack } from '@/components/resource/org-stack'
+`,Dr=`import { OrgStack } from '@/components/resource/org-stack'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { plural } from '@/lib/format'
 
@@ -5027,7 +5037,7 @@ export function LinksCard({ groups }: { groups: LinkGroup[] }) {
     </Card>
   )
 }
-`,Er=`import { Link } from 'react-router'
+`,Or=`import { Link } from 'react-router'
 import { OrgAvatar } from '@/components/layout/org-avatar'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { organizationPath } from '@/app/paths'
@@ -5058,7 +5068,7 @@ export function OrgAvatarLink({ organization: o, className }: OrgAvatarLinkProps
     </Tooltip>
   )
 }
-`,Dr=`import { DetailList } from '@/components/resource/detail-list'
+`,kr=`import { DetailList } from '@/components/resource/detail-list'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { CommunityPartner } from '@/domain/types'
 
@@ -5102,7 +5112,7 @@ export function OrgDetailsCard({ organization: o }: { organization: CommunityPar
     </Card>
   )
 }
-`,Or=`import type { ReactNode } from 'react'
+`,Ar=`import type { ReactNode } from 'react'
 import { OrgAvatar } from '@/components/layout/org-avatar'
 import { OrgStack } from '@/components/resource/org-stack'
 import { Badge } from '@/components/ui/badge'
@@ -5160,7 +5170,7 @@ export function OrgProfileHeader({ organization: o, typeLabel, links, action, st
     </Card>
   )
 }
-`,kr=`import { Link } from 'react-router'
+`,jr=`import { Link } from 'react-router'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 export interface ResourceRow {
@@ -5220,7 +5230,7 @@ function RowGroup({ heading, rows, empty }: { heading: string; rows: ResourceRow
     </section>
   )
 }
-`,Ar=`import { DetailList } from '@/components/resource/detail-list'
+`,Mr=`import { DetailList } from '@/components/resource/detail-list'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { Provider } from '@/domain/types'
 
@@ -5262,7 +5272,7 @@ export function ProviderDetailsCard({ organization: o }: { organization: Provide
     </Card>
   )
 }
-`,jr=`import { StarRating } from '@/components/resource/star-rating'
+`,Nr=`import { StarRating } from '@/components/resource/star-rating'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { plural } from '@/lib/format'
 
@@ -5312,7 +5322,236 @@ export function ProviderStatsCard({ stats, className }: { stats: ProviderStats; 
     </Card>
   )
 }
-`,Mr=`import type { ReactNode } from 'react'
+`,Pr=`import { Globe, HandCoins, MapPin, SlidersHorizontal, type LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { Link } from 'react-router'
+import { organizationPath } from '@/app/paths'
+import { OrgAvatar } from '@/components/layout/org-avatar'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import type { Provider } from '@/domain/types'
+
+/** The Provider behind a resource. Cost and adaptability are the Provider's, not the resource's. */
+export function AboutProvider({ provider }: { provider: Provider }) {
+  return (
+    <section className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center gap-4">
+        <OrgAvatar name={provider.name} logoUrl={provider.logo_url} className="size-14 shrink-0" />
+        <h2 className="min-w-40 flex-1 font-heading text-lg leading-snug font-semibold">About {provider.name}</h2>
+        <Button asChild variant="outline">
+          <Link to={organizationPath('community-partner', provider.id)}>
+            View Provider<span className="sr-only">, {provider.name}</span>
+          </Link>
+        </Button>
+      </div>
+      <p className="max-w-prose text-sm leading-relaxed">{provider.description}</p>
+      <dl className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+        <Fact icon={HandCoins} label="Cost" value={provider.cost_range} />
+        <Fact icon={MapPin} label="Location" value={\`\${provider.city}, \${provider.state}\`} />
+        <Fact
+          icon={SlidersHorizontal}
+          label="Adaptable"
+          value={provider.adaptation_notes ? \`\${provider.adaptable}. \${provider.adaptation_notes}\` : provider.adaptable}
+        />
+        <Fact
+          icon={Globe}
+          label="Website"
+          value={
+            <a href={provider.website} target="_blank" rel="noreferrer" className="break-all underline underline-offset-4">
+              {provider.website.replace(/^https?:\\/\\//, '')}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          }
+        />
+      </dl>
+      <dl className="grid gap-x-6 gap-y-5 border-t pt-5 sm:grid-cols-2">
+        <Chips label="Populations served" values={provider.populations_served} />
+        <Chips label="Resources and expertise" values={provider.resources_and_expertise} />
+      </dl>
+    </section>
+  )
+}
+
+function Fact({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: ReactNode }) {
+  return (
+    <div className="relative flex flex-col pl-8">
+      <dt className="text-sm text-muted-foreground">
+        <Icon aria-hidden className="absolute top-0 left-0 size-5" />
+        {label}
+      </dt>
+      <dd className="text-sm font-medium">{value}</dd>
+    </div>
+  )
+}
+
+function Chips({ label, values }: { label: string; values: string[] }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="flex flex-wrap gap-1.5">
+        {values.map((v) => (
+          <Badge key={v} variant="secondary" className="h-auto whitespace-normal">
+            {v}
+          </Badge>
+        ))}
+      </dd>
+    </div>
+  )
+}
+`,Fr=`import type { Category } from '@/domain/types'
+import { cn } from '@/lib/utils'
+
+const urls = import.meta.glob('../../../data/resource icons/*.svg', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>
+
+/** The file name stem each resource category's icons use in \`data/resource icons\`. */
+const FILE: Record<Category, string> = {
+  'Tools & Materials': 'materials',
+  'Expert Help': 'expert-help',
+  'Training or Coaching': 'training',
+  'Connections & Networks': 'networks',
+}
+
+interface CategoryIconProps {
+  /** A main resource category. A subcategory takes its category's icon. Anything else shows nothing. */
+  category: string
+  /** \`sm\` is drawn for tags and chips, \`lg\` for headers and tiles. Size it with \`className\`. */
+  size?: 'sm' | 'lg'
+  className?: string
+}
+
+/** A resource category's icon. Decorative: the category's name is always beside it. */
+export function CategoryIcon({ category, size = 'sm', className }: CategoryIconProps) {
+  const stem = FILE[category as Category]
+  const src = stem && urls[\`../../../data/resource icons/\${stem}-\${size === 'sm' ? 'small' : 'large'}.svg\`]
+  if (!src) return null
+  return (
+    <img
+      src={src}
+      alt=""
+      // Badges leave room for a leading icon when they find this.
+      data-icon={size === 'sm' ? 'inline-start' : undefined}
+      className={cn('shrink-0', size === 'sm' ? 'size-4' : 'size-12', className)}
+    />
+  )
+}
+`,Ir=`import { ChevronDown, MessageSquare } from 'lucide-react'
+import { useState } from 'react'
+import { organizationPath } from '@/app/paths'
+import { OrgAvatarLink } from '@/components/organization/org-avatar-link'
+import { Button } from '@/components/ui/button'
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import type { FeedbackSummary } from '@/domain/selectors'
+import type { CommunityPartner, Feedback } from '@/domain/types'
+import { plural } from '@/lib/format'
+import { FeedbackEntry } from './feedback-entry'
+import { StarRating } from './star-rating'
+
+/** How many entries show before "Show all". */
+const FIRST = 3
+
+interface CommunityFeedbackProps {
+  feedback: Feedback[]
+  summary: FeedbackSummary
+  rating: { average: number | null; count: number }
+  partnerById: (id: string) => CommunityPartner | undefined
+}
+
+/** Everyone's feedback on a resource: the scores first, then each partner's words. */
+export function CommunityFeedback({ feedback, summary, rating, partnerById }: CommunityFeedbackProps) {
+  const [all, setAll] = useState(false)
+  const shown = all ? feedback : feedback.slice(0, FIRST)
+
+  return (
+    <section className="flex flex-col gap-6">
+      <h2 className="font-heading text-lg font-semibold">Feedback from Community Partners</h2>
+      {feedback.length === 0 ? (
+        <Empty className="border border-dashed">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <MessageSquare />
+            </EmptyMedia>
+            <EmptyTitle>No feedback yet</EmptyTitle>
+            <EmptyDescription>Be the first to share how this resource worked for you.</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
+      ) : (
+        <>
+          {rating.average !== null && (
+            <div className="grid items-center gap-6 rounded-2xl bg-muted p-5 sm:grid-cols-3">
+              <div className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-2">
+                <span className="font-heading text-5xl leading-none font-semibold">{rating.average.toFixed(1)}</span>
+                <div className="flex flex-col gap-1">
+                  <StarRating value={rating.average} />
+                  <span className="text-sm text-muted-foreground">{plural(rating.count, 'rating')}</span>
+                </div>
+              </div>
+              <dl className="flex flex-col gap-4 sm:col-span-2">
+                {summary.helped !== null && (
+                  <Score label="Helped with the goal" value={\`\${summary.helped.toFixed(1)} out of 5\`} share={summary.helped / 5} />
+                )}
+                {summary.fit !== null && (
+                  <Score label="Fit for their community" value={\`\${summary.fit.toFixed(1)} out of 5\`} share={summary.fit / 5} />
+                )}
+                {summary.recommendAnswers > 0 && (
+                  <Score
+                    label="Would recommend"
+                    value={\`\${summary.recommendYes} of \${summary.recommendAnswers}\`}
+                    share={summary.recommendYes / summary.recommendAnswers}
+                  />
+                )}
+              </dl>
+            </div>
+          )}
+          <ul className="flex flex-col divide-y">
+            {shown.map((f) => {
+              const partner = partnerById(f.community_partner_id)
+              if (!partner) return null
+              return (
+                <li key={f.id} className="py-5 first:pt-0 last:pb-0">
+                  <FeedbackEntry
+                    feedback={f}
+                    title={partner.name}
+                    to={organizationPath('community-partner', partner.id)}
+                    media={<OrgAvatarLink organization={partner} className="size-10" />}
+                    condensed
+                  />
+                </li>
+              )
+            })}
+          </ul>
+          {!all && feedback.length > FIRST && (
+            <Button variant="outline" className="w-fit" onClick={() => setAll(true)}>
+              Show all {feedback.length}
+              <ChevronDown />
+            </Button>
+          )}
+        </>
+      )}
+    </section>
+  )
+}
+
+/** A labelled score with a bar. The bar repeats the value, so it's hidden from screen readers. */
+function Score({ label, value, share }: { label: string; value: string; share: number }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <div className="flex justify-between gap-3 text-sm">
+        <dt>{label}</dt>
+        <dd className="font-semibold whitespace-nowrap tabular-nums">{value}</dd>
+      </div>
+      <div aria-hidden className="h-2 overflow-hidden rounded-full bg-border">
+        <svg className="block size-full fill-foreground" viewBox="0 0 100 1" preserveAspectRatio="none">
+          <rect width={share * 100} height="1" />
+        </svg>
+      </div>
+    </div>
+  )
+}
+`,Lr=`import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 export interface Detail {
@@ -5353,11 +5592,14 @@ export function DetailList({ items, layout = 'columns', className }: DetailListP
     </dl>
   )
 }
-`,Nr=`import type { ReactNode } from 'react'
+`,Rr=`import { ChevronDown } from 'lucide-react'
+import { useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import type { Feedback } from '@/domain/types'
 import { formatDate } from '@/lib/format'
+import { cn } from '@/lib/utils'
 import { DetailList, type Detail } from './detail-list'
 import { StarRating } from './star-rating'
 
@@ -5369,6 +5611,8 @@ interface FeedbackEntryProps {
   to?: string
   /** Shown before the title, for example the partner's avatar. */
   media?: ReactNode
+  /** Show their goal and one comment, with every answer behind "See full feedback". */
+  condensed?: boolean
 }
 
 const withComment = (main: string | number | null, comment: string | null) =>
@@ -5378,7 +5622,7 @@ const outOfFive = (score: number | null, comment: string | null) =>
   score === null ? comment : withComment(\`\${score} out of 5\`, comment)
 
 /** One Community Partner's feedback on a resource. The private note is never shown. */
-export function FeedbackEntry({ feedback: f, title, to, media }: FeedbackEntryProps) {
+export function FeedbackEntry({ feedback: f, title, to, media, condensed = false }: FeedbackEntryProps) {
   const details: Detail[] =
     f.used === 'Yes'
       ? [
@@ -5389,6 +5633,12 @@ export function FeedbackEntry({ feedback: f, title, to, media }: FeedbackEntryPr
           { label: 'Would recommend', value: withComment(f.would_recommend, f.recommend_reason) },
         ]
       : [{ label: f.used === 'No' ? "Why they didn't use it" : 'Not used yet', value: f.not_used_reason }]
+
+  const [open, setOpen] = useState(false)
+  const answersId = useId()
+  const comment = f.recommend_reason ?? f.goal_helpfulness_comment ?? f.community_fit_comment
+  // Nothing to fold away when there's no comment to lead with, or only a reason for not using it.
+  const folds = condensed && f.used === 'Yes' && !!comment
 
   return (
     <article className="flex flex-col gap-3">
@@ -5410,11 +5660,152 @@ export function FeedbackEntry({ feedback: f, title, to, media }: FeedbackEntryPr
           <Badge variant="outline">{f.used === 'No' ? "Didn't use it" : 'Not used yet'}</Badge>
         )}
       </header>
-      <DetailList items={details} />
+      {folds && !open && (
+        <div className="flex flex-col gap-1">
+          <p className="max-w-prose text-base leading-relaxed">“{comment}”</p>
+          {f.goal && <p className="text-sm text-muted-foreground">Their goal: {f.goal}</p>}
+        </div>
+      )}
+      <div id={answersId} hidden={folds && !open}>
+        <DetailList items={details} />
+      </div>
+      {folds && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="-mt-1 -ml-4 w-fit"
+          aria-expanded={open}
+          aria-controls={answersId}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? 'Show less' : 'See full feedback'}
+          <span className="sr-only"> from {title}</span>
+          <ChevronDown className={cn('transition-transform motion-reduce:transition-none', open && 'rotate-180')} />
+        </Button>
+      )}
     </article>
   )
 }
-`,Pr=`import { OrgAvatarLink } from '@/components/organization/org-avatar-link'
+`,zr=`import { useState } from 'react'
+import { Link } from 'react-router'
+import { useShallow } from 'zustand/react/shallow'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { isFeedbackComplete } from '@/domain/feedback-flow'
+import { savedPlacement } from '@/domain/selectors'
+import type { Feedback, Resource } from '@/domain/types'
+import { formatDate, plural } from '@/lib/format'
+import { cn } from '@/lib/utils'
+import { useDemoStore } from '@/store/demo-store'
+import { RateResource } from './rate-resource'
+import { SaveToList } from './save-to-list'
+import { StarRating } from './star-rating'
+
+/**
+ * new: not saved. saved: on a list, not used yet. review: used (or being used), no feedback.
+ * reviewed: feedback given, finished or not.
+ */
+type Stage = 'new' | 'saved' | 'review' | 'reviewed'
+
+interface NextStepProps {
+  resource: Resource
+  ownFeedback?: Feedback
+  savedBy: number
+  giveFeedbackPath: string
+}
+
+/**
+ * The one thing to do next with a resource (user decision): save it when it's new to the
+ * partner, review it once they've used it. The other actions stay below, quieter.
+ */
+export function NextStep({ resource, ownFeedback, savedBy, giveFeedbackPath }: NextStepProps) {
+  const placement = useDemoStore(useShallow((s) => savedPlacement(s.data, s.session.communityPartnerId, resource.id)))
+  const status = placement?.item.status
+  const stage: Stage = ownFeedback ? 'reviewed' : !status ? 'new' : status === 'want_to_use' ? 'saved' : 'review'
+
+  // Only a change made here animates; the page opens still.
+  const [openedAt] = useState(stage)
+  const arrive = stage !== openedAt && 'animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none'
+
+  return (
+    <div className="grid items-start gap-4 md:max-lg:grid-cols-2 lg:gap-6">
+      {stage === 'review' && (
+        <Card className={cn('dark', arrive)}>
+          <CardContent className="flex flex-col items-center gap-6 py-3 text-center">
+            <div className="flex flex-col gap-2">
+              <h2 className="font-heading text-lg font-semibold">
+                {status === 'currently_using' ? 'How is it working for you?' : 'How did it work for you?'}
+              </h2>
+              <p className="text-sm text-pretty">
+                Feedback like yours is how Providers change what they offer.
+              </p>
+            </div>
+            <RateResource giveFeedbackPath={giveFeedbackPath} size="lg" caption={false} strong />
+          </CardContent>
+        </Card>
+      )}
+
+      {stage === 'reviewed' && ownFeedback && (
+        <Card className={cn(arrive)}>
+          <CardContent>
+            <OwnFeedback feedback={ownFeedback} giveFeedbackPath={giveFeedbackPath} />
+          </CardContent>
+        </Card>
+      )}
+
+      <Card className={cn((stage === 'new' || stage === 'saved') && 'md:max-lg:col-span-2')}>
+        <CardContent className="flex flex-col gap-3">
+          {stage === 'new' && <h2 className="text-center font-heading text-lg font-semibold">Want to use this?</h2>}
+          {stage === 'saved' && (
+            <h2 className={cn('text-center font-heading text-lg font-semibold', arrive)}>It’s on your list</h2>
+          )}
+          {/* Always in the same place in the tree, so saving never drops keyboard focus. */}
+          <SaveToList resourceId={resource.id} resourceName={resource.name} prominent={stage === 'new'} />
+          <p className="text-center text-sm text-muted-foreground">{plural(savedBy, 'organization')} saved this</p>
+          {(stage === 'new' || stage === 'saved') && (
+            <div className="mt-2 flex flex-col items-center gap-2 border-t pt-5">
+              <p className="text-sm font-medium">Already used it?</p>
+              <RateResource giveFeedbackPath={giveFeedbackPath} />
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+/** What this organization said. One feedback per resource, editable (user decision). */
+function OwnFeedback({ feedback: f, giveFeedbackPath }: { feedback: Feedback; giveFeedbackPath: string }) {
+  const complete = isFeedbackComplete(f)
+  return (
+    <div className="flex flex-col items-center gap-2 text-center">
+      <h2 className="font-heading text-lg font-semibold">Your feedback</h2>
+      {/* Not used: the reason takes the stars' place (user decision). */}
+      {f.used === 'Yes' ? (
+        f.experience_rating !== null && <StarRating value={f.experience_rating} size="lg" />
+      ) : (
+        <p className="text-sm text-pretty">
+          {f.used === 'Not yet' ? (
+            'We haven’t used it yet'
+          ) : (
+            <>
+              Didn’t use it
+              {f.not_used_reason && <>: {f.not_used_reason}</>}
+            </>
+          )}
+        </p>
+      )}
+      <p className="text-sm text-muted-foreground">
+        {complete ? 'Shared' : 'Started'} {formatDate(f.submitted_on)}
+      </p>
+      {/* Feedback saved part-way on Exit is still the next step. */}
+      <Button asChild variant={complete ? 'outline' : 'default'} size={complete ? 'default' : 'lg'} className="mt-2 w-full">
+        <Link to={giveFeedbackPath}>{complete ? 'Edit feedback' : 'Finish your feedback'}</Link>
+      </Button>
+    </div>
+  )
+}
+`,Br=`import { OrgAvatarLink } from '@/components/organization/org-avatar-link'
 import { AvatarGroupCount } from '@/components/ui/avatar'
 
 interface OrgStackProps {
@@ -5442,7 +5833,7 @@ export function OrgStack({ orgs, max = 3 }: OrgStackProps) {
     </ul>
   )
 }
-`,Fr=`import { Star } from 'lucide-react'
+`,Vr=`import { Star } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { cn } from '@/lib/utils'
@@ -5451,16 +5842,20 @@ interface RateResourceProps {
   /** The Give feedback screen. Each star links there with its rating. */
   giveFeedbackPath: string
   /** \`sm\` for result cards, \`lg\` for the feature card. */
-  size?: 'default' | 'sm' | 'lg'
+  size?: 'default' | 'xs' | 'sm' | 'lg'
   /** A label in line with the stars, on their left, such as "Your rating". Without it the stars are centered over "Share your feedback". */
   label?: string
+  /** "Share your feedback" under the stars. Turn off where a heading already asks. */
+  caption?: boolean
+  /** Unfilled stars in the full text color, not muted: for the dark card, where muted reads as gray. */
+  strong?: boolean
 }
 
 /**
  * "Share your feedback": five stars that start the feedback flow.
  * Hovering or focusing a star fills the stars up to it.
  */
-export function RateResource({ giveFeedbackPath, size = 'default', label }: RateResourceProps) {
+export function RateResource({ giveFeedbackPath, size = 'default', label, caption = true, strong = false }: RateResourceProps) {
   const [hovered, setHovered] = useState(0)
   return (
     <div className={cn('flex gap-1', label ? 'flex-row flex-wrap items-center gap-x-4 gap-y-1' : 'flex-col items-center')}>
@@ -5481,19 +5876,25 @@ export function RateResource({ giveFeedbackPath, size = 'default', label }: Rate
               <Star
                 aria-hidden
                 className={cn(
-                  size === 'sm' ? 'size-5 transition-colors' : size === 'lg' ? 'size-9 transition-colors' : 'size-7 transition-colors',
-                  rating <= hovered ? 'fill-foreground text-foreground' : 'text-muted-foreground/40',
+                  size === 'xs'
+                    ? 'size-3.5 transition-colors'
+                    : size === 'sm'
+                      ? 'size-5 transition-colors'
+                      : size === 'lg'
+                        ? 'size-9 transition-colors'
+                        : 'size-7 transition-colors',
+                  rating <= hovered ? 'fill-foreground text-foreground' : strong ? 'text-foreground' : 'text-muted-foreground',
                 )}
               />
             </Link>
           )
         })}
       </div>
-      {!label && <span className={cn('text-muted-foreground', size === 'sm' ? 'text-xs' : 'text-sm')}>Share your feedback</span>}
+      {!label && caption && <span className={cn('text-muted-foreground', size === 'sm' ? 'text-xs' : 'text-sm')}>Share your feedback</span>}
     </div>
   )
 }
-`,Ir=`import { Star } from 'lucide-react'
+`,Hr=`import { Star } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router'
 import { organizationPath } from '@/app/paths'
@@ -5501,13 +5902,15 @@ import { OrgAvatar } from '@/components/layout/org-avatar'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import type { Provider, Resource } from '@/domain/types'
-import { formatDate, plural } from '@/lib/format'
+import { plural } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useDemoStore } from '@/store/demo-store'
+import { CategoryIcon } from './category-icon'
 import { ResourceImage } from './resource-image'
 import { StatusSelect } from '@/components/my-resources/status-select'
 import { savedPlacement } from '@/domain/selectors'
 import { useShallow } from 'zustand/react/shallow'
+import { RateResource } from './rate-resource'
 import { SaveToList } from './save-to-list'
 
 /** Below this card width, the medium card stacks its provider and community feedback (the mobile version). */
@@ -5557,6 +5960,8 @@ interface ResourceCardProps {
   meta?: ReactNode
   /** lg only: this organization's own rating, shown as Your review beside the community's. null means it hasn't reviewed it. */
   ownRating?: number | null
+  /** lg only: the Give feedback screen. When there's no review of its own yet, Your review shows five empty stars that link here with their rating. */
+  reviewPath?: string
   /** md only: why it was picked. */
   reason?: string
   /** lg only: how many organizations saved it, shown in the rail under the list button. */
@@ -5573,7 +5978,7 @@ interface ResourceCardProps {
   status?: boolean
   /** A menu such as Not interested: in the corner on sm, or to the right of Save to list when the footer has it. On md it is a labelled button, inside the reason if there is one, otherwise in the footer. On lg it is a labelled button at the bottom of the rail. */
   menu?: ReactNode
-  /** One more control: at the end of an sm row, in the footer of md, or beside the ratings on lg (Review resource). */
+  /** One more control: at the end of an sm row, or in the footer of md. */
   action?: ReactNode
   /** More controls for the tray, below the details. */
   tray?: ReactNode
@@ -5595,6 +6000,7 @@ export function ResourceCard({
   description = false,
   meta,
   ownRating,
+  reviewPath,
   reason,
   savedBy,
   save,
@@ -5609,6 +6015,10 @@ export function ResourceCard({
   const cardRef = useRef<HTMLDivElement>(null)
   const narrow = useNarrow(cardRef, size === 'feature' ? FEATURE_MIN_WIDTH : MD_MIN_WIDTH)
   const stacked = narrow && size === 'md'
+  // lg: a resource marked Completed use gets a dark reviews panel.
+  const completed = useDemoStore(
+    (s) => size === 'lg' && savedPlacement(s.data, s.session.communityPartnerId, resource.id)?.item.status === 'completed_use',
+  )
 
   // On md the menu is a labelled button: inside the reason when there is one, otherwise in the footer.
   const menuInReason = size === 'md' && !!reason
@@ -5639,17 +6049,14 @@ export function ResourceCard({
     </div>
   )
 
-  const lgMeta = meta === undefined ? \`Published \${formatDate(resource.published_on)}\` : meta
-
   // lg: the rail beside the details: list, how many saved it, status.
   const rail = size === 'lg' && (save === 'full' || tray || menu || savedBy !== undefined) && (
-    <div className={cn('relative z-10 flex min-w-0 shrink-0 flex-col gap-3', 'md:w-48')}>
+    <div className={cn('relative z-10 flex min-w-0 shrink-0 flex-col gap-3 rounded-2xl bg-muted p-2 md:w-60 md:p-3')}>
       {save === 'full' ? (
         <SaveToList
           resourceId={resource.id}
           resourceName={resource.name}
           display="full"
-          alwaysShowStatus
           between={savedBy !== undefined && <SavedBy count={savedBy} />}
         />
       ) : (
@@ -5669,7 +6076,10 @@ export function ResourceCard({
       rating={rating}
       tags={tags}
       description={description}
-      meta={size === 'lg' ? lgMeta : meta}
+      meta={meta}
+      ownRating={ownRating}
+      reviewPath={reviewPath}
+      completed={completed}
       action={size === 'sm' ? undefined : action}
       stacked={stacked}
       reason={reason}
@@ -5746,34 +6156,28 @@ export function ResourceCard({
     )
   }
 
-  {
-    const hasBottom = lgMeta || rating || ownRating !== undefined || action
-    return (
-      <Card className={cn(base, 'gap-0 p-3 hover:shadow-md', className)}>
-        <div className="flex flex-col gap-4 rounded-2xl bg-muted/60 p-4 md:flex-row md:gap-6 md:p-6">
-          <div className="shrink-0 md:w-56">
-            <ResourceImage src={resource.image_url} size="sm" className="aspect-video md:aspect-square" />
-          </div>
-          <div className="flex min-w-0 flex-1 flex-col gap-3">{details}</div>
-          {rail}
-        </div>
-        {hasBottom && (
-          <div className="relative z-10 flex flex-wrap items-center gap-x-12 gap-y-3 px-3 pt-4 pb-2">
-            {lgMeta && <p className="text-xs text-muted-foreground">{lgMeta}</p>}
-            <LgRatings rating={rating} ownRating={ownRating} />
-            {action && <div className="ml-auto">{action}</div>}
-          </div>
-        )}
-      </Card>
-    )
-  }
+  return (
+    <Card className={cn(base, 'gap-4 p-4 hover:shadow-md md:flex-row md:gap-6', className)}>
+      {/* The image fills whatever height the details and rail make, without adding to it. */}
+      <div className="relative shrink-0 md:w-56">
+        <ResourceImage src={resource.image_url} size="sm" className="aspect-video md:absolute md:inset-0 md:aspect-auto" />
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-3 md:py-2">{details}</div>
+      {rail}
+    </Card>
+  )
 }
 
 function SavedBy({ count }: { count: number }) {
   return <p className="text-xs text-muted-foreground">{plural(count, 'organization')} saved this</p>
 }
 
-type DetailsProps = Pick<ResourceCardProps, 'provider' | 'rating' | 'description' | 'meta' | 'action' | 'reason' | 'to'> & {
+type DetailsProps = Pick<
+  ResourceCardProps,
+  'provider' | 'rating' | 'description' | 'meta' | 'ownRating' | 'reviewPath' | 'action' | 'reason' | 'to'
+> & {
+  /** lg: the reviews panel is dark. */
+  completed?: boolean
   reasonMenu?: ReactNode
   /** md only: the mobile version, with the provider and community feedback stacked. */
   stacked?: boolean
@@ -5787,7 +6191,23 @@ type DetailsProps = Pick<ResourceCardProps, 'provider' | 'rating' | 'description
  * wide design: provider with a Published by label, then the title, tags, a note, and a panel with the
  * ratings and the Review resource button.
  */
-function Details({ size, resource, to, provider, rating, tags, description, meta, action, reason, reasonMenu, stacked }: DetailsProps) {
+function Details({
+  size,
+  resource,
+  to,
+  provider,
+  rating,
+  tags,
+  description,
+  meta,
+  ownRating,
+  reviewPath,
+  action,
+  reason,
+  reasonMenu,
+  stacked,
+  completed,
+}: DetailsProps) {
   const accountType = useDemoStore((s) => s.session.accountType)
   const sm = size === 'sm'
   const lg = size === 'lg'
@@ -5828,11 +6248,13 @@ function Details({ size, resource, to, provider, rating, tags, description, meta
 
   const tagList = tags && (
     <div className="flex flex-wrap gap-1.5">
-      <Badge variant="secondary" className={cn('max-w-full', lg && 'bg-card')}>
+      <Badge variant="secondary" className="max-w-full">
+        <CategoryIcon category={resource.category} />
         <span className="truncate">{resource.category}</span>
       </Badge>
       {!sm && (
-        <Badge variant="secondary" className={cn('max-w-full', lg && 'bg-card')}>
+        <Badge variant="secondary" className="max-w-full">
+          <CategoryIcon category={resource.category} />
           <span className="truncate">{resource.subcategory}</span>
         </Badge>
       )}
@@ -5890,13 +6312,25 @@ function Details({ size, resource, to, provider, rating, tags, description, meta
     )
   }
 
-  // lg: only the provider, title and tags here. The date, ratings and Review resource are in the card's bottom bar.
+  // lg: provider, title, tags and the published date, then a lighter panel with the ratings.
   if (lg) {
+    const showReviews = rating || ownRating !== undefined
     return (
       <>
         {providerLine}
         {title}
         {tagList}
+        {note}
+        {showReviews && (
+          <div
+            className={cn(
+              'relative z-10 mt-auto flex flex-wrap items-center gap-x-10 gap-y-3 rounded-2xl p-4',
+              completed ? 'dark bg-card text-card-foreground' : 'bg-muted/50',
+            )}
+          >
+            <LgRatings rating={rating} ownRating={ownRating} reviewPath={reviewPath} />
+          </div>
+        )}
       </>
     )
   }
@@ -5976,7 +6410,15 @@ function CardStatus({ resource, className }: { resource: Resource; className?: s
 }
 
 /** The community rating and this organization's own review, each under a small label. */
-function LgRatings({ rating, ownRating }: { rating?: { average: number | null; count: number }; ownRating?: number | null }) {
+function LgRatings({
+  rating,
+  ownRating,
+  reviewPath,
+}: {
+  rating?: { average: number | null; count: number }
+  ownRating?: number | null
+  reviewPath?: string
+}) {
   return (
     <>
       {rating && (
@@ -5988,17 +6430,160 @@ function LgRatings({ rating, ownRating }: { rating?: { average: number | null; c
       {ownRating !== undefined && (
         <div className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Your review</span>
-          {ownRating === null ? (
-            <span className="text-sm text-muted-foreground">Not reviewed yet</span>
-          ) : (
+          {ownRating !== null ? (
             <RatingLine rating={{ average: ownRating, count: 1 }} hideCount />
+          ) : reviewPath ? (
+            // No review yet: five empty stars. Hover fills them up to that star; a click opens the review with that rating.
+            <RateResource giveFeedbackPath={reviewPath} size="xs" caption={false} />
+          ) : (
+            <span className="text-sm text-muted-foreground">Not reviewed yet</span>
           )}
         </div>
       )}
     </>
   )
 }
-`,Lr=`import { ImageOff } from 'lucide-react'
+`,Ur=`import { ArrowUpRight, Check, UsersRound, type LucideIcon } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import type { Audience, Resource } from '@/domain/types'
+import { cn } from '@/lib/utils'
+import { GOAL_ICONS } from './resource-icons'
+
+interface ResourceFitProps {
+  resource: Resource
+  /** The audiences on the signed-in partner's profile. Any the resource is also for show as matched. */
+  yours: readonly Audience[]
+}
+
+/**
+ * Who the resource is for, what it helps with and its community goals: the fields guided matching uses.
+ * Audiences have no icons of their own, so no community is reduced to a symbol.
+ */
+export function ResourceFit({ resource, yours }: ResourceFitProps) {
+  return (
+    <Card>
+      <CardContent className="flex flex-col gap-6">
+        <h2 className="font-heading text-lg font-semibold">Is it a fit for your community?</h2>
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-3">
+          <FitGroup title="Who it’s for">
+            {resource.audiences.map((a) => (
+              <AudienceItem key={a} label={a} matched={yours.includes(a)} />
+            ))}
+          </FitGroup>
+          <FitGroup title={resource.community_goals.length > 1 ? 'Community goals' : 'Community goal'}>
+            {resource.community_goals.map((g) => (
+              <FitItem key={g} icon={GOAL_ICONS[g]} label={g} />
+            ))}
+          </FitGroup>
+          <section className="flex flex-col gap-4">
+            <h3 className="border-b pb-3 font-heading text-base font-semibold">Tagged with</h3>
+            <ul className="flex flex-wrap gap-1.5">
+              {resource.tags.map((t) => (
+                <li key={t}>
+                  <Badge variant="outline">{t}</Badge>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+        <div className="flex flex-col gap-4 border-t pt-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+          <dl className="flex min-w-0 flex-col gap-3 text-sm">
+            <div className="flex flex-wrap gap-x-3 gap-y-1">
+              <dt className="text-muted-foreground">Link</dt>
+              <dd className="min-w-0">
+                <a href={resource.link} target="_blank" rel="noreferrer" className="break-all underline underline-offset-4">
+                  {resource.link}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </dd>
+            </div>
+          </dl>
+          <Button asChild variant="outline" className="w-fit shrink-0">
+            <a href={resource.link} target="_blank" rel="noreferrer">
+              View resource
+              <ArrowUpRight />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+function FitGroup({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <h3 className="border-b pb-3 font-heading text-base font-semibold">{title}</h3>
+      <ul className="flex flex-col gap-3">{children}</ul>
+    </div>
+  )
+}
+
+function FitItem({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
+  return (
+    <li className="flex items-center gap-3">
+      <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">
+        <Icon className="size-5" />
+      </span>
+      <span className="min-w-0 text-sm leading-snug font-medium">{label}</span>
+    </li>
+  )
+}
+
+/**
+ * An audience, matched or not against the partner's profile. A match is a filled check with
+ * "Matches your organization"; no match looks like any other item in the card.
+ */
+function AudienceItem({ label, matched }: { label: string; matched: boolean }) {
+  return (
+    <li className="flex items-center gap-3">
+      <span
+        aria-hidden
+        className={cn(
+          'flex size-10 shrink-0 items-center justify-center rounded-full',
+          matched ? 'bg-primary text-primary-foreground' : 'bg-muted',
+        )}
+      >
+        {matched ? <Check className="size-5" /> : <UsersRound className="size-5" />}
+      </span>
+      <span className="flex min-w-0 flex-col gap-0.5 text-sm leading-snug">
+        <span className="font-medium">{label}</span>
+        {matched && <span className="text-xs font-semibold">Matches your organization</span>}
+      </span>
+    </li>
+  )
+}
+`,Wr=`import {
+  BriefcaseBusiness,
+  ChartColumn,
+  HandCoins,
+  HandHeart,
+  Handshake,
+  HeartPulse,
+  Languages,
+  Megaphone,
+  TrendingUp,
+  UsersRound,
+  type LucideIcon,
+} from 'lucide-react'
+import type { CommunityGoal } from '@/domain/types'
+
+export const GOAL_ICONS: Record<CommunityGoal, LucideIcon> = {
+  'Education and awareness': Megaphone,
+  'Capacity building': TrendingUp,
+  'Service delivery': HandHeart,
+  'Health outcomes': HeartPulse,
+  'Language access': Languages,
+  'Community engagement': UsersRound,
+  'Workforce support': BriefcaseBusiness,
+  'Data and evaluation': ChartColumn,
+  'Funding and sustainability': HandCoins,
+  'Partnerships and networks': Handshake,
+}
+`,Gr=`import { ImageOff } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface ResourceImageProps {
@@ -6034,7 +6619,7 @@ export function ResourceImage({ src, className, size = 'default' }: ResourceImag
     </div>
   )
 }
-`,Rr=`import { Bookmark, BookmarkCheck, BookmarkX, ChevronDown, Plus } from 'lucide-react'
+`,Kr=`import { Bookmark, BookmarkCheck, BookmarkX, ChevronDown, Plus } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
@@ -6080,6 +6665,8 @@ interface SaveToListProps {
   between?: ReactNode
   /** full only: show the status picker before the resource is saved too, disabled. */
   alwaysShowStatus?: boolean
+  /** full only: a large filled button, where saving is the page's main action. */
+  prominent?: boolean
 }
 
 export function SaveToList({
@@ -6088,6 +6675,7 @@ export function SaveToList({
   display = 'full',
   between,
   alwaysShowStatus = false,
+  prominent = false,
 }: SaveToListProps) {
   const compact = display !== 'full'
   const communityPartnerId = useDemoStore((s) => s.session.communityPartnerId)
@@ -6151,8 +6739,8 @@ export function SaveToList({
             </Button>
           ) : (
             <Button
-              variant={placement ? 'secondary' : 'outline'}
-              size={compact ? 'sm' : 'default'}
+              variant={placement ? 'secondary' : prominent ? 'default' : 'outline'}
+              size={compact ? 'sm' : prominent ? 'lg' : 'default'}
               className="w-full"
               aria-label={compact && placement ? \`List for \${resourceName ?? 'this resource'}: \${placement.list.name}\` : undefined}
             >
@@ -6233,13 +6821,13 @@ export function SaveToList({
     </>
   )
 }
-`,zr=`import { Star } from 'lucide-react'
+`,qr=`import { Star } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface StarRatingProps {
   /** 0 to 5. Shown to the nearest whole star. Null shows five empty stars. */
   value: number | null
-  size?: 'default' | 'sm'
+  size?: 'default' | 'sm' | 'lg'
   className?: string
 }
 
@@ -6257,7 +6845,7 @@ export function StarRating({ value, size = 'default', className }: StarRatingPro
           key={i}
           aria-hidden
           className={cn(
-            size === 'sm' ? 'size-3.5' : 'size-5',
+            size === 'sm' ? 'size-3.5' : size === 'lg' ? 'size-7' : 'size-5',
             i < filled ? 'fill-foreground text-foreground' : 'text-muted-foreground/40',
           )}
         />
@@ -6265,7 +6853,7 @@ export function StarRating({ value, size = 'default', className }: StarRatingPro
     </span>
   )
 }
-`,Br=`import { MessageSquareReply } from 'lucide-react'
+`,Jr=`import { MessageSquareReply } from 'lucide-react'
 import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import type { ResourceUpdate } from '@/domain/types'
@@ -6308,7 +6896,7 @@ export function UpdateEntry({ update, resource }: UpdateEntryProps) {
     </article>
   )
 }
-`,Vr=`import * as React from "react"
+`,Yr=`import * as React from "react"
 import { cn } from "cn"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react"
@@ -6386,7 +6974,7 @@ function AccordionContent({
 }
 
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }
-`,Hr=`import * as React from "react"
+`,Xr=`import * as React from "react"
 import { cn } from "cn"
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
@@ -6583,7 +7171,7 @@ export {
   AlertDialogTitle,
   AlertDialogTrigger,
 }
-`,Ur=`import * as React from "react"
+`,Zr=`import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
@@ -6658,7 +7246,7 @@ function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 export { Alert, AlertTitle, AlertDescription, AlertAction }
-`,Wr=`import * as React from "react"
+`,Qr=`import * as React from "react"
 import { cn } from "cn"
 import { Avatar as AvatarPrimitive } from "radix-ui"
 
@@ -6767,7 +7355,7 @@ export {
   AvatarGroupCount,
   AvatarBadge,
 }
-`,Gr=`import * as React from "react"
+`,$r=`import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
@@ -6815,7 +7403,7 @@ function Badge({
 }
 
 export { Badge, badgeVariants }
-`,Kr=`import * as React from "react"
+`,ei=`import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
@@ -6879,7 +7467,7 @@ function Button({
 }
 
 export { Button, buttonVariants }
-`,qr=`import * as React from "react"
+`,ti=`import * as React from "react"
 import { cn } from "cn"
 
 function Card({
@@ -6981,7 +7569,7 @@ export {
   CardDescription,
   CardContent,
 }
-`,Jr=`import * as React from "react"
+`,ni=`import * as React from "react"
 import { cn } from "cn"
 import { Checkbox as CheckboxPrimitive } from "radix-ui"
 import { CheckIcon } from "lucide-react"
@@ -7011,7 +7599,7 @@ function Checkbox({
 }
 
 export { Checkbox }
-`,Yr=`"use client"
+`,ri=`"use client"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -7179,7 +7767,7 @@ export {
   DialogTitle,
   DialogTrigger,
 }
-`,Xr=`import * as React from "react"
+`,ii=`import * as React from "react"
 import { cn } from "cn"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
@@ -7445,7 +8033,7 @@ export {
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
 }
-`,Zr=`import { cva, type VariantProps } from "class-variance-authority"
+`,ai=`import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 function Empty({ className, ...props }: React.ComponentProps<"div">) {
@@ -7548,7 +8136,7 @@ export {
   EmptyContent,
   EmptyMedia,
 }
-`,Qr=`import * as React from "react"
+`,oi=`import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
@@ -7702,7 +8290,7 @@ export {
   InputGroupInput,
   InputGroupTextarea,
 }
-`,$r=`import * as React from "react"
+`,si=`import * as React from "react"
 import { cn } from "cn"
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
@@ -7720,7 +8308,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
 }
 
 export { Input }
-`,ei=`import * as React from "react"
+`,ci=`import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
@@ -7916,7 +8504,7 @@ export {
   ItemHeader,
   ItemFooter,
 }
-`,ti=`"use client"
+`,li=`"use client"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -7939,7 +8527,7 @@ function Label({
 }
 
 export { Label }
-`,ni=`import * as React from "react"
+`,ui=`import * as React from "react"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
 import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui"
@@ -8102,7 +8690,7 @@ export {
   NavigationMenuViewport,
   navigationMenuTriggerStyle,
 }
-`,ri=`import * as React from "react"
+`,di=`import * as React from "react"
 import { cn } from "cn"
 import { Select as SelectPrimitive } from "radix-ui"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
@@ -8291,7 +8879,7 @@ export {
   SelectTrigger,
   SelectValue,
 }
-`,ii=`import * as React from "react"
+`,fi=`import * as React from "react"
 import { cn } from "cn"
 import { Separator as SeparatorPrimitive } from "radix-ui"
 
@@ -8316,7 +8904,7 @@ function Separator({
 }
 
 export { Separator }
-`,ai=`"use client"
+`,pi=`"use client"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -8463,7 +9051,7 @@ export {
   SheetTitle,
   SheetDescription,
 }
-`,oi=`"use client"
+`,mi=`"use client"
 
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
@@ -8510,7 +9098,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
 }
 
 export { Toaster }
-`,si=`"use client"
+`,hi=`"use client"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -8625,7 +9213,7 @@ export {
   TableCell,
   TableCaption,
 }
-`,ci=`import * as React from "react"
+`,gi=`import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Tabs as TabsPrimitive } from "radix-ui"
@@ -8712,7 +9300,7 @@ function TabsContent({
 }
 
 export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
-`,li=`import * as React from "react"
+`,_i=`import * as React from "react"
 import { cn } from "cn"
 
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
@@ -8729,7 +9317,7 @@ function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
 }
 
 export { Textarea }
-`,ui=`"use client"
+`,vi=`"use client"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -8785,7 +9373,7 @@ function TooltipContent({
 }
 
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger }
-`,di=`/** Minimal RFC 4180 parser: quoted fields, escaped quotes, commas and newlines in quotes. */
+`,yi=`/** Minimal RFC 4180 parser: quoted fields, escaped quotes, commas and newlines in quotes. */
 export function parseCsv(text: string): Record<string, string>[] {
   const rows: string[][] = []
   let row: string[] = []
@@ -8828,7 +9416,7 @@ export function parseCsv(text: string): Record<string, string>[] {
     Object.fromEntries(header.map((key, i) => [key.trim(), (cells[i] ?? '').trim()])),
   )
 }
-`,fi=`// Seed data. The CSVs in /data are the source; they are bundled at build time.
+`,bi=`// Seed data. The CSVs in /data are the source; they are bundled at build time.
 // See scripts/generate-data.py (how they were made) and scripts/validate-data.mjs (rules).
 import providersCsv from '../../data/providers.csv?raw'
 import communityPartnersCsv from '../../data/community-partners.csv?raw'
@@ -8992,7 +9580,7 @@ const SEED: DemoData = Object.freeze({
 export function createSeed(): DemoData {
   return structuredClone(SEED)
 }
-`,pi=`// Explore: filtering, sorting and recommendations. Pure functions over DemoData.
+`,xi=`// Explore: filtering, sorting and recommendations. Pure functions over DemoData.
 import { toggle } from '@/lib/toggle'
 import { resourceRating, savedByCount } from './selectors'
 import {
@@ -9418,7 +10006,7 @@ export function describeFilters(f: ExploreFilters): string {
   if (f.barriers.length) text += \` that help with \${orList(f.barriers.map((b) => b.toLowerCase()))}\`
   return text
 }
-`,mi=`// Give feedback (Community Partner): the question-by-question flow from the user story
+`,Si=`// Give feedback (Community Partner): the question-by-question flow from the user story
 // "Provide feedback on the resource". The step and answers live in the URL, so Back and a
 // refresh work. Pure functions; saving goes through workflow.saveFeedback.
 import type { Feedback, FeedbackUsed } from './types'
@@ -9633,7 +10221,7 @@ export function feedbackStoppedAt(f: Feedback): FeedbackStep | undefined {
   const a = fromFeedback(f)
   return stepsFor(a).find((s) => !isAnswered(s, a))
 }
-`,hi=`// Help me find a resource (Community Partner): a guided search, one question at a time.
+`,Ci=`// Help me find a resource (Community Partner): a guided search, one question at a time.
 // From the user story and flow (Figma). Pure functions over DemoData; the answers and the
 // step live in the URL, so Back works and a saved search reopens where it was saved.
 import { categoryOf, completedCount, DEFAULT_SORT, noFilters, similarPartnerIds, type ExploreFilters } from './explore'
@@ -9950,7 +10538,7 @@ export function guidedSearchFilters(search: GuidedSearch): ExploreFilters {
   const { step, answers } = readFind(new URLSearchParams(search.search))
   return { ...findExploreFilters(step, answers), fromFind: search.id }
 }
-`,gi=`// Home (Community Partner): updates from the partner's network, and what its feedback changed.
+`,wi=`// Home (Community Partner): updates from the partner's network, and what its feedback changed.
 import { linkedOrganizationIds } from './selectors'
 import type { CommunityPartnerId, DemoData, OrganizationId, ResourceId, ResourceUpdate } from './types'
 
@@ -10041,7 +10629,7 @@ export function feedbackImpact(data: DemoData, cpId: CommunityPartnerId): Resour
     .filter((u) => u.prompted_by_feedback && mine.some((f) => f.resource_id === u.resource_id && f.submitted_on <= u.published_on))
     .sort((a, b) => b.published_on.localeCompare(a.published_on))
 }
-`,_i=`// My Network: finding organizations and listing your links. Pure functions over DemoData.
+`,Ti=`// My Network: finding organizations and listing your links. Pure functions over DemoData.
 import { plural } from '@/lib/format'
 import { toggle } from '@/lib/toggle'
 import { linkedOrganizationIds, resourceRating } from './selectors'
@@ -10320,7 +10908,7 @@ export function recommendedOrgs(data: DemoData, viewerId: OrganizationId, orgs: 
         .join('. ') + '.',
     }))
 }
-`,vi=`// Derived values. Computed from state, never stored (see CLAUDE.md).
+`,Ei=`// Derived values. Computed from state, never stored (see CLAUDE.md).
 import type {
   CommunityPartner,
   CommunityPartnerId,
@@ -10387,6 +10975,28 @@ export function resourceRating(data: DemoData, resourceId: ResourceId): { averag
     .map((f) => f.experience_rating as number)
   if (!ratings.length) return { average: null, count: 0 }
   return { average: ratings.reduce((a, b) => a + b, 0) / ratings.length, count: ratings.length }
+}
+
+export interface FeedbackSummary {
+  /** Average "helped with the goal" and "fit for their community" scores, out of 5. Null with no answers. */
+  helped: number | null
+  fit: number | null
+  recommendYes: number
+  recommendAnswers: number
+}
+
+/** The scores in a resource's feedback, averaged over the partners who answered each question. */
+export function feedbackSummary(feedback: Feedback[]): FeedbackSummary {
+  const average = (scores: (number | null)[]) => {
+    const given = scores.filter((n) => n !== null)
+    return given.length ? given.reduce((a, b) => a + b, 0) / given.length : null
+  }
+  return {
+    helped: average(feedback.map((f) => f.goal_helpfulness)),
+    fit: average(feedback.map((f) => f.community_fit)),
+    recommendYes: feedback.filter((f) => f.would_recommend === 'Yes').length,
+    recommendAnswers: feedback.filter((f) => f.would_recommend !== null).length,
+  }
 }
 
 /** A resource's updates (changelog), newest first. */
@@ -10524,7 +11134,7 @@ export function myReviews(data: DemoData, communityPartnerId: CommunityPartnerId
     })
     .sort((a, b) => b.feedback.submitted_on.localeCompare(a.feedback.submitted_on))
 }
-`,yi=`// Data model. CSV-backed entities mirror the columns in /data one-to-one.
+`,Di=`// Data model. CSV-backed entities mirror the columns in /data one-to-one.
 // Generated entities (lists, list items, usage) have no CSV.
 
 export type ProviderId = \`pr-\${string}\`
@@ -10820,7 +11430,7 @@ export interface DemoData {
   recentViews: RecentView[]
   notInterested: NotInterested[]
 }
-`,bi=`// Every state change in the demo. Pure functions: they take DemoData and
+`,Oi=`// Every state change in the demo. Pure functions: they take DemoData and
 // return new DemoData, never mutating it. Rules are from claude/lists.md.
 import type {
   CommunityPartnerId,
@@ -11119,7 +11729,7 @@ export function saveFeedback(
   }
   return setStatus(next, communityPartnerId, resourceId, STATUS_AFTER_FEEDBACK[fields.used], 'feedback-prompt')
 }
-`,xi=`/** "Oct 6, 2026" from an ISO date (YYYY-MM-DD), read as a local date. */
+`,ki=`/** "Oct 6, 2026" from an ISO date (YYYY-MM-DD), read as a local date. */
 export function formatDate(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number)
   return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
@@ -11129,11 +11739,11 @@ export function formatDate(iso: string): string {
 export function plural(count: number, one: string, many = \`\${one}s\`): string {
   return \`\${count} \${count === 1 ? one : many}\`
 }
-`,Si=`/** Adds the value to the list, or removes it if it's there. Returns a new list. */
+`,Ai=`/** Adds the value to the list, or removes it if it's there. Returns a new list. */
 export const toggle = <T,>(list: readonly T[], value: T): T[] =>
   list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
-`,Ci=`export { cn } from "cn"
-`,wi=`import { StrictMode } from 'react'
+`,ji=`export { cn } from "cn"
+`,Mi=`import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
@@ -11143,7 +11753,7 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
-`,Ti=`import { useNavigate, useSearchParams } from 'react-router'
+`,Ni=`import { useNavigate, useSearchParams } from 'react-router'
 import { AudienceTiles } from '@/components/explore/audience-tiles'
 import { ExplorePicks } from '@/components/explore/explore-picks'
 import { GoalTiles } from '@/components/explore/goal-tiles'
@@ -11227,7 +11837,7 @@ function ResourcesView() {
     </>
   )
 }
-`,Ei=`import { CircleCheck, Lock, Star, X } from 'lucide-react'
+`,Pi=`import { CircleCheck, Lock, Star, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { explorePaths } from '@/app/paths'
@@ -11708,7 +12318,7 @@ function Done({ resource, providerName, exit, heading }: DoneProps) {
     </section>
   )
 }
-`,Di=`import { ArrowRight, Check, ChevronDown, CircleCheck, LoaderCircle, MessageSquarePlus, Pencil, RotateCcw, X } from 'lucide-react'
+`,Fi=`import { ArrowRight, Check, ChevronDown, CircleCheck, LoaderCircle, MessageSquarePlus, Pencil, RotateCcw, X } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { explorePaths } from '@/app/paths'
@@ -12294,7 +12904,7 @@ function LiveResults({ data, answers, results, onAllResults }: LiveResultsProps)
     </>
   )
 }
-`,Oi=`import { useState } from 'react'
+`,Ii=`import { useState } from 'react'
 import { networkPath } from '@/app/paths'
 import { CurrentlyUsing, PickUp } from '@/components/home/currently-using'
 import { FeedbackHighlight } from '@/components/home/feedback-highlight'
@@ -12373,7 +12983,7 @@ function NetworkUpdates({ data, cpId, className }: { data: DemoData; cpId: Commu
     </Card>
   )
 }
-`,ki=`import { FolderPlus, MessageSquarePlus, PackageOpen, Plus } from 'lucide-react'
+`,Li=`import { FolderPlus, MessageSquarePlus, PackageOpen, Plus } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
@@ -12607,7 +13217,7 @@ export function PendingFeedbackPage({ accountType, trail }: ScreenPageProps) {
     </>
   )
 }
-`,Ai=`import { Navigate } from 'react-router'
+`,Ri=`import { Navigate } from 'react-router'
 import { networkPath } from '@/app/paths'
 import { PageHeader } from '@/components/layout/page-header'
 import { OrganizationsView } from '@/components/network/organizations-view'
@@ -12634,7 +13244,7 @@ export function NetworkRedirect({ accountType, trail }: ScreenPageProps) {
   const kinds = path === 'my-network/all/providers' ? ['provider' as const] : path === 'my-network/all/community-partners' ? ['community-partner' as const] : []
   return <Navigate to={\`/\${accountType}/explore\${networkSearch('all', { kinds }, 'organizations')}\`} replace />
 }
-`,ji=`import { PackageOpen } from 'lucide-react'
+`,zi=`import { PackageOpen } from 'lucide-react'
 import { useParams } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
 import { resourcePagePath } from '@/app/paths'
@@ -12707,7 +13317,7 @@ export function OrgResourcesPage({ accountType, trail }: ScreenPageProps) {
     </>
   )
 }
-`,Mi=`import { Pencil } from 'lucide-react'
+`,Bi=`import { Pencil } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
@@ -12878,7 +13488,7 @@ function CommunityPartnerProfile({ organizationId, crumbs }: { organizationId: C
     </>
   )
 }
-`,Ni=`import { Construction, SearchX } from 'lucide-react'
+`,Vi=`import { Construction, SearchX } from 'lucide-react'
 import { Link } from 'react-router'
 import { PageHeader } from '@/components/layout/page-header'
 import { BackLink, type Crumb } from '@/components/layout/back-link'
@@ -12957,7 +13567,7 @@ export function NotFoundPage({ back }: NotFoundPageProps) {
     </Empty>
   )
 }
-`,Pi=`import { History, PackageOpen, Pencil } from 'lucide-react'
+`,Hi=`import { History, PackageOpen, Pencil } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
@@ -13137,40 +13747,39 @@ function ProviderProfile({ organizationId, crumbs }: { organizationId: ProviderI
     </>
   )
 }
-`,Fi=`import { ArrowUpRight, MessageSquare, History } from 'lucide-react'
+`,Ui=`import { ArrowUpRight, History, MessageSquare, type LucideIcon } from 'lucide-react'
 import { useEffect, useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
 import { explorePaths, organizationPath } from '@/app/paths'
 import { screenCrumbs } from '@/app/screen-crumbs'
-import { OrgAvatar } from '@/components/layout/org-avatar'
 import { BackLink } from '@/components/layout/back-link'
-import { DetailList } from '@/components/resource/detail-list'
-import { FeedbackEntry } from '@/components/resource/feedback-entry'
+import { OrgAvatar } from '@/components/layout/org-avatar'
+import { AboutProvider } from '@/components/resource/about-provider'
+import { CategoryIcon } from '@/components/resource/category-icon'
+import { CommunityFeedback } from '@/components/resource/community-feedback'
+import { NextStep } from '@/components/resource/next-step'
 import { OrgStack } from '@/components/resource/org-stack'
-import { OrgAvatarLink } from '@/components/organization/org-avatar-link'
-import { RateResource } from '@/components/resource/rate-resource'
-import { isFeedbackComplete } from '@/domain/feedback-flow'
 import { ResourceCard } from '@/components/resource/resource-card'
+import { ResourceFit } from '@/components/resource/resource-fit'
 import { ResourceImage } from '@/components/resource/resource-image'
-import { SaveToList } from '@/components/resource/save-to-list'
 import { StarRating } from '@/components/resource/star-rating'
 import { UpdateEntry } from '@/components/resource/update-entry'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
-import { Separator } from '@/components/ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
+  feedbackSummary,
   partnersWithStatus,
   resourceFeedback,
   resourceRating,
   resourceUpdates,
   savedByCount,
 } from '@/domain/selectors'
-import type { CommunityPartner, DemoData, Provider, Resource } from '@/domain/types'
-import { formatDate, plural } from '@/lib/format'
+import type { CommunityPartner, DemoData, Provider, Resource, ResourceUpdate } from '@/domain/types'
+import { plural } from '@/lib/format'
+import { cn } from '@/lib/utils'
 import { useDemoStore } from '@/store/demo-store'
 import { NotFoundPage } from './placeholder-page'
 import type { ScreenPageProps } from './screen-page'
@@ -13178,12 +13787,9 @@ import type { ScreenPageProps } from './screen-page'
 /** How many resources each "More by" / "More in" row shows. */
 const MORE_COUNT = 4
 
-
 /**
- * Community Partner: View a resource.
- * Content from the low-fi wireframe; layout is default shadcn.
- * The left column (image, Save to list, rating) stays in view while scrolling
- * from tablet up; on phones everything stacks.
+ * Community Partner: View a resource. What it is, the one next step for this partner (save it, or
+ * review it once used), then whether it fits, what others said, what changed and who made it.
  */
 export function ResourcePage({ accountType, trail }: ScreenPageProps) {
   const params = useParams()
@@ -13202,7 +13808,7 @@ export function ResourcePage({ accountType, trail }: ScreenPageProps) {
     return <NotFoundPage back={'notFound' in resolved ? resolved.notFound : { label: 'Explore', to: explorePaths.home }} />
   }
 
-  return <ResourceDetail resource={resource} data={data} communityPartnerId={session.communityPartnerId} crumbs={resolved.crumbs} url={resolved.url} />
+  return <ResourceDetail key={resource.id} resource={resource} data={data} communityPartnerId={session.communityPartnerId} crumbs={resolved.crumbs} url={resolved.url} />
 }
 
 interface ResourceDetailProps {
@@ -13243,294 +13849,202 @@ function ResourceDetail({ resource, data, communityPartnerId, crumbs, url }: Res
   const partnerById = (id: string) => data.communityPartners.find((o) => o.id === id)
   const providerOf = (r: Resource) => data.providers.find((p) => p.id === r.provider_id)
 
+  const me = partnerById(communityPartnerId)
+  const titleEnd = resource.name.split(' ').at(-1)
+  const titleStart = resource.name.slice(0, resource.name.length - (titleEnd?.length ?? 0)).trimEnd()
+  // In the first card, except on phones: there it follows the next step, which must show without scrolling.
+  const stats = (
+    <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:gap-6">
+      <div className="flex shrink-0 flex-col justify-center gap-1">
+        <div className="flex items-center gap-2">
+          <StarRating value={view.rating.average} />
+          {view.rating.average !== null && <span className="font-semibold">{view.rating.average.toFixed(1)}</span>}
+        </div>
+        <span className="text-sm text-muted-foreground">
+          {view.rating.count ? plural(view.rating.count, 'rating') : 'No ratings yet'}
+        </span>
+      </div>
+      <UsageStat orgs={view.completed} label="completed use" />
+      <UsageStat orgs={view.using} label="currently using this" />
+    </div>
+  )
+
   return (
     <>
       <BackLink items={crumbs} />
 
-      <div className="grid gap-6 md:grid-cols-12 lg:gap-8">
-        {/* Left column: stays in view from tablet up. */}
-        <aside
-          aria-label="Save and rate"
-          className="flex flex-col gap-4 md:sticky md:top-20 md:col-span-4 md:self-start lg:col-span-3"
-        >
-          <ResourceImage src={resource.image_url} className="aspect-video md:aspect-square" />
-          <div className="flex flex-col gap-2">
-            <SaveToList resourceId={resource.id} />
-            <p className="text-center text-sm text-muted-foreground">
-              {plural(view.savedBy, 'organization')} saved this
-            </p>
-          </div>
-          <Separator />
-          {view.ownFeedback ? (
-            <div className="flex flex-col items-center gap-1 text-center">
-              <span className="text-sm font-medium">Your feedback</span>
-              {/* Not used: the reason takes the stars' place (user decision). */}
-              {view.ownFeedback.used === 'Yes' ? (
-                view.ownFeedback.experience_rating !== null && <StarRating value={view.ownFeedback.experience_rating} />
-              ) : (
-                <p className="text-sm text-pretty">
-                  {view.ownFeedback.used === 'Not yet' ? (
-                    'We haven’t used it yet'
-                  ) : (
-                    <>
-                      Didn’t use it
-                      {view.ownFeedback.not_used_reason && <>: {view.ownFeedback.not_used_reason}</>}
-                    </>
-                  )}
-                </p>
-              )}
-              <span className="text-sm text-muted-foreground">
-                {isFeedbackComplete(view.ownFeedback) ? 'Shared' : 'Started'} {formatDate(view.ownFeedback.submitted_on)}
-              </span>
-              {/* One feedback per resource, editable (user decision); saved part-way on Exit. */}
-              <Button asChild variant="outline" size="sm" className="mt-2">
-                <Link to={\`\${url}/give-feedback\`}>{isFeedbackComplete(view.ownFeedback) ? 'Edit feedback' : 'Finish your feedback'}</Link>
-              </Button>
-            </div>
-          ) : (
-            <RateResource giveFeedbackPath={\`\${url}/give-feedback\`} />
-          )}
-        </aside>
-
-        {/* Main column */}
-        <div className="flex min-w-0 flex-col gap-6 md:col-span-8 lg:col-span-9">
-          <Card>
-            <CardHeader className="flex flex-col gap-3">
-              <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <h1 className="font-heading text-2xl font-semibold tracking-tight lg:text-3xl">{resource.name}</h1>
-                <Button asChild variant="outline" className="w-fit shrink-0">
-                  <a href={resource.link} target="_blank" rel="noreferrer">
-                    View resource
-                    <ArrowUpRight />
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                </Button>
-              </div>
+      {/* In order: what it is, what to do next, then the detail. From lg up the next step moves beside both and stays in view. */}
+      <div className="grid gap-4 lg:grid-cols-4 lg:gap-6">
+        <Card className="lg:col-span-3">
+          <CardContent className="grid gap-5 sm:grid-cols-5 sm:gap-6">
+            <ResourceImage src={resource.image_url} className="aspect-video rounded-2xl sm:col-span-2 sm:aspect-auto sm:min-h-64" />
+            <div className="flex min-w-0 flex-col gap-4 sm:col-span-3 sm:py-2">
               {provider && (
-                <Link to={organizationPath('community-partner', provider.id)} className="flex w-fit items-center gap-2 text-sm hover:underline">
-                  <OrgAvatar name={provider.name} logoUrl={provider.logo_url} className="size-8" />
+                <Link
+                  to={organizationPath('community-partner', provider.id)}
+                  className="group flex w-fit items-center gap-3 rounded-md text-sm leading-snug outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  <OrgAvatar name={provider.name} logoUrl={provider.logo_url} className="size-8 shrink-0" />
                   <span>
-                    By <span className="font-medium">{provider.name}</span>
+                    <span className="sr-only">Provider: </span>
+                    <span className="font-medium group-hover:underline">{provider.name}</span>
                   </span>
                 </Link>
               )}
-            </CardHeader>
-            <CardContent>
-              <dl className="grid gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <dt className="text-sm text-muted-foreground">Category</dt>
-                  <dd className="flex flex-wrap gap-1.5">
-                    <Badge variant="secondary">{resource.category}</Badge>
-                    <Badge variant="secondary">{resource.subcategory}</Badge>
-                  </dd>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <dt className="text-sm text-muted-foreground">Tagged with</dt>
-                  <dd className="flex flex-wrap gap-1.5">
-                    {resource.tags.map((t) => (
-                      <Badge key={t} variant="outline">
-                        {t}
-                      </Badge>
-                    ))}
-                  </dd>
-                </div>
-              </dl>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardContent className="grid gap-6 lg:grid-cols-3">
-              <UsageStat orgs={view.using} label="currently using this" />
-              <UsageStat orgs={view.completed} label="completed use" />
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2">
-                  <StarRating value={view.rating.average} />
-                  {view.rating.average !== null && (
-                    <span className="font-semibold">{view.rating.average.toFixed(1)}</span>
-                  )}
-                </div>
-                <span className="text-sm text-muted-foreground">
-                  {view.rating.count ? plural(view.rating.count, 'rating') : 'No ratings yet'}
-                </span>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardContent>
-              <Tabs defaultValue="about" className="gap-6">
-                <TabsList variant="line">
-                  <TabsTrigger value="about">About this resource</TabsTrigger>
-                  <TabsTrigger value="feedback">
-                    Feedback and updates
-                    <Badge variant="secondary">{view.feedback.length + view.updates.length}</Badge>
-                  </TabsTrigger>
-                </TabsList>
-
-                <TabsContent value="about" className="flex flex-col gap-6">
-                  <section className="flex flex-col gap-4" aria-labelledby="about-resource">
-                    <h2 id="about-resource" className="font-heading text-lg font-semibold">
-                      About this resource
-                    </h2>
-                    <p className="text-sm leading-relaxed">{resource.description}</p>
-                    <DetailList
-                      items={[
-                        {
-                          label: resource.community_goals.length > 1 ? 'Community goals' : 'Community goal',
-                          value: (
-                            <span className="flex flex-wrap gap-1.5">
-                              {resource.community_goals.map((g) => (
-                                <Badge key={g} variant="secondary">
-                                  {g}
-                                </Badge>
-                              ))}
-                            </span>
-                          ),
-                        },
-                        { label: 'Category', value: resource.category },
-                        { label: 'Type', value: resource.subcategory },
-                        {
-                          label: 'Link',
-                          value: (
-                            <a href={resource.link} target="_blank" rel="noreferrer" className="break-all underline underline-offset-4">
-                              {resource.link}
-                            </a>
-                          ),
-                        },
-                      ]}
+              <h1 className="font-heading text-2xl leading-tight font-semibold tracking-tight text-balance lg:text-3xl">
+                {/* The title opens the resource. The icon shows on hover and focus; the last word keeps it company so it never wraps alone. */}
+                <a
+                  href={resource.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group/title rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  {titleStart && \`\${titleStart} \`}
+                  <span className="whitespace-nowrap">
+                    {titleEnd}
+                    <ArrowUpRight
+                      aria-hidden
+                      className="ml-1.5 inline size-6 align-text-bottom opacity-0 transition-opacity duration-150 group-hover/title:opacity-100 group-focus-visible/title:opacity-100"
                     />
-                  </section>
+                  </span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </h1>
+              <p className="max-w-prose text-base leading-relaxed text-pretty">{resource.description}</p>
+              <div className="mt-auto pt-1">
+                <div className="flex items-center gap-4">
+                  <span aria-hidden className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-muted">
+                    <CategoryIcon category={resource.category} size="lg" className="size-12" />
+                  </span>
+                  <p className="flex flex-col text-sm leading-snug">
+                    <span className="font-medium">{resource.subcategory}</span>
+                    <span className="text-muted-foreground">{resource.category}</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+          <CardContent className="max-sm:hidden">
+            <div className="border-t pt-5">{stats}</div>
+          </CardContent>
+        </Card>
 
-                  {provider && (
-                    <>
-                      <Separator />
-                      <section className="flex flex-col gap-4" aria-labelledby="about-provider">
-                        <h2 id="about-provider" className="font-heading text-lg font-semibold">
-                          About {provider.name}
-                        </h2>
-                        <p className="text-sm leading-relaxed">{provider.description}</p>
-                        <DetailList
-                          items={[
-                            { label: 'Populations served', value: provider.populations_served.join(', ') },
-                            { label: 'Resources and expertise', value: provider.resources_and_expertise.join(', ') },
-                            { label: 'Cost', value: provider.cost_range },
-                            {
-                              label: 'Adaptable',
-                              value: provider.adaptation_notes
-                                ? \`\${provider.adaptable}. \${provider.adaptation_notes}\`
-                                : provider.adaptable,
-                            },
-                            { label: 'Location', value: \`\${provider.city}, \${provider.state}\` },
-                            {
-                              label: 'Website',
-                              value: (
-                                <a href={provider.website} target="_blank" rel="noreferrer" className="break-all underline underline-offset-4">
-                                  {provider.website.replace(/^https?:\\/\\//, '')}
-                                </a>
-                              ),
-                            },
-                          ]}
-                        />
-                        <Button asChild variant="outline" className="w-fit">
-                          <Link to={organizationPath('community-partner', provider.id)}>View {provider.name}</Link>
-                        </Button>
-                      </section>
-                    </>
-                  )}
+        <aside aria-label="Save and review" className="lg:row-span-2">
+          <div className="lg:sticky lg:top-20">
+            <NextStep
+              resource={resource}
+              ownFeedback={view.ownFeedback}
+              savedBy={view.savedBy}
+              giveFeedbackPath={\`\${url}/give-feedback\`}
+            />
+          </div>
+        </aside>
+
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-3 lg:gap-6">
+          <Card className="sm:hidden">
+            <CardContent>{stats}</CardContent>
+          </Card>
+          <ResourceFit resource={resource} yours={me?.audiences ?? []} />
+          <Card>
+            <CardContent>
+              <Tabs defaultValue={view.feedback.length ? 'feedback' : 'updates'} className="gap-6">
+                <TabsList variant="line" className="w-full justify-start gap-4 border-b group-data-horizontal/tabs:h-11 sm:gap-6">
+                  <ResourceTab value="feedback" icon={MessageSquare} label="Feedback" count={view.feedback.length} />
+                  <ResourceTab value="updates" icon={History} label="Updates" count={view.updates.length} />
+                </TabsList>
+                <TabsContent value="feedback">
+                  <CommunityFeedback
+                    feedback={view.feedback}
+                    summary={feedbackSummary(view.feedback)}
+                    rating={view.rating}
+                    partnerById={partnerById}
+                  />
                 </TabsContent>
-
-                <TabsContent value="feedback" className="flex flex-col gap-6">
-                  <section className="flex flex-col gap-4" aria-labelledby="feedback-heading">
-                    <h2 id="feedback-heading" className="font-heading text-lg font-semibold">
-                      Feedback from Community Partners
-                    </h2>
-                    {view.feedback.length ? (
-                      <div className="flex flex-col gap-6">
-                        {view.feedback.map((f, i) => {
-                          const partner = partnerById(f.community_partner_id)
-                          if (!partner) return null
-                          return (
-                            <div key={f.id} className="flex flex-col gap-6">
-                              {i > 0 && <Separator />}
-                              <FeedbackEntry
-                                feedback={f}
-                                title={partner.name}
-                                to={organizationPath('community-partner', partner.id)}
-                                media={<OrgAvatarLink organization={partner} className="size-8" />}
-                              />
-                            </div>
-                          )
-                        })}
-                      </div>
-                    ) : (
-                      <Empty className="border border-dashed">
-                        <EmptyHeader>
-                          <EmptyMedia variant="icon">
-                            <MessageSquare />
-                          </EmptyMedia>
-                          <EmptyTitle>No feedback yet</EmptyTitle>
-                          <EmptyDescription>Be the first to share how this resource worked for you.</EmptyDescription>
-                        </EmptyHeader>
-                      </Empty>
-                    )}
-                  </section>
-
-                  <Separator />
-
-                  <section className="flex flex-col gap-4" aria-labelledby="updates-heading">
-                    <h2 id="updates-heading" className="font-heading text-lg font-semibold">
-                      Updates from {providerName}
-                    </h2>
-                    {view.updates.length ? (
-                      <div className="flex flex-col gap-4">
-                        {view.updates.map((u, i) => (
-                          <div key={u.id} className="flex flex-col gap-4">
-                            {i > 0 && <Separator />}
-                            <UpdateEntry update={u} />
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <Empty className="border border-dashed">
-                        <EmptyHeader>
-                          <EmptyMedia variant="icon">
-                            <History />
-                          </EmptyMedia>
-                          <EmptyTitle>No updates yet</EmptyTitle>
-                          <EmptyDescription>Changes the provider makes to this resource will appear here.</EmptyDescription>
-                        </EmptyHeader>
-                      </Empty>
-                    )}
-                  </section>
+                <TabsContent value="updates">
+                  <Updates updates={view.updates} providerName={providerName} />
                 </TabsContent>
               </Tabs>
             </CardContent>
           </Card>
-
-          <MoreResources
-            title={\`More by \${providerName}\`}
-            resources={view.moreByProvider}
-            providerOf={providerOf}
-            ratingOf={view.ratingOf}
-          />
-          <MoreResources
-            title={\`More in \${resource.category}\`}
-            resources={view.moreInCategory}
-            providerOf={providerOf}
-            ratingOf={view.ratingOf}
-          />
+          {provider && (
+            <Card>
+              <CardContent>
+                <AboutProvider provider={provider} />
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
+
+      {/* The provider is in the heading, so its cards don't repeat it. */}
+      <MoreResources title={\`More by \${providerName}\`} resources={view.moreByProvider} ratingOf={view.ratingOf} />
+      <MoreResources
+        title={\`More in \${resource.category}\`}
+        resources={view.moreInCategory}
+        providerOf={providerOf}
+        ratingOf={view.ratingOf}
+      />
     </>
   )
 }
 
+interface ResourceTabProps {
+  value: string
+  icon: LucideIcon
+  label: string
+  count?: number
+}
+
+function ResourceTab({ value, icon: Icon, label, count }: ResourceTabProps) {
+  return (
+    <TabsTrigger value={value} className="flex-none px-0.5">
+      <Icon aria-hidden className="max-sm:hidden" />
+      {label}
+      {count !== undefined && <Badge variant="secondary">{count}</Badge>}
+    </TabsTrigger>
+  )
+}
+
+/** The resource's changelog, newest first, as a line with a dot per update. */
+function Updates({ updates, providerName }: { updates: ResourceUpdate[]; providerName: string }) {
+  return (
+    <section className="flex flex-col gap-5">
+      <h2 className="font-heading text-lg font-semibold">Updates from {providerName}</h2>
+      {updates.length ? (
+        <ol className="flex flex-col">
+          {updates.map((u) => (
+            <li key={u.id} className="group relative pb-6 pl-8 last:pb-0">
+              <span aria-hidden className="absolute top-3 bottom-0 left-1.5 w-px bg-border group-last:hidden" />
+              <span
+                aria-hidden
+                className="absolute top-1 left-0 size-3 rounded-full border-2 border-foreground bg-card group-first:bg-foreground"
+              />
+              <UpdateEntry update={u} />
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <Empty className="border border-dashed">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <History />
+            </EmptyMedia>
+            <EmptyTitle>No updates yet</EmptyTitle>
+            <EmptyDescription>Changes the provider makes to this resource will appear here.</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
+      )}
+    </section>
+  )
+}
+
+/** Which organizations are at a stage of use: their logos, then the count. */
 function UsageStat({ orgs, label }: { orgs: CommunityPartner[]; label: string }) {
   return (
     <div className="flex items-center gap-3">
       <OrgStack orgs={orgs} />
-      <p className="text-sm">
-        <span className="font-semibold">{plural(orgs.length, 'organization')}</span> {label}
+      <p className={cn('text-sm', !orgs.length && 'text-muted-foreground')}>
+        <span className={cn('whitespace-nowrap', orgs.length > 0 && 'font-semibold')}>{plural(orgs.length, 'organization')}</span> {label}
       </p>
     </div>
   )
@@ -13539,32 +14053,28 @@ function UsageStat({ orgs, label }: { orgs: CommunityPartner[]; label: string })
 interface MoreResourcesProps {
   title: string
   resources: Resource[]
-  providerOf: (r: Resource) => Provider | undefined
+  /** Leave out when every resource is from the provider in the title. */
+  providerOf?: (r: Resource) => Provider | undefined
   ratingOf: (id: Resource['id']) => { average: number | null; count: number }
 }
 
+/** A row of related resources: swiped sideways on phones and tablets, four across from lg up. */
 function MoreResources({ title, resources, providerOf, ratingOf }: MoreResourcesProps) {
   if (!resources.length) return null
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>
-          <h2 className="font-heading text-lg font-semibold">{title}</h2>
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {resources.map((r) => (
-            <li key={r.id}>
-              <ResourceCard resource={r} provider={providerOf(r)} rating={ratingOf(r.id)} to={explorePaths.resource(r.id)} />
-            </li>
-          ))}
-        </ul>
-      </CardContent>
-    </Card>
+    <section className="mt-4 flex min-w-0 flex-col gap-4">
+      <h2 className="font-heading text-lg font-semibold">{title}</h2>
+      <ul className="-mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-6 md:-mx-6 md:scroll-px-6 md:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
+        {resources.map((r) => (
+          <li key={r.id} className="w-72 shrink-0 snap-start lg:w-auto">
+            <ResourceCard resource={r} provider={providerOf?.(r)} rating={ratingOf(r.id)} to={explorePaths.resource(r.id)} />
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
-`,Ii=`import { ArrowLeft, Bookmark, ChevronDown, Compass, RotateCcw, SlidersHorizontal, X } from 'lucide-react'
+`,Wi=`import { ArrowLeft, Bookmark, ChevronDown, Compass, RotateCcw, SlidersHorizontal, X } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
@@ -13576,12 +14086,7 @@ import { PageHeader } from '@/components/layout/page-header'
 import { ResourceCard } from '@/components/resource/resource-card'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
@@ -13695,9 +14200,7 @@ function ResultsHeader({ data, filters, guidedSearches, go, filtersButton }: Bro
           <DropdownMenuContent align="end" className="w-56">
             {/* Searches are saved only from Help me find a resource (user decision). */}
             {guidedSearches.length === 0 ? (
-              <p className="px-2 py-1.5 text-sm text-muted-foreground">
-                No saved searches yet. Help me find a resource saves them.
-              </p>
+              <p className="px-2 py-1.5 text-sm text-muted-foreground">No saved searches yet. Help me find a resource saves them.</p>
             ) : (
               guidedSearches.map((g) => (
                 <DropdownMenuItem key={g.id} onSelect={() => go(guidedSearchFilters(g))}>
@@ -13816,8 +14319,10 @@ function FromFindBanner({ search, filters, chips, onReset, onDismiss }: FromFind
         <Accordion type="single" collapsible value={open} onValueChange={setOpen} className="border-t border-background px-3 sm:px-4">
           <AccordionItem value="filters">
             <div className="flex items-center gap-2">
-              <AccordionTrigger className="flex-none">{open ? 'Hide filters' : 'Show filters'}
-                {changed && <span className="font-normal text-muted-foreground">(changed)</span>}</AccordionTrigger>
+              <AccordionTrigger className="flex-none">
+                {open ? 'Hide filters' : 'Show filters'}
+                {changed && <span className="font-normal text-muted-foreground">(changed)</span>}
+              </AccordionTrigger>
               {changed && (
                 <Button variant="ghost" size="sm" className="motion-safe:animate-in motion-safe:fade-in" onClick={onReset}>
                   <RotateCcw data-icon="inline-start" />
@@ -13848,20 +14353,14 @@ function ResultList({ data, resources }: { data: DemoData; resources: Resource[]
             savedBy={savedByCount(data, r.id)}
             ownRating={data.feedback.find((f) => f.resource_id === r.id && f.community_partner_id === cpId)?.experience_rating ?? null}
             save="full"
-            action={
-              <Button asChild>
-                <Link to={myResourcesPaths.review(r.id)}>
-                  Review resource<span className="sr-only"> {r.name}</span>
-                </Link>
-              </Button>
-            }
+            reviewPath={myResourcesPaths.review(r.id)}
           />
         </li>
       ))}
     </ul>
   )
 }
-`,Li=`import { useParams } from 'react-router'
+`,Gi=`import { useParams } from 'react-router'
 import { screenCrumbs } from '@/app/screen-crumbs'
 import { paramSamples } from '@/app/screen-params'
 import type { Screen } from '@/app/sitemap'
@@ -13918,7 +14417,7 @@ export function ScreenPage({ accountType, trail }: ScreenPageProps) {
     />
   )
 }
-`,Ri=`import { create } from 'zustand'
+`,Ki=`import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { createSeed } from '@/data/seed'
 import type {
@@ -14097,7 +14596,7 @@ export const useDemoStore = create<DemoState>()(
     },
   ),
 )
-`,zi=`// Turns any CSS colour the browser understands into sRGB, so the guide can show
+`,qi=`// Turns any CSS colour the browser understands into sRGB, so the guide can show
 // hex values and WCAG contrast ratios for the live stylesheet.
 
 export type Rgba = [number, number, number, number]
@@ -14157,7 +14656,7 @@ export function contrastRatio(foreground: Rgba, background: Rgba): number {
   const bg = luminance(background)
   return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
 }
-`,Bi=`import { Badge } from '@/components/ui/badge'
+`,Ji=`import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { contrastRatio, resolveToken, toHex, toRgba } from './color'
 import { Code, Section, useMeasured } from './parts'
@@ -14347,7 +14846,7 @@ function TokenCard({ base, foreground, rgba }: { base: string; foreground?: stri
     </Card>
   )
 }
-`,Vi=`// One entry per shadcn component the prototype uses. Variant and size names are
+`,Yi=`// One entry per shadcn component the prototype uses. Variant and size names are
 // read from each component's source file, so a new variant shows up here by itself.
 import type { ComponentProps, ReactNode } from 'react'
 import { Bookmark, ChevronRight, Inbox, MoreHorizontal, Plus, Trash2, Search } from 'lucide-react'
@@ -15264,7 +15763,7 @@ const ENTRIES: ComponentEntry[] = [
 
 /** Every entry, in alphabetical order. */
 export const COMPONENTS = [...ENTRIES].sort((a, b) => a.name.localeCompare(b.name))
-`,Hi=`import { useRef, useState } from 'react'
+`,Xi=`import { useRef, useState } from 'react'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { COMPONENTS, type ComponentEntry } from './component-demos'
 import { ClassNames, Code, DeviceFrame, OverlayFrame, SubHeading } from './parts'
@@ -15361,7 +15860,7 @@ export function ComponentsTab() {
     </div>
   )
 }
-`,Ui=`// Shows hover, focus and pressed states without a pointer.
+`,Zi=`// Shows hover, focus and pressed states without a pointer.
 //
 // It copies the app's own stylesheet and rewrites each \`:hover\`, \`:focus\`,
 // \`:focus-visible\`, \`:focus-within\` and \`:active\` so the same rule also matches
@@ -15406,7 +15905,7 @@ export async function installForcedStates() {
   el.textContent = css
   window.dispatchEvent(new Event(STYLES_CHANGED))
 }
-`,Wi=`import { useRef } from 'react'
+`,Qi=`import { useRef } from 'react'
 import { Code, Section, useMeasured } from './parts'
 import { appSources, radiusTokens, utilityUsage } from './source'
 
@@ -15576,7 +16075,7 @@ function ElevationSample({ className, label, note }: { className: string; label:
     </div>
   )
 }
-`,Gi=`import { StrictMode } from 'react'
+`,$i=`import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 // The prototype's own stylesheet: the style guide has no CSS of its own.
 import '@/index.css'
@@ -15596,7 +16095,7 @@ createRoot(document.getElementById('root')!).render(
 void installForcedStates()
 // Keep the forced states and measured values in step when the stylesheet changes in dev.
 import.meta.hot?.on('vite:afterUpdate', () => void installForcedStates())
-`,Ki=`import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+`,ea=`import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { STYLES_CHANGED, type ForcedState } from './forced-states'
@@ -15861,7 +16360,7 @@ export function ClassNames({ target }: { target: React.RefObject<HTMLElement | n
     </details>
   )
 }
-`,qi=`import { useState, type ReactNode } from 'react'
+`,ta=`import { useState, type ReactNode } from 'react'
 import { MemoryRouter } from 'react-router'
 import { AlsoWaitingRow, NextToReview } from '@/components/home/pending-banner'
 import { NotInterestedMenu } from '@/components/explore/not-interested-menu'
@@ -15974,7 +16473,7 @@ const PLACEMENTS: { place: string; size: string; on: string }[] = [
   {
     place: 'Explore: All resources',
     size: 'L',
-    on: 'Provider, tags, rating, Provider, tags, community rating and your review, published date, Review resource, and in the rail Save to list, saved-by count and status.',
+    on: 'Provider, tags, published date, community rating and your review (five empty stars until reviewed), and in the tinted column Save to list, saved-by count and status. The reviews panel is dark when the status is Completed use, and the status only shows once it is on a list.',
   },
   {
     place: 'My Resources: Latest added',
@@ -16014,6 +16513,7 @@ export function ResourceCardsTab() {
   const rating = resourceRating(data, rated.id)
   const cpId = useDemoStore((s) => s.session.communityPartnerId)
   const pendingRow = savedRows(data, cpId).find((r) => r.pendingFeedback)
+  const completedRow = savedRows(data, cpId).find((r) => r.item.status === 'completed_use')
   const saveFor = (on: Record<string, boolean>) => (on.saveButton ? 'compact' : on.saveIcon ? 'icon' : undefined)
 
   return (
@@ -16193,7 +16693,7 @@ export function ResourceCardsTab() {
 
             <CardRow
               title="L: wide"
-              description="For search results: All resources on Explore. A tinted top panel holds the image, provider, title and tags, with Save to list, the saved-by count and the status on the right. A bottom bar holds the published date, the community rating, your review and Review resource."
+              description="For search results: All resources on Explore. The image, then the provider, title, tags and published date with a lighter panel of ratings below. The tinted column on the right holds Save to list, the saved-by count and the status. When the resource is marked Completed use, the reviews panel turns dark. The status shows only once the resource is on a list."
               options={[
                 {
                   key: 'provider',
@@ -16227,29 +16727,29 @@ export function ResourceCardsTab() {
                   on: false,
                 },
                 {
-                  key: 'meta',
-                  label: 'Published date',
-                  prop: 'meta',
-                  on: true,
-                },
-                {
                   key: 'ownRating',
                   label: 'Your review',
                   prop: 'ownRating',
                   on: true,
                 },
                 {
-                  key: 'action',
-                  label: 'Review resource button',
-                  prop: 'action',
-                  on: true,
+                  key: 'reviewed',
+                  label: 'Already reviewed (otherwise five empty stars)',
+                  prop: 'ownRating',
+                  on: false,
+                },
+                {
+                  key: 'completed',
+                  label: 'Status is Completed use (dark reviews panel)',
+                  prop: '',
+                  on: false,
                 },
               ]}
             >
               {(on) => (
                 <ResourceCard
                   size="lg"
-                  resource={rated}
+                  resource={on.completed && completedRow ? completedRow.resource : rated}
                   to="/"
                   provider={on.provider ? provider : undefined}
                   tags={on.tags}
@@ -16257,9 +16757,8 @@ export function ResourceCardsTab() {
                   savedBy={on.savedBy ? savedByCount(data, rated.id) : undefined}
                   menu={on.menu ? <NotInterestedMenu resource={rated} labelled /> : undefined}
                   save={on.saveFull ? 'full' : undefined}
-                  meta={on.meta ? undefined : false}
-                  ownRating={on.ownRating ? 4 : undefined}
-                  action={on.action ? <Button>Review resource</Button> : undefined}
+                  ownRating={on.ownRating ? (on.reviewed ? 4 : null) : undefined}
+                  reviewPath="/"
                 />
               )}
             </CardRow>
@@ -16367,7 +16866,7 @@ export function ResourceCardsTab() {
     </MemoryRouter>
   )
 }
-`,Ji=`import { useEffect, useState } from 'react'
+`,na=`import { useEffect, useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ColourTab } from './colour-tab'
 import { COMPONENTS } from './component-demos'
@@ -16442,7 +16941,7 @@ export function FrameView({ id, open }: { id: string; open: boolean }) {
     </div>
   )
 }
-`,Yi=`import { useRef } from 'react'
+`,ra=`import { useRef } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Code, Section, useMeasured } from './parts'
 import { fontTokens, utilityUsage } from './source'
@@ -16477,6 +16976,7 @@ const ROLES: { name: string; usage: string; code: string; phone: string; web?: s
   { name: 'Section title', usage: 'Card and section headings (h2).', code: 'font-heading text-lg font-semibold', phone: 'font-heading text-lg font-semibold' },
   { name: 'Card title', usage: 'shadcn CardTitle default: resource card names.', code: 'font-heading text-base leading-snug font-medium', phone: 'font-heading text-base leading-snug font-medium' },
   { name: 'Body', usage: 'Default text inside cards, lists and menus.', code: 'text-sm', phone: 'text-sm' },
+  { name: 'Lead text', usage: 'A resource’s description and quoted feedback on its page.', code: 'text-base leading-relaxed', phone: 'text-base leading-relaxed' },
   { name: 'Long-form body', usage: 'Descriptions and paragraphs of feedback.', code: 'text-sm leading-relaxed', phone: 'text-sm leading-relaxed' },
   { name: 'Emphasis', usage: 'Names and labels in lists; buttons and nav links.', code: 'text-sm font-medium', phone: 'text-sm font-medium' },
   { name: 'Secondary text', usage: 'Supporting details, counts, empty-state copy.', code: 'text-sm text-muted-foreground', phone: 'text-sm text-muted-foreground' },
@@ -16636,8 +17136,8 @@ export function TypographyTab() {
     </div>
   )
 }
-`,Xi=`/// <reference types="vite/client" />
-`,Zi=`@import "tailwindcss";
+`,ia=`/// <reference types="vite/client" />
+`,aa=`@import "tailwindcss";
 @import "tw-animate-css";
 @import "./components/ui/shadcn.css";
 @import "@fontsource-variable/inter";
@@ -16813,4 +17313,4 @@ export function TypographyTab() {
     }
   }
 }
-`,G=Object.fromEntries(Object.entries(Object.assign({"/src/App.tsx":bn,"/src/app/navigation.ts":xn,"/src/app/paths.ts":Sn,"/src/app/router.tsx":Cn,"/src/app/screen-crumbs.ts":wn,"/src/app/screen-params.ts":Tn,"/src/app/sitemap.ts":En,"/src/app/visit-history.ts":Dn,"/src/components/explore/audience-tiles.tsx":On,"/src/components/explore/choice-tiles.tsx":kn,"/src/components/explore/explore-picks.tsx":An,"/src/components/explore/explore-sidebar.tsx":jn,"/src/components/explore/goal-tiles.tsx":Mn,"/src/components/explore/not-interested-menu.tsx":Nn,"/src/components/explore/type-tiles.tsx":Pn,"/src/components/filters/filter-chips.tsx":Fn,"/src/components/filters/filter-group.tsx":In,"/src/components/filters/filters-layout.tsx":Ln,"/src/components/find/answer-option.tsx":Rn,"/src/components/find/find-dialogs.tsx":zn,"/src/components/find/find-prompt.tsx":Bn,"/src/components/find/match-card.tsx":Vn,"/src/components/flow/flow-progress.tsx":Hn,"/src/components/flow/flow-question.tsx":Un,"/src/components/flow/flow-textarea.tsx":Wn,"/src/components/home/currently-using.tsx":Gn,"/src/components/home/feedback-highlight.tsx":Kn,"/src/components/home/home-hero.tsx":qn,"/src/components/home/pending-banner.tsx":Jn,"/src/components/home/picks.tsx":Yn,"/src/components/home/tile-heading.tsx":Xn,"/src/components/home/update-type-filter.tsx":Zn,"/src/components/home/updates-feed.tsx":Qn,"/src/components/layout/app-shell.tsx":$n,"/src/components/layout/back-link.tsx":er,"/src/components/layout/org-avatar.tsx":tr,"/src/components/layout/page-header.tsx":nr,"/src/components/layout/profile-menu.tsx":rr,"/src/components/layout/screen-links.tsx":ir,"/src/components/layout/search-field.tsx":ar,"/src/components/layout/top-nav.tsx":or,"/src/components/my-resources/list-name-dialog.tsx":sr,"/src/components/my-resources/list-panel.tsx":cr,"/src/components/my-resources/my-lists.tsx":lr,"/src/components/my-resources/my-reviews.tsx":ur,"/src/components/my-resources/rating-summary.tsx":dr,"/src/components/my-resources/saved-resource-actions.tsx":fr,"/src/components/my-resources/saved-resource-card.tsx":pr,"/src/components/my-resources/saved-resources-table.tsx":mr,"/src/components/my-resources/side-menu.tsx":hr,"/src/components/my-resources/status-overview.tsx":gr,"/src/components/my-resources/status-select.tsx":_r,"/src/components/network/network-sidebar.tsx":vr,"/src/components/network/org-card.tsx":yr,"/src/components/network/org-result.tsx":br,"/src/components/network/organizations-view.tsx":xr,"/src/components/network/recommended-orgs.tsx":Sr,"/src/components/organization/activity-feed.tsx":Cr,"/src/components/organization/link-button.tsx":wr,"/src/components/organization/links-card.tsx":Tr,"/src/components/organization/org-avatar-link.tsx":Er,"/src/components/organization/org-details-card.tsx":Dr,"/src/components/organization/org-profile-header.tsx":Or,"/src/components/organization/org-resources-card.tsx":kr,"/src/components/organization/provider-details-card.tsx":Ar,"/src/components/organization/provider-stats-card.tsx":jr,"/src/components/resource/detail-list.tsx":Mr,"/src/components/resource/feedback-entry.tsx":Nr,"/src/components/resource/org-stack.tsx":Pr,"/src/components/resource/rate-resource.tsx":Fr,"/src/components/resource/resource-card.tsx":Ir,"/src/components/resource/resource-image.tsx":Lr,"/src/components/resource/save-to-list.tsx":Rr,"/src/components/resource/star-rating.tsx":zr,"/src/components/resource/update-entry.tsx":Br,"/src/components/ui/accordion.tsx":Vr,"/src/components/ui/alert-dialog.tsx":Hr,"/src/components/ui/alert.tsx":Ur,"/src/components/ui/avatar.tsx":Wr,"/src/components/ui/badge.tsx":Gr,"/src/components/ui/button.tsx":Kr,"/src/components/ui/card.tsx":qr,"/src/components/ui/checkbox.tsx":Jr,"/src/components/ui/dialog.tsx":Yr,"/src/components/ui/dropdown-menu.tsx":Xr,"/src/components/ui/empty.tsx":Zr,"/src/components/ui/input-group.tsx":Qr,"/src/components/ui/input.tsx":$r,"/src/components/ui/item.tsx":ei,"/src/components/ui/label.tsx":ti,"/src/components/ui/navigation-menu.tsx":ni,"/src/components/ui/select.tsx":ri,"/src/components/ui/separator.tsx":ii,"/src/components/ui/sheet.tsx":ai,"/src/components/ui/sonner.tsx":oi,"/src/components/ui/table.tsx":si,"/src/components/ui/tabs.tsx":ci,"/src/components/ui/textarea.tsx":li,"/src/components/ui/tooltip.tsx":ui,"/src/data/csv.ts":di,"/src/data/seed.ts":fi,"/src/domain/explore.ts":pi,"/src/domain/feedback-flow.ts":mi,"/src/domain/guided-search.ts":hi,"/src/domain/home.ts":gi,"/src/domain/network.ts":_i,"/src/domain/selectors.ts":vi,"/src/domain/types.ts":yi,"/src/domain/workflow.ts":bi,"/src/lib/format.ts":xi,"/src/lib/toggle.ts":Si,"/src/lib/utils.ts":Ci,"/src/main.tsx":wi,"/src/pages/explore-page.tsx":Ti,"/src/pages/feedback-page.tsx":Ei,"/src/pages/find-page.tsx":Di,"/src/pages/home-page.tsx":Oi,"/src/pages/my-resources-page.tsx":ki,"/src/pages/network-page.tsx":Ai,"/src/pages/org-resources-page.tsx":ji,"/src/pages/organization-page.tsx":Mi,"/src/pages/placeholder-page.tsx":Ni,"/src/pages/provider-profile-page.tsx":Pi,"/src/pages/resource-page.tsx":Fi,"/src/pages/resources-page.tsx":Ii,"/src/pages/screen-page.tsx":Li,"/src/store/demo-store.ts":Ri,"/src/style-guide/color.ts":zi,"/src/style-guide/colour-tab.tsx":Bi,"/src/style-guide/component-demos.tsx":Vi,"/src/style-guide/components-tab.tsx":Hi,"/src/style-guide/forced-states.ts":Ui,"/src/style-guide/layout-tab.tsx":Wi,"/src/style-guide/main.tsx":Gi,"/src/style-guide/parts.tsx":Ki,"/src/style-guide/resource-cards-tab.tsx":qi,"/src/style-guide/style-guide.tsx":Ji,"/src/style-guide/typography-tab.tsx":Yi,"/src/vite-env.d.ts":Xi})).filter(([e])=>!e.startsWith(`/src/style-guide/`)).map(([e,t])=>[e.slice(1),t])),Qi=`src/index.css`;function $i(e,t){let n=e.indexOf(`${t} {`);if(n<0)return``;let r=e.indexOf(`{`,n),i=0;for(let t=r;t<e.length;t++)if(e[t]===`{`)i++;else if(e[t]===`}`&&--i===0)return e.slice(r+1,t);return``}function ea(e){return[...e.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(e=>({name:e[1],value:e[2].trim()}))}var ta=ea($i(Zi,`:root`)),na=ea($i(Zi,`@theme inline`)),ra=ta.filter(e=>/^(oklch|oklab|lab|lch|rgb|hsl|#)/.test(e.value)),ia=Zi.includes(`.dark {`),aa=[...ta.filter(e=>e.name===`radius`),...na.filter(e=>e.name.startsWith(`radius-`))],oa=na.filter(e=>e.name.startsWith(`font-`));function K(e,t,n=0){let r=e.indexOf(`variants: {`,n);if(r<0)return[];let i=e.slice(r).search(RegExp(`\\b${t}:\\s*\\{`));return i<0?[]:sa(e,e.indexOf(`{`,r+i))}function sa(e,t){let n=[],r=0;for(let i=t;i<e.length;i++){let t=e[i];if(t===`"`||t===`'`||t==="`"){let a=i+1;for(;a<e.length&&(e[a]!==t||e[a-1]===`\\`);)a++;r===1&&/^\s*:/.test(e.slice(a+1,a+4))&&n.push(e.slice(i+1,a)),i=a}else if(t===`{`)r++;else if(t===`}`&&--r===0)break;else if(r===1&&/[A-Za-z_$]/.test(t)&&/[{,\s]/.test(e[i-1])){let t=/^([\w$]+)\s*:/.exec(e.slice(i,i+40));t&&(n.push(t[1]),i+=t[1].length-1)}}return n}function q(e){return G[`src/components/ui/${e}.tsx`]??``}function ca(e){return Object.entries(G).filter(([t,n])=>!t.startsWith(`src/components/ui/`)&&n.includes(`@/components/ui/${e}'`)).map(([e])=>e.replace(/^src\//,``)).sort()}function J(e){let t=new Map;for(let n of Object.values(G))for(let r of n.matchAll(e)){let e=r[1]??``;t.set(e,(t.get(e)??0)+1)}return t}var la=ra.map(e=>e.name),ua=e=>la.includes(e),da=e=>e===`background`?`foreground`:`${e}-foreground`,fa=la.filter(e=>!e.endsWith(`foreground`)).map(e=>({base:e,foreground:ua(da(e))?da(e):void 0})),pa=[{title:`Surfaces`,description:`Page, card and popover backgrounds, each with its text colour.`,match:e=>[`background`,`card`,`popover`].includes(e)},{title:`Actions and emphasis`,description:`Buttons, badges, selected and muted areas.`,match:e=>[`primary`,`secondary`,`muted`,`accent`,`destructive`].includes(e)},{title:`Lines and focus`,description:`Borders, input outlines and the focus ring.`,match:e=>[`border`,`input`,`ring`].includes(e)},{title:`Charts`,description:`Defined by the theme. No charts in the prototype yet.`,match:e=>e.startsWith(`chart-`)}],ma=pa.map(e=>({...e,families:fa.filter(t=>e.match(t.base))})),ha=fa.filter(e=>!pa.some(t=>t.match(e.base)));ha.length&&ma.push({title:`Other`,description:`Tokens not yet placed in a group.`,match:()=>!1,families:ha});var ga=[...fa.filter(e=>e.foreground).map(e=>({fg:e.foreground,bg:e.base,kind:`text`,note:`Text on ${e.base}`})),{fg:`muted-foreground`,bg:`background`,kind:`text`,note:`Secondary text on the page`},{fg:`muted-foreground`,bg:`card`,kind:`text`,note:`Secondary text in cards`},{fg:`foreground`,bg:`muted`,kind:`text`,note:`Text in muted panels`},{fg:`destructive`,bg:`background`,kind:`text`,note:`Error messages`},{fg:`primary`,bg:`background`,kind:`text`,note:`Links`},{fg:`ring`,bg:`background`,kind:`non-text`,note:`Focus ring (needs 3:1)`},{fg:`input`,bg:`background`,kind:`non-text`,note:`Input outline (needs 3:1 to identify a field)`},{fg:`border`,bg:`background`,kind:`non-text`,note:`Decorative dividers (no minimum)`}].filter(e=>ua(e.fg)&&ua(e.bg)),_a=J(/\b(?:bg|text|border|ring|fill|stroke|outline|decoration|from|to|via)-([a-z]+(?:-[a-z0-9]+)*)(?:\/\d+)?\b/g),va=e=>_a.get(e)??0;function ya(e,t){return t===`non-text`?e>=3?{label:`3:1 pass`,pass:!0}:{label:`Under 3:1`,pass:!1}:e>=7?{label:`AAA`,pass:!0}:e>=4.5?{label:`AA`,pass:!0}:e>=3?{label:`AA large only`,pass:!1}:{label:`Fail`,pass:!1}}function ba(){return z(()=>Object.fromEntries(la.map(e=>[e,on(an(e))])))}function xa(){let e=ba();return(0,F.jsxs)(`div`,{className:`flex flex-col gap-12`,children:[(0,F.jsxs)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:[`Every colour token in `,(0,F.jsx)(H,{children:Qi}),`, read from the stylesheet the prototype loads. Values and contrast ratios are measured live in the browser, so a change to the theme shows here straight away. The theme has no separate primitive palette yet: each token holds its own value.`,ia&&` The stylesheet also defines dark values; the prototype doesn’t use dark mode, so they aren’t shown.`]}),ma.filter(e=>e.families.length).map(t=>(0,F.jsx)(B,{title:t.title,description:t.description,children:(0,F.jsx)(`div`,{className:`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`,children:t.families.map(t=>(0,F.jsx)(Ta,{base:t.base,foreground:t.foreground,rgba:e},t.base))})},t.title)),(0,F.jsx)(B,{title:`Contrast`,description:`WCAG 2 contrast for each text and background pairing, measured from the live tokens. Body text needs 4.5:1 (AA); large text (18px, or 14px bold) and non-text parts like focus rings need 3:1.`,children:(0,F.jsx)(`div`,{className:`overflow-x-auto rounded-xl border`,children:(0,F.jsxs)(`table`,{className:`w-full text-left text-sm`,children:[(0,F.jsx)(`thead`,{className:`bg-muted/50 text-xs text-muted-foreground`,children:(0,F.jsxs)(`tr`,{children:[(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Sample`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Foreground`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Background`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Used for`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Ratio`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Result`})]})}),(0,F.jsx)(`tbody`,{children:ga.map(t=>{let n=e?un(e[t.fg],e[t.bg]):void 0,r=n===void 0?void 0:ya(n,t.kind);return(0,F.jsxs)(`tr`,{className:`border-t`,children:[(0,F.jsx)(`td`,{className:`px-3 py-2`,children:(0,F.jsx)(wa,{fg:t.fg,bg:t.bg,kind:t.kind})}),(0,F.jsx)(`td`,{className:`px-3 py-2`,children:(0,F.jsx)(H,{children:t.fg})}),(0,F.jsx)(`td`,{className:`px-3 py-2`,children:(0,F.jsx)(H,{children:t.bg})}),(0,F.jsx)(`td`,{className:`px-3 py-2 text-muted-foreground`,children:t.note}),(0,F.jsxs)(`td`,{className:`px-3 py-2 font-medium tabular-nums`,children:[n?.toFixed(2),`:1`]}),(0,F.jsx)(`td`,{className:`px-3 py-2`,children:r&&(0,F.jsx)(E,{variant:r.pass?`secondary`:`destructive`,className:`whitespace-nowrap`,children:r.label})})]},`${t.fg}/${t.bg}`)})})]})})})]})}var Sa=e=>({background:`var(--${e})`}),Ca=e=>({color:`var(--${e})`});function wa({fg:e,bg:t,kind:n}){return(0,F.jsx)(`div`,{className:`flex h-10 w-24 items-center justify-center rounded-md ring-1 ring-foreground/10`,style:Sa(t),children:n===`non-text`?(0,F.jsx)(`span`,{className:`h-5 w-14 rounded-sm border-2 border-current`,style:Ca(e)}):(0,F.jsx)(`span`,{className:`text-base font-medium`,style:Ca(e),children:`Aa text`})})}function Ta({base:e,foreground:t,rgba:n}){let r=t?[e,t]:[e],i=n&&t?un(n[t],n[e]):void 0;return(0,F.jsxs)(nt,{className:`gap-0 py-0`,children:[(0,F.jsx)(`div`,{className:`flex h-24 items-end justify-between border-b p-3`,style:Sa(e),children:t&&(0,F.jsxs)(`span`,{className:`text-sm font-medium`,style:Ca(t),children:[`Aa `,i!==void 0&&`${i.toFixed(1)}:1`]})}),(0,F.jsx)(Re,{className:`flex flex-col gap-3 py-3`,children:r.map(e=>{let t=ra.find(t=>t.name===e).value;return(0,F.jsxs)(`div`,{className:`flex items-start gap-2`,children:[(0,F.jsx)(`span`,{className:`mt-0.5 size-4 shrink-0 rounded-sm ring-1 ring-foreground/10`,style:Sa(e)}),(0,F.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-0.5`,children:[(0,F.jsxs)(`span`,{className:`text-sm font-medium`,children:[`--`,e]}),(0,F.jsx)(`span`,{className:`font-mono text-xs text-muted-foreground`,children:n?sn(n[e]):`…`}),(0,F.jsx)(`span`,{className:`font-mono text-xs break-all text-muted-foreground`,children:t}),(0,F.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[`Classes: `,(0,F.jsxs)(H,{children:[`bg-`,e]}),` `,(0,F.jsxs)(H,{children:[`text-`,e]}),` · used `,va(e),`×`]})]})]},e)})})]})}function Ea(e,t){let n=RegExp(`${t}\\?:\\s*([^\\n]+)`).exec(q(e));return n?[...n[1].matchAll(/"([\w-]+)"/g)].map(e=>e[1]):[]}function Y({title:e,children:t}){return(0,F.jsxs)(`div`,{className:`flex flex-col gap-3`,children:[(0,F.jsx)(V,{children:e}),(0,F.jsx)(`div`,{className:`min-w-0 rounded-xl border p-4`,children:t})]})}var X=()=>{},Z=e=>e.preventDefault(),Da=K(q(`button`),`variant`),Oa=K(q(`button`),`size`);function ka(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Variants × sizes`,children:(0,F.jsx)(vn,{rows:Da,columns:Oa,render:(e,t)=>(0,F.jsx)(T,{variant:e,size:t,"aria-label":t.startsWith(`icon`)?`Add`:void 0,children:t.startsWith(`icon`)?(0,F.jsx)(Ie,{}):`Button`})})}),(0,F.jsx)(Y,{title:`With an icon`,children:(0,F.jsx)(`div`,{className:`flex flex-wrap gap-3`,children:Da.map(e=>(0,F.jsxs)(T,{variant:e,children:[(0,F.jsx)(ut,{"data-icon":`inline-start`}),` Save to list`]},e))})}),(0,F.jsx)(Y,{title:`States`,children:(0,F.jsx)(U,{rows:Da,states:[`live`,`default`,`hover`,`focus`,`pressed`,`disabled`],render:(e,{disabled:t})=>(0,F.jsx)(T,{variant:e,disabled:t,children:`Button`})})})]})}var Aa=K(q(`badge`),`variant`);function ja(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Variants`,children:(0,F.jsx)(vn,{rows:[`badge`],columns:Aa,render:(e,t)=>(0,F.jsx)(E,{variant:t,children:`Housing`})})}),(0,F.jsx)(Y,{title:`States (only when the badge is a link)`,children:(0,F.jsx)(U,{rows:Aa,states:[`live`,`default`,`hover`,`focus`],render:e=>(0,F.jsx)(E,{asChild:!0,variant:e,children:(0,F.jsx)(`a`,{href:`#badge`,onClick:Z,children:`Housing`})})})})]})}var Ma=Ea(`avatar`,`size`);function Na(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Sizes (initials fallback; no logo image)`,children:(0,F.jsx)(`div`,{className:`flex items-end gap-6`,children:Ma.map(e=>(0,F.jsx)(W,{label:e,children:(0,F.jsx)(o,{size:e,children:(0,F.jsx)(M,{children:`PU`})})},e))})}),(0,F.jsx)(Y,{title:`Organizations (as the app styles them: square corners)`,children:(0,F.jsxs)(`div`,{className:`flex items-end gap-6`,children:[(0,F.jsx)(W,{label:`rounded-md`,children:(0,F.jsx)(o,{className:`size-10 rounded-md after:rounded-md`,children:(0,F.jsx)(M,{className:`rounded-md text-xs`,children:`PU`})})}),(0,F.jsx)(W,{label:`AvatarGroup + count`,children:(0,F.jsxs)(ve,{children:[[`PU`,`NW`,`HF`].map(e=>(0,F.jsx)(o,{className:`size-9 rounded-md after:rounded-md`,children:(0,F.jsx)(M,{className:`rounded-md text-xs`,children:e})},e)),(0,F.jsx)(u,{className:`size-9 rounded-md text-xs`,children:`+6`})]})})]})})]})}var Pa=Ea(`card`,`size`);function Fa(){return(0,F.jsx)(Y,{title:`Sizes`,children:(0,F.jsx)(`div`,{className:`grid gap-4 md:grid-cols-2`,children:Pa.map(e=>(0,F.jsx)(W,{label:`size="${e}"`,children:(0,F.jsxs)(nt,{size:e,className:`w-full`,children:[(0,F.jsxs)(at,{children:[(0,F.jsx)(Ye,{children:`Organization details`}),(0,F.jsx)(We,{children:`Who they serve and how to reach them.`}),(0,F.jsx)(wt,{children:(0,F.jsx)(T,{variant:`outline`,size:`sm`,children:`Edit`})})]}),(0,F.jsx)(Re,{children:`Card content: detail lists, rows and text.`}),(0,F.jsx)(dt,{children:(0,F.jsx)(T,{size:`sm`,children:`Save`})})]})},e))})})}var Ia=K(q(`tabs`),`variant`);function La(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Variants`,children:(0,F.jsx)(`div`,{className:`grid gap-6 md:grid-cols-2`,children:Ia.map(e=>(0,F.jsx)(W,{label:e,children:(0,F.jsxs)(x,{defaultValue:`about`,children:[(0,F.jsxs)(C,{variant:e,children:[(0,F.jsx)(d,{value:`about`,children:`About`}),(0,F.jsx)(d,{value:`feedback`,children:`Feedback`}),(0,F.jsx)(d,{value:`updates`,children:`Updates`})]}),(0,F.jsx)(S,{value:`about`,className:`pt-2 text-sm text-muted-foreground`,children:`About this resource…`}),(0,F.jsx)(S,{value:`feedback`,className:`pt-2 text-sm text-muted-foreground`,children:`Feedback…`}),(0,F.jsx)(S,{value:`updates`,className:`pt-2 text-sm text-muted-foreground`,children:`Updates…`})]})},e))})}),(0,F.jsx)(Y,{title:`Trigger states`,children:(0,F.jsx)(U,{rows:Ia,states:[`default`,`hover`,`focus`,`selected`,`disabled`],render:(e,{selected:t,disabled:n})=>(0,F.jsx)(x,{value:t?`tab`:`other`,children:(0,F.jsx)(C,{variant:e,children:(0,F.jsx)(d,{value:`tab`,disabled:n,children:`Feedback`})})})})})]})}var Ra=K(q(`item`),`variant`),za=K(q(`item`),`size`);function Ba({variant:e,size:t,link:n}){let r=(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Ve,{variant:`icon`,children:(0,F.jsx)(ut,{})}),(0,F.jsxs)(et,{children:[(0,F.jsx)(lt,{children:`Saved Local Campaign Coaching`}),(0,F.jsx)(St,{children:`Oct 6, 2026 · Language access list`})]}),(0,F.jsx)(Fe,{children:(0,F.jsx)(Ct,{className:`size-4 text-muted-foreground`})})]});return n?(0,F.jsx)(_t,{variant:e,size:t,asChild:!0,children:(0,F.jsx)(`a`,{href:`#item`,onClick:Z,children:r})}):(0,F.jsx)(_t,{variant:e,size:t,children:r})}function Va(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Variants × sizes`,children:(0,F.jsx)(`div`,{className:`grid gap-4 lg:grid-cols-3`,children:Ra.flatMap(e=>za.map(t=>(0,F.jsx)(W,{label:`${e} · ${t}`,children:(0,F.jsx)(Ba,{variant:e,size:t})},`${e}-${t}`)))})}),(0,F.jsx)(Y,{title:`States (rows that are links)`,children:(0,F.jsx)(U,{rows:[`outline`],states:[`live`,`default`,`hover`,`focus`],render:e=>(0,F.jsx)(`div`,{className:`w-80`,children:(0,F.jsx)(Ba,{variant:e,link:!0})})})})]})}function Ha(){return(0,F.jsx)(Y,{title:`As used in the app (dashed border, icon)`,children:(0,F.jsx)(g,{className:`border border-dashed`,children:(0,F.jsxs)(jt,{children:[(0,F.jsx)(r,{variant:`icon`,children:(0,F.jsx)(Pt,{})}),(0,F.jsx)(xe,{children:`No feedback yet`}),(0,F.jsx)(pe,{children:`When organizations share feedback on this resource, it shows here.`})]})})})}var Ua=[`live`,`default`,`filled`,`hover`,`focus`,`disabled`,`error`];function Wa(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`With a label`,children:(0,F.jsxs)(`div`,{className:`flex max-w-sm flex-col gap-2`,children:[(0,F.jsx)(w,{htmlFor:`sg-list-name`,children:`List name`}),(0,F.jsx)(N,{id:`sg-list-name`,placeholder:`e.g. Language access`})]})}),(0,F.jsx)(Y,{title:`States`,children:(0,F.jsx)(U,{rows:[`input`],states:[...Ua],render:(e,{disabled:t,invalid:n,filled:r})=>(0,F.jsx)(N,{className:`w-48`,"aria-label":`List name`,placeholder:`List name`,defaultValue:r?`Language access`:void 0,disabled:t,"aria-invalid":n||void 0})})})]})}function Ga(){return(0,F.jsx)(Y,{title:`States (the search field in the top bar)`,children:(0,F.jsx)(U,{rows:[`search`],states:[...Ua],render:(e,{disabled:t,invalid:n,filled:r})=>(0,F.jsxs)(je,{className:`w-56`,"data-disabled":t||void 0,children:[(0,F.jsx)(Et,{children:(0,F.jsx)(vt,{"aria-hidden":!0})}),(0,F.jsx)(At,{type:`search`,placeholder:`Search`,"aria-label":`Search`,defaultValue:r?`housing`:void 0,disabled:t,"aria-invalid":n||void 0})]})})})}var Ka=Ea(`select`,`size`),qa=Object.values(Xe);function Ja({size:e,disabled:t,invalid:n,open:r}){return(0,F.jsxs)(Be,{defaultValue:`Want to use`,disabled:t,open:r,onOpenChange:r?X:void 0,children:[(0,F.jsx)(gt,{size:e,"aria-label":`Status`,"aria-invalid":n||void 0,className:`w-44`,children:(0,F.jsx)(Ze,{})}),(0,F.jsx)(xt,{children:qa.map(e=>(0,F.jsx)(st,{value:e,children:e},e))})]})}function Ya(){return(0,F.jsx)(Y,{title:`Sizes and states (the status picker under Save to list)`,children:(0,F.jsx)(U,{rows:Ka,states:[`live`,`default`,`hover`,`focus`,`disabled`,`error`],render:(e,{disabled:t,invalid:n})=>(0,F.jsx)(Ja,{size:e,disabled:t,invalid:n})})})}function Xa(){return(0,F.jsx)(Y,{title:`Default`,children:(0,F.jsxs)(`div`,{className:`flex max-w-sm flex-col gap-2`,children:[(0,F.jsx)(w,{htmlFor:`sg-label`,children:`Organization name`}),(0,F.jsx)(N,{id:`sg-label`,placeholder:`Promotoras Unidas of Merced`})]})})}function Za({open:e}){return(0,F.jsxs)(ee,{open:e,onOpenChange:e?X:void 0,children:[(0,F.jsx)(de,{asChild:!0,children:(0,F.jsx)(T,{variant:`outline`,children:`New list…`})}),(0,F.jsxs)(ft,{children:[(0,F.jsxs)(Te,{children:[(0,F.jsx)(ke,{children:`New list`}),(0,F.jsx)(_,{children:`The resource is saved to the new list.`})]}),(0,F.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,F.jsx)(w,{htmlFor:`sg-new-list`,children:`List name`}),(0,F.jsx)(N,{id:`sg-new-list`,placeholder:`e.g. Language access`})]}),(0,F.jsxs)(De,{children:[(0,F.jsx)(y,{asChild:!0,children:(0,F.jsx)(T,{variant:`outline`,children:`Cancel`})}),(0,F.jsx)(T,{children:`Create list`})]})]})]})}function Qa({open:e}){return(0,F.jsxs)(c,{open:e,onOpenChange:e?X:void 0,modal:!e,children:[(0,F.jsx)(me,{asChild:!0,children:(0,F.jsxs)(T,{children:[(0,F.jsx)(ut,{"data-icon":`inline-start`}),` Save to list`]})}),(0,F.jsxs)($e,{align:`start`,className:`w-56`,children:[(0,F.jsx)(Qe,{children:`Save to`}),(0,F.jsxs)(ie,{value:`lst-1`,children:[(0,F.jsx)(se,{value:`lst-1`,children:`Language access`}),(0,F.jsx)(se,{value:`lst-2`,"data-force":e?`focus`:void 0,children:`Youth programs`}),(0,F.jsx)(se,{value:`lst-3`,disabled:!0,children:`Archived list`})]}),(0,F.jsx)(ue,{}),(0,F.jsxs)(n,{children:[(0,F.jsx)(Ie,{}),` New list…`]}),(0,F.jsxs)(n,{variant:`destructive`,children:[(0,F.jsx)(Ne,{}),` Remove from My Resources`]})]})]})}function $a({open:e}){return(0,F.jsxs)(Mt,{open:e,onOpenChange:e?X:void 0,children:[(0,F.jsx)(we,{asChild:!0,children:(0,F.jsx)(T,{variant:`ghost`,size:`icon`,"aria-label":`Menu`,children:(0,F.jsx)(tt,{})})}),(0,F.jsxs)(i,{side:`right`,children:[(0,F.jsxs)(h,{children:[(0,F.jsx)(be,{children:`Menu`}),(0,F.jsx)(Se,{children:`Every section of the prototype.`})]}),(0,F.jsx)(`nav`,{className:`flex flex-col gap-1 px-4 text-sm`,children:[`Home`,`Explore`,`My Resources`,`My Network`].map(e=>(0,F.jsx)(`a`,{href:`#sheet`,onClick:Z,className:`rounded-md px-2 py-1.5 hover:bg-muted`,children:e},e))})]})]})}function eo({active:e=`Explore`}){return(0,F.jsx)(p,{viewport:!1,"aria-label":`Example navigation`,children:(0,F.jsx)(v,{className:`gap-1`,children:[`Home`,`Explore`,`My Resources`].map(t=>(0,F.jsx)(ne,{children:(0,F.jsx)(mt,{href:`#nav`,onClick:Z,active:t===e,children:t})},t))})})}function to(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Default styling (the top bar adds an underline for the active link)`,children:(0,F.jsx)(eo,{})}),(0,F.jsx)(Y,{title:`Link states`,children:(0,F.jsx)(U,{rows:[`link`],states:[`live`,`default`,`hover`,`focus`,`selected`],render:(e,{selected:t})=>(0,F.jsx)(p,{viewport:!1,"aria-label":`Example`,children:(0,F.jsx)(v,{children:(0,F.jsx)(ne,{children:(0,F.jsx)(mt,{href:`#nav`,onClick:Z,active:t,children:`Explore`})})})})})})]})}function no(){return(0,F.jsx)(Y,{title:`Orientations`,children:(0,F.jsxs)(`div`,{className:`flex max-w-sm flex-col gap-3 text-sm`,children:[(0,F.jsx)(`span`,{children:`Feedback from Promotoras Unidas`}),(0,F.jsx)(rt,{}),(0,F.jsxs)(`div`,{className:`flex h-5 items-center gap-3`,children:[(0,F.jsx)(`span`,{children:`4 links`}),(0,F.jsx)(rt,{orientation:`vertical`}),(0,F.jsx)(`span`,{children:`1 in common`})]})]})})}function ro({open:e}){return(0,F.jsxs)(Ce,{open:e,children:[(0,F.jsx)(pt,{asChild:!0,children:(0,F.jsx)(o,{className:`size-9 rounded-md after:rounded-md`,children:(0,F.jsx)(M,{className:`rounded-md text-xs`,children:`PU`})})}),(0,F.jsx)(f,{children:`Promotoras Unidas of Merced`})]})}function io(){return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Y,{title:`Status groups on a list (several can be open)`,children:(0,F.jsxs)(ce,{type:`multiple`,defaultValue:[`want`],className:`max-w-xl`,children:[(0,F.jsxs)(t,{value:`want`,children:[(0,F.jsx)(O,{children:`Want to use (3)`}),(0,F.jsx)(k,{children:`The list's resources with this status.`})]}),(0,F.jsxs)(t,{value:`using`,children:[(0,F.jsx)(O,{children:`Currently using (1)`}),(0,F.jsx)(k,{children:`The list's resources with this status.`})]}),(0,F.jsxs)(t,{value:`stopped`,children:[(0,F.jsx)(O,{disabled:!0,children:`Did not finish (0)`}),(0,F.jsx)(k,{})]})]})}),(0,F.jsx)(Y,{title:`Trigger states`,children:(0,F.jsx)(U,{rows:[`trigger`],states:[`default`,`hover`,`focus`,`disabled`],render:(e,{disabled:n})=>(0,F.jsx)(ce,{type:`single`,collapsible:!0,className:`w-56`,children:(0,F.jsxs)(t,{value:`a`,children:[(0,F.jsx)(O,{disabled:n,children:`Completed use (7)`}),(0,F.jsx)(k,{})]})})})})]})}function ao(){return(0,F.jsx)(Y,{title:`Default (rows highlight on hover)`,children:(0,F.jsxs)(yt,{children:[(0,F.jsx)(Me,{children:(0,F.jsxs)(ct,{children:[(0,F.jsx)(D,{children:`Name`}),(0,F.jsx)(D,{children:`Provider`}),(0,F.jsx)(D,{children:`Category`})]})}),(0,F.jsx)(ot,{children:[[`Talking About Vaccines in Rural Communities`,`Rural Health Message Center`,`Education`],[`Local Campaign Coaching`,`Rural Health Message Center`,`Consultation`],[`Plain Language Medication Guides`,`Plain Words Health Studio`,`Materials`]].map(([e,t,n])=>(0,F.jsxs)(ct,{children:[(0,F.jsx)(j,{className:`font-medium`,children:e}),(0,F.jsx)(j,{className:`text-muted-foreground`,children:t}),(0,F.jsx)(j,{children:n})]},e))})]})})}function oo({open:e}){return(0,F.jsxs)(kt,{open:e,onOpenChange:e?X:void 0,children:[(0,F.jsx)(s,{asChild:!0,children:(0,F.jsxs)(T,{variant:`destructive`,children:[(0,F.jsx)(Ne,{"data-icon":`inline-start`}),` Delete list`]})}),(0,F.jsxs)(he,{children:[(0,F.jsxs)(_e,{children:[(0,F.jsx)(l,{children:`Delete “Language access”?`}),(0,F.jsx)(a,{children:`Its 4 resources will be removed from My Resources. Your usage history and feedback are kept.`})]}),(0,F.jsxs)(Dt,{children:[(0,F.jsx)(Ot,{children:`Cancel`}),(0,F.jsx)(Pe,{variant:`destructive`,children:`Delete list`})]})]})]})}function Q({hint:e,children:t}){return(0,F.jsx)(Y,{title:`Live (try it)`,children:(0,F.jsxs)(`div`,{className:`flex items-center gap-3`,children:[t,(0,F.jsx)(`span`,{className:`text-sm text-muted-foreground`,children:e})]})})}var so=e=>(0,F.jsx)(`div`,{className:`flex justify-center p-8`,children:e}),co=e=>(0,F.jsx)(`div`,{className:`p-4`,children:e}),$=[{id:`accordion`,name:`Accordion`,file:`accordion`,usage:`Sections that open and close in place, like the status groups on a list in My Resources. Empty groups are disabled.`,Demo:io},{id:`table`,name:`Table`,file:`table`,usage:`Rows of resources with several columns to compare. On phones, the app shows the same rows stacked instead.`,Demo:ao},{id:`alert-dialog`,name:`Alert dialog`,file:`alert-dialog`,usage:`Confirming something that can’t be undone, like deleting a list. Say what will happen in plain words.`,Demo:()=>(0,F.jsx)(Q,{hint:`Opens the confirmation.`,children:(0,F.jsx)(oo,{})}),Open:()=>so((0,F.jsx)(oo,{open:!0})),openHeight:340},{id:`button`,name:`Button`,file:`button`,usage:`Any action. Use the default (filled) variant for the one main action in a view, outline or secondary for others, ghost for actions in a toolbar or bar, link for inline text actions, destructive for removing things.`,Demo:ka},{id:`badge`,name:`Badge (chip)`,file:`badge`,usage:`Short labels: a resource’s category and tags, an organization type, a status. Not for actions; use a button.`,Demo:ja},{id:`input`,name:`Input`,file:`input`,usage:`Single-line text, always with a visible label. Error state comes from aria-invalid on the field.`,Demo:Wa},{id:`input-group`,name:`Input group`,file:`input-group`,usage:`An input with an icon or button attached. Used for the search field in the top bar.`,Demo:Ga},{id:`select`,name:`Select`,file:`select`,usage:`Picking one value from a short fixed list, like a saved resource’s status.`,Demo:Ya,Open:()=>co((0,F.jsx)(Ja,{open:!0})),openHeight:260},{id:`label`,name:`Label`,file:`label`,usage:`The visible name of a form field, linked to it with htmlFor.`,Demo:Xa},{id:`card`,name:`Card`,file:`card`,usage:`Groups related content into a block: page sections, profile panels, resource cards.`,Demo:Fa},{id:`item`,name:`Item (list row)`,file:`item`,usage:`A row in a list: activity, screen links. Make it a link (asChild) when the whole row opens something.`,Demo:Va},{id:`avatar`,name:`Avatar`,file:`avatar`,usage:`An organization’s logo, falling back to its initials. Organizations use square corners; groups overlap with a +N count.`,Demo:Na},{id:`tabs`,name:`Tabs`,file:`tabs`,usage:`Switching between views of the same thing. The app uses the line variant on resource and profile pages.`,Demo:La},{id:`navigation-menu`,name:`Navigation menu`,file:`navigation-menu`,usage:`The top bar’s links on desktop. The current section is marked active.`,Demo:to},{id:`dropdown-menu`,name:`Dropdown menu`,file:`dropdown-menu`,usage:`A short list of actions or choices from a button: Save to list, the Profile menu, Unlink.`,Demo:()=>(0,F.jsx)(Q,{hint:`Opens the menu.`,children:(0,F.jsx)(Qa,{})}),Open:()=>co((0,F.jsx)(Qa,{open:!0})),openHeight:300},{id:`dialog`,name:`Dialog (modal)`,file:`dialog`,usage:`A focused task that needs input before going back, such as naming a new list. Keep them rare.`,Demo:()=>(0,F.jsx)(Q,{hint:`Opens the dialog.`,children:(0,F.jsx)(Za,{})}),Open:()=>so((0,F.jsx)(Za,{open:!0})),openHeight:380},{id:`sheet`,name:`Sheet`,file:`sheet`,usage:`A panel that slides in from the edge. The app uses it for the menu on phones and tablets.`,Demo:()=>(0,F.jsx)(Q,{hint:`Opens the sheet.`,children:(0,F.jsx)($a,{})}),Open:()=>co((0,F.jsx)($a,{open:!0})),openHeight:380},{id:`tooltip`,name:`Tooltip`,file:`tooltip`,usage:`The full name behind an avatar or icon, on hover or keyboard focus. Never the only place for important information.`,Demo:()=>(0,F.jsx)(Q,{hint:`Hover or tab to the avatar.`,children:(0,F.jsx)(ro,{})}),Open:()=>so((0,F.jsx)(ro,{open:!0})),openHeight:140},{id:`empty`,name:`Empty state`,file:`empty`,usage:`When a list or tab has nothing in it yet: say what will appear and, if possible, how to get there.`,Demo:Ha},{id:`separator`,name:`Separator`,file:`separator`,usage:`A thin line between groups of content.`,Demo:no}].sort((e,t)=>e.name.localeCompare(t.name)),lo=(e,t=!1)=>`style-guide.html?frame=${e}${t?`&open`:``}`,uo=Object.keys(G).filter(e=>/^src\/components\/ui\/[\w-]+\.tsx$/.test(e)).map(e=>e.slice(18,-4)).filter(e=>!$.some(t=>t.file===e)||!ca(e).length);function fo({entry:e}){return(0,F.jsxs)(`div`,{className:`flex flex-col gap-8`,children:[(0,F.jsx)(e.Demo,{}),e.Open&&(0,F.jsxs)(`div`,{className:`flex flex-col gap-3`,children:[(0,F.jsx)(V,{children:`Open`}),(0,F.jsx)(pn,{src:lo(e.id,!0),height:e.openHeight})]})]})}function po({entry:e}){let[t,n]=(0,P.useState)(`web`),r=(0,P.useRef)(null),i=ca(e.file);return(0,F.jsxs)(`section`,{id:e.id,className:`flex scroll-mt-28 flex-col gap-6 border-t pt-16 first:border-t-0 first:pt-0`,children:[(0,F.jsxs)(`div`,{className:`flex flex-col gap-4 md:flex-row md:items-start md:justify-between`,children:[(0,F.jsxs)(`div`,{className:`flex max-w-3xl flex-col gap-2`,children:[(0,F.jsx)(`h1`,{className:`font-heading text-2xl font-semibold tracking-tight`,children:e.name}),(0,F.jsx)(`p`,{className:`text-sm`,children:e.usage}),(0,F.jsxs)(`p`,{className:`text-xs text-muted-foreground`,children:[(0,F.jsxs)(H,{children:[`@/components/ui/`,e.file]}),` · used in `,i.length?i.join(`, `):`no app screens`]})]}),(0,F.jsx)(x,{value:t,onValueChange:n,children:(0,F.jsxs)(C,{"aria-label":`${e.name} preview size`,children:[(0,F.jsx)(d,{value:`web`,children:`Web`}),(0,F.jsx)(d,{value:`mobile`,children:`Mobile (375)`})]})})]}),t===`web`?(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(`div`,{ref:r,children:(0,F.jsx)(fo,{entry:e})}),(0,F.jsx)(yn,{target:r})]}):(0,F.jsx)(fn,{src:lo(e.id)})]})}function mo(){return(0,F.jsxs)(`div`,{className:`grid gap-10 lg:grid-cols-12`,children:[(0,F.jsx)(`nav`,{"aria-label":`Components`,className:`lg:col-span-3 xl:col-span-2`,children:(0,F.jsx)(`ul`,{className:`flex flex-wrap gap-x-4 gap-y-1 text-sm lg:sticky lg:top-32 lg:flex-col`,children:$.map(e=>(0,F.jsx)(`li`,{children:(0,F.jsx)(`a`,{href:`#${e.id}`,className:`text-muted-foreground hover:text-foreground hover:underline`,children:e.name})},e.id))})}),(0,F.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-16 lg:col-span-9 xl:col-span-10`,children:[(0,F.jsxs)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:[`The shadcn components the prototype uses, rendered from the real code. “Live” cells respond to the pointer and keyboard; the other state cells are frozen so you can compare them. Mobile renders the component in a 375px frame, where the app’s phone breakpoints apply.`,uo.length>0&&(0,F.jsxs)(F.Fragment,{children:[` `,`In the codebase but not used by any screen, so not shown: `,uo.map(e=>e).join(`, `),`.`]})]}),$.map(e=>(0,F.jsx)(po,{entry:e},e.id))]})]})}var ho=J(/(?<![\w-])-?(?:gap(?:-[xy])?|space-[xy]|[pm][xytblrse]?|inset(?:-[xy])?|top|left|right|bottom)-(\d+(?:\.5)?)\b/g),go=[...ho.keys()].map(Number).sort((e,t)=>e-t),_o=J(/\brounded(?:-[tblrse]{1,2})?-(none|xs|sm|md|lg|xl|2xl|3xl|4xl|full)\b/g),vo=Object.values(G).reduce((e,t)=>e+(t.match(/\brounded\b(?!-)/g)?.length??0),0),yo=J(/\bshadow(-(?:2xs|xs|sm|md|lg|xl|2xl))?\b(?![-/])/g),bo=[`shadow-xs`,`shadow-sm`,`shadow`,`shadow-md`,`shadow-lg`,`shadow-xl`],xo=e=>yo.get(e.replace(`shadow`,``))??0,So=bo.filter(e=>xo(e)>0),Co=e=>e===`none`?`none`:e.split(/,(?![^(]*\))/).map(e=>e.trim()).filter(e=>!/^rgba\(0, 0, 0, 0\)|0px 0px 0px 0px$/.test(e)).join(`, `)||`none`,wo=[{prefix:`sm`,min:640,note:`Large phones: two-column grids start`},{prefix:`md`,min:768,note:`Tablet: the top bar shows search; profile pages go to two columns`},{prefix:`lg`,min:1024,note:`Desktop: full navigation, three-column profile pages`},{prefix:`xl`,min:1280,note:`Wide desktop`}],To=J(/\b(sm|md|lg|xl|2xl):/g),Eo=e=>({width:`calc(var(--spacing) * ${e})`}),Do=e=>({borderRadius:e}),Oo=e=>`${Math.round(parseFloat(e)*100)/100}px`;function ko(){let e=z(()=>getComputedStyle(document.documentElement).getPropertyValue(`--spacing`).trim()),t=z(()=>{let e=document.createElement(`div`);e.style.width=`var(--spacing)`,document.body.appendChild(e);let t=getComputedStyle(e).width;return e.remove(),parseFloat(t)});return(0,F.jsxs)(`div`,{className:`flex flex-col gap-12`,children:[(0,F.jsx)(B,{title:`Spacing`,description:(0,F.jsxs)(F.Fragment,{children:[`Tailwind spacing: every step is a multiple of `,(0,F.jsx)(H,{children:`--spacing`}),` (`,e||`…`,t?` = ${t}px`:``,`), so `,(0,F.jsx)(H,{children:`gap-4`}),` is 4 × `,t??`…`,`px. These are the steps the app uses in padding, margins and gaps, with how often each appears.`]}),children:(0,F.jsx)(`div`,{className:`flex flex-col gap-2`,children:go.map(e=>(0,F.jsxs)(`div`,{className:`grid grid-cols-12 items-center gap-3`,children:[(0,F.jsx)(`span`,{className:`col-span-3 flex gap-2 sm:col-span-2`,children:(0,F.jsx)(H,{children:e})}),(0,F.jsx)(`span`,{className:`col-span-2 font-mono text-xs text-muted-foreground sm:col-span-1`,children:t?`${e*t}px`:``}),(0,F.jsx)(`div`,{className:`col-span-5 sm:col-span-7`,children:(0,F.jsx)(`div`,{className:`h-3 rounded-sm bg-primary`,style:Eo(e)})}),(0,F.jsxs)(`span`,{className:`col-span-2 text-right text-xs text-muted-foreground`,children:[`used `,ho.get(String(e)),`×`]})]},e))})}),(0,F.jsx)(B,{title:`Breakpoints`,description:`Where the layout changes. The app is built phone-first: unprefixed classes apply to phones, prefixed ones from that width up.`,children:(0,F.jsx)(`div`,{className:`overflow-x-auto rounded-xl border`,children:(0,F.jsxs)(`table`,{className:`w-full text-left text-sm`,children:[(0,F.jsx)(`thead`,{className:`bg-muted/50 text-xs text-muted-foreground`,children:(0,F.jsxs)(`tr`,{children:[(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Prefix`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`From`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`In the prototype`}),(0,F.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Uses`})]})}),(0,F.jsx)(`tbody`,{children:wo.map(e=>(0,F.jsxs)(`tr`,{className:`border-t`,children:[(0,F.jsx)(`td`,{className:`px-3 py-2`,children:(0,F.jsxs)(H,{children:[e.prefix,`:`]})}),(0,F.jsxs)(`td`,{className:`px-3 py-2 tabular-nums`,children:[e.min,`px`]}),(0,F.jsx)(`td`,{className:`px-3 py-2 text-muted-foreground`,children:e.note}),(0,F.jsx)(`td`,{className:`px-3 py-2 tabular-nums`,children:To.get(e.prefix)??0})]},e.prefix))})]})})}),(0,F.jsx)(B,{title:`Radius`,description:(0,F.jsxs)(F.Fragment,{children:[`Radius tokens from the stylesheet. All are calculated from `,(0,F.jsx)(H,{children:`--radius`}),`, so changing that one value rounds everything in step. Plain `,(0,F.jsx)(H,{children:`rounded`}),` is used `,vo,`×.`]}),children:(0,F.jsxs)(`div`,{className:`grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-8`,children:[aa.map(e=>(0,F.jsx)(Ao,{name:e.name,expression:e.value},e.name)),_o.has(`full`)&&(0,F.jsx)(Ao,{name:`full`,expression:`9999px`})]})}),(0,F.jsx)(B,{title:`Elevation`,description:`The prototype is mostly flat. Cards use a 1px ring instead of a shadow; shadows are kept for things that float above the page: menus, popovers, dialogs and sheets.`,children:(0,F.jsxs)(`div`,{className:`grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5`,children:[(0,F.jsx)(jo,{className:`shadow-tile`,label:`shadow-tile`,note:`Cards (Card): white tiles on the light page background`}),So.map(e=>(0,F.jsx)(jo,{className:e,label:e,note:`used ${xo(e)}×`},e))]})})]})}function Ao({name:e,expression:t}){let n=(0,P.useRef)(null),r=z(()=>n.current?Oo(getComputedStyle(n.current).borderTopLeftRadius):void 0),i=e.startsWith(`radius-`)?_o.get(e.slice(7)):void 0;return(0,F.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,F.jsx)(`div`,{ref:n,className:`aspect-square w-full border-2 border-primary bg-muted`,style:Do(e===`full`?`9999px`:t)}),(0,F.jsx)(`span`,{className:`text-sm font-medium`,children:e===`full`?`rounded-full`:`--${e}`}),(0,F.jsx)(`span`,{className:`font-mono text-xs text-muted-foreground`,children:r}),(0,F.jsx)(`span`,{className:`font-mono text-xs break-words text-muted-foreground`,children:t}),e.startsWith(`radius-`)&&(0,F.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[(0,F.jsxs)(H,{children:[`rounded-`,e.slice(7)]}),` · used `,i??0,`×`]})]})}function jo({className:e,label:t,note:n}){let r=(0,P.useRef)(null),i=z(()=>r.current?Co(getComputedStyle(r.current).boxShadow):void 0);return(0,F.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,F.jsx)(`div`,{ref:r,className:`h-24 rounded-xl bg-card ${e}`}),(0,F.jsx)(H,{className:`w-fit`,children:t}),(0,F.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:n}),(0,F.jsx)(`span`,{className:`font-mono text-xs break-words text-muted-foreground`,children:i})]})}function Mo({className:e,...t}){return(0,F.jsx)(Wt,{"data-slot":`checkbox`,className:A(`peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input transition-colors outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary`,e),...t,children:(0,F.jsx)(Kt,{"data-slot":`checkbox-indicator`,className:`grid place-content-center text-current transition-none [&>svg]:size-3.5`,children:(0,F.jsx)(Ue,{})})})}function No({title:e,description:t,options:n,width:r,widths:i,children:a}){let[o,s]=(0,P.useState)(()=>Object.fromEntries(n.map(e=>[e.key,e.on]))),c=(e,t)=>s(n=>({...n,...Object.fromEntries((e.excludes??[]).map(e=>[e,!1])),[e.key]:t})),l=t=>`${e}-${t}`.replace(/\W+/g,`-`);return(0,F.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-3`,children:[(0,F.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,F.jsx)(V,{children:e}),(0,F.jsx)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:t})]}),(0,F.jsxs)(`div`,{className:`grid min-w-0 grid-cols-1 gap-4 rounded-xl border bg-surface p-4 lg:grid-cols-4`,children:[(0,F.jsxs)(`fieldset`,{className:`flex flex-col gap-3 lg:col-span-1`,children:[(0,F.jsx)(`legend`,{className:`mb-3 text-sm font-semibold`,children:`Parts`}),n.map(e=>(0,F.jsxs)(`div`,{className:`flex items-center gap-2`,children:[(0,F.jsx)(Mo,{id:l(e.key),checked:o[e.key],onCheckedChange:t=>c(e,t===!0)}),(0,F.jsxs)(w,{htmlFor:l(e.key),className:`font-normal`,children:[e.label,` `,(0,F.jsx)(H,{children:e.prop})]})]},e.key))]}),(0,F.jsx)(`div`,{className:`min-w-0 lg:col-span-3`,children:i?(0,F.jsx)(`div`,{className:`flex flex-wrap items-start gap-6`,children:i.map(e=>(0,F.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,F.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:e.label}),(0,F.jsx)(`div`,{className:e.className,children:a(o)})]},e.label))}):(0,F.jsx)(`div`,{className:r,children:a(o)})})]})]})}var Po=[{place:`Explore: Picked for you`,size:`M`,on:`Provider, tags, rating, Save to list (button), Not interested button in the footer, status. The first pick stretches to two rows.`},{place:`Home: Picked for you`,size:`M`,on:`The same, plus Why this? with Not interested inside it, in place of the footer button.`},{place:`Provider profile: Published resources`,size:`M`,on:`Tags and rating. No provider, since the page is theirs.`},{place:`Organization resources list, Related on the resource page`,size:`M`,on:`Provider, tags and rating. Nothing the person can change.`},{place:`Explore: All resources`,size:`L`,on:`Provider, tags, rating, Provider, tags, community rating and your review, published date, Review resource, and in the rail Save to list, saved-by count and status.`},{place:`My Resources: Latest added`,size:`S`,on:`Provider, category and list name; the footer holds Save to list, the status and Review.`},{place:`Home: Currently using, Pick up where you left off`,size:`S`,on:`Provider only.`},{place:`Home: Updates, new resource`,size:`S`,on:`Category and description. The update already names the provider.`},{place:`Home: Feedback waiting, Next to review`,size:`Feature`,on:`Label, provider, completed date and Your rating stars. Stacks under 540px.`},{place:`Home: Feedback waiting, Also waiting`,size:`S`,on:`Completed date and Give feedback.`}];function Fo(){let e=ae(e=>e.data),t=e.resources.find(t=>He(e,t.id).average!==null)??e.resources[0],n=e.providers.find(e=>e.id===t.provider_id),r=He(e,t.id),i=ae(e=>e.session.communityPartnerId),a=Ke(e,i).find(e=>e.pendingFeedback),o=e=>e.saveButton?`compact`:e.saveIcon?`icon`:void 0;return(0,F.jsx)(ge,{children:(0,F.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-12`,children:[(0,F.jsx)(B,{title:`Resource cards`,description:(0,F.jsxs)(F.Fragment,{children:[`One component, `,(0,F.jsx)(H,{children:`ResourceCard`}),`, in three sizes. S is a row for lists and feeds, M is a portrait card for grids, and L is a wide card for search results that stacks into M below 768px. The image and title are always there. Turn the other parts on and off to see what each placement can show. Parts always appear in the same order: title, provider, tags, rating, then the reason and controls.`]}),children:(0,F.jsxs)(`div`,{className:`flex flex-col gap-10`,children:[(0,F.jsx)(No,{title:`S: row`,description:`For lists and feeds: My Resources, Currently using, Pick up where you left off, new resources in Updates, Also waiting.`,width:`max-w-md`,options:[{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`tags`,label:`Category chip`,prop:`tags`,on:!1},{key:`rating`,label:`Rating`,prop:`rating`,on:!1},{key:`description`,label:`Description`,prop:`description`,on:!1},{key:`meta`,label:`Note line`,prop:`meta`,on:!1},{key:`status`,label:`Status dropdown (footer, with the list button)`,prop:`status`,on:!1},{key:`saveIcon`,label:`Save to list icon`,prop:`save="icon"`,on:!1},{key:`saveButton`,label:`Save to list button`,prop:`save="compact"`,on:!1,excludes:[`saveIcon`]},{key:`menu`,label:`Not interested (corner, or beside the Save to list button)`,prop:`menu`,on:!1},{key:`action`,label:`Button at the end`,prop:`action`,on:!1}],children:e=>(0,F.jsx)(m,{size:`sm`,resource:t,to:`/`,provider:e.provider?n:void 0,tags:e.tags,rating:e.rating?r:void 0,description:e.description,meta:e.meta?`Completed use Dec 3`:void 0,status:e.status,save:o(e),menu:e.menu?(0,F.jsx)(Le,{resource:t,labelled:!0}):void 0,action:e.action?(0,F.jsx)(T,{variant:`outline`,size:`sm`,className:`relative z-10 shrink-0`,children:`Give feedback`}):void 0})}),(0,F.jsx)(No,{title:`M: portrait`,description:`For grids: Explore and Home picks, a provider's resources, Related. The image, the title and the tags, then Why this? with Not interested inside it, the provider beside the community rating, a full-width Review resource button, and a footer with Save to list and the status. A long list name is cut short to fit. Under 360px wide the provider and community feedback stack, one above the other, with larger type.`,widths:[{label:`360px and wider`,className:`w-90`},{label:`Under 360px: mobile`,className:`w-72`}],options:[{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`tags`,label:`Two category chips`,prop:`tags`,on:!0},{key:`rating`,label:`Rating`,prop:`rating`,on:!0},{key:`reason`,label:`Why this?`,prop:`reason`,on:!0},{key:`menu`,label:`Not interested button (in the reason, or the footer)`,prop:`menu`,on:!0},{key:`saveIcon`,label:`Save to list icon`,prop:`save="icon"`,on:!1,excludes:[`saveButton`]},{key:`saveButton`,label:`Save to list button`,prop:`save="compact"`,on:!0,excludes:[`saveIcon`]},{key:`status`,label:`Status dropdown`,prop:`status`,on:!0},{key:`action`,label:`Review resource button (below the provider)`,prop:`action`,on:!0}],children:e=>(0,F.jsx)(m,{size:`md`,resource:t,to:`/`,provider:e.provider?n:void 0,tags:e.tags,rating:e.rating?r:void 0,reason:e.reason?`Serves communities you serve.`:void 0,menu:e.menu?(0,F.jsx)(Le,{resource:t,labelled:!0}):void 0,status:e.status,save:o(e),action:e.action?(0,F.jsx)(T,{children:`Review resource`}):void 0})}),(0,F.jsx)(No,{title:`L: wide`,description:`For search results: All resources on Explore. A tinted top panel holds the image, provider, title and tags, with Save to list, the saved-by count and the status on the right. A bottom bar holds the published date, the community rating, your review and Review resource.`,options:[{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`tags`,label:`Two category chips`,prop:`tags`,on:!0},{key:`rating`,label:`Rating`,prop:`rating`,on:!0},{key:`savedBy`,label:`Saved-by count`,prop:`savedBy`,on:!0},{key:`saveFull`,label:`Save to list and status`,prop:`save="full"`,on:!0},{key:`menu`,label:`Not interested button (bottom of the rail)`,prop:`menu`,on:!1},{key:`meta`,label:`Published date`,prop:`meta`,on:!0},{key:`ownRating`,label:`Your review`,prop:`ownRating`,on:!0},{key:`action`,label:`Review resource button`,prop:`action`,on:!0}],children:i=>(0,F.jsx)(m,{size:`lg`,resource:t,to:`/`,provider:i.provider?n:void 0,tags:i.tags,rating:i.rating?r:void 0,savedBy:i.savedBy?it(e,t.id):void 0,menu:i.menu?(0,F.jsx)(Le,{resource:t,labelled:!0}):void 0,save:i.saveFull?`full`:void 0,meta:i.meta?void 0:!1,ownRating:i.ownRating?4:void 0,action:i.action?(0,F.jsx)(T,{children:`Review resource`}):void 0})}),(0,F.jsx)(No,{title:`Feature: next to review`,description:`One resource leading a section: Next to review on the Home feedback banner. An image beside the label, title, provider and five stars to rate it. Under 540px wide the image moves above the details.`,widths:[{label:`540px and wider`,className:`w-full max-w-xl`},{label:`Under 540px: stacked`,className:`w-80`}],options:[{key:`label`,label:`Label chip`,prop:`label`,on:!0},{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`meta`,label:`Note line`,prop:`meta`,on:!1},{key:`action`,label:`Your rating stars`,prop:`action`,on:!0}],children:e=>(0,F.jsx)(m,{size:`feature`,resource:t,to:`/`,label:e.label?`Next to review`:void 0,provider:e.provider?n:void 0,meta:e.meta?`Completed use Nov 27, 2026`:void 0,action:e.action?(0,F.jsx)(Tt,{giveFeedbackPath:`/`,size:`lg`,label:`Your rating`}):void 0})})]})}),a&&(0,F.jsx)(B,{title:`Home: feedback banner`,description:`Next to review is the feature card. The other resources waiting are small cards with Give feedback at the end of the row.`,children:(0,F.jsxs)(`div`,{className:`grid grid-cols-1 gap-3 rounded-3xl bg-primary p-5 lg:grid-cols-5`,children:[(0,F.jsx)(Ge,{row:a}),(0,F.jsx)(`div`,{className:`lg:col-span-2`,children:(0,F.jsx)(Je,{row:a})})]})}),(0,F.jsx)(B,{title:`Save to list`,description:(0,F.jsxs)(F.Fragment,{children:[`Three forms of the same control, by how much the list matters on that card. `,(0,F.jsx)(H,{children:`full`}),` is on the resource page and the wide card, `,(0,F.jsx)(H,{children:`compact`}),` shows the list's name in a card footer, and `,(0,F.jsx)(H,{children:`icon`}),` is a bookmark button for small cards or where the list is secondary.`]}),children:(0,F.jsx)(`div`,{className:`grid grid-cols-1 gap-8 md:grid-cols-3`,children:[`full`,`compact`,`icon`].map(e=>(0,F.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-3`,children:[(0,F.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,F.jsx)(V,{children:e}),(0,F.jsx)(`p`,{className:`text-sm text-muted-foreground`,children:e===`full`?`A button, and the status picker once it is saved.`:e===`compact`?`A smaller button, with the list name once saved.`:`An icon button. A filled bookmark means it is saved.`})]}),(0,F.jsx)(`div`,{className:`flex max-w-56 flex-col gap-2 rounded-xl border bg-surface p-4`,children:(0,F.jsx)(ye,{resourceId:t.id,resourceName:t.name,display:e})})]},e))})}),(0,F.jsx)(B,{title:`Where each size is used`,description:`The rules for each placement. Turning a part on elsewhere means changing this table first.`,children:(0,F.jsx)(`div`,{className:`min-w-0 overflow-x-auto rounded-xl border bg-card`,children:(0,F.jsxs)(yt,{children:[(0,F.jsx)(Me,{children:(0,F.jsxs)(ct,{children:[(0,F.jsx)(D,{children:`Placement`}),(0,F.jsx)(D,{children:`Size`}),(0,F.jsx)(D,{children:`Shows`})]})}),(0,F.jsx)(ot,{children:Po.map(e=>(0,F.jsxs)(ct,{children:[(0,F.jsx)(j,{className:`font-medium whitespace-normal`,children:e.place}),(0,F.jsx)(j,{children:e.size}),(0,F.jsx)(j,{className:`whitespace-normal`,children:e.on})]},e.place))})]})})})]})})}var Io=`Find, save and share community health resources`,Lo=[{name:`Page title`,usage:`The h1 on every screen (PageHeader, resource and profile pages).`,code:`font-heading text-2xl font-semibold tracking-tight lg:text-3xl`,phone:`font-heading text-2xl font-semibold tracking-tight`,web:`font-heading text-3xl font-semibold tracking-tight`},{name:`Page section title`,usage:`Headings that divide a long page into sections, below a rule (My Resources).`,code:`font-heading text-2xl font-semibold tracking-tight`,phone:`font-heading text-2xl font-semibold tracking-tight`},{name:`Panel title`,usage:`The name of what is selected in a section, above its card: a list, a review view, a status.`,code:`font-heading text-xl font-semibold tracking-tight`,phone:`font-heading text-xl font-semibold tracking-tight`},{name:`Section title`,usage:`Card and section headings (h2).`,code:`font-heading text-lg font-semibold`,phone:`font-heading text-lg font-semibold`},{name:`Card title`,usage:`shadcn CardTitle default: resource card names.`,code:`font-heading text-base leading-snug font-medium`,phone:`font-heading text-base leading-snug font-medium`},{name:`Body`,usage:`Default text inside cards, lists and menus.`,code:`text-sm`,phone:`text-sm`},{name:`Long-form body`,usage:`Descriptions and paragraphs of feedback.`,code:`text-sm leading-relaxed`,phone:`text-sm leading-relaxed`},{name:`Emphasis`,usage:`Names and labels in lists; buttons and nav links.`,code:`text-sm font-medium`,phone:`text-sm font-medium`},{name:`Secondary text`,usage:`Supporting details, counts, empty-state copy.`,code:`text-sm text-muted-foreground`,phone:`text-sm text-muted-foreground`},{name:`Caption`,usage:`Dates, meta lines, helper text.`,code:`text-xs text-muted-foreground`,phone:`text-xs text-muted-foreground`},{name:`Field label`,usage:`Labels above values in detail lists.`,code:`text-xs font-medium text-muted-foreground`,phone:`text-xs font-medium text-muted-foreground`},{name:`Badge`,usage:`Categories, tags and status chips.`,code:`text-xs font-medium`,phone:`text-xs font-medium`},{name:`Form input`,usage:`Text typed into inputs and the search field. 16px on phones stops iOS zooming in.`,code:`text-base md:text-sm`,phone:`text-base`,web:`text-sm`}],Ro=[`xs`,`sm`,`base`,`lg`,`xl`,`2xl`,`3xl`,`4xl`,`5xl`],zo=J(/\btext-(xs|sm|base|lg|xl|[2-9]xl)\b/g),Bo=J(/\bfont-(thin|light|normal|medium|semibold|bold|extrabold)\b/g),Vo={normal:`font-normal`,medium:`font-medium`,semibold:`font-semibold`,bold:`font-bold`},Ho={xs:`text-xs`,sm:`text-sm`,base:`text-base`,lg:`text-lg`,xl:`text-xl`,"2xl":`text-2xl`,"3xl":`text-3xl`,"4xl":`text-4xl`,"5xl":`text-5xl`},Uo=e=>`${Math.round(parseFloat(e)*100)/100}px`;function Wo(e){return z(()=>{if(!e.current)return;let t=getComputedStyle(e.current);return{family:t.fontFamily.split(`,`)[0].replace(/['"]/g,``),size:Uo(t.fontSize),weight:t.fontWeight,lineHeight:t.lineHeight===`normal`?`normal`:Uo(t.lineHeight),tracking:t.letterSpacing===`normal`?`0`:t.letterSpacing}})}function Go({m:e}){return e?(0,F.jsxs)(`span`,{className:`font-mono text-xs text-muted-foreground`,children:[e.size,` / `,e.lineHeight,` · weight `,e.weight,` · tracking `,e.tracking,` · `,e.family]}):null}function Ko({className:e,label:t}){let n=(0,P.useRef)(null),r=Wo(n);return(0,F.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-1`,children:[t&&(0,F.jsx)(E,{variant:`outline`,children:t}),(0,F.jsx)(`p`,{ref:n,className:e,children:Io}),(0,F.jsx)(Go,{m:r})]})}function qo(){return(0,F.jsxs)(`div`,{className:`flex flex-col gap-12`,children:[(0,F.jsx)(B,{title:`Typefaces`,description:`Font tokens from the @theme block of the stylesheet.`,children:(0,F.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[oa.map(e=>(0,F.jsxs)(`p`,{className:`text-sm`,children:[(0,F.jsxs)(H,{children:[`--`,e.name]}),` `,(0,F.jsx)(`span`,{className:`text-muted-foreground`,children:e.value})]},e.name)),(0,F.jsx)(`p`,{className:`font-heading text-3xl font-semibold tracking-tight`,children:`Poppins and Inter Aa Bb Cc 0123456789`})]})}),(0,F.jsx)(B,{title:`Type styles`,description:`Each style as the prototype uses it, at its real size, weight and line height. Where phone and web differ, both are shown: phone is below 768px for inputs (md) and below 1024px for page titles (lg).`,children:(0,F.jsx)(`div`,{className:`flex flex-col divide-y rounded-xl border`,children:Lo.map(e=>(0,F.jsxs)(`div`,{className:`grid gap-4 p-4 lg:grid-cols-12`,children:[(0,F.jsxs)(`div`,{className:`flex flex-col gap-1 lg:col-span-4`,children:[(0,F.jsx)(`span`,{className:`text-sm font-medium`,children:e.name}),(0,F.jsx)(`span`,{className:`text-sm text-muted-foreground`,children:e.usage}),(0,F.jsx)(H,{className:`w-fit`,children:e.code})]}),(0,F.jsx)(`div`,{className:`grid gap-4 sm:grid-cols-2 lg:col-span-8`,children:e.web?(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(Ko,{className:e.phone,label:`Phone`}),(0,F.jsx)(Ko,{className:e.web,label:`Web`})]}):(0,F.jsx)(`div`,{className:`sm:col-span-2`,children:(0,F.jsx)(Ko,{className:e.phone,label:`Phone and web`})})})]},e.name))})}),(0,F.jsx)(B,{title:`Size scale`,description:`Tailwind's text sizes. The count is how often each appears in the app's class names.`,children:(0,F.jsx)(`div`,{className:`flex flex-col gap-4`,children:Ro.filter(e=>zo.has(e)).map(e=>(0,F.jsxs)(`div`,{className:`grid items-baseline gap-2 sm:grid-cols-12`,children:[(0,F.jsxs)(`div`,{className:`flex gap-2 sm:col-span-3`,children:[(0,F.jsxs)(H,{children:[`text-`,e]}),(0,F.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[`used `,zo.get(e),`×`]})]}),(0,F.jsx)(`div`,{className:`sm:col-span-9`,children:(0,F.jsx)(Ko,{className:Ho[e]})})]},e))})}),(0,F.jsx)(B,{title:`Weights`,description:`Font weights used in the app.`,children:(0,F.jsxs)(`div`,{className:`flex flex-col gap-3`,children:[(0,F.jsx)(`p`,{className:`text-xs font-medium text-muted-foreground`,children:`Weight · class · uses`}),Object.keys(Vo).filter(e=>Bo.has(e)).map(e=>(0,F.jsxs)(`div`,{className:`flex flex-wrap items-baseline gap-3`,children:[(0,F.jsx)(`span`,{className:`${Vo[e]} text-lg`,children:`The Link`}),(0,F.jsx)(H,{children:Vo[e]}),(0,F.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[`used `,Bo.get(e),`×`]})]},e))]})})]})}var Jo=[{id:`colour`,label:`Colour`,Content:xa},{id:`typography`,label:`Typography`,Content:qo},{id:`layout`,label:`Spacing, radius, elevation`,Content:ko},{id:`components`,label:`Components`,Content:mo},{id:`resource-cards`,label:`Resource cards`,Content:Fo}];function Yo(){let[e]=location.hash.slice(1).split(`/`);return Jo.some(t=>t.id===e)?e:$.some(t=>t.id===e)?`components`:`colour`}function Xo(){let[e,t]=(0,P.useState)(Yo);return(0,P.useEffect)(()=>{let e=()=>t(Yo());return window.addEventListener(`hashchange`,e),()=>window.removeEventListener(`hashchange`,e)},[]),(0,F.jsxs)(x,{value:e,onValueChange:e=>{t(e),history.replaceState(null,``,`#${e}`),window.scrollTo({top:0})},className:`min-h-screen gap-0`,children:[(0,F.jsx)(`header`,{className:`sticky top-0 z-40 border-b bg-background`,children:(0,F.jsxs)(`div`,{className:`mx-auto flex max-w-screen-2xl flex-col gap-3 px-4 pt-5 md:px-8`,children:[(0,F.jsxs)(`div`,{className:`flex flex-wrap items-baseline justify-between gap-2`,children:[(0,F.jsx)(`h1`,{className:`font-heading text-2xl font-semibold tracking-tight`,children:`The Link: style guide`}),(0,F.jsx)(`a`,{href:`./`,className:`text-sm text-muted-foreground hover:text-foreground hover:underline`,children:`Open the prototype`})]}),(0,F.jsx)(C,{variant:`line`,className:`-mb-px flex-wrap justify-start gap-x-1 gap-y-2 pb-1 group-data-horizontal/tabs:h-auto`,children:Jo.map(e=>(0,F.jsx)(d,{value:e.id,className:`flex-none`,children:e.label},e.id))})]})}),Jo.map(e=>(0,F.jsx)(S,{value:e.id,className:`mx-auto w-full min-w-0 max-w-screen-2xl px-4 py-8 md:px-8`,children:(0,F.jsx)(e.Content,{})},e.id))]})}function Zo({id:e,open:t}){let n=$.find(t=>t.id===e);return n?t&&n.Open?(0,F.jsx)(n.Open,{}):(0,F.jsx)(`div`,{className:`p-4`,children:(0,F.jsx)(fo,{entry:n})}):(0,F.jsxs)(`p`,{className:`p-4 text-sm`,children:[`Unknown component: `,e]})}var Qo=new URLSearchParams(location.search),$o=Qo.get(`frame`);(0,Zt.createRoot)(document.getElementById(`root`)).render((0,F.jsx)(P.StrictMode,{children:(0,F.jsx)(b,{children:$o?(0,F.jsx)(Zo,{id:$o,open:Qo.has(`open`)}):(0,F.jsx)(Xo,{})})})),tn();
+`,U=Object.fromEntries(Object.entries(Object.assign({"/src/App.tsx":Sn,"/src/app/navigation.ts":Cn,"/src/app/paths.ts":wn,"/src/app/router.tsx":Tn,"/src/app/screen-crumbs.ts":En,"/src/app/screen-params.ts":Dn,"/src/app/sitemap.ts":On,"/src/app/visit-history.ts":kn,"/src/components/explore/audience-tiles.tsx":An,"/src/components/explore/choice-tiles.tsx":jn,"/src/components/explore/explore-picks.tsx":Mn,"/src/components/explore/explore-sidebar.tsx":Nn,"/src/components/explore/goal-tiles.tsx":Pn,"/src/components/explore/not-interested-menu.tsx":Fn,"/src/components/explore/type-tiles.tsx":In,"/src/components/filters/filter-chips.tsx":Ln,"/src/components/filters/filter-group.tsx":Rn,"/src/components/filters/filters-layout.tsx":zn,"/src/components/find/answer-option.tsx":Bn,"/src/components/find/find-dialogs.tsx":Vn,"/src/components/find/find-prompt.tsx":Hn,"/src/components/find/match-card.tsx":Un,"/src/components/flow/flow-progress.tsx":Wn,"/src/components/flow/flow-question.tsx":Gn,"/src/components/flow/flow-textarea.tsx":Kn,"/src/components/home/currently-using.tsx":qn,"/src/components/home/feedback-highlight.tsx":Jn,"/src/components/home/home-hero.tsx":Yn,"/src/components/home/pending-banner.tsx":Xn,"/src/components/home/picks.tsx":Zn,"/src/components/home/tile-heading.tsx":Qn,"/src/components/home/update-type-filter.tsx":$n,"/src/components/home/updates-feed.tsx":er,"/src/components/layout/app-shell.tsx":tr,"/src/components/layout/back-link.tsx":nr,"/src/components/layout/org-avatar.tsx":rr,"/src/components/layout/page-header.tsx":ir,"/src/components/layout/profile-menu.tsx":ar,"/src/components/layout/screen-links.tsx":or,"/src/components/layout/search-field.tsx":sr,"/src/components/layout/top-nav.tsx":cr,"/src/components/my-resources/list-name-dialog.tsx":lr,"/src/components/my-resources/list-panel.tsx":ur,"/src/components/my-resources/my-lists.tsx":dr,"/src/components/my-resources/my-reviews.tsx":fr,"/src/components/my-resources/rating-summary.tsx":pr,"/src/components/my-resources/saved-resource-actions.tsx":mr,"/src/components/my-resources/saved-resource-card.tsx":hr,"/src/components/my-resources/saved-resources-table.tsx":gr,"/src/components/my-resources/side-menu.tsx":_r,"/src/components/my-resources/status-overview.tsx":vr,"/src/components/my-resources/status-select.tsx":yr,"/src/components/network/network-sidebar.tsx":br,"/src/components/network/org-card.tsx":xr,"/src/components/network/org-result.tsx":Sr,"/src/components/network/organizations-view.tsx":Cr,"/src/components/network/recommended-orgs.tsx":wr,"/src/components/organization/activity-feed.tsx":Tr,"/src/components/organization/link-button.tsx":Er,"/src/components/organization/links-card.tsx":Dr,"/src/components/organization/org-avatar-link.tsx":Or,"/src/components/organization/org-details-card.tsx":kr,"/src/components/organization/org-profile-header.tsx":Ar,"/src/components/organization/org-resources-card.tsx":jr,"/src/components/organization/provider-details-card.tsx":Mr,"/src/components/organization/provider-stats-card.tsx":Nr,"/src/components/resource/about-provider.tsx":Pr,"/src/components/resource/category-icon.tsx":Fr,"/src/components/resource/community-feedback.tsx":Ir,"/src/components/resource/detail-list.tsx":Lr,"/src/components/resource/feedback-entry.tsx":Rr,"/src/components/resource/next-step.tsx":zr,"/src/components/resource/org-stack.tsx":Br,"/src/components/resource/rate-resource.tsx":Vr,"/src/components/resource/resource-card.tsx":Hr,"/src/components/resource/resource-fit.tsx":Ur,"/src/components/resource/resource-icons.ts":Wr,"/src/components/resource/resource-image.tsx":Gr,"/src/components/resource/save-to-list.tsx":Kr,"/src/components/resource/star-rating.tsx":qr,"/src/components/resource/update-entry.tsx":Jr,"/src/components/ui/accordion.tsx":Yr,"/src/components/ui/alert-dialog.tsx":Xr,"/src/components/ui/alert.tsx":Zr,"/src/components/ui/avatar.tsx":Qr,"/src/components/ui/badge.tsx":$r,"/src/components/ui/button.tsx":ei,"/src/components/ui/card.tsx":ti,"/src/components/ui/checkbox.tsx":ni,"/src/components/ui/dialog.tsx":ri,"/src/components/ui/dropdown-menu.tsx":ii,"/src/components/ui/empty.tsx":ai,"/src/components/ui/input-group.tsx":oi,"/src/components/ui/input.tsx":si,"/src/components/ui/item.tsx":ci,"/src/components/ui/label.tsx":li,"/src/components/ui/navigation-menu.tsx":ui,"/src/components/ui/select.tsx":di,"/src/components/ui/separator.tsx":fi,"/src/components/ui/sheet.tsx":pi,"/src/components/ui/sonner.tsx":mi,"/src/components/ui/table.tsx":hi,"/src/components/ui/tabs.tsx":gi,"/src/components/ui/textarea.tsx":_i,"/src/components/ui/tooltip.tsx":vi,"/src/data/csv.ts":yi,"/src/data/seed.ts":bi,"/src/domain/explore.ts":xi,"/src/domain/feedback-flow.ts":Si,"/src/domain/guided-search.ts":Ci,"/src/domain/home.ts":wi,"/src/domain/network.ts":Ti,"/src/domain/selectors.ts":Ei,"/src/domain/types.ts":Di,"/src/domain/workflow.ts":Oi,"/src/lib/format.ts":ki,"/src/lib/toggle.ts":Ai,"/src/lib/utils.ts":ji,"/src/main.tsx":Mi,"/src/pages/explore-page.tsx":Ni,"/src/pages/feedback-page.tsx":Pi,"/src/pages/find-page.tsx":Fi,"/src/pages/home-page.tsx":Ii,"/src/pages/my-resources-page.tsx":Li,"/src/pages/network-page.tsx":Ri,"/src/pages/org-resources-page.tsx":zi,"/src/pages/organization-page.tsx":Bi,"/src/pages/placeholder-page.tsx":Vi,"/src/pages/provider-profile-page.tsx":Hi,"/src/pages/resource-page.tsx":Ui,"/src/pages/resources-page.tsx":Wi,"/src/pages/screen-page.tsx":Gi,"/src/store/demo-store.ts":Ki,"/src/style-guide/color.ts":qi,"/src/style-guide/colour-tab.tsx":Ji,"/src/style-guide/component-demos.tsx":Yi,"/src/style-guide/components-tab.tsx":Xi,"/src/style-guide/forced-states.ts":Zi,"/src/style-guide/layout-tab.tsx":Qi,"/src/style-guide/main.tsx":$i,"/src/style-guide/parts.tsx":ea,"/src/style-guide/resource-cards-tab.tsx":ta,"/src/style-guide/style-guide.tsx":na,"/src/style-guide/typography-tab.tsx":ra,"/src/vite-env.d.ts":ia})).filter(([e])=>!e.startsWith(`/src/style-guide/`)).map(([e,t])=>[e.slice(1),t])),oa=`src/index.css`;function sa(e,t){let n=e.indexOf(`${t} {`);if(n<0)return``;let r=e.indexOf(`{`,n),i=0;for(let t=r;t<e.length;t++)if(e[t]===`{`)i++;else if(e[t]===`}`&&--i===0)return e.slice(r+1,t);return``}function ca(e){return[...e.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(e=>({name:e[1],value:e[2].trim()}))}var la=ca(sa(aa,`:root`)),ua=ca(sa(aa,`@theme inline`)),da=la.filter(e=>/^(oklch|oklab|lab|lch|rgb|hsl|#)/.test(e.value)),fa=aa.includes(`.dark {`),pa=[...la.filter(e=>e.name===`radius`),...ua.filter(e=>e.name.startsWith(`radius-`))],ma=ua.filter(e=>e.name.startsWith(`font-`));function W(e,t,n=0){let r=e.indexOf(`variants: {`,n);if(r<0)return[];let i=e.slice(r).search(RegExp(`\\b${t}:\\s*\\{`));return i<0?[]:ha(e,e.indexOf(`{`,r+i))}function ha(e,t){let n=[],r=0;for(let i=t;i<e.length;i++){let t=e[i];if(t===`"`||t===`'`||t==="`"){let a=i+1;for(;a<e.length&&(e[a]!==t||e[a-1]===`\\`);)a++;r===1&&/^\s*:/.test(e.slice(a+1,a+4))&&n.push(e.slice(i+1,a)),i=a}else if(t===`{`)r++;else if(t===`}`&&--r===0)break;else if(r===1&&/[A-Za-z_$]/.test(t)&&/[{,\s]/.test(e[i-1])){let t=/^([\w$]+)\s*:/.exec(e.slice(i,i+40));t&&(n.push(t[1]),i+=t[1].length-1)}}return n}function G(e){return U[`src/components/ui/${e}.tsx`]??``}function ga(e){return Object.entries(U).filter(([t,n])=>!t.startsWith(`src/components/ui/`)&&n.includes(`@/components/ui/${e}'`)).map(([e])=>e.replace(/^src\//,``)).sort()}function K(e){let t=new Map;for(let n of Object.values(U))for(let r of n.matchAll(e)){let e=r[1]??``;t.set(e,(t.get(e)??0)+1)}return t}var _a=da.map(e=>e.name),va=e=>_a.includes(e),ya=e=>e===`background`?`foreground`:`${e}-foreground`,ba=_a.filter(e=>!e.endsWith(`foreground`)).map(e=>({base:e,foreground:va(ya(e))?ya(e):void 0})),xa=[{title:`Surfaces`,description:`Page, card and popover backgrounds, each with its text colour.`,match:e=>[`background`,`card`,`popover`].includes(e)},{title:`Actions and emphasis`,description:`Buttons, badges, selected and muted areas.`,match:e=>[`primary`,`secondary`,`muted`,`accent`,`destructive`].includes(e)},{title:`Lines and focus`,description:`Borders, input outlines and the focus ring.`,match:e=>[`border`,`input`,`ring`].includes(e)},{title:`Charts`,description:`Defined by the theme. No charts in the prototype yet.`,match:e=>e.startsWith(`chart-`)}],Sa=xa.map(e=>({...e,families:ba.filter(t=>e.match(t.base))})),Ca=ba.filter(e=>!xa.some(t=>t.match(e.base)));Ca.length&&Sa.push({title:`Other`,description:`Tokens not yet placed in a group.`,match:()=>!1,families:Ca});var wa=[...ba.filter(e=>e.foreground).map(e=>({fg:e.foreground,bg:e.base,kind:`text`,note:`Text on ${e.base}`})),{fg:`muted-foreground`,bg:`background`,kind:`text`,note:`Secondary text on the page`},{fg:`muted-foreground`,bg:`card`,kind:`text`,note:`Secondary text in cards`},{fg:`foreground`,bg:`muted`,kind:`text`,note:`Text in muted panels`},{fg:`destructive`,bg:`background`,kind:`text`,note:`Error messages`},{fg:`primary`,bg:`background`,kind:`text`,note:`Links`},{fg:`ring`,bg:`background`,kind:`non-text`,note:`Focus ring (needs 3:1)`},{fg:`input`,bg:`background`,kind:`non-text`,note:`Input outline (needs 3:1 to identify a field)`},{fg:`border`,bg:`background`,kind:`non-text`,note:`Decorative dividers (no minimum)`}].filter(e=>va(e.fg)&&va(e.bg)),Ta=K(/\b(?:bg|text|border|ring|fill|stroke|outline|decoration|from|to|via)-([a-z]+(?:-[a-z0-9]+)*)(?:\/\d+)?\b/g),Ea=e=>Ta.get(e)??0;function Da(e,t){return t===`non-text`?e>=3?{label:`3:1 pass`,pass:!0}:{label:`Under 3:1`,pass:!1}:e>=7?{label:`AAA`,pass:!0}:e>=4.5?{label:`AA`,pass:!0}:e>=3?{label:`AA large only`,pass:!1}:{label:`Fail`,pass:!1}}function Oa(){return L(()=>Object.fromEntries(_a.map(e=>[e,cn(sn(e))])))}function ka(){let e=Oa();return(0,N.jsxs)(`div`,{className:`flex flex-col gap-12`,children:[(0,N.jsxs)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:[`Every colour token in `,(0,N.jsx)(B,{children:oa}),`, read from the stylesheet the prototype loads. Values and contrast ratios are measured live in the browser, so a change to the theme shows here straight away. The theme has no separate primitive palette yet: each token holds its own value.`,fa&&` The stylesheet also defines dark values; the prototype doesn’t use dark mode, so they aren’t shown.`]}),Sa.filter(e=>e.families.length).map(t=>(0,N.jsx)(R,{title:t.title,description:t.description,children:(0,N.jsx)(`div`,{className:`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`,children:t.families.map(t=>(0,N.jsx)(Na,{base:t.base,foreground:t.foreground,rgba:e},t.base))})},t.title)),(0,N.jsx)(R,{title:`Contrast`,description:`WCAG 2 contrast for each text and background pairing, measured from the live tokens. Body text needs 4.5:1 (AA); large text (18px, or 14px bold) and non-text parts like focus rings need 3:1.`,children:(0,N.jsx)(`div`,{className:`overflow-x-auto rounded-xl border`,children:(0,N.jsxs)(`table`,{className:`w-full text-left text-sm`,children:[(0,N.jsx)(`thead`,{className:`bg-muted/50 text-xs text-muted-foreground`,children:(0,N.jsxs)(`tr`,{children:[(0,N.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Sample`}),(0,N.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Foreground`}),(0,N.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Background`}),(0,N.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Used for`}),(0,N.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Ratio`}),(0,N.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Result`})]})}),(0,N.jsx)(`tbody`,{children:wa.map(t=>{let n=e?fn(e[t.fg],e[t.bg]):void 0,r=n===void 0?void 0:Da(n,t.kind);return(0,N.jsxs)(`tr`,{className:`border-t`,children:[(0,N.jsx)(`td`,{className:`px-3 py-2`,children:(0,N.jsx)(Ma,{fg:t.fg,bg:t.bg,kind:t.kind})}),(0,N.jsx)(`td`,{className:`px-3 py-2`,children:(0,N.jsx)(B,{children:t.fg})}),(0,N.jsx)(`td`,{className:`px-3 py-2`,children:(0,N.jsx)(B,{children:t.bg})}),(0,N.jsx)(`td`,{className:`px-3 py-2 text-muted-foreground`,children:t.note}),(0,N.jsxs)(`td`,{className:`px-3 py-2 font-medium tabular-nums`,children:[n?.toFixed(2),`:1`]}),(0,N.jsx)(`td`,{className:`px-3 py-2`,children:r&&(0,N.jsx)(E,{variant:r.pass?`secondary`:`destructive`,className:`whitespace-nowrap`,children:r.label})})]},`${t.fg}/${t.bg}`)})})]})})})]})}var Aa=e=>({background:`var(--${e})`}),ja=e=>({color:`var(--${e})`});function Ma({fg:e,bg:t,kind:n}){return(0,N.jsx)(`div`,{className:`flex h-10 w-24 items-center justify-center rounded-md ring-1 ring-foreground/10`,style:Aa(t),children:n===`non-text`?(0,N.jsx)(`span`,{className:`h-5 w-14 rounded-sm border-2 border-current`,style:ja(e)}):(0,N.jsx)(`span`,{className:`text-base font-medium`,style:ja(e),children:`Aa text`})})}function Na({base:e,foreground:t,rgba:n}){let r=t?[e,t]:[e],i=n&&t?fn(n[t],n[e]):void 0;return(0,N.jsxs)(Ct,{className:`gap-0 py-0`,children:[(0,N.jsx)(`div`,{className:`flex h-24 items-end justify-between border-b p-3`,style:Aa(e),children:t&&(0,N.jsxs)(`span`,{className:`text-sm font-medium`,style:ja(t),children:[`Aa `,i!==void 0&&`${i.toFixed(1)}:1`]})}),(0,N.jsx)(He,{className:`flex flex-col gap-3 py-3`,children:r.map(e=>{let t=da.find(t=>t.name===e).value;return(0,N.jsxs)(`div`,{className:`flex items-start gap-2`,children:[(0,N.jsx)(`span`,{className:`mt-0.5 size-4 shrink-0 rounded-sm ring-1 ring-foreground/10`,style:Aa(e)}),(0,N.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-0.5`,children:[(0,N.jsxs)(`span`,{className:`text-sm font-medium`,children:[`--`,e]}),(0,N.jsx)(`span`,{className:`font-mono text-xs text-muted-foreground`,children:n?ln(n[e]):`…`}),(0,N.jsx)(`span`,{className:`font-mono text-xs break-all text-muted-foreground`,children:t}),(0,N.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[`Classes: `,(0,N.jsxs)(B,{children:[`bg-`,e]}),` `,(0,N.jsxs)(B,{children:[`text-`,e]}),` · used `,Ea(e),`×`]})]})]},e)})})]})}function Pa(e,t){let n=RegExp(`${t}\\?:\\s*([^\\n]+)`).exec(G(e));return n?[...n[1].matchAll(/"([\w-]+)"/g)].map(e=>e[1]):[]}function q({title:e,children:t}){return(0,N.jsxs)(`div`,{className:`flex flex-col gap-3`,children:[(0,N.jsx)(z,{children:e}),(0,N.jsx)(`div`,{className:`min-w-0 rounded-xl border p-4`,children:t})]})}var J=()=>{},Y=e=>e.preventDefault(),Fa=W(G(`button`),`variant`),Ia=W(G(`button`),`size`);function La(){return(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(q,{title:`Variants × sizes`,children:(0,N.jsx)(bn,{rows:Fa,columns:Ia,render:(e,t)=>(0,N.jsx)(T,{variant:e,size:t,"aria-label":t.startsWith(`icon`)?`Add`:void 0,children:t.startsWith(`icon`)?(0,N.jsx)(St,{}):`Button`})})}),(0,N.jsx)(q,{title:`With an icon`,children:(0,N.jsx)(`div`,{className:`flex flex-wrap gap-3`,children:Fa.map(e=>(0,N.jsxs)(T,{variant:e,children:[(0,N.jsx)(qe,{"data-icon":`inline-start`}),` Save to list`]},e))})}),(0,N.jsx)(q,{title:`States`,children:(0,N.jsx)(V,{rows:Fa,states:[`live`,`default`,`hover`,`focus`,`pressed`,`disabled`],render:(e,{disabled:t})=>(0,N.jsx)(T,{variant:e,disabled:t,children:`Button`})})})]})}var Ra=W(G(`badge`),`variant`);function za(){return(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(q,{title:`Variants`,children:(0,N.jsx)(bn,{rows:[`badge`],columns:Ra,render:(e,t)=>(0,N.jsx)(E,{variant:t,children:`Housing`})})}),(0,N.jsx)(q,{title:`States (only when the badge is a link)`,children:(0,N.jsx)(V,{rows:Ra,states:[`live`,`default`,`hover`,`focus`],render:e=>(0,N.jsx)(E,{asChild:!0,variant:e,children:(0,N.jsx)(`a`,{href:`#badge`,onClick:Y,children:`Housing`})})})})]})}var Ba=Pa(`avatar`,`size`);function Va(){return(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(q,{title:`Sizes (initials fallback; no logo image)`,children:(0,N.jsx)(`div`,{className:`flex items-end gap-6`,children:Ba.map(e=>(0,N.jsx)(H,{label:e,children:(0,N.jsx)(j,{size:e,children:(0,N.jsx)(C,{children:`PU`})})},e))})}),(0,N.jsx)(q,{title:`Organizations (as the app styles them: square corners)`,children:(0,N.jsxs)(`div`,{className:`flex items-end gap-6`,children:[(0,N.jsx)(H,{label:`rounded-md`,children:(0,N.jsx)(j,{className:`size-10 rounded-md after:rounded-md`,children:(0,N.jsx)(C,{className:`rounded-md text-xs`,children:`PU`})})}),(0,N.jsx)(H,{label:`AvatarGroup + count`,children:(0,N.jsxs)(l,{children:[[`PU`,`NW`,`HF`].map(e=>(0,N.jsx)(j,{className:`size-9 rounded-md after:rounded-md`,children:(0,N.jsx)(C,{className:`rounded-md text-xs`,children:e})},e)),(0,N.jsx)(s,{className:`size-9 rounded-md text-xs`,children:`+6`})]})})]})})]})}var Ha=Pa(`card`,`size`);function Ua(){return(0,N.jsx)(q,{title:`Sizes`,children:(0,N.jsx)(`div`,{className:`grid gap-4 md:grid-cols-2`,children:Ha.map(e=>(0,N.jsx)(H,{label:`size="${e}"`,children:(0,N.jsxs)(Ct,{size:e,className:`w-full`,children:[(0,N.jsxs)(Je,{children:[(0,N.jsx)(Ge,{children:`Organization details`}),(0,N.jsx)(ut,{children:`Who they serve and how to reach them.`}),(0,N.jsx)(Le,{children:(0,N.jsx)(T,{variant:`outline`,size:`sm`,children:`Edit`})})]}),(0,N.jsx)(He,{children:`Card content: detail lists, rows and text.`}),(0,N.jsx)(at,{children:(0,N.jsx)(T,{size:`sm`,children:`Save`})})]})},e))})})}var Wa=W(G(`tabs`),`variant`);function Ga(){return(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(q,{title:`Variants`,children:(0,N.jsx)(`div`,{className:`grid gap-6 md:grid-cols-2`,children:Wa.map(e=>(0,N.jsx)(H,{label:e,children:(0,N.jsxs)(Xe,{defaultValue:`about`,children:[(0,N.jsxs)(y,{variant:e,children:[(0,N.jsx)(x,{value:`about`,children:`About`}),(0,N.jsx)(x,{value:`feedback`,children:`Feedback`}),(0,N.jsx)(x,{value:`updates`,children:`Updates`})]}),(0,N.jsx)(v,{value:`about`,className:`pt-2 text-sm text-muted-foreground`,children:`About this resource…`}),(0,N.jsx)(v,{value:`feedback`,className:`pt-2 text-sm text-muted-foreground`,children:`Feedback…`}),(0,N.jsx)(v,{value:`updates`,className:`pt-2 text-sm text-muted-foreground`,children:`Updates…`})]})},e))})}),(0,N.jsx)(q,{title:`Trigger states`,children:(0,N.jsx)(V,{rows:Wa,states:[`default`,`hover`,`focus`,`selected`,`disabled`],render:(e,{selected:t,disabled:n})=>(0,N.jsx)(Xe,{value:t?`tab`:`other`,children:(0,N.jsx)(y,{variant:e,children:(0,N.jsx)(x,{value:`tab`,disabled:n,children:`Feedback`})})})})})]})}var Ka=W(G(`item`),`variant`),qa=W(G(`item`),`size`);function Ja({variant:e,size:t,link:n}){let r=(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(Be,{variant:`icon`,children:(0,N.jsx)(qe,{})}),(0,N.jsxs)($e,{children:[(0,N.jsx)(lt,{children:`Saved Local Campaign Coaching`}),(0,N.jsx)(xt,{children:`Oct 6, 2026 · Language access list`})]}),(0,N.jsx)(Fe,{children:(0,N.jsx)(Ve,{className:`size-4 text-muted-foreground`})})]});return n?(0,N.jsx)(gt,{variant:e,size:t,asChild:!0,children:(0,N.jsx)(`a`,{href:`#item`,onClick:Y,children:r})}):(0,N.jsx)(gt,{variant:e,size:t,children:r})}function Ya(){return(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(q,{title:`Variants × sizes`,children:(0,N.jsx)(`div`,{className:`grid gap-4 lg:grid-cols-3`,children:Ka.flatMap(e=>qa.map(t=>(0,N.jsx)(H,{label:`${e} · ${t}`,children:(0,N.jsx)(Ja,{variant:e,size:t})},`${e}-${t}`)))})}),(0,N.jsx)(q,{title:`States (rows that are links)`,children:(0,N.jsx)(V,{rows:[`outline`],states:[`live`,`default`,`hover`,`focus`],render:e=>(0,N.jsx)(`div`,{className:`w-80`,children:(0,N.jsx)(Ja,{variant:e,link:!0})})})})]})}function Xa(){return(0,N.jsx)(q,{title:`As used in the app (dashed border, icon)`,children:(0,N.jsx)(u,{className:`border border-dashed`,children:(0,N.jsxs)(he,{children:[(0,N.jsx)(Nt,{variant:`icon`,children:(0,N.jsx)(It,{})}),(0,N.jsx)(r,{children:`No feedback yet`}),(0,N.jsx)(se,{children:`When organizations share feedback on this resource, it shows here.`})]})})})}var Za=[`live`,`default`,`filled`,`hover`,`focus`,`disabled`,`error`];function Qa(){return(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(q,{title:`With a label`,children:(0,N.jsxs)(`div`,{className:`flex max-w-sm flex-col gap-2`,children:[(0,N.jsx)(w,{htmlFor:`sg-list-name`,children:`List name`}),(0,N.jsx)(S,{id:`sg-list-name`,placeholder:`e.g. Language access`})]})}),(0,N.jsx)(q,{title:`States`,children:(0,N.jsx)(V,{rows:[`input`],states:[...Za],render:(e,{disabled:t,invalid:n,filled:r})=>(0,N.jsx)(S,{className:`w-48`,"aria-label":`List name`,placeholder:`List name`,defaultValue:r?`Language access`:void 0,disabled:t,"aria-invalid":n||void 0})})})]})}function $a(){return(0,N.jsx)(q,{title:`States (the search field in the top bar)`,children:(0,N.jsx)(V,{rows:[`search`],states:[...Za],render:(e,{disabled:t,invalid:n,filled:r})=>(0,N.jsxs)(Dt,{className:`w-56`,"data-disabled":t||void 0,children:[(0,N.jsx)(Mt,{children:(0,N.jsx)(et,{"aria-hidden":!0})}),(0,N.jsx)(Pe,{type:`search`,placeholder:`Search`,"aria-label":`Search`,defaultValue:r?`housing`:void 0,disabled:t,"aria-invalid":n||void 0})]})})})}var eo=Pa(`select`,`size`),to=Object.values(je);function no({size:e,disabled:t,invalid:n,open:r}){return(0,N.jsxs)(ze,{defaultValue:`Want to use`,disabled:t,open:r,onOpenChange:r?J:void 0,children:[(0,N.jsx)(ht,{size:e,"aria-label":`Status`,"aria-invalid":n||void 0,className:`w-44`,children:(0,N.jsx)(Ye,{})}),(0,N.jsx)(bt,{children:to.map(e=>(0,N.jsx)(ct,{value:e,children:e},e))})]})}function ro(){return(0,N.jsx)(q,{title:`Sizes and states (the status picker under Save to list)`,children:(0,N.jsx)(V,{rows:eo,states:[`live`,`default`,`hover`,`focus`,`disabled`,`error`],render:(e,{disabled:t,invalid:n})=>(0,N.jsx)(no,{size:e,disabled:t,invalid:n})})})}function io(){return(0,N.jsx)(q,{title:`Default`,children:(0,N.jsxs)(`div`,{className:`flex max-w-sm flex-col gap-2`,children:[(0,N.jsx)(w,{htmlFor:`sg-label`,children:`Organization name`}),(0,N.jsx)(S,{id:`sg-label`,placeholder:`Promotoras Unidas of Merced`})]})})}function ao({open:e}){return(0,N.jsxs)(xe,{open:e,onOpenChange:e?J:void 0,children:[(0,N.jsx)(Oe,{asChild:!0,children:(0,N.jsx)(T,{variant:`outline`,children:`New list…`})}),(0,N.jsxs)(ie,{children:[(0,N.jsxs)(Te,{children:[(0,N.jsx)(Ce,{children:`New list`}),(0,N.jsx)(dt,{children:`The resource is saved to the new list.`})]}),(0,N.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,N.jsx)(w,{htmlFor:`sg-new-list`,children:`List name`}),(0,N.jsx)(S,{id:`sg-new-list`,placeholder:`e.g. Language access`})]}),(0,N.jsxs)(ne,{children:[(0,N.jsx)(m,{asChild:!0,children:(0,N.jsx)(T,{variant:`outline`,children:`Cancel`})}),(0,N.jsx)(T,{children:`Create list`})]})]})]})}function oo({open:e}){return(0,N.jsxs)(ue,{open:e,onOpenChange:e?J:void 0,modal:!e,children:[(0,N.jsx)(Pt,{asChild:!0,children:(0,N.jsxs)(T,{children:[(0,N.jsx)(qe,{"data-icon":`inline-start`}),` Save to list`]})}),(0,N.jsxs)(n,{align:`start`,className:`w-56`,children:[(0,N.jsx)(ce,{children:`Save to`}),(0,N.jsxs)(le,{value:`lst-1`,children:[(0,N.jsx)(fe,{value:`lst-1`,children:`Language access`}),(0,N.jsx)(fe,{value:`lst-2`,"data-force":e?`focus`:void 0,children:`Youth programs`}),(0,N.jsx)(fe,{value:`lst-3`,disabled:!0,children:`Archived list`})]}),(0,N.jsx)(p,{}),(0,N.jsxs)(Ze,{children:[(0,N.jsx)(St,{}),` New list…`]}),(0,N.jsxs)(Ze,{variant:`destructive`,children:[(0,N.jsx)(_t,{}),` Remove from My Resources`]})]})]})}function so({open:e}){return(0,N.jsxs)(i,{open:e,onOpenChange:e?J:void 0,children:[(0,N.jsx)(h,{asChild:!0,children:(0,N.jsx)(T,{variant:`ghost`,size:`icon`,"aria-label":`Menu`,children:(0,N.jsx)(Ie,{})})}),(0,N.jsxs)(be,{side:`right`,children:[(0,N.jsxs)(ve,{children:[(0,N.jsx)(Se,{children:`Menu`}),(0,N.jsx)(g,{children:`Every section of the prototype.`})]}),(0,N.jsx)(`nav`,{className:`flex flex-col gap-1 px-4 text-sm`,children:[`Home`,`Explore`,`My Resources`,`My Network`].map(e=>(0,N.jsx)(`a`,{href:`#sheet`,onClick:Y,className:`rounded-md px-2 py-1.5 hover:bg-muted`,children:e},e))})]})]})}function co({active:e=`Explore`}){return(0,N.jsx)(oe,{viewport:!1,"aria-label":`Example navigation`,children:(0,N.jsx)(De,{className:`gap-1`,children:[`Home`,`Explore`,`My Resources`].map(t=>(0,N.jsx)(pt,{children:(0,N.jsx)(re,{href:`#nav`,onClick:Y,active:t===e,children:t})},t))})})}function lo(){return(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(q,{title:`Default styling (the top bar adds an underline for the active link)`,children:(0,N.jsx)(co,{})}),(0,N.jsx)(q,{title:`Link states`,children:(0,N.jsx)(V,{rows:[`link`],states:[`live`,`default`,`hover`,`focus`,`selected`],render:(e,{selected:t})=>(0,N.jsx)(oe,{viewport:!1,"aria-label":`Example`,children:(0,N.jsx)(De,{children:(0,N.jsx)(pt,{children:(0,N.jsx)(re,{href:`#nav`,onClick:Y,active:t,children:`Explore`})})})})})})]})}function uo(){return(0,N.jsx)(q,{title:`Orientations`,children:(0,N.jsxs)(`div`,{className:`flex max-w-sm flex-col gap-3 text-sm`,children:[(0,N.jsx)(`span`,{children:`Feedback from Promotoras Unidas`}),(0,N.jsx)(nt,{}),(0,N.jsxs)(`div`,{className:`flex h-5 items-center gap-3`,children:[(0,N.jsx)(`span`,{children:`4 links`}),(0,N.jsx)(nt,{orientation:`vertical`}),(0,N.jsx)(`span`,{children:`1 in common`})]})]})})}function fo({open:e}){return(0,N.jsxs)(ae,{open:e,children:[(0,N.jsx)(Ee,{asChild:!0,children:(0,N.jsx)(j,{className:`size-9 rounded-md after:rounded-md`,children:(0,N.jsx)(C,{className:`rounded-md text-xs`,children:`PU`})})}),(0,N.jsx)(ft,{children:`Promotoras Unidas of Merced`})]})}function po(){return(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(q,{title:`Status groups on a list (several can be open)`,children:(0,N.jsxs)(o,{type:`multiple`,defaultValue:[`want`],className:`max-w-xl`,children:[(0,N.jsxs)(Qe,{value:`want`,children:[(0,N.jsx)(t,{children:`Want to use (3)`}),(0,N.jsx)(b,{children:`The list's resources with this status.`})]}),(0,N.jsxs)(Qe,{value:`using`,children:[(0,N.jsx)(t,{children:`Currently using (1)`}),(0,N.jsx)(b,{children:`The list's resources with this status.`})]}),(0,N.jsxs)(Qe,{value:`stopped`,children:[(0,N.jsx)(t,{disabled:!0,children:`Did not finish (0)`}),(0,N.jsx)(b,{})]})]})}),(0,N.jsx)(q,{title:`Trigger states`,children:(0,N.jsx)(V,{rows:[`trigger`],states:[`default`,`hover`,`focus`,`disabled`],render:(e,{disabled:n})=>(0,N.jsx)(o,{type:`single`,collapsible:!0,className:`w-56`,children:(0,N.jsxs)(Qe,{value:`a`,children:[(0,N.jsx)(t,{disabled:n,children:`Completed use (7)`}),(0,N.jsx)(b,{})]})})})})]})}function mo(){return(0,N.jsx)(q,{title:`Default (rows highlight on hover)`,children:(0,N.jsxs)(vt,{children:[(0,N.jsx)(Ae,{children:(0,N.jsxs)(k,{children:[(0,N.jsx)(D,{children:`Name`}),(0,N.jsx)(D,{children:`Provider`}),(0,N.jsx)(D,{children:`Category`})]})}),(0,N.jsx)(ot,{children:[[`Talking About Vaccines in Rural Communities`,`Rural Health Message Center`,`Education`],[`Local Campaign Coaching`,`Rural Health Message Center`,`Consultation`],[`Plain Language Medication Guides`,`Plain Words Health Studio`,`Materials`]].map(([e,t,n])=>(0,N.jsxs)(k,{children:[(0,N.jsx)(A,{className:`font-medium`,children:e}),(0,N.jsx)(A,{className:`text-muted-foreground`,children:t}),(0,N.jsx)(A,{children:n})]},e))})]})})}function ho({open:e}){return(0,N.jsxs)(wt,{open:e,onOpenChange:e?J:void 0,children:[(0,N.jsx)(c,{asChild:!0,children:(0,N.jsxs)(T,{variant:`destructive`,children:[(0,N.jsx)(_t,{"data-icon":`inline-start`}),` Delete list`]})}),(0,N.jsxs)(At,{children:[(0,N.jsxs)(Ot,{children:[(0,N.jsx)(_e,{children:`Delete “Language access”?`}),(0,N.jsx)(ge,{children:`Its 4 resources will be removed from My Resources. Your usage history and feedback are kept.`})]}),(0,N.jsxs)(a,{children:[(0,N.jsx)(Ne,{children:`Cancel`}),(0,N.jsx)(jt,{variant:`destructive`,children:`Delete list`})]})]})]})}function X({hint:e,children:t}){return(0,N.jsx)(q,{title:`Live (try it)`,children:(0,N.jsxs)(`div`,{className:`flex items-center gap-3`,children:[t,(0,N.jsx)(`span`,{className:`text-sm text-muted-foreground`,children:e})]})})}var go=e=>(0,N.jsx)(`div`,{className:`flex justify-center p-8`,children:e}),_o=e=>(0,N.jsx)(`div`,{className:`p-4`,children:e}),Z=[{id:`accordion`,name:`Accordion`,file:`accordion`,usage:`Sections that open and close in place, like the status groups on a list in My Resources. Empty groups are disabled.`,Demo:po},{id:`table`,name:`Table`,file:`table`,usage:`Rows of resources with several columns to compare. On phones, the app shows the same rows stacked instead.`,Demo:mo},{id:`alert-dialog`,name:`Alert dialog`,file:`alert-dialog`,usage:`Confirming something that can’t be undone, like deleting a list. Say what will happen in plain words.`,Demo:()=>(0,N.jsx)(X,{hint:`Opens the confirmation.`,children:(0,N.jsx)(ho,{})}),Open:()=>go((0,N.jsx)(ho,{open:!0})),openHeight:340},{id:`button`,name:`Button`,file:`button`,usage:`Any action. Use the default (filled) variant for the one main action in a view, outline or secondary for others, ghost for actions in a toolbar or bar, link for inline text actions, destructive for removing things.`,Demo:La},{id:`badge`,name:`Badge (chip)`,file:`badge`,usage:`Short labels: a resource’s category and tags, an organization type, a status. Not for actions; use a button.`,Demo:za},{id:`input`,name:`Input`,file:`input`,usage:`Single-line text, always with a visible label. Error state comes from aria-invalid on the field.`,Demo:Qa},{id:`input-group`,name:`Input group`,file:`input-group`,usage:`An input with an icon or button attached. Used for the search field in the top bar.`,Demo:$a},{id:`select`,name:`Select`,file:`select`,usage:`Picking one value from a short fixed list, like a saved resource’s status.`,Demo:ro,Open:()=>_o((0,N.jsx)(no,{open:!0})),openHeight:260},{id:`label`,name:`Label`,file:`label`,usage:`The visible name of a form field, linked to it with htmlFor.`,Demo:io},{id:`card`,name:`Card`,file:`card`,usage:`Groups related content into a block: page sections, profile panels, resource cards.`,Demo:Ua},{id:`item`,name:`Item (list row)`,file:`item`,usage:`A row in a list: activity, screen links. Make it a link (asChild) when the whole row opens something.`,Demo:Ya},{id:`avatar`,name:`Avatar`,file:`avatar`,usage:`An organization’s logo, falling back to its initials. Organizations use square corners; groups overlap with a +N count.`,Demo:Va},{id:`tabs`,name:`Tabs`,file:`tabs`,usage:`Switching between views of the same thing. The app uses the line variant on resource and profile pages.`,Demo:Ga},{id:`navigation-menu`,name:`Navigation menu`,file:`navigation-menu`,usage:`The top bar’s links on desktop. The current section is marked active.`,Demo:lo},{id:`dropdown-menu`,name:`Dropdown menu`,file:`dropdown-menu`,usage:`A short list of actions or choices from a button: Save to list, the Profile menu, Unlink.`,Demo:()=>(0,N.jsx)(X,{hint:`Opens the menu.`,children:(0,N.jsx)(oo,{})}),Open:()=>_o((0,N.jsx)(oo,{open:!0})),openHeight:300},{id:`dialog`,name:`Dialog (modal)`,file:`dialog`,usage:`A focused task that needs input before going back, such as naming a new list. Keep them rare.`,Demo:()=>(0,N.jsx)(X,{hint:`Opens the dialog.`,children:(0,N.jsx)(ao,{})}),Open:()=>go((0,N.jsx)(ao,{open:!0})),openHeight:380},{id:`sheet`,name:`Sheet`,file:`sheet`,usage:`A panel that slides in from the edge. The app uses it for the menu on phones and tablets.`,Demo:()=>(0,N.jsx)(X,{hint:`Opens the sheet.`,children:(0,N.jsx)(so,{})}),Open:()=>_o((0,N.jsx)(so,{open:!0})),openHeight:380},{id:`tooltip`,name:`Tooltip`,file:`tooltip`,usage:`The full name behind an avatar or icon, on hover or keyboard focus. Never the only place for important information.`,Demo:()=>(0,N.jsx)(X,{hint:`Hover or tab to the avatar.`,children:(0,N.jsx)(fo,{})}),Open:()=>go((0,N.jsx)(fo,{open:!0})),openHeight:140},{id:`empty`,name:`Empty state`,file:`empty`,usage:`When a list or tab has nothing in it yet: say what will appear and, if possible, how to get there.`,Demo:Xa},{id:`separator`,name:`Separator`,file:`separator`,usage:`A thin line between groups of content.`,Demo:uo}].sort((e,t)=>e.name.localeCompare(t.name)),vo=(e,t=!1)=>`style-guide.html?frame=${e}${t?`&open`:``}`,yo=Object.keys(U).filter(e=>/^src\/components\/ui\/[\w-]+\.tsx$/.test(e)).map(e=>e.slice(18,-4)).filter(e=>!Z.some(t=>t.file===e)||!ga(e).length);function bo({entry:e}){return(0,N.jsxs)(`div`,{className:`flex flex-col gap-8`,children:[(0,N.jsx)(e.Demo,{}),e.Open&&(0,N.jsxs)(`div`,{className:`flex flex-col gap-3`,children:[(0,N.jsx)(z,{children:`Open`}),(0,N.jsx)(hn,{src:vo(e.id,!0),height:e.openHeight})]})]})}function xo({entry:e}){let[t,n]=(0,M.useState)(`web`),r=(0,M.useRef)(null),i=ga(e.file);return(0,N.jsxs)(`section`,{id:e.id,className:`flex scroll-mt-28 flex-col gap-6 border-t pt-16 first:border-t-0 first:pt-0`,children:[(0,N.jsxs)(`div`,{className:`flex flex-col gap-4 md:flex-row md:items-start md:justify-between`,children:[(0,N.jsxs)(`div`,{className:`flex max-w-3xl flex-col gap-2`,children:[(0,N.jsx)(`h1`,{className:`font-heading text-2xl font-semibold tracking-tight`,children:e.name}),(0,N.jsx)(`p`,{className:`text-sm`,children:e.usage}),(0,N.jsxs)(`p`,{className:`text-xs text-muted-foreground`,children:[(0,N.jsxs)(B,{children:[`@/components/ui/`,e.file]}),` · used in `,i.length?i.join(`, `):`no app screens`]})]}),(0,N.jsx)(Xe,{value:t,onValueChange:n,children:(0,N.jsxs)(y,{"aria-label":`${e.name} preview size`,children:[(0,N.jsx)(x,{value:`web`,children:`Web`}),(0,N.jsx)(x,{value:`mobile`,children:`Mobile (375)`})]})})]}),t===`web`?(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(`div`,{ref:r,children:(0,N.jsx)(bo,{entry:e})}),(0,N.jsx)(xn,{target:r})]}):(0,N.jsx)(mn,{src:vo(e.id)})]})}function So(){return(0,N.jsxs)(`div`,{className:`grid gap-10 lg:grid-cols-12`,children:[(0,N.jsx)(`nav`,{"aria-label":`Components`,className:`lg:col-span-3 xl:col-span-2`,children:(0,N.jsx)(`ul`,{className:`flex flex-wrap gap-x-4 gap-y-1 text-sm lg:sticky lg:top-32 lg:flex-col`,children:Z.map(e=>(0,N.jsx)(`li`,{children:(0,N.jsx)(`a`,{href:`#${e.id}`,className:`text-muted-foreground hover:text-foreground hover:underline`,children:e.name})},e.id))})}),(0,N.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-16 lg:col-span-9 xl:col-span-10`,children:[(0,N.jsxs)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:[`The shadcn components the prototype uses, rendered from the real code. “Live” cells respond to the pointer and keyboard; the other state cells are frozen so you can compare them. Mobile renders the component in a 375px frame, where the app’s phone breakpoints apply.`,yo.length>0&&(0,N.jsxs)(N.Fragment,{children:[` `,`In the codebase but not used by any screen, so not shown: `,yo.map(e=>e).join(`, `),`.`]})]}),Z.map(e=>(0,N.jsx)(xo,{entry:e},e.id))]})]})}var Co=K(/(?<![\w-])-?(?:gap(?:-[xy])?|space-[xy]|[pm][xytblrse]?|inset(?:-[xy])?|top|left|right|bottom)-(\d+(?:\.5)?)\b/g),wo=[...Co.keys()].map(Number).sort((e,t)=>e-t),To=K(/\brounded(?:-[tblrse]{1,2})?-(none|xs|sm|md|lg|xl|2xl|3xl|4xl|full)\b/g),Eo=Object.values(U).reduce((e,t)=>e+(t.match(/\brounded\b(?!-)/g)?.length??0),0),Do=K(/\bshadow(-(?:2xs|xs|sm|md|lg|xl|2xl))?\b(?![-/])/g),Oo=[`shadow-xs`,`shadow-sm`,`shadow`,`shadow-md`,`shadow-lg`,`shadow-xl`],ko=e=>Do.get(e.replace(`shadow`,``))??0,Ao=Oo.filter(e=>ko(e)>0),jo=e=>e===`none`?`none`:e.split(/,(?![^(]*\))/).map(e=>e.trim()).filter(e=>!/^rgba\(0, 0, 0, 0\)|0px 0px 0px 0px$/.test(e)).join(`, `)||`none`,Mo=[{prefix:`sm`,min:640,note:`Large phones: two-column grids start`},{prefix:`md`,min:768,note:`Tablet: the top bar shows search; profile pages go to two columns`},{prefix:`lg`,min:1024,note:`Desktop: full navigation, three-column profile pages`},{prefix:`xl`,min:1280,note:`Wide desktop`}],No=K(/\b(sm|md|lg|xl|2xl):/g),Po=e=>({width:`calc(var(--spacing) * ${e})`}),Fo=e=>({borderRadius:e}),Io=e=>`${Math.round(parseFloat(e)*100)/100}px`;function Lo(){let e=L(()=>getComputedStyle(document.documentElement).getPropertyValue(`--spacing`).trim()),t=L(()=>{let e=document.createElement(`div`);e.style.width=`var(--spacing)`,document.body.appendChild(e);let t=getComputedStyle(e).width;return e.remove(),parseFloat(t)});return(0,N.jsxs)(`div`,{className:`flex flex-col gap-12`,children:[(0,N.jsx)(R,{title:`Spacing`,description:(0,N.jsxs)(N.Fragment,{children:[`Tailwind spacing: every step is a multiple of `,(0,N.jsx)(B,{children:`--spacing`}),` (`,e||`…`,t?` = ${t}px`:``,`), so `,(0,N.jsx)(B,{children:`gap-4`}),` is 4 × `,t??`…`,`px. These are the steps the app uses in padding, margins and gaps, with how often each appears.`]}),children:(0,N.jsx)(`div`,{className:`flex flex-col gap-2`,children:wo.map(e=>(0,N.jsxs)(`div`,{className:`grid grid-cols-12 items-center gap-3`,children:[(0,N.jsx)(`span`,{className:`col-span-3 flex gap-2 sm:col-span-2`,children:(0,N.jsx)(B,{children:e})}),(0,N.jsx)(`span`,{className:`col-span-2 font-mono text-xs text-muted-foreground sm:col-span-1`,children:t?`${e*t}px`:``}),(0,N.jsx)(`div`,{className:`col-span-5 sm:col-span-7`,children:(0,N.jsx)(`div`,{className:`h-3 rounded-sm bg-primary`,style:Po(e)})}),(0,N.jsxs)(`span`,{className:`col-span-2 text-right text-xs text-muted-foreground`,children:[`used `,Co.get(String(e)),`×`]})]},e))})}),(0,N.jsx)(R,{title:`Breakpoints`,description:`Where the layout changes. The app is built phone-first: unprefixed classes apply to phones, prefixed ones from that width up.`,children:(0,N.jsx)(`div`,{className:`overflow-x-auto rounded-xl border`,children:(0,N.jsxs)(`table`,{className:`w-full text-left text-sm`,children:[(0,N.jsx)(`thead`,{className:`bg-muted/50 text-xs text-muted-foreground`,children:(0,N.jsxs)(`tr`,{children:[(0,N.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Prefix`}),(0,N.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`From`}),(0,N.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`In the prototype`}),(0,N.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`Uses`})]})}),(0,N.jsx)(`tbody`,{children:Mo.map(e=>(0,N.jsxs)(`tr`,{className:`border-t`,children:[(0,N.jsx)(`td`,{className:`px-3 py-2`,children:(0,N.jsxs)(B,{children:[e.prefix,`:`]})}),(0,N.jsxs)(`td`,{className:`px-3 py-2 tabular-nums`,children:[e.min,`px`]}),(0,N.jsx)(`td`,{className:`px-3 py-2 text-muted-foreground`,children:e.note}),(0,N.jsx)(`td`,{className:`px-3 py-2 tabular-nums`,children:No.get(e.prefix)??0})]},e.prefix))})]})})}),(0,N.jsx)(R,{title:`Radius`,description:(0,N.jsxs)(N.Fragment,{children:[`Radius tokens from the stylesheet. All are calculated from `,(0,N.jsx)(B,{children:`--radius`}),`, so changing that one value rounds everything in step. Plain `,(0,N.jsx)(B,{children:`rounded`}),` is used `,Eo,`×.`]}),children:(0,N.jsxs)(`div`,{className:`grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-8`,children:[pa.map(e=>(0,N.jsx)(Ro,{name:e.name,expression:e.value},e.name)),To.has(`full`)&&(0,N.jsx)(Ro,{name:`full`,expression:`9999px`})]})}),(0,N.jsx)(R,{title:`Elevation`,description:`The prototype is mostly flat. Cards use a 1px ring instead of a shadow; shadows are kept for things that float above the page: menus, popovers, dialogs and sheets.`,children:(0,N.jsxs)(`div`,{className:`grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5`,children:[(0,N.jsx)(zo,{className:`shadow-tile`,label:`shadow-tile`,note:`Cards (Card): white tiles on the light page background`}),Ao.map(e=>(0,N.jsx)(zo,{className:e,label:e,note:`used ${ko(e)}×`},e))]})})]})}function Ro({name:e,expression:t}){let n=(0,M.useRef)(null),r=L(()=>n.current?Io(getComputedStyle(n.current).borderTopLeftRadius):void 0),i=e.startsWith(`radius-`)?To.get(e.slice(7)):void 0;return(0,N.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,N.jsx)(`div`,{ref:n,className:`aspect-square w-full border-2 border-primary bg-muted`,style:Fo(e===`full`?`9999px`:t)}),(0,N.jsx)(`span`,{className:`text-sm font-medium`,children:e===`full`?`rounded-full`:`--${e}`}),(0,N.jsx)(`span`,{className:`font-mono text-xs text-muted-foreground`,children:r}),(0,N.jsx)(`span`,{className:`font-mono text-xs break-words text-muted-foreground`,children:t}),e.startsWith(`radius-`)&&(0,N.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[(0,N.jsxs)(B,{children:[`rounded-`,e.slice(7)]}),` · used `,i??0,`×`]})]})}function zo({className:e,label:t,note:n}){let r=(0,M.useRef)(null),i=L(()=>r.current?jo(getComputedStyle(r.current).boxShadow):void 0);return(0,N.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,N.jsx)(`div`,{ref:r,className:`h-24 rounded-xl bg-card ${e}`}),(0,N.jsx)(B,{className:`w-fit`,children:t}),(0,N.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:n}),(0,N.jsx)(`span`,{className:`font-mono text-xs break-words text-muted-foreground`,children:i})]})}function Bo({className:e,...t}){return(0,N.jsx)(Kt,{"data-slot":`checkbox`,className:O(`peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input transition-colors outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary`,e),...t,children:(0,N.jsx)(Jt,{"data-slot":`checkbox-indicator`,className:`grid place-content-center text-current transition-none [&>svg]:size-3.5`,children:(0,N.jsx)(it,{})})})}function Q({title:e,description:t,options:n,width:r,widths:i,children:a}){let[o,s]=(0,M.useState)(()=>Object.fromEntries(n.map(e=>[e.key,e.on]))),c=(e,t)=>s(n=>({...n,...Object.fromEntries((e.excludes??[]).map(e=>[e,!1])),[e.key]:t})),l=t=>`${e}-${t}`.replace(/\W+/g,`-`);return(0,N.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-3`,children:[(0,N.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,N.jsx)(z,{children:e}),(0,N.jsx)(`p`,{className:`max-w-3xl text-sm text-muted-foreground`,children:t})]}),(0,N.jsxs)(`div`,{className:`grid min-w-0 grid-cols-1 gap-4 rounded-xl border bg-surface p-4 lg:grid-cols-4`,children:[(0,N.jsxs)(`fieldset`,{className:`flex flex-col gap-3 lg:col-span-1`,children:[(0,N.jsx)(`legend`,{className:`mb-3 text-sm font-semibold`,children:`Parts`}),n.map(e=>(0,N.jsxs)(`div`,{className:`flex items-center gap-2`,children:[(0,N.jsx)(Bo,{id:l(e.key),checked:o[e.key],onCheckedChange:t=>c(e,t===!0)}),(0,N.jsxs)(w,{htmlFor:l(e.key),className:`font-normal`,children:[e.label,` `,(0,N.jsx)(B,{children:e.prop})]})]},e.key))]}),(0,N.jsx)(`div`,{className:`min-w-0 lg:col-span-3`,children:i?(0,N.jsx)(`div`,{className:`flex flex-wrap items-start gap-6`,children:i.map(e=>(0,N.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,N.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:e.label}),(0,N.jsx)(`div`,{className:e.className,children:a(o)})]},e.label))}):(0,N.jsx)(`div`,{className:r,children:a(o)})})]})]})}var Vo=[{place:`Explore: Picked for you`,size:`M`,on:`Provider, tags, rating, Save to list (button), Not interested button in the footer, status. The first pick stretches to two rows.`},{place:`Home: Picked for you`,size:`M`,on:`The same, plus Why this? with Not interested inside it, in place of the footer button.`},{place:`Provider profile: Published resources`,size:`M`,on:`Tags and rating. No provider, since the page is theirs.`},{place:`Organization resources list, Related on the resource page`,size:`M`,on:`Provider, tags and rating. Nothing the person can change.`},{place:`Explore: All resources`,size:`L`,on:`Provider, tags, published date, community rating and your review (five empty stars until reviewed), and in the tinted column Save to list, saved-by count and status. The reviews panel is dark when the status is Completed use, and the status only shows once it is on a list.`},{place:`My Resources: Latest added`,size:`S`,on:`Provider, category and list name; the footer holds Save to list, the status and Review.`},{place:`Home: Currently using, Pick up where you left off`,size:`S`,on:`Provider only.`},{place:`Home: Updates, new resource`,size:`S`,on:`Category and description. The update already names the provider.`},{place:`Home: Feedback waiting, Next to review`,size:`Feature`,on:`Label, provider, completed date and Your rating stars. Stacks under 540px.`},{place:`Home: Feedback waiting, Also waiting`,size:`S`,on:`Completed date and Give feedback.`}];function Ho(){let e=d(e=>e.data),t=e.resources.find(t=>rt(e,t.id).average!==null)??e.resources[0],n=e.providers.find(e=>e.id===t.provider_id),r=rt(e,t.id),i=d(e=>e.session.communityPartnerId),a=Tt(e,i).find(e=>e.pendingFeedback),o=Tt(e,i).find(e=>e.item.status===`completed_use`),s=e=>e.saveButton?`compact`:e.saveIcon?`icon`:void 0;return(0,N.jsx)(kt,{children:(0,N.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-12`,children:[(0,N.jsx)(R,{title:`Resource cards`,description:(0,N.jsxs)(N.Fragment,{children:[`One component, `,(0,N.jsx)(B,{children:`ResourceCard`}),`, in three sizes. S is a row for lists and feeds, M is a portrait card for grids, and L is a wide card for search results that stacks into M below 768px. The image and title are always there. Turn the other parts on and off to see what each placement can show. Parts always appear in the same order: title, provider, tags, rating, then the reason and controls.`]}),children:(0,N.jsxs)(`div`,{className:`flex flex-col gap-10`,children:[(0,N.jsx)(Q,{title:`S: row`,description:`For lists and feeds: My Resources, Currently using, Pick up where you left off, new resources in Updates, Also waiting.`,width:`max-w-md`,options:[{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`tags`,label:`Category chip`,prop:`tags`,on:!1},{key:`rating`,label:`Rating`,prop:`rating`,on:!1},{key:`description`,label:`Description`,prop:`description`,on:!1},{key:`meta`,label:`Note line`,prop:`meta`,on:!1},{key:`status`,label:`Status dropdown (footer, with the list button)`,prop:`status`,on:!1},{key:`saveIcon`,label:`Save to list icon`,prop:`save="icon"`,on:!1},{key:`saveButton`,label:`Save to list button`,prop:`save="compact"`,on:!1,excludes:[`saveIcon`]},{key:`menu`,label:`Not interested (corner, or beside the Save to list button)`,prop:`menu`,on:!1},{key:`action`,label:`Button at the end`,prop:`action`,on:!1}],children:e=>(0,N.jsx)(ye,{size:`sm`,resource:t,to:`/`,provider:e.provider?n:void 0,tags:e.tags,rating:e.rating?r:void 0,description:e.description,meta:e.meta?`Completed use Dec 3`:void 0,status:e.status,save:s(e),menu:e.menu?(0,N.jsx)(tt,{resource:t,labelled:!0}):void 0,action:e.action?(0,N.jsx)(T,{variant:`outline`,size:`sm`,className:`relative z-10 shrink-0`,children:`Give feedback`}):void 0})}),(0,N.jsx)(Q,{title:`M: portrait`,description:`For grids: Explore and Home picks, a provider's resources, Related. The image, the title and the tags, then Why this? with Not interested inside it, the provider beside the community rating, a full-width Review resource button, and a footer with Save to list and the status. A long list name is cut short to fit. Under 360px wide the provider and community feedback stack, one above the other, with larger type.`,widths:[{label:`360px and wider`,className:`w-90`},{label:`Under 360px: mobile`,className:`w-72`}],options:[{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`tags`,label:`Two category chips`,prop:`tags`,on:!0},{key:`rating`,label:`Rating`,prop:`rating`,on:!0},{key:`reason`,label:`Why this?`,prop:`reason`,on:!0},{key:`menu`,label:`Not interested button (in the reason, or the footer)`,prop:`menu`,on:!0},{key:`saveIcon`,label:`Save to list icon`,prop:`save="icon"`,on:!1,excludes:[`saveButton`]},{key:`saveButton`,label:`Save to list button`,prop:`save="compact"`,on:!0,excludes:[`saveIcon`]},{key:`status`,label:`Status dropdown`,prop:`status`,on:!0},{key:`action`,label:`Review resource button (below the provider)`,prop:`action`,on:!0}],children:e=>(0,N.jsx)(ye,{size:`md`,resource:t,to:`/`,provider:e.provider?n:void 0,tags:e.tags,rating:e.rating?r:void 0,reason:e.reason?`Serves communities you serve.`:void 0,menu:e.menu?(0,N.jsx)(tt,{resource:t,labelled:!0}):void 0,status:e.status,save:s(e),action:e.action?(0,N.jsx)(T,{children:`Review resource`}):void 0})}),(0,N.jsx)(Q,{title:`L: wide`,description:`For search results: All resources on Explore. The image, then the provider, title, tags and published date with a lighter panel of ratings below. The tinted column on the right holds Save to list, the saved-by count and the status. When the resource is marked Completed use, the reviews panel turns dark. The status shows only once the resource is on a list.`,options:[{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`tags`,label:`Two category chips`,prop:`tags`,on:!0},{key:`rating`,label:`Rating`,prop:`rating`,on:!0},{key:`savedBy`,label:`Saved-by count`,prop:`savedBy`,on:!0},{key:`saveFull`,label:`Save to list and status`,prop:`save="full"`,on:!0},{key:`menu`,label:`Not interested button (bottom of the rail)`,prop:`menu`,on:!1},{key:`ownRating`,label:`Your review`,prop:`ownRating`,on:!0},{key:`reviewed`,label:`Already reviewed (otherwise five empty stars)`,prop:`ownRating`,on:!1},{key:`completed`,label:`Status is Completed use (dark reviews panel)`,prop:``,on:!1}],children:i=>(0,N.jsx)(ye,{size:`lg`,resource:i.completed&&o?o.resource:t,to:`/`,provider:i.provider?n:void 0,tags:i.tags,rating:i.rating?r:void 0,savedBy:i.savedBy?We(e,t.id):void 0,menu:i.menu?(0,N.jsx)(tt,{resource:t,labelled:!0}):void 0,save:i.saveFull?`full`:void 0,ownRating:i.ownRating?i.reviewed?4:null:void 0,reviewPath:`/`})}),(0,N.jsx)(Q,{title:`Feature: next to review`,description:`One resource leading a section: Next to review on the Home feedback banner. An image beside the label, title, provider and five stars to rate it. Under 540px wide the image moves above the details.`,widths:[{label:`540px and wider`,className:`w-full max-w-xl`},{label:`Under 540px: stacked`,className:`w-80`}],options:[{key:`label`,label:`Label chip`,prop:`label`,on:!0},{key:`provider`,label:`Provider`,prop:`provider`,on:!0},{key:`meta`,label:`Note line`,prop:`meta`,on:!1},{key:`action`,label:`Your rating stars`,prop:`action`,on:!0}],children:e=>(0,N.jsx)(ye,{size:`feature`,resource:t,to:`/`,label:e.label?`Next to review`:void 0,provider:e.provider?n:void 0,meta:e.meta?`Completed use Nov 27, 2026`:void 0,action:e.action?(0,N.jsx)(pe,{giveFeedbackPath:`/`,size:`lg`,label:`Your rating`}):void 0})})]})}),a&&(0,N.jsx)(R,{title:`Home: feedback banner`,description:`Next to review is the feature card. The other resources waiting are small cards with Give feedback at the end of the row.`,children:(0,N.jsxs)(`div`,{className:`grid grid-cols-1 gap-3 rounded-3xl bg-primary p-5 lg:grid-cols-5`,children:[(0,N.jsx)(Ue,{row:a}),(0,N.jsx)(`div`,{className:`lg:col-span-2`,children:(0,N.jsx)(Ke,{row:a})})]})}),(0,N.jsx)(R,{title:`Save to list`,description:(0,N.jsxs)(N.Fragment,{children:[`Three forms of the same control, by how much the list matters on that card. `,(0,N.jsx)(B,{children:`full`}),` is on the resource page and the wide card, `,(0,N.jsx)(B,{children:`compact`}),` shows the list's name in a card footer, and `,(0,N.jsx)(B,{children:`icon`}),` is a bookmark button for small cards or where the list is secondary.`]}),children:(0,N.jsx)(`div`,{className:`grid grid-cols-1 gap-8 md:grid-cols-3`,children:[`full`,`compact`,`icon`].map(e=>(0,N.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-3`,children:[(0,N.jsxs)(`div`,{className:`flex flex-col gap-1`,children:[(0,N.jsx)(z,{children:e}),(0,N.jsx)(`p`,{className:`text-sm text-muted-foreground`,children:e===`full`?`A button, and the status picker once it is saved.`:e===`compact`?`A smaller button, with the list name once saved.`:`An icon button. A filled bookmark means it is saved.`})]}),(0,N.jsx)(`div`,{className:`flex max-w-56 flex-col gap-2 rounded-xl border bg-surface p-4`,children:(0,N.jsx)(ee,{resourceId:t.id,resourceName:t.name,display:e})})]},e))})}),(0,N.jsx)(R,{title:`Where each size is used`,description:`The rules for each placement. Turning a part on elsewhere means changing this table first.`,children:(0,N.jsx)(`div`,{className:`min-w-0 overflow-x-auto rounded-xl border bg-card`,children:(0,N.jsxs)(vt,{children:[(0,N.jsx)(Ae,{children:(0,N.jsxs)(k,{children:[(0,N.jsx)(D,{children:`Placement`}),(0,N.jsx)(D,{children:`Size`}),(0,N.jsx)(D,{children:`Shows`})]})}),(0,N.jsx)(ot,{children:Vo.map(e=>(0,N.jsxs)(k,{children:[(0,N.jsx)(A,{className:`font-medium whitespace-normal`,children:e.place}),(0,N.jsx)(A,{children:e.size}),(0,N.jsx)(A,{className:`whitespace-normal`,children:e.on})]},e.place))})]})})})]})})}var Uo=`Find, save and share community health resources`,Wo=[{name:`Page title`,usage:`The h1 on every screen (PageHeader, resource and profile pages).`,code:`font-heading text-2xl font-semibold tracking-tight lg:text-3xl`,phone:`font-heading text-2xl font-semibold tracking-tight`,web:`font-heading text-3xl font-semibold tracking-tight`},{name:`Page section title`,usage:`Headings that divide a long page into sections, below a rule (My Resources).`,code:`font-heading text-2xl font-semibold tracking-tight`,phone:`font-heading text-2xl font-semibold tracking-tight`},{name:`Panel title`,usage:`The name of what is selected in a section, above its card: a list, a review view, a status.`,code:`font-heading text-xl font-semibold tracking-tight`,phone:`font-heading text-xl font-semibold tracking-tight`},{name:`Section title`,usage:`Card and section headings (h2).`,code:`font-heading text-lg font-semibold`,phone:`font-heading text-lg font-semibold`},{name:`Card title`,usage:`shadcn CardTitle default: resource card names.`,code:`font-heading text-base leading-snug font-medium`,phone:`font-heading text-base leading-snug font-medium`},{name:`Body`,usage:`Default text inside cards, lists and menus.`,code:`text-sm`,phone:`text-sm`},{name:`Lead text`,usage:`A resource’s description and quoted feedback on its page.`,code:`text-base leading-relaxed`,phone:`text-base leading-relaxed`},{name:`Long-form body`,usage:`Descriptions and paragraphs of feedback.`,code:`text-sm leading-relaxed`,phone:`text-sm leading-relaxed`},{name:`Emphasis`,usage:`Names and labels in lists; buttons and nav links.`,code:`text-sm font-medium`,phone:`text-sm font-medium`},{name:`Secondary text`,usage:`Supporting details, counts, empty-state copy.`,code:`text-sm text-muted-foreground`,phone:`text-sm text-muted-foreground`},{name:`Caption`,usage:`Dates, meta lines, helper text.`,code:`text-xs text-muted-foreground`,phone:`text-xs text-muted-foreground`},{name:`Field label`,usage:`Labels above values in detail lists.`,code:`text-xs font-medium text-muted-foreground`,phone:`text-xs font-medium text-muted-foreground`},{name:`Badge`,usage:`Categories, tags and status chips.`,code:`text-xs font-medium`,phone:`text-xs font-medium`},{name:`Form input`,usage:`Text typed into inputs and the search field. 16px on phones stops iOS zooming in.`,code:`text-base md:text-sm`,phone:`text-base`,web:`text-sm`}],Go=[`xs`,`sm`,`base`,`lg`,`xl`,`2xl`,`3xl`,`4xl`,`5xl`],Ko=K(/\btext-(xs|sm|base|lg|xl|[2-9]xl)\b/g),qo=K(/\bfont-(thin|light|normal|medium|semibold|bold|extrabold)\b/g),Jo={normal:`font-normal`,medium:`font-medium`,semibold:`font-semibold`,bold:`font-bold`},Yo={xs:`text-xs`,sm:`text-sm`,base:`text-base`,lg:`text-lg`,xl:`text-xl`,"2xl":`text-2xl`,"3xl":`text-3xl`,"4xl":`text-4xl`,"5xl":`text-5xl`},Xo=e=>`${Math.round(parseFloat(e)*100)/100}px`;function Zo(e){return L(()=>{if(!e.current)return;let t=getComputedStyle(e.current);return{family:t.fontFamily.split(`,`)[0].replace(/['"]/g,``),size:Xo(t.fontSize),weight:t.fontWeight,lineHeight:t.lineHeight===`normal`?`normal`:Xo(t.lineHeight),tracking:t.letterSpacing===`normal`?`0`:t.letterSpacing}})}function Qo({m:e}){return e?(0,N.jsxs)(`span`,{className:`font-mono text-xs text-muted-foreground`,children:[e.size,` / `,e.lineHeight,` · weight `,e.weight,` · tracking `,e.tracking,` · `,e.family]}):null}function $({className:e,label:t}){let n=(0,M.useRef)(null),r=Zo(n);return(0,N.jsxs)(`div`,{className:`flex min-w-0 flex-col gap-1`,children:[t&&(0,N.jsx)(E,{variant:`outline`,children:t}),(0,N.jsx)(`p`,{ref:n,className:e,children:Uo}),(0,N.jsx)(Qo,{m:r})]})}function $o(){return(0,N.jsxs)(`div`,{className:`flex flex-col gap-12`,children:[(0,N.jsx)(R,{title:`Typefaces`,description:`Font tokens from the @theme block of the stylesheet.`,children:(0,N.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[ma.map(e=>(0,N.jsxs)(`p`,{className:`text-sm`,children:[(0,N.jsxs)(B,{children:[`--`,e.name]}),` `,(0,N.jsx)(`span`,{className:`text-muted-foreground`,children:e.value})]},e.name)),(0,N.jsx)(`p`,{className:`font-heading text-3xl font-semibold tracking-tight`,children:`Poppins and Inter Aa Bb Cc 0123456789`})]})}),(0,N.jsx)(R,{title:`Type styles`,description:`Each style as the prototype uses it, at its real size, weight and line height. Where phone and web differ, both are shown: phone is below 768px for inputs (md) and below 1024px for page titles (lg).`,children:(0,N.jsx)(`div`,{className:`flex flex-col divide-y rounded-xl border`,children:Wo.map(e=>(0,N.jsxs)(`div`,{className:`grid gap-4 p-4 lg:grid-cols-12`,children:[(0,N.jsxs)(`div`,{className:`flex flex-col gap-1 lg:col-span-4`,children:[(0,N.jsx)(`span`,{className:`text-sm font-medium`,children:e.name}),(0,N.jsx)(`span`,{className:`text-sm text-muted-foreground`,children:e.usage}),(0,N.jsx)(B,{className:`w-fit`,children:e.code})]}),(0,N.jsx)(`div`,{className:`grid gap-4 sm:grid-cols-2 lg:col-span-8`,children:e.web?(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)($,{className:e.phone,label:`Phone`}),(0,N.jsx)($,{className:e.web,label:`Web`})]}):(0,N.jsx)(`div`,{className:`sm:col-span-2`,children:(0,N.jsx)($,{className:e.phone,label:`Phone and web`})})})]},e.name))})}),(0,N.jsx)(R,{title:`Size scale`,description:`Tailwind's text sizes. The count is how often each appears in the app's class names.`,children:(0,N.jsx)(`div`,{className:`flex flex-col gap-4`,children:Go.filter(e=>Ko.has(e)).map(e=>(0,N.jsxs)(`div`,{className:`grid items-baseline gap-2 sm:grid-cols-12`,children:[(0,N.jsxs)(`div`,{className:`flex gap-2 sm:col-span-3`,children:[(0,N.jsxs)(B,{children:[`text-`,e]}),(0,N.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[`used `,Ko.get(e),`×`]})]}),(0,N.jsx)(`div`,{className:`sm:col-span-9`,children:(0,N.jsx)($,{className:Yo[e]})})]},e))})}),(0,N.jsx)(R,{title:`Weights`,description:`Font weights used in the app.`,children:(0,N.jsxs)(`div`,{className:`flex flex-col gap-3`,children:[(0,N.jsx)(`p`,{className:`text-xs font-medium text-muted-foreground`,children:`Weight · class · uses`}),Object.keys(Jo).filter(e=>qo.has(e)).map(e=>(0,N.jsxs)(`div`,{className:`flex flex-wrap items-baseline gap-3`,children:[(0,N.jsx)(`span`,{className:`${Jo[e]} text-lg`,children:`The Link`}),(0,N.jsx)(B,{children:Jo[e]}),(0,N.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[`used `,qo.get(e),`×`]})]},e))]})})]})}var es=[{id:`colour`,label:`Colour`,Content:ka},{id:`typography`,label:`Typography`,Content:$o},{id:`layout`,label:`Spacing, radius, elevation`,Content:Lo},{id:`components`,label:`Components`,Content:So},{id:`resource-cards`,label:`Resource cards`,Content:Ho}];function ts(){let[e]=location.hash.slice(1).split(`/`);return es.some(t=>t.id===e)?e:Z.some(t=>t.id===e)?`components`:`colour`}function ns(){let[e,t]=(0,M.useState)(ts);return(0,M.useEffect)(()=>{let e=()=>t(ts());return window.addEventListener(`hashchange`,e),()=>window.removeEventListener(`hashchange`,e)},[]),(0,N.jsxs)(Xe,{value:e,onValueChange:e=>{t(e),history.replaceState(null,``,`#${e}`),window.scrollTo({top:0})},className:`min-h-screen gap-0`,children:[(0,N.jsx)(`header`,{className:`sticky top-0 z-40 border-b bg-background`,children:(0,N.jsxs)(`div`,{className:`mx-auto flex max-w-screen-2xl flex-col gap-3 px-4 pt-5 md:px-8`,children:[(0,N.jsxs)(`div`,{className:`flex flex-wrap items-baseline justify-between gap-2`,children:[(0,N.jsx)(`h1`,{className:`font-heading text-2xl font-semibold tracking-tight`,children:`The Link: style guide`}),(0,N.jsx)(`a`,{href:`./`,className:`text-sm text-muted-foreground hover:text-foreground hover:underline`,children:`Open the prototype`})]}),(0,N.jsx)(y,{variant:`line`,className:`-mb-px flex-wrap justify-start gap-x-1 gap-y-2 pb-1 group-data-horizontal/tabs:h-auto`,children:es.map(e=>(0,N.jsx)(x,{value:e.id,className:`flex-none`,children:e.label},e.id))})]})}),es.map(e=>(0,N.jsx)(v,{value:e.id,className:`mx-auto w-full min-w-0 max-w-screen-2xl px-4 py-8 md:px-8`,children:(0,N.jsx)(e.Content,{})},e.id))]})}function rs({id:e,open:t}){let n=Z.find(t=>t.id===e);return n?t&&n.Open?(0,N.jsx)(n.Open,{}):(0,N.jsx)(`div`,{className:`p-4`,children:(0,N.jsx)(bo,{entry:n})}):(0,N.jsxs)(`p`,{className:`p-4 text-sm`,children:[`Unknown component: `,e]})}var is=new URLSearchParams(location.search),as=is.get(`frame`);(0,$t.createRoot)(document.getElementById(`root`)).render((0,N.jsx)(M.StrictMode,{children:(0,N.jsx)(_,{children:as?(0,N.jsx)(rs,{id:as,open:is.has(`open`)}):(0,N.jsx)(ns,{})})})),rn();

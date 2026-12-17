@@ -111,7 +111,7 @@ const PLACEMENTS: { place: string; size: string; on: string }[] = [
   {
     place: 'Explore: All resources',
     size: 'L',
-    on: 'Provider, tags, rating, Provider, tags, community rating and your review, published date, Review resource, and in the rail Save to list, saved-by count and status.',
+    on: 'Provider, tags, published date, community rating and your review (five empty stars until reviewed), and in the tinted column Save to list, saved-by count and status. The reviews panel is dark when the status is Completed use, and the status only shows once it is on a list.',
   },
   {
     place: 'My Resources: Latest added',
@@ -151,6 +151,7 @@ export function ResourceCardsTab() {
   const rating = resourceRating(data, rated.id)
   const cpId = useDemoStore((s) => s.session.communityPartnerId)
   const pendingRow = savedRows(data, cpId).find((r) => r.pendingFeedback)
+  const completedRow = savedRows(data, cpId).find((r) => r.item.status === 'completed_use')
   const saveFor = (on: Record<string, boolean>) => (on.saveButton ? 'compact' : on.saveIcon ? 'icon' : undefined)
 
   return (
@@ -330,7 +331,7 @@ export function ResourceCardsTab() {
 
             <CardRow
               title="L: wide"
-              description="For search results: All resources on Explore. A tinted top panel holds the image, provider, title and tags, with Save to list, the saved-by count and the status on the right. A bottom bar holds the published date, the community rating, your review and Review resource."
+              description="For search results: All resources on Explore. The image, then the provider, title, tags and published date with a lighter panel of ratings below. The tinted column on the right holds Save to list, the saved-by count and the status. When the resource is marked Completed use, the reviews panel turns dark. The status shows only once the resource is on a list."
               options={[
                 {
                   key: 'provider',
@@ -364,29 +365,29 @@ export function ResourceCardsTab() {
                   on: false,
                 },
                 {
-                  key: 'meta',
-                  label: 'Published date',
-                  prop: 'meta',
-                  on: true,
-                },
-                {
                   key: 'ownRating',
                   label: 'Your review',
                   prop: 'ownRating',
                   on: true,
                 },
                 {
-                  key: 'action',
-                  label: 'Review resource button',
-                  prop: 'action',
-                  on: true,
+                  key: 'reviewed',
+                  label: 'Already reviewed (otherwise five empty stars)',
+                  prop: 'ownRating',
+                  on: false,
+                },
+                {
+                  key: 'completed',
+                  label: 'Status is Completed use (dark reviews panel)',
+                  prop: '',
+                  on: false,
                 },
               ]}
             >
               {(on) => (
                 <ResourceCard
                   size="lg"
-                  resource={rated}
+                  resource={on.completed && completedRow ? completedRow.resource : rated}
                   to="/"
                   provider={on.provider ? provider : undefined}
                   tags={on.tags}
@@ -394,9 +395,8 @@ export function ResourceCardsTab() {
                   savedBy={on.savedBy ? savedByCount(data, rated.id) : undefined}
                   menu={on.menu ? <NotInterestedMenu resource={rated} labelled /> : undefined}
                   save={on.saveFull ? 'full' : undefined}
-                  meta={on.meta ? undefined : false}
-                  ownRating={on.ownRating ? 4 : undefined}
-                  action={on.action ? <Button>Review resource</Button> : undefined}
+                  ownRating={on.ownRating ? (on.reviewed ? 4 : null) : undefined}
+                  reviewPath="/"
                 />
               )}
             </CardRow>

@@ -10,12 +10,7 @@ import { PageHeader } from '@/components/layout/page-header'
 import { ResourceCard } from '@/components/resource/resource-card'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
@@ -129,9 +124,7 @@ function ResultsHeader({ data, filters, guidedSearches, go, filtersButton }: Bro
           <DropdownMenuContent align="end" className="w-56">
             {/* Searches are saved only from Help me find a resource (user decision). */}
             {guidedSearches.length === 0 ? (
-              <p className="px-2 py-1.5 text-sm text-muted-foreground">
-                No saved searches yet. Help me find a resource saves them.
-              </p>
+              <p className="px-2 py-1.5 text-sm text-muted-foreground">No saved searches yet. Help me find a resource saves them.</p>
             ) : (
               guidedSearches.map((g) => (
                 <DropdownMenuItem key={g.id} onSelect={() => go(guidedSearchFilters(g))}>
@@ -250,8 +243,10 @@ function FromFindBanner({ search, filters, chips, onReset, onDismiss }: FromFind
         <Accordion type="single" collapsible value={open} onValueChange={setOpen} className="border-t border-background px-3 sm:px-4">
           <AccordionItem value="filters">
             <div className="flex items-center gap-2">
-              <AccordionTrigger className="flex-none">{open ? 'Hide filters' : 'Show filters'}
-                {changed && <span className="font-normal text-muted-foreground">(changed)</span>}</AccordionTrigger>
+              <AccordionTrigger className="flex-none">
+                {open ? 'Hide filters' : 'Show filters'}
+                {changed && <span className="font-normal text-muted-foreground">(changed)</span>}
+              </AccordionTrigger>
               {changed && (
                 <Button variant="ghost" size="sm" className="motion-safe:animate-in motion-safe:fade-in" onClick={onReset}>
                   <RotateCcw data-icon="inline-start" />
@@ -282,13 +277,7 @@ function ResultList({ data, resources }: { data: DemoData; resources: Resource[]
             savedBy={savedByCount(data, r.id)}
             ownRating={data.feedback.find((f) => f.resource_id === r.id && f.community_partner_id === cpId)?.experience_rating ?? null}
             save="full"
-            action={
-              <Button asChild>
-                <Link to={myResourcesPaths.review(r.id)}>
-                  Review resource<span className="sr-only"> {r.name}</span>
-                </Link>
-              </Button>
-            }
+            reviewPath={myResourcesPaths.review(r.id)}
           />
         </li>
       ))}

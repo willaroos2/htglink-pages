@@ -6,7 +6,7 @@ import { OrgAvatar } from '@/components/layout/org-avatar'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import type { Provider, Resource } from '@/domain/types'
-import { formatDate, plural } from '@/lib/format'
+import { plural } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useDemoStore } from '@/store/demo-store'
 import { CategoryIcon } from './category-icon'
@@ -14,6 +14,7 @@ import { ResourceImage } from './resource-image'
 import { StatusSelect } from '@/components/my-resources/status-select'
 import { savedPlacement } from '@/domain/selectors'
 import { useShallow } from 'zustand/react/shallow'
+import { RateResource } from './rate-resource'
 import { SaveToList } from './save-to-list'
 
 /** Below this card width, the medium card stacks its provider and community feedback (the mobile version). */
@@ -63,6 +64,8 @@ interface ResourceCardProps {
   meta?: ReactNode
   /** lg only: this organization's own rating, shown as Your review beside the community's. null means it hasn't reviewed it. */
   ownRating?: number | null
+  /** lg only: the Give feedback screen. When there's no review of its own yet, Your review shows five empty stars that link here with their rating. */
+  reviewPath?: string
   /** md only: why it was picked. */
   reason?: string
   /** lg only: how many organizations saved it, shown in the rail under the list button. */
@@ -79,7 +82,7 @@ interface ResourceCardProps {
   status?: boolean
   /** A menu such as Not interested: in the corner on sm, or to the right of Save to list when the footer has it. On md it is a labelled button, inside the reason if there is one, otherwise in the footer. On lg it is a labelled button at the bottom of the rail. */
   menu?: ReactNode
-  /** One more control: at the end of an sm row, in the footer of md, or beside the ratings on lg (Review resource). */
+  /** One more control: at the end of an sm row, or in the footer of md. */
   action?: ReactNode
   /** More controls for the tray, below the details. */
   tray?: ReactNode
@@ -101,6 +104,7 @@ export function ResourceCard({
   description = false,
   meta,
   ownRating,
+  reviewPath,
   reason,
   savedBy,
   save,
@@ -115,6 +119,10 @@ export function ResourceCard({
   const cardRef = useRef<HTMLDivElement>(null)
   const narrow = useNarrow(cardRef, size === 'feature' ? FEATURE_MIN_WIDTH : MD_MIN_WIDTH)
   const stacked = narrow && size === 'md'
+  // lg: a resource marked Completed use gets a dark reviews panel.
+  const completed = useDemoStore(
+    (s) => size === 'lg' && savedPlacement(s.data, s.session.communityPartnerId, resource.id)?.item.status === 'completed_use',
+  )
 
   // On md the menu is a labelled button: inside the reason when there is one, otherwise in the footer.
   const menuInReason = size === 'md' && !!reason
@@ -145,17 +153,14 @@ export function ResourceCard({
     </div>
   )
 
-  const lgMeta = meta === undefined ? `Published ${formatDate(resource.published_on)}` : meta
-
   // lg: the rail beside the details: list, how many saved it, status.
   const rail = size === 'lg' && (save === 'full' || tray || menu || savedBy !== undefined) && (
-    <div className={cn('relative z-10 flex min-w-0 shrink-0 flex-col gap-3', 'md:w-48')}>
+    <div className={cn('relative z-10 flex min-w-0 shrink-0 flex-col gap-3 rounded-2xl bg-muted p-2 md:w-60 md:p-3')}>
       {save === 'full' ? (
         <SaveToList
           resourceId={resource.id}
           resourceName={resource.name}
           display="full"
-          alwaysShowStatus
           between={savedBy !== undefined && <SavedBy count={savedBy} />}
         />
       ) : (
@@ -175,7 +180,10 @@ export function ResourceCard({
       rating={rating}
       tags={tags}
       description={description}
-      meta={size === 'lg' ? lgMeta : meta}
+      meta={meta}
+      ownRating={ownRating}
+      reviewPath={reviewPath}
+      completed={completed}
       action={size === 'sm' ? undefined : action}
       stacked={stacked}
       reason={reason}
@@ -252,34 +260,28 @@ export function ResourceCard({
     )
   }
 
-  {
-    const hasBottom = lgMeta || rating || ownRating !== undefined || action
-    return (
-      <Card className={cn(base, 'gap-0 p-3 hover:shadow-md', className)}>
-        <div className="flex flex-col gap-4 rounded-2xl bg-muted/60 p-4 md:flex-row md:gap-6 md:p-6">
-          <div className="shrink-0 md:w-56">
-            <ResourceImage src={resource.image_url} size="sm" className="aspect-video md:aspect-square" />
-          </div>
-          <div className="flex min-w-0 flex-1 flex-col gap-3">{details}</div>
-          {rail}
-        </div>
-        {hasBottom && (
-          <div className="relative z-10 flex flex-wrap items-center gap-x-12 gap-y-3 px-3 pt-4 pb-2">
-            {lgMeta && <p className="text-xs text-muted-foreground">{lgMeta}</p>}
-            <LgRatings rating={rating} ownRating={ownRating} />
-            {action && <div className="ml-auto">{action}</div>}
-          </div>
-        )}
-      </Card>
-    )
-  }
+  return (
+    <Card className={cn(base, 'gap-4 p-4 hover:shadow-md md:flex-row md:gap-6', className)}>
+      {/* The image fills whatever height the details and rail make, without adding to it. */}
+      <div className="relative shrink-0 md:w-56">
+        <ResourceImage src={resource.image_url} size="sm" className="aspect-video md:absolute md:inset-0 md:aspect-auto" />
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-3 md:py-2">{details}</div>
+      {rail}
+    </Card>
+  )
 }
 
 function SavedBy({ count }: { count: number }) {
   return <p className="text-xs text-muted-foreground">{plural(count, 'organization')} saved this</p>
 }
 
-type DetailsProps = Pick<ResourceCardProps, 'provider' | 'rating' | 'description' | 'meta' | 'action' | 'reason' | 'to'> & {
+type DetailsProps = Pick<
+  ResourceCardProps,
+  'provider' | 'rating' | 'description' | 'meta' | 'ownRating' | 'reviewPath' | 'action' | 'reason' | 'to'
+> & {
+  /** lg: the reviews panel is dark. */
+  completed?: boolean
   reasonMenu?: ReactNode
   /** md only: the mobile version, with the provider and community feedback stacked. */
   stacked?: boolean
@@ -293,7 +295,23 @@ type DetailsProps = Pick<ResourceCardProps, 'provider' | 'rating' | 'description
  * wide design: provider with a Published by label, then the title, tags, a note, and a panel with the
  * ratings and the Review resource button.
  */
-function Details({ size, resource, to, provider, rating, tags, description, meta, action, reason, reasonMenu, stacked }: DetailsProps) {
+function Details({
+  size,
+  resource,
+  to,
+  provider,
+  rating,
+  tags,
+  description,
+  meta,
+  ownRating,
+  reviewPath,
+  action,
+  reason,
+  reasonMenu,
+  stacked,
+  completed,
+}: DetailsProps) {
   const accountType = useDemoStore((s) => s.session.accountType)
   const sm = size === 'sm'
   const lg = size === 'lg'
@@ -334,12 +352,12 @@ function Details({ size, resource, to, provider, rating, tags, description, meta
 
   const tagList = tags && (
     <div className="flex flex-wrap gap-1.5">
-      <Badge variant="secondary" className={cn('max-w-full', lg && 'bg-card')}>
+      <Badge variant="secondary" className="max-w-full">
         <CategoryIcon category={resource.category} />
         <span className="truncate">{resource.category}</span>
       </Badge>
       {!sm && (
-        <Badge variant="secondary" className={cn('max-w-full', lg && 'bg-card')}>
+        <Badge variant="secondary" className="max-w-full">
           <CategoryIcon category={resource.category} />
           <span className="truncate">{resource.subcategory}</span>
         </Badge>
@@ -398,13 +416,25 @@ function Details({ size, resource, to, provider, rating, tags, description, meta
     )
   }
 
-  // lg: only the provider, title and tags here. The date, ratings and Review resource are in the card's bottom bar.
+  // lg: provider, title, tags and the published date, then a lighter panel with the ratings.
   if (lg) {
+    const showReviews = rating || ownRating !== undefined
     return (
       <>
         {providerLine}
         {title}
         {tagList}
+        {note}
+        {showReviews && (
+          <div
+            className={cn(
+              'relative z-10 mt-auto flex flex-wrap items-center gap-x-10 gap-y-3 rounded-2xl p-4',
+              completed ? 'dark bg-card text-card-foreground' : 'bg-muted/50',
+            )}
+          >
+            <LgRatings rating={rating} ownRating={ownRating} reviewPath={reviewPath} />
+          </div>
+        )}
       </>
     )
   }
@@ -484,7 +514,15 @@ function CardStatus({ resource, className }: { resource: Resource; className?: s
 }
 
 /** The community rating and this organization's own review, each under a small label. */
-function LgRatings({ rating, ownRating }: { rating?: { average: number | null; count: number }; ownRating?: number | null }) {
+function LgRatings({
+  rating,
+  ownRating,
+  reviewPath,
+}: {
+  rating?: { average: number | null; count: number }
+  ownRating?: number | null
+  reviewPath?: string
+}) {
   return (
     <>
       {rating && (
@@ -496,10 +534,13 @@ function LgRatings({ rating, ownRating }: { rating?: { average: number | null; c
       {ownRating !== undefined && (
         <div className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Your review</span>
-          {ownRating === null ? (
-            <span className="text-sm text-muted-foreground">Not reviewed yet</span>
-          ) : (
+          {ownRating !== null ? (
             <RatingLine rating={{ average: ownRating, count: 1 }} hideCount />
+          ) : reviewPath ? (
+            // No review yet: five empty stars. Hover fills them up to that star; a click opens the review with that rating.
+            <RateResource giveFeedbackPath={reviewPath} size="xs" caption={false} />
+          ) : (
+            <span className="text-sm text-muted-foreground">Not reviewed yet</span>
           )}
         </div>
       )}

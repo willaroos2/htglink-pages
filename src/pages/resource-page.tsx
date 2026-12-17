@@ -29,7 +29,7 @@ import {
   savedByCount,
 } from '@/domain/selectors'
 import type { CommunityPartner, DemoData, Provider, Resource, ResourceUpdate } from '@/domain/types'
-import { plural } from '@/lib/format'
+import { formatDate, plural } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useDemoStore } from '@/store/demo-store'
 import { NotFoundPage } from './placeholder-page'
@@ -135,10 +135,15 @@ function ResourceDetail({ resource, data, communityPartnerId, crumbs, url }: Res
                   to={organizationPath('community-partner', provider.id)}
                   className="group flex w-fit items-center gap-3 rounded-md text-sm leading-snug outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
-                  <OrgAvatar name={provider.name} logoUrl={provider.logo_url} className="size-8 shrink-0" />
-                  <span>
-                    <span className="sr-only">Provider: </span>
-                    <span className="font-medium group-hover:underline">{provider.name}</span>
+                  <OrgAvatar name={provider.name} logoUrl={provider.logo_url} className="size-10 shrink-0" />
+                  <span className="flex flex-col">
+                    <span>
+                      <span className="sr-only">Provider: </span>
+                      <span className="font-medium group-hover:underline">{provider.name}</span>
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      Published <time dateTime={resource.published_on}>{formatDate(resource.published_on)}</time>
+                    </span>
                   </span>
                 </Link>
               )}
