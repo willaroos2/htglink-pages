@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Resources | The Link</title>
+<style>
+:root{--blue:#2272A5;--navy:#014C83;--sky:#61AED8;--orange:#FFB16D;--brick:#BD4143;--ink:#111;--mute:#4D5962;--cream:#FCF2E9;--cream2:#F5E4D5;--line:#E4E1DD;
+--head:"Poppins","Avenir Next","Segoe UI",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:400 15px/1.45 var(--body);color:var(--ink);background:#fff}
+h1,h2,h3,p,ul,dl,dd,fieldset{margin:0;padding:0}
+ul{list-style:none}
+fieldset{border:0}
+h1,h2,h3{font-family:var(--head);line-height:1.25;text-wrap:balance}
+a{color:var(--navy);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.ic{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ic-want{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M5.5 3h9v14L10 13.5 5.5 17z'/></svg>")}
+.ic-using{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='10' cy='10' r='7.2'/><path d='M8.4 7.2v5.6l4.4-2.8z'/></svg>")}
+.ic-done{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='10' cy='10' r='7.2'/><path d='M6.8 10.2l2.3 2.3 4.2-4.7'/></svg>")}
+.ic-dnf{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='10' cy='10' r='7.2'/><path d='M7 10h6'/></svg>")}
+.ic-chat{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M3 4h14v10H9l-4 3v-3H3z'/></svg>")}
+.ic-star{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M10 2.8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z'/></svg>")}
+.ic-folder{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 5h5l2 2h8v9h-15z'/></svg>")}
+.ic-plus{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M10 4v12M4 10h12'/></svg>")}
+.ic-edit{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 16l.8-3.4L13 4.4l2.6 2.6-8.2 8.2z'/></svg>")}
+.ic-bin{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6h12M8 6V4h4v2M5.5 6l.8 10.5h7.4L14.500 6'/></svg>")}
+.ic-lock{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M5 9h10v7.500H5zM7 9V6.500a3 3 0 016 0V9'/></svg>")}
+.ic-next{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M8 5l5 5-5 5'/></svg>")}
+.ic-back{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5l-5 5 5 5'/></svg>")}
+.ic-menu{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M3 5.500h14M3 10h14M3 14.500h14'/></svg>")}
+.ic-down{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M5.500 8l4.500 4.500L14.500 8'/></svg>")}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;padding:10px 14px}
+.skip:focus{left:8px}
+
+/* Main navigation */
+.top{display:flex;align-items:center;gap:28px;height:60px;padding:0 24px;background:var(--navy);color:#fff}
+.top :focus-visible{outline-color:var(--orange)}
+.brand{font:600 19px var(--head);color:#fff;text-decoration:none}
+.wide>ul{display:flex;gap:4px}
+.wide li{position:relative}
+.wide li>a,.wide summary{display:flex;align-items:center;gap:4px;padding:9px 12px;border-radius:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.wide li>a:hover,.wide summary:hover,.wide .cur{background:#ffffff24}
+.wide .ic{width:15px;height:15px}
+.narrow{display:none}
+.menu{position:absolute;z-index:20;top:calc(100% + 6px);min-width:220px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px #01243f2e}
+.menu a,.menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:6px;background:none;text-align:left;text-decoration:none;color:var(--ink);font-size:14px}
+.menu :is(a,button):hover{background:var(--cream)}
+.menu [aria-current]{font-weight:600;color:var(--navy)}
+.menu :focus-visible{outline-color:var(--blue)!important}
+
+/* Rail and main pane */
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:calc(100vh - 60px)}
+.rail{background:var(--cream);scroll-margin-top:80px}
+.railin{position:sticky;top:0;padding:26px 14px}
+.rail h1{font-size:22px;font-weight:700;padding:0 10px}
+.org{padding:2px 10px 0;font-size:13px;color:var(--mute)}
+.rail h2{font-size:13px;font-weight:600;color:var(--mute);padding:24px 10px 6px}
+.rail a,.new{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500}
+.rail a .ic{color:var(--on,var(--blue))}
+.rail a>span:nth-child(2){flex:1}
+.rail a b{font-weight:500;font-size:13px;color:var(--on,var(--mute));font-variant-numeric:tabular-nums;min-width:24px;text-align:center}
+.rail a .ic-next{display:none}
+.rail a:hover,.new:hover{background:var(--cream2)}
+.rail .pend b{background:var(--brick);color:#fff;border-radius:99px;font-weight:600;line-height:24px}
+.new{border:0;background:none;color:var(--navy);font-weight:600;text-align:left;margin-top:2px}
+main{padding:26px 40px 48px;min-width:0;max-width:1240px;width:100%}
+.view{display:none;scroll-margin-top:200px}
+.view:target,.view:has(:target){display:block}
+.back{display:none}
+@media(min-width:768px){
+body:not(:has(.view:target,.view :target)) #language-access{display:block}
+body:not(:has(.view:target,.view :target)) .rail a[href='#language-access'],
+body:has(#currently-using:target,#currently-using :target) .rail a[href='#currently-using'],
+body:has(#pending-feedback:target,#pending-feedback :target) .rail a[href='#pending-feedback'],
+body:has(#my-reviews:target,#my-reviews :target) .rail a[href='#my-reviews'],
+body:has(#language-access:target,#language-access :target) .rail a[href='#language-access'],
+body:has(#health-fair-season:target,#health-fair-season :target) .rail a[href='#health-fair-season'],
+body:has(#home-visits:target,#home-visits :target) .rail a[href='#home-visits']{background:var(--blue);color:#fff;--on:#fff}
+}
+
+/* Currently using strip */
+.strip{margin-bottom:26px}
+.strip p{font-size:13px;margin-bottom:8px}
+.strip b{font:600 14px var(--head)}
+.strip p span{color:var(--mute)}
+.strip ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.strip a{display:flex;gap:8px;height:100%;padding:10px 12px;border-radius:8px;background:#E0F0F9;color:var(--navy);font-size:13.5px;font-weight:500;line-height:1.35;text-decoration:none}
+.strip a:hover{background:#CCE6F5}
+.strip a:hover span+span{text-decoration:underline}
+
+/* List title bar */
+.bar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:14px}
+.bar h2{font-size:26px;font-weight:700}
+.bar p{color:var(--mute);font-size:14px;margin-top:2px;max-width:70ch}
+.tools{display:flex;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:6px 13px;border:1px solid #C3CBD0;border-radius:8px;background:#fff;color:var(--navy);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn .ic{width:16px;height:16px}
+.btn:hover{background:#EEF6FB}
+.danger{color:#A73436}.danger:hover{background:#FBE9E7}
+.solid{background:var(--blue);border-color:var(--blue);color:#fff}.solid:hover{background:var(--navy)}
+.red{background:var(--brick);border-color:var(--brick);color:#fff}.red:hover{background:#9C3032}
+.give{min-height:32px;padding:4px 10px;font-size:13px;color:#A73436;border-color:#DDA3A1}.give:hover{background:#FBE9E7}
+
+/* Rows */
+.row,.cols{display:grid;column-gap:16px;align-items:center}
+.cols{display:none;padding:8px 10px;border-block:1px solid var(--line);font-size:13px;color:var(--mute)}
+.rows{display:flex;flex-direction:column}
+.group{display:flex;align-items:center;gap:12px;padding:18px 10px 7px;border-bottom:1px solid var(--line)}
+.group h3{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600}
+.none{font-size:13.5px;color:var(--mute)}
+.row{position:relative;padding:8px 10px;border-bottom:1px solid var(--line);scroll-margin-top:40vh}
+.row:hover{background:#FDF9F5}
+.row:target{background:#FFEEDD}
+.t{grid-area:t}.ty{grid-area:ty}.fb{grid-area:fb}.si{grid-area:si}.st{grid-area:st}.me{grid-area:me}
+.name{display:block;width:fit-content;font-weight:600;color:var(--ink);text-decoration:none}
+.name:hover{text-decoration:underline;color:var(--navy)}
+.prov,.ty,.si{font-size:13px;color:var(--mute)}
+.reviewed{font-size:13px}
+.wait{display:none}
+.row:has(option[value=done]:checked) .wait,.row:has(option[value=dnf]:checked) .wait{display:block}
+.was{display:none}
+.g-using{order:0} .row:has(option[value=using]:checked){order:1} .rows:has(option[value=using]:checked) .g-using .none{display:none}
+.row[data-was=using]:has(option[value=using]:checked) .was{display:inline} .row[data-was=using]:has(option[value=using]:checked) .now{display:none}
+.g-want{order:2} .row:has(option[value=want]:checked){order:3} .rows:has(option[value=want]:checked) .g-want .none{display:none}
+.row[data-was=want]:has(option[value=want]:checked) .was{display:inline} .row[data-was=want]:has(option[value=want]:checked) .now{display:none}
+.g-done{order:4} .row:has(option[value=done]:checked){order:5} .rows:has(option[value=done]:checked) .g-done .none{display:none}
+.row[data-was=done]:has(option[value=done]:checked) .was{display:inline} .row[data-was=done]:has(option[value=done]:checked) .now{display:none}
+.g-dnf{order:6} .row:has(option[value=dnf]:checked){order:7} .rows:has(option[value=dnf]:checked) .g-dnf .none{display:none}
+.row[data-was=dnf]:has(option[value=dnf]:checked) .was{display:inline} .row[data-was=dnf]:has(option[value=dnf]:checked) .now{display:none}
+
+select{appearance:none;-webkit-appearance:none;width:100%;min-height:36px;padding:5px 28px 5px 33px;border:1px solid;border-radius:8px;font-size:14px;font-weight:500;background-image:var(--i),var(--ch);background-repeat:no-repeat;background-position:10px center,right 8px center;background-size:17px,15px}
+option{background:#fff;color:#111}
+select:has(option[value=want]:checked){--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23733A05' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M5.5 3h9v14L10 13.5 5.5 17z'/></svg>");--ch:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23733A05' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5.500 8l4.500 4.500L14.500 8'/></svg>");background-color:#FFEEDD;color:#733A05;border-color:#E3B98F}
+.tag-want{color:#733A05}
+select:has(option[value=using]:checked){--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23014C83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='10' cy='10' r='7.2'/><path d='M8.4 7.2v5.6l4.4-2.8z'/></svg>");--ch:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23014C83' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5.500 8l4.500 4.500L14.500 8'/></svg>");background-color:#E0F0F9;color:#014C83;border-color:#8FC3E0}
+.tag-using{color:#014C83}
+select:has(option[value=done]:checked){--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2326363F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='10' cy='10' r='7.2'/><path d='M6.8 10.2l2.3 2.3 4.2-4.7'/></svg>");--ch:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2326363F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5.500 8l4.500 4.500L14.500 8'/></svg>");background-color:#EFF2F4;color:#26363F;border-color:#B4BFC6}
+.tag-done{color:#26363F}
+select:has(option[value=dnf]:checked){--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238F2C2E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='10' cy='10' r='7.2'/><path d='M7 10h6'/></svg>");--ch:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238F2C2E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5.500 8l4.500 4.500L14.500 8'/></svg>");background-color:#FBE9E7;color:#8F2C2E;border-color:#E0A9A6}
+.tag-dnf{color:#8F2C2E}
+.me{position:relative}
+.me summary{display:grid;place-items:center;width:36px;height:36px;border-radius:8px}
+.me summary:hover,.me[open] summary{background:var(--cream2)}
+.dots{width:4px;height:4px;border-radius:50%;background:var(--ink);box-shadow:0 -6px var(--ink),0 6px var(--ink)}
+.me .menu{right:0}
+@media(min-width:1280px){
+.row,.cols{grid-template-columns:minmax(0,1fr) 220px 118px 92px 178px 36px}
+.row{grid-template-areas:"t ty fb si st me"}
+.cols{display:grid}
+.cols+.rows .group:first-child{padding-top:14px}
+}
+@media(min-width:1024px) and (max-width:1279px){
+.row{grid-template-columns:minmax(0,1fr) 118px 88px 172px 36px;grid-template-areas:"t fb si st me" "ty fb si st me"}
+main{padding-inline:28px}
+}
+
+/* Smart views */
+.srows{border-top:1px solid var(--line)}
+.srows li{display:grid;grid-template-columns:minmax(0,1fr) 210px 200px 130px;gap:4px 16px;align-items:center;padding:14px 10px;border-bottom:1px solid var(--line)}
+.srows li:hover{background:#FDF9F5}
+.when{font-size:14px}
+.when>span{color:var(--mute)}
+.when .tag-using{display:flex;align-items:center;gap:6px;color:var(--navy);font-weight:500}
+#pending-feedback .when>*{display:block}
+.inlist{display:flex;align-items:center;gap:7px;font-size:14px}
+
+/* Reviews */
+.review{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px 40px;padding:26px 10px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.review:target{background:#FEF8F2}
+.review h3{font-size:17px;font-weight:600}
+.review h3 a{color:inherit;text-decoration:none}.review h3 a:hover{text-decoration:underline}
+.review header p{font-size:13.5px;color:var(--mute);margin-top:3px}
+.rates{margin-top:16px;display:grid;gap:8px}
+.rate{display:grid;grid-template-columns:118px auto;align-items:center;font-size:13.5px}
+.rate dd{display:flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
+.pips{display:flex;gap:3px}
+.pips i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--blue)}
+.pips .on{background:var(--blue)}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;align-content:start}
+.words dt{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.words dt span:not(.ic){font-weight:400}
+.words dt span:not(.ic)::before{content:"("}.words dt span:not(.ic)::after{content:")"}
+.words .changed,.words .private{padding:10px 12px;margin:-4px 0;border-radius:8px}
+.words .changed{background:#E0F0F9}.words .changed dt{color:var(--navy)}
+.words .private{background:var(--cream);grid-column:1/-1;margin:0}
+.private .ic{width:14px;height:14px;margin-right:5px;vertical-align:-2px}
+
+/* Dialogs and messages */
+.dlg{width:min(440px,calc(100vw - 32px));margin:auto;padding:24px;border:0;border-radius:14px;color:var(--ink);box-shadow:0 24px 60px #01243f59}
+.dlg::backdrop{background:#01243f80}
+.dlg h2{font-size:19px;font-weight:600;margin-bottom:10px}
+.dlg p{margin-bottom:10px}
+.field{display:grid;gap:6px;font-weight:500}
+.field input{min-height:44px;padding:8px 12px;border:1px solid #87939B;border-radius:8px;font-weight:400;width:100%}
+.dlg legend{font-weight:600;padding:0}
+.dlg fieldset label{display:flex;align-items:center;gap:10px;min-height:44px}
+.dlg input[type=radio]{width:18px;height:18px;accent-color:var(--blue);margin:0}
+.note{background:#FFEEDD;border-radius:8px;padding:10px 12px;margin-top:6px}
+.acts{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.acts .btn{min-height:44px}
+.toast{display:none;position:fixed;z-index:30;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px}
+.toast:target{display:block}
+.toast a{color:var(--orange);font-weight:600;margin-left:8px;padding:8px 0}
+
+/* Design review */
+.dr{padding:32px 40px 48px;background:#EDF0F2;border-top:1px solid #CFD6DA}
+.dr>h2{font-size:18px}
+.dr>p{color:var(--mute);margin:2px 0 16px}
+.mock{display:grid;grid-template-columns:250px 1fr;max-width:960px;background:#fff;border-radius:12px;overflow:hidden}
+.mrail{background:var(--cream);padding:20px;font-size:14px}
+.mrail b{font:700 17px var(--head)}
+.mrail p{font-size:13px;color:var(--mute);margin:16px 0 4px}
+.mrail li{display:flex;align-items:center;gap:9px;padding:6px 0}
+.mrail li span:last-child{margin-left:auto;color:var(--mute)}
+.mrail .nol{margin:0;font-size:14px}
+.mmain{padding:48px 40px}
+.mmain h3{font-size:22px}
+.mmain p{max-width:52ch;margin:8px 0 18px}
+.mmain p:last-child{margin:18px 0 0;font-size:14px}
+
+/* Tablet: narrower rail, two-line rows */
+@media(min-width:768px) and (max-width:1023px){
+.app{grid-template-columns:224px minmax(0,1fr)}
+.railin{padding-inline:8px}
+.rail a,.new{min-height:44px}
+main{padding:22px 20px 40px}
+.strip ul{grid-template-columns:1fr 1fr}
+.row{grid-template-columns:minmax(0,1fr) 172px 40px;grid-template-areas:"t st me" "t si me" "ty si me" "fb si me";grid-template-rows:auto 1fr auto auto;padding-block:11px;align-items:start}
+.row .si{padding:4px 0 0 4px}
+.fb{margin-top:4px}
+.btn,select,.me summary{min-height:40px}
+.give{min-height:36px}
+.me summary{width:40px}
+.srows li{grid-template-columns:minmax(0,1fr) auto}
+.srows .btn{grid-area:1/2}
+.when,.inlist{grid-column:1/-1}
+#pending-feedback .when>*{display:inline;margin-right:6px}
+.when .tag-using{display:inline-flex}
+.review{grid-template-columns:1fr}
+.rates{grid-template-columns:repeat(3,auto);justify-content:space-between}
+.rate{grid-template-columns:auto}
+.dr{padding-inline:20px}
+}
+
+/* Phone: one screen at a time */
+@media(max-width:767px){
+body{font-size:16px}
+.top{height:56px;padding:0 16px;justify-content:space-between;position:relative}
+.wide{display:none}
+.narrow{display:block}
+.narrow summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;font-weight:600;margin-right:-8px}
+.narrow nav{position:absolute;z-index:25;inset:56px 0 auto;background:#fff;color:var(--ink);padding:8px 16px 16px;box-shadow:0 16px 28px #01243f40}
+.narrow nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:500}
+.narrow nav span{display:block;padding-top:12px;font-size:14px;color:var(--mute)}
+.narrow nav ul ul{padding-left:14px}
+.narrow nav [aria-current]{color:var(--navy);font-weight:700}
+.narrow nav :focus-visible{outline-color:var(--blue)}
+.app{display:block;overflow-x:clip;min-height:calc(100vh - 56px)}
+.rail{min-height:calc(100vh - 56px)}
+body:has(.view:target,.view :target) .rail,body:not(:has(.view:target,.view :target)) main{display:none}
+.railin{position:static;padding:22px 16px}
+.rail h1{font-size:27px;padding:0}.org{padding:2px 0 0;font-size:14px}
+.rail h2{padding:24px 0 8px;font-size:14px}
+.rail ul{background:#fff;border-radius:12px;overflow:hidden}
+.rail li+li{border-top:1px solid #F0E3D7}
+.rail a{min-height:54px;padding:10px 12px;font-size:16px;border-radius:0}
+.rail a:focus-visible{outline-offset:-3px}
+.rail a b{font-size:14px}
+.rail a .ic-next{display:block;width:16px;height:16px;color:var(--mute)}
+.new{min-height:52px;font-size:16px;padding-inline:12px}
+main{padding:6px 16px 36px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-5px;padding-right:10px;font-weight:600;text-decoration:none}
+.strip{display:none}
+.bar{display:block;padding-top:4px}
+.tools{margin-top:14px}
+.btn,select,.give{min-height:44px;font-size:15px}
+.tools .btn{flex:1}
+.group{padding-inline:0}
+.group h3{font-size:16px}
+.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"t t me" "ty ty ty" "st st st" "si fb fb";padding:12px 0;column-gap:10px;align-items:start}
+.prov,.ty,.si,.reviewed,.none{font-size:14px}
+.st{margin-top:10px}
+.si,.fb{min-height:44px;display:flex;align-items:center}
+.fb{justify-content:flex-end}
+.wait{display:none}
+.row:has(option[value=done]:checked) .wait,.row:has(option[value=dnf]:checked) .wait{display:flex;margin-top:8px}
+.name{position:relative}.name::after{content:"";position:absolute;inset:-9px 0}
+.brand{display:flex;align-items:center;min-height:44px}
+.mmain p a{display:inline-flex;align-items:center;min-height:44px}
+.reviewed,.inlist,.review h3 a{display:inline-flex;align-items:center;min-height:44px}
+.me summary{width:44px;height:44px;margin-top:-6px}
+.menu :is(a,button){min-height:44px;font-size:16px}
+.srows li{display:block;padding:14px 0}
+.when{margin-top:8px}
+.srows .btn{display:flex;margin-top:4px}
+.review{display:block;padding:18px 0 22px}
+.words{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+.words .changed{margin:0}
+.dlg{margin:auto auto 16px}
+.acts .btn{flex:1}
+.toast{width:calc(100vw - 32px)}
+.dr{padding:28px 16px 36px}
+.mock{grid-template-columns:1fr}
+.mmain{padding:26px 20px}
+}
+@media(max-width:767px) and (prefers-reduced-motion:no-preference){
+.view:target{animation:in .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{transform:translateX(100%)}}
+}
+@media(forced-colors:active){.ic,.dots{background:CanvasText}}
+
+</style></head><body>
+<a class="skip" href="#language-access">Skip to list</a>
+<header class="top"><a class="brand" href="#">The Link</a><nav class="wide" aria-label="Main"><ul><li><a href="#">Home feed</a></li><li><details name="nav"><summary class=cur>Resources<span class="ic ic-down" aria-hidden="true"></span></summary><div class="menu"><a href="#" aria-current=page>My Resources</a><a href="#">Help me find a resource</a><a href="#">All resources</a></div></details></li><li><details name="nav"><summary>Organisations<span class="ic ic-down" aria-hidden="true"></span></summary><div class="menu"><a href="#">All organisations</a><a href="#">My Links</a></div></details></li><li><a href="#">My Organisation’s Profile</a></li></ul></nav>
+<details class="narrow"><summary><span class="ic ic-menu" aria-hidden="true"></span>Menu</summary><nav aria-label="Main"><ul><li><a href="#">Home feed</a></li><li><span>Resources</span><ul><li><a href="#" aria-current=page>My Resources</a></li><li><a href="#">Help me find a resource</a></li><li><a href="#">All resources</a></li></ul></li><li><span>Organisations</span><ul><li><a href="#">All organisations</a></li><li><a href="#">My Links</a></li></ul></li><li><a href="#">My Organisation’s Profile</a></li></ul></nav></details></header>
+<div class="app"><nav class="rail" id="lists" aria-label="My Resources lists"><div class="railin"><h1>My Resources</h1><p class="org">Promotoras Unidas of Merced</p>
+<h2>Smart views</h2><ul><li><a href="#currently-using"><span class="ic ic-using" aria-hidden="true"></span><span>Currently using</span><b>4</b><span class="ic ic-next" aria-hidden="true"></span></a></li><li><a href="#pending-feedback" class="pend"><span class="ic ic-chat" aria-hidden="true"></span><span>Pending feedback</span><b>3</b><span class="ic ic-next" aria-hidden="true"></span></a></li><li><a href="#my-reviews"><span class="ic ic-star" aria-hidden="true"></span><span>My reviews</span><b>6</b><span class="ic ic-next" aria-hidden="true"></span></a></li></ul>
+<h2>My lists</h2><ul><li><a href="#language-access"><span class="ic ic-folder" aria-hidden="true"></span><span>Language access</span><b>5</b><span class="ic ic-next" aria-hidden="true"></span></a></li><li><a href="#health-fair-season"><span class="ic ic-folder" aria-hidden="true"></span><span>Health fair season</span><b>3</b><span class="ic ic-next" aria-hidden="true"></span></a></li><li><a href="#home-visits"><span class="ic ic-folder" aria-hidden="true"></span><span>Home visits and training</span><b>4</b><span class="ic ic-next" aria-hidden="true"></span></a></li></ul>
+<button class="new" type="button" popovertarget="new-list"><span class="ic ic-plus" aria-hidden="true"></span>New list</button></div></nav><main>
+<section class="view" id="language-access" aria-labelledby="language-access-h"><a class="back" href="#lists"><span class="ic ic-back" aria-hidden="true"></span>Back to lists</a><section class="strip" aria-label="Currently using, across all lists"><p><b>Currently using</b> <span>across all lists</span></p><ul><li><a href="#language-access-open"><span class="ic ic-using" aria-hidden="true"></span><span>Spanish Health Materials Translation</span></a></li><li><a href="#language-access-open"><span class="ic ic-using" aria-hidden="true"></span><span>Spanish Interpretation for Health Events</span></a></li><li><a href="#language-access-open"><span class="ic ic-using" aria-hidden="true"></span><span>Language Access Community of Practice</span></a></li><li><a href="#language-access-open"><span class="ic ic-using" aria-hidden="true"></span><span>Bilingual Event Flyer Templates</span></a></li></ul></section>
+<header class="bar"><div><h2 id="language-access-h">Language access</h2><p>5 resources</p></div><div class="tools"><button class="btn" type="button" popovertarget="rename-language-access"><span class="ic ic-edit" aria-hidden="true"></span>Rename</button><button class="btn danger" type="button" popovertarget="delete-language-access"><span class="ic ic-bin" aria-hidden="true"></span>Delete list</button></div></header>
+<div class="cols" aria-hidden="true"><span>Resource</span><span>Type</span><span>Feedback</span><span></span><span>Status</span></div>
+<ul class="rows"><li class="group g-using tag-using"><h3><span class="ic ic-using" aria-hidden="true"></span>Currently using</h3><span class="none">Nothing here</span></li><li class="row" id="row-translation" data-was="using">
+<div class="t"><a class="name" href="#language-access-open">Spanish Health Materials Translation</a><span class="prov">Plain Words Health Studio</span></div>
+<div class="ty">Expert Help › Translation</div>
+<div class="fb"><a class="reviewed" href="#review-translation">Reviewed 9 Oct</a></div>
+<div class="si"><span class="was">Since 5 Oct</span><span class="now">Since 17 Dec</span></div>
+<div class="st"><select autocomplete="off" aria-label="Status of Spanish Health Materials Translation"><option value="want">Want to use</option><option value="using" selected>Currently using</option><option value="done">Completed use</option><option value="dnf">Did not finish</option></select></div>
+<details class="me" name="row-menu"><summary aria-label="Actions for Spanish Health Materials Translation"><span class="dots" aria-hidden="true"></span></summary><div class="menu">
+<a href="#language-access-open">View</a><a href="#review-translation">See your review</a><button type="button" popovertarget="move-translation">Move to another list</button><button type="button" popovertarget="remove-translation">Remove from list</button></div></details>
+</li><li class="row" id="row-interpretation" data-was="using">
+<div class="t"><a class="name" href="#language-access-open">Spanish Interpretation for Health Events</a><span class="prov">Plain Words Health Studio</span></div>
+<div class="ty">Expert Help › Interpretation</div>
+<div class="fb"><a class="reviewed" href="#review-interpretation">Reviewed 6 Nov</a></div>
+<div class="si"><span class="was">Since 28 Oct</span><span class="now">Since 17 Dec</span></div>
+<div class="st"><select autocomplete="off" aria-label="Status of Spanish Interpretation for Health Events"><option value="want">Want to use</option><option value="using" selected>Currently using</option><option value="done">Completed use</option><option value="dnf">Did not finish</option></select></div>
+<details class="me" name="row-menu"><summary aria-label="Actions for Spanish Interpretation for Health Events"><span class="dots" aria-hidden="true"></span></summary><div class="menu">
+<a href="#language-access-open">View</a><a href="#review-interpretation">See your review</a><button type="button" popovertarget="move-interpretation">Move to another list</button><button type="button" popovertarget="remove-interpretation">Remove from list</button></div></details>
+</li><li class="row" id="row-community" data-was="using">
+<div class="t"><a class="name" href="#language-access-open">Language Access Community of Practice</a><span class="prov">Plain Words Health Studio</span></div>
+<div class="ty">Connections &amp; Networks › Communities of practice</div>
+<div class="fb"><a class="reviewed" href="#review-community">Reviewed 24 Nov</a></div>
+<div class="si"><span class="was">Since 16 Nov</span><span class="now">Since 17 Dec</span></div>
+<div class="st"><select autocomplete="off" aria-label="Status of Language Access Community of Practice"><option value="want">Want to use</option><option value="using" selected>Currently using</option><option value="done">Completed use</option><option value="dnf">Did not finish</option></select></div>
+<details class="me" name="row-menu"><summary aria-label="Actions for Language Access Community of Practice"><span class="dots" aria-hidden="true"></span></summary><div class="menu">
+<a href="#language-access-open">View</a><a href="#review-community">See your review</a><button type="button" popovertarget="move-community">Move to another list</button><button type="button" popovertarget="remove-community">Remove from list</button></div></details>
+</li><li class="group g-want tag-want"><h3><span class="ic ic-want" aria-hidden="true"></span>Want to use</h3><span class="none">Nothing here</span></li><li class="row" id="row-adaptation" data-was="want">
+<div class="t"><a class="name" href="#language-access-open">Health Materials Cultural Adaptation</a><span class="prov">Plain Words Health Studio</span></div>
+<div class="ty">Expert Help › Adaptation</div>
+<div class="fb wait"><a class="btn give" href="#language-access-feedback" aria-label="Give feedback on Health Materials Cultural Adaptation">Give feedback</a></div>
+<div class="si"><span class="was">Since 1 Dec</span><span class="now">Since 17 Dec</span></div>
+<div class="st"><select autocomplete="off" aria-label="Status of Health Materials Cultural Adaptation"><option value="want" selected>Want to use</option><option value="using">Currently using</option><option value="done">Completed use</option><option value="dnf">Did not finish</option></select></div>
+<details class="me" name="row-menu"><summary aria-label="Actions for Health Materials Cultural Adaptation"><span class="dots" aria-hidden="true"></span></summary><div class="menu">
+<a href="#language-access-open">View</a><a href="#language-access-feedback">Give feedback</a><button type="button" popovertarget="move-adaptation">Move to another list</button><button type="button" popovertarget="remove-adaptation">Remove from list</button></div></details>
+</li><li class="group g-done tag-done"><h3><span class="ic ic-done" aria-hidden="true"></span>Completed use</h3><span class="none">Nothing here</span></li><li class="row" id="row-checker" data-was="done">
+<div class="t"><a class="name" href="#language-access-open">Plain Language Checker</a><span class="prov">Plain Words Health Studio</span></div>
+<div class="ty">Tools &amp; Materials › Tools</div>
+<div class="fb wait"><a class="btn give" href="#language-access-feedback" aria-label="Give feedback on Plain Language Checker">Give feedback</a></div>
+<div class="si"><span class="was">Since 9 Dec</span><span class="now">Since 17 Dec</span></div>
+<div class="st"><select autocomplete="off" aria-label="Status of Plain Language Checker"><option value="want">Want to use</option><option value="using">Currently using</option><option value="done" selected>Completed use</option><option value="dnf">Did not finish</option></select></div>
+<details class="me" name="row-menu"><summary aria-label="Actions for Plain Language Checker"><span class="dots" aria-hidden="true"></span></summary><div class="menu">
+<a href="#language-access-open">View</a><a href="#language-access-feedback">Give feedback</a><button type="button" popovertarget="move-checker">Move to another list</button><button type="button" popovertarget="remove-checker">Remove from list</button></div></details>
+</li><li class="group g-dnf tag-dnf"><h3><span class="ic ic-dnf" aria-hidden="true"></span>Did not finish</h3><span class="none">Nothing here</span></li></ul><p class="toast" id="language-access-open" role="status">This link opens the resource’s detail page, which is outside this exploration. <a href="#language-access">Close</a></p>
+<p class="toast" id="language-access-feedback" role="status">This link opens the feedback form, which is outside this exploration. <a href="#language-access">Close</a></p></section><section class="view" id="health-fair-season" aria-labelledby="health-fair-season-h"><a class="back" href="#lists"><span class="ic ic-back" aria-hidden="true"></span>Back to lists</a>
+<header class="bar"><div><h2 id="health-fair-season-h">Health fair season</h2><p>3 resources</p></div><div class="tools"><button class="btn" type="button" popovertarget="rename-health-fair-season"><span class="ic ic-edit" aria-hidden="true"></span>Rename</button><button class="btn danger" type="button" popovertarget="delete-health-fair-season"><span class="ic ic-bin" aria-hidden="true"></span>Delete list</button></div></header>
+<div class="cols" aria-hidden="true"><span>Resource</span><span>Type</span><span>Feedback</span><span></span><span>Status</span></div>
+<ul class="rows"><li class="group g-using tag-using"><h3><span class="ic ic-using" aria-hidden="true"></span>Currently using</h3><span class="none">Nothing here</span></li><li class="row" id="row-flyers" data-was="using">
+<div class="t"><a class="name" href="#health-fair-season-open">Bilingual Event Flyer Templates</a><span class="prov">Plain Words Health Studio</span></div>
+<div class="ty">Tools &amp; Materials › Templates</div>
+<div class="fb"><a class="reviewed" href="#review-flyers">Reviewed 27 Oct</a></div>
+<div class="si"><span class="was">Since 12 Oct</span><span class="now">Since 17 Dec</span></div>
+<div class="st"><select autocomplete="off" aria-label="Status of Bilingual Event Flyer Templates"><option value="want">Want to use</option><option value="using" selected>Currently using</option><option value="done">Completed use</option><option value="dnf">Did not finish</option></select></div>
+<details class="me" name="row-menu"><summary aria-label="Actions for Bilingual Event Flyer Templates"><span class="dots" aria-hidden="true"></span></summary><div class="menu">
+<a href="#health-fair-season-open">View</a><a href="#review-flyers">See your review</a><button type="button" popovertarget="move-flyers">Move to another list</button><button type="button" popovertarget="remove-flyers">Remove from list</button></div></details>
+</li><li class="group g-want tag-want"><h3><span class="ic ic-want" aria-hidden="true"></span>Want to use</h3><span class="none">Nothing here</span></li><li class="row" id="row-consultation" data-was="want">
+<div class="t"><a class="name" href="#health-fair-season-open">Health Message Consultation</a><span class="prov">Rural Health Message Center</span></div>
+<div class="ty">Expert Help › Consultation</div>
+<div class="fb wait"><a class="btn give" href="#health-fair-season-feedback" aria-label="Give feedback on Health Message Consultation">Give feedback</a></div>
+<div class="si"><span class="was">Since 7 Dec</span><span class="now">Since 17 Dec</span></div>
+<div class="st"><select autocomplete="off" aria-label="Status of Health Message Consultation"><option value="want" selected>Want to use</option><option value="using">Currently using</option><option value="done">Completed use</option><option value="dnf">Did not finish</option></select></div>
+<details class="me" name="row-menu"><summary aria-label="Actions for Health Message Consultation"><span class="dots" aria-hidden="true"></span></summary><div class="menu">
+<a href="#health-fair-season-open">View</a><a href="#health-fair-season-feedback">Give feedback</a><button type="button" popovertarget="move-consultation">Move to another list</button><button type="button" popovertarget="remove-consultation">Remove from list</button></div></details>
+</li><li class="group g-done tag-done"><h3><span class="ic ic-done" aria-hidden="true"></span>Completed use</h3><span class="none">Nothing here</span></li><li class="group g-dnf tag-dnf"><h3><span class="ic ic-dnf" aria-hidden="true"></span>Did not finish</h3><span class="none">Nothing here</span></li><li class="row" id="row-dataset" data-was="dnf">
+<div class="t"><a class="name" href="#health-fair-season-open">Rural Health Information Needs Dataset</a><span class="prov">Rural Health Message Center</span></div>
+<div class="ty">Tools &amp; Materials › Data</div>
+<div class="fb"><a class="reviewed" href="#review-dataset">Reviewed 21 Oct</a></div>
+<div class="si"><span class="was">Since 21 Oct</span><span class="now">Since 17 Dec</span></div>
+<div class="st"><select autocomplete="off" aria-label="Status of Rural Health Information Needs Dataset"><option value="want">Want to use</option><option value="using">Currently using</option><option value="done">Completed use</option><option value="dnf" selected>Did not finish</option></select></div>
+<details class="me" name="row-menu"><summary aria-label="Actions for Rural Health Information Needs Dataset"><span class="dots" aria-hidden="true"></span></summary><div class="menu">
+<a href="#health-fair-season-open">View</a><a href="#review-dataset">See your review</a><button type="button" popovertarget="move-dataset">Move to another list</button><button type="button" popovertarget="remove-dataset">Remove from list</button></div></details>
+</li></ul><p class="toast" id="health-fair-season-open" role="status">This link opens the resource’s detail page, which is outside this exploration. <a href="#health-fair-season">Close</a></p>
+<p class="toast" id="health-fair-season-feedback" role="status">This link opens the feedback form, which is outside this exploration. <a href="#health-fair-season">Close</a></p></section><section class="view" id="home-visits" aria-labelledby="home-visits-h"><a class="back" href="#lists"><span class="ic ic-back" aria-hidden="true"></span>Back to lists</a>
+<header class="bar"><div><h2 id="home-visits-h">Home visits and training</h2><p>4 resources</p></div><div class="tools"><button class="btn" type="button" popovertarget="rename-home-visits"><span class="ic ic-edit" aria-hidden="true"></span>Rename</button><button class="btn danger" type="button" popovertarget="delete-home-visits"><span class="ic ic-bin" aria-hidden="true"></span>Delete list</button></div></header>
+<div class="cols" aria-hidden="true"><span>Resource</span><span>Type</span><span>Feedback</span><span></span><span>Status</span></div>
+<ul class="rows"><li class="group g-using tag-using"><h3><span class="ic ic-using" aria-hidden="true"></span>Currently using</h3><span class="none">Nothing here</span></li><li class="group g-want tag-want"><h3><span class="ic ic-want" aria-hidden="true"></span>Want to use</h3><span class="none">Nothing here</span></li><li class="row" id="row-mentoring" data-was="want">
+<div class="t"><a class="name" href="#home-visits-open">New Community Health Worker Mentoring</a><span class="prov">Community Care Learning Institute</span></div>
+<div class="ty">Training or Coaching › Mentoring</div>
+<div class="fb wait"><a class="btn give" href="#home-visits-feedback" aria-label="Give feedback on New Community Health Worker Mentoring">Give feedback</a></div>
+<div class="si"><span class="was">Since 11 Dec</span><span class="now">Since 17 Dec</span></div>
+<div class="st"><select autocomplete="off" aria-label="Status of New Community Health Worker Mentoring"><option value="want" selected>Want to use</option><option value="using">Currently using</option><option value="done">Completed use</option><option value="dnf">Did not finish</option></select></div>
+<details class="me" name="row-menu"><summary aria-label="Actions for New Community Health Worker Mentoring"><span class="dots" aria-hidden="true"></span></summary><div class="menu">
+<a href="#home-visits-open">View</a><a href="#home-visits-feedback">Give feedback</a><button type="button" popovertarget="move-mentoring">Move to another list</button><button type="button" popovertarget="remove-mentoring">Remove from list</button></div></details>
+</li><li class="group g-done tag-done"><h3><span class="ic ic-done" aria-hidden="true"></span>Completed use</h3><span class="none">Nothing here</span></li><li class="row" id="row-aging" data-was="done">
+<div class="t"><a class="name" href="#home-visits-open">Healthy Aging Group Curriculum</a><span class="prov">Community Care Learning Institute</span></div>
+<div class="ty">Tools &amp; Materials › Curricula</div>
+<div class="fb wait"><a class="btn give" href="#home-visits-feedback" aria-label="Give feedback on Healthy Aging Group Curriculum">Give feedback</a></div>
+<div class="si"><span class="was">Since 2 Dec</span><span class="now">Since 17 Dec</span></div>
+<div class="st"><select autocomplete="off" aria-label="Status of Healthy Aging Group Curriculum"><option value="want">Want to use</option><option value="using">Currently using</option><option value="done" selected>Completed use</option><option value="dnf">Did not finish</option></select></div>
+<details class="me" name="row-menu"><summary aria-label="Actions for Healthy Aging Group Curriculum"><span class="dots" aria-hidden="true"></span></summary><div class="menu">
+<a href="#home-visits-open">View</a><a href="#home-visits-feedback">Give feedback</a><button type="button" popovertarget="move-aging">Move to another list</button><button type="button" popovertarget="remove-aging">Remove from list</button></div></details>
+</li><li class="row" id="row-chw" data-was="done">
+<div class="t"><a class="name" href="#home-visits-open">Community Health Worker Program Support</a><span class="prov">Community Care Learning Institute</span></div>
+<div class="ty">Expert Help › Technical assistance</div>
+<div class="fb wait"><a class="btn give" href="#home-visits-feedback" aria-label="Give feedback on Community Health Worker Program Support">Give feedback</a></div>
+<div class="si"><span class="was">Since 20 Nov</span><span class="now">Since 17 Dec</span></div>
+<div class="st"><select autocomplete="off" aria-label="Status of Community Health Worker Program Support"><option value="want">Want to use</option><option value="using">Currently using</option><option value="done" selected>Completed use</option><option value="dnf">Did not finish</option></select></div>
+<details class="me" name="row-menu"><summary aria-label="Actions for Community Health Worker Program Support"><span class="dots" aria-hidden="true"></span></summary><div class="menu">
+<a href="#home-visits-open">View</a><a href="#home-visits-feedback">Give feedback</a><button type="button" popovertarget="move-chw">Move to another list</button><button type="button" popovertarget="remove-chw">Remove from list</button></div></details>
+</li><li class="row" id="row-skills" data-was="done">
+<div class="t"><a class="name" href="#home-visits-open">Motivational Conversations Skills Lab</a><span class="prov">Community Care Learning Institute</span></div>
+<div class="ty">Training or Coaching › Skill-building</div>
+<div class="fb"><a class="reviewed" href="#review-skills">Reviewed 12 Nov</a></div>
+<div class="si"><span class="was">Since 10 Nov</span><span class="now">Since 17 Dec</span></div>
+<div class="st"><select autocomplete="off" aria-label="Status of Motivational Conversations Skills Lab"><option value="want">Want to use</option><option value="using">Currently using</option><option value="done" selected>Completed use</option><option value="dnf">Did not finish</option></select></div>
+<details class="me" name="row-menu"><summary aria-label="Actions for Motivational Conversations Skills Lab"><span class="dots" aria-hidden="true"></span></summary><div class="menu">
+<a href="#home-visits-open">View</a><a href="#review-skills">See your review</a><button type="button" popovertarget="move-skills">Move to another list</button><button type="button" popovertarget="remove-skills">Remove from list</button></div></details>
+</li><li class="group g-dnf tag-dnf"><h3><span class="ic ic-dnf" aria-hidden="true"></span>Did not finish</h3><span class="none">Nothing here</span></li></ul><p class="toast" id="home-visits-open" role="status">This link opens the resource’s detail page, which is outside this exploration. <a href="#home-visits">Close</a></p>
+<p class="toast" id="home-visits-feedback" role="status">This link opens the feedback form, which is outside this exploration. <a href="#home-visits">Close</a></p></section>
+<section class="view" id="currently-using" aria-labelledby="currently-using-h"><a class="back" href="#lists"><span class="ic ic-back" aria-hidden="true"></span>Back to lists</a><header class="bar"><div><h2 id="currently-using-h">Currently using</h2><p>4 resources across all lists</p></div></header><ul class="srows"><li><div><a class="name" href="#currently-using-open">Spanish Health Materials Translation</a><span class="prov">Plain Words Health Studio</span></div><p class="when"><span class="tag-using"><span class="ic ic-using" aria-hidden="true"></span>Currently using</span> since 5 Oct</p><a class="inlist" href="#row-translation" aria-label="Show Spanish Health Materials Translation in Language access"><span class="ic ic-folder" aria-hidden="true"></span>Language access</a><a class="btn solid" href="#currently-using-open" aria-label="View Spanish Health Materials Translation">View</a></li><li><div><a class="name" href="#currently-using-open">Spanish Interpretation for Health Events</a><span class="prov">Plain Words Health Studio</span></div><p class="when"><span class="tag-using"><span class="ic ic-using" aria-hidden="true"></span>Currently using</span> since 28 Oct</p><a class="inlist" href="#row-interpretation" aria-label="Show Spanish Interpretation for Health Events in Language access"><span class="ic ic-folder" aria-hidden="true"></span>Language access</a><a class="btn solid" href="#currently-using-open" aria-label="View Spanish Interpretation for Health Events">View</a></li><li><div><a class="name" href="#currently-using-open">Language Access Community of Practice</a><span class="prov">Plain Words Health Studio</span></div><p class="when"><span class="tag-using"><span class="ic ic-using" aria-hidden="true"></span>Currently using</span> since 16 Nov</p><a class="inlist" href="#row-community" aria-label="Show Language Access Community of Practice in Language access"><span class="ic ic-folder" aria-hidden="true"></span>Language access</a><a class="btn solid" href="#currently-using-open" aria-label="View Language Access Community of Practice">View</a></li><li><div><a class="name" href="#currently-using-open">Bilingual Event Flyer Templates</a><span class="prov">Plain Words Health Studio</span></div><p class="when"><span class="tag-using"><span class="ic ic-using" aria-hidden="true"></span>Currently using</span> since 12 Oct</p><a class="inlist" href="#row-flyers" aria-label="Show Bilingual Event Flyer Templates in Health fair season"><span class="ic ic-folder" aria-hidden="true"></span>Health fair season</a><a class="btn solid" href="#currently-using-open" aria-label="View Bilingual Event Flyer Templates">View</a></li></ul><p class="toast" id="currently-using-open" role="status">This link opens the resource’s detail page, which is outside this exploration. <a href="#currently-using">Close</a></p>
+<p class="toast" id="currently-using-feedback" role="status">This link opens the feedback form, which is outside this exploration. <a href="#currently-using">Close</a></p></section>
+<section class="view" id="pending-feedback" aria-labelledby="pending-feedback-h"><a class="back" href="#lists"><span class="ic ic-back" aria-hidden="true"></span>Back to lists</a><header class="bar"><div><h2 id="pending-feedback-h">Pending feedback</h2><p>3 completed resources with no review yet, oldest first</p></div></header><ul class="srows"><li><div><a class="name" href="#pending-feedback-open">Community Health Worker Program Support</a><span class="prov">Community Care Learning Institute</span></div><p class="when"><b>Waiting 27 days</b> <span>Completed 20 Nov</span></p><a class="inlist" href="#row-chw" aria-label="Show Community Health Worker Program Support in Home visits and training"><span class="ic ic-folder" aria-hidden="true"></span>Home visits and training</a><a class="btn solid" href="#pending-feedback-feedback" aria-label="Give feedback on Community Health Worker Program Support">Give feedback</a></li><li><div><a class="name" href="#pending-feedback-open">Healthy Aging Group Curriculum</a><span class="prov">Community Care Learning Institute</span></div><p class="when"><b>Waiting 15 days</b> <span>Completed 2 Dec</span></p><a class="inlist" href="#row-aging" aria-label="Show Healthy Aging Group Curriculum in Home visits and training"><span class="ic ic-folder" aria-hidden="true"></span>Home visits and training</a><a class="btn solid" href="#pending-feedback-feedback" aria-label="Give feedback on Healthy Aging Group Curriculum">Give feedback</a></li><li><div><a class="name" href="#pending-feedback-open">Plain Language Checker</a><span class="prov">Plain Words Health Studio</span></div><p class="when"><b>Waiting 8 days</b> <span>Completed 9 Dec</span></p><a class="inlist" href="#row-checker" aria-label="Show Plain Language Checker in Language access"><span class="ic ic-folder" aria-hidden="true"></span>Language access</a><a class="btn solid" href="#pending-feedback-feedback" aria-label="Give feedback on Plain Language Checker">Give feedback</a></li></ul><p class="toast" id="pending-feedback-open" role="status">This link opens the resource’s detail page, which is outside this exploration. <a href="#pending-feedback">Close</a></p>
+<p class="toast" id="pending-feedback-feedback" role="status">This link opens the feedback form, which is outside this exploration. <a href="#pending-feedback">Close</a></p></section>
+<section class="view" id="my-reviews" aria-labelledby="my-reviews-h"><a class="back" href="#lists"><span class="ic ic-back" aria-hidden="true"></span>Back to lists</a><header class="bar"><div><h2 id="my-reviews-h">My reviews</h2><p>6 reviews, newest first. They stay here even if you remove the resource or delete its list.</p></div></header><article class="review" id="review-community"><header><h3><a href="#row-community">Language Access Community of Practice</a></h3><p>Plain Words Health Studio</p><p>Reviewed 24 Nov</p><dl class="rates"><div class="rate"><dt>Experience</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span>4 out of 5</dd></div><div class="rate"><dt>Helped with goal</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span>3 out of 5</dd></div><div class="rate"><dt>Community fit</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span>4 out of 5</dd></div></dl></header>
+<dl class="words"><div><dt>Goal</dt><dd>“Learn how others handle translation requests”</dd></div><div><dt>How it helped</dt><dd>“Mostly discussion, with a few tools to try.”</dd></div><div><dt>Community fit</dt><dd>“Language access is central to our work.”</dd></div><div><dt>Would recommend</dt><dd>Yes. “Good place to ask questions.”</dd></div><div><dt>Suggested change <span>Shorter or more flexible format</span></dt><dd>“Share a short summary after each meeting.”</dd></div><div class="changed"><dt>Provider changed it</dt><dd>“A short summary is now shared after every meeting.”</dd></div>
+<div class="private"><dt><span class="ic ic-lock" aria-hidden="true"></span>Private <span>Only your organisation can see this</span></dt><dd>“Meeting times clash with home visits.”</dd></div></dl></article><article class="review" id="review-skills"><header><h3><a href="#row-skills">Motivational Conversations Skills Lab</a></h3><p>Community Care Learning Institute</p><p>Reviewed 12 Nov</p><dl class="rates"><div class="rate"><dt>Experience</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span>4 out of 5</dd></div><div class="rate"><dt>Helped with goal</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span>4 out of 5</dd></div><div class="rate"><dt>Community fit</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span>4 out of 5</dd></div></dl></header>
+<dl class="words"><div><dt>Goal</dt><dd>“Improve one-to-one conversations during home visits”</dd></div><div><dt>How it helped</dt><dd>“Promotoras are asking better questions.”</dd></div><div><dt>Community fit</dt><dd>“Practice scenarios felt realistic.”</dd></div><div><dt>Would recommend</dt><dd>Yes. “Useful practice with good coaching.”</dd></div><div><dt>Suggested change <span>Translate into another language</span></dt><dd>“Offer the sessions in Spanish.”</dd></div><div class="changed"><dt>Provider changed it</dt><dd>“Spanish-language cohort opens in February 2027.”</dd></div>
+<div class="private"><dt><span class="ic ic-lock" aria-hidden="true"></span>Private <span>Only your organisation can see this</span></dt><dd>“Two promotoras struggled with English.”</dd></div></dl></article><article class="review" id="review-interpretation"><header><h3><a href="#row-interpretation">Spanish Interpretation for Health Events</a></h3><p>Plain Words Health Studio</p><p>Reviewed 6 Nov</p><dl class="rates"><div class="rate"><dt>Experience</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span>5 out of 5</dd></div><div class="rate"><dt>Helped with goal</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span>5 out of 5</dd></div><div class="rate"><dt>Community fit</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span>4 out of 5</dd></div></dl></header>
+<dl class="words"><div><dt>Goal</dt><dd>“Run a bilingual community meeting”</dd></div><div><dt>How it helped</dt><dd>“Everyone could take part.”</dd></div><div><dt>Community fit</dt><dd>“Some residents also needed Mixteco.”</dd></div><div><dt>Would recommend</dt><dd>Yes. “The interpreter was excellent.”</dd></div><div><dt>Suggested change <span>Translate into another language</span></dt><dd>“Offer Indigenous languages from Mexico.”</dd></div><div class="changed"><dt>Provider changed it</dt><dd>“Mixteco interpretation now available on request.”</dd></div>
+<div class="private"><dt><span class="ic ic-lock" aria-hidden="true"></span>Private <span>Only your organisation can see this</span></dt><dd>“Please keep booking details between us.”</dd></div></dl></article><article class="review" id="review-flyers"><header><h3><a href="#row-flyers">Bilingual Event Flyer Templates</a></h3><p>Plain Words Health Studio</p><p>Reviewed 27 Oct</p><dl class="rates"><div class="rate"><dt>Experience</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span>5 out of 5</dd></div><div class="rate"><dt>Helped with goal</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span>4 out of 5</dd></div><div class="rate"><dt>Community fit</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span>4 out of 5</dd></div></dl></header>
+<dl class="words"><div><dt>Goal</dt><dd>“Promote a farmworker health fair”</dd></div><div><dt>How it helped</dt><dd>“Turnout was higher than last year.”</dd></div><div><dt>Community fit</dt><dd>“Images could show more field workers.”</dd></div><div><dt>Would recommend</dt><dd>Yes. “Easy to edit on short notice.”</dd></div><div><dt>Suggested change <span>More local examples</span></dt><dd>“Add photos of orchard and field work.”</dd></div><div class="changed"><dt>Provider changed it</dt><dd>“Added a photo set of orchard and field work.”</dd></div>
+<div class="private"><dt><span class="ic ic-lock" aria-hidden="true"></span>Private <span>Only your organisation can see this</span></dt><dd>“Printing cost is a strain for us.”</dd></div></dl></article><article class="review" id="review-dataset"><header><h3><a href="#row-dataset">Rural Health Information Needs Dataset</a></h3><p>Rural Health Message Center</p><p>Reviewed 21 Oct</p></header><dl class="words"><div><dt>Not used</dt><dd>Reason: “Not relevant to our community”</dd></div><div><dt>Ratings</dt><dd>None given, because it was not used.</dd></div></dl></article><article class="review" id="review-translation"><header><h3><a href="#row-translation">Spanish Health Materials Translation</a></h3><p>Plain Words Health Studio</p><p>Reviewed 9 Oct</p><dl class="rates"><div class="rate"><dt>Experience</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span>5 out of 5</dd></div><div class="rate"><dt>Helped with goal</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span>5 out of 5</dd></div><div class="rate"><dt>Community fit</dt><dd><span class="pips" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span>5 out of 5</dd></div></dl></header>
+<dl class="words"><div><dt>Goal</dt><dd>“Get our clinic day flyers into clear Spanish”</dd></div><div><dt>How it helped</dt><dd>“Families understood the details right away.”</dd></div><div><dt>Community fit</dt><dd>“It sounded the way people here speak.”</dd></div><div><dt>Would recommend</dt><dd>Yes. “Fast and accurate.”</dd></div><div><dt>Suggested change</dt><dd>None needed</dd></div>
+<div class="private"><dt><span class="ic ic-lock" aria-hidden="true"></span>Private <span>Only your organisation can see this</span></dt><dd>“We may need Hmong or Punjabi help too.”</dd></div></dl></article></section>
+</main></div><aside class="dr" aria-labelledby="dr-h"><h2 id="dr-h">Design review</h2><p>Empty state: what a Community Partner with no lists sees.</p>
+<div class="mock"><div class="mrail"><b>My Resources</b><p>Smart views</p><ul><li><span class="ic ic-using" aria-hidden="true"></span>Currently using<span>0</span></li><li><span class="ic ic-chat" aria-hidden="true"></span>Pending feedback<span>0</span></li><li><span class="ic ic-star" aria-hidden="true"></span>My reviews<span>0</span></li></ul><p>My lists</p><p class="nol">No lists yet</p></div>
+<div class="mmain"><h3>Create your first list</h3><p>Every resource you save goes on a list, so you need one before you can save anything. Name it after a project, an event or a need.</p><button class="btn solid" type="button" popovertarget="new-list"><span class="ic ic-plus" aria-hidden="true"></span>New list</button><p>Then <a href="#">browse all resources</a> or <a href="#">get help finding one</a>.</p></div></div></aside><div class="dlg" popover id="new-list" role="dialog" aria-labelledby="new-list-h"><h2 id="new-list-h">New list</h2><label class="field">List name<input type="text" autocomplete="off" autofocus></label><div class="acts"><button class="btn" type="button" popovertarget="new-list" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="new-list" popovertargetaction="hide">Create list</button></div></div><div class="dlg" popover id="rename-language-access" role="dialog" aria-labelledby="rename-language-access-h"><h2 id="rename-language-access-h">Rename list</h2><label class="field">List name<input type="text" value="Language access" autocomplete="off" autofocus></label><div class="acts"><button class="btn" type="button" popovertarget="rename-language-access" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="rename-language-access" popovertargetaction="hide">Save name</button></div></div><div class="dlg" popover id="delete-language-access" role="dialog" aria-labelledby="delete-language-access-h"><h2 id="delete-language-access-h">Delete “Language access”?</h2><p><b>Its 5 resources will leave My Resources</b>, along with their statuses. 1 is still waiting for your feedback.</p><p>To keep a resource, move it to another list first.</p><p>Your 3 reviews of these resources will stay in My reviews.</p><div class="acts"><button class="btn" type="button" popovertarget="delete-language-access" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="delete-language-access" popovertargetaction="hide">Delete list</button></div></div><div class="dlg" popover id="rename-health-fair-season" role="dialog" aria-labelledby="rename-health-fair-season-h"><h2 id="rename-health-fair-season-h">Rename list</h2><label class="field">List name<input type="text" value="Health fair season" autocomplete="off" autofocus></label><div class="acts"><button class="btn" type="button" popovertarget="rename-health-fair-season" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="rename-health-fair-season" popovertargetaction="hide">Save name</button></div></div><div class="dlg" popover id="delete-health-fair-season" role="dialog" aria-labelledby="delete-health-fair-season-h"><h2 id="delete-health-fair-season-h">Delete “Health fair season”?</h2><p><b>Its 3 resources will leave My Resources</b>, along with their statuses. </p><p>To keep a resource, move it to another list first.</p><p>Your 2 reviews of these resources will stay in My reviews.</p><div class="acts"><button class="btn" type="button" popovertarget="delete-health-fair-season" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="delete-health-fair-season" popovertargetaction="hide">Delete list</button></div></div><div class="dlg" popover id="rename-home-visits" role="dialog" aria-labelledby="rename-home-visits-h"><h2 id="rename-home-visits-h">Rename list</h2><label class="field">List name<input type="text" value="Home visits and training" autocomplete="off" autofocus></label><div class="acts"><button class="btn" type="button" popovertarget="rename-home-visits" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="rename-home-visits" popovertargetaction="hide">Save name</button></div></div><div class="dlg" popover id="delete-home-visits" role="dialog" aria-labelledby="delete-home-visits-h"><h2 id="delete-home-visits-h">Delete “Home visits and training”?</h2><p><b>Its 4 resources will leave My Resources</b>, along with their statuses. 2 are still waiting for your feedback.</p><p>To keep a resource, move it to another list first.</p><p>Your 1 review of these resources will stay in My reviews.</p><div class="acts"><button class="btn" type="button" popovertarget="delete-home-visits" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="delete-home-visits" popovertargetaction="hide">Delete list</button></div></div><div class="dlg" popover id="move-translation" role="dialog" aria-labelledby="move-translation-h"><h2 id="move-translation-h">Move to another list</h2><p>Spanish Health Materials Translation is on Language access.</p><fieldset><legend>Move it to</legend><label><input type="radio" name="mv-translation" checked autofocus>Health fair season</label><label><input type="radio" name="mv-translation">Home visits and training</label></fieldset><p class="note">Moving it resets its status to Want to use.</p><div class="acts"><button class="btn" type="button" popovertarget="move-translation" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="move-translation" popovertargetaction="hide">Move resource</button></div></div><div class="dlg" popover id="remove-translation" role="dialog" aria-labelledby="remove-translation-h"><h2 id="remove-translation-h">Remove from Language access?</h2><p>Spanish Health Materials Translation will leave My Resources. Your review of it will stay in My reviews.</p><div class="acts"><button class="btn" type="button" popovertarget="remove-translation" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="remove-translation" popovertargetaction="hide">Remove</button></div></div><div class="dlg" popover id="move-interpretation" role="dialog" aria-labelledby="move-interpretation-h"><h2 id="move-interpretation-h">Move to another list</h2><p>Spanish Interpretation for Health Events is on Language access.</p><fieldset><legend>Move it to</legend><label><input type="radio" name="mv-interpretation" checked autofocus>Health fair season</label><label><input type="radio" name="mv-interpretation">Home visits and training</label></fieldset><p class="note">Moving it resets its status to Want to use.</p><div class="acts"><button class="btn" type="button" popovertarget="move-interpretation" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="move-interpretation" popovertargetaction="hide">Move resource</button></div></div><div class="dlg" popover id="remove-interpretation" role="dialog" aria-labelledby="remove-interpretation-h"><h2 id="remove-interpretation-h">Remove from Language access?</h2><p>Spanish Interpretation for Health Events will leave My Resources. Your review of it will stay in My reviews.</p><div class="acts"><button class="btn" type="button" popovertarget="remove-interpretation" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="remove-interpretation" popovertargetaction="hide">Remove</button></div></div><div class="dlg" popover id="move-community" role="dialog" aria-labelledby="move-community-h"><h2 id="move-community-h">Move to another list</h2><p>Language Access Community of Practice is on Language access.</p><fieldset><legend>Move it to</legend><label><input type="radio" name="mv-community" checked autofocus>Health fair season</label><label><input type="radio" name="mv-community">Home visits and training</label></fieldset><p class="note">Moving it resets its status to Want to use.</p><div class="acts"><button class="btn" type="button" popovertarget="move-community" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="move-community" popovertargetaction="hide">Move resource</button></div></div><div class="dlg" popover id="remove-community" role="dialog" aria-labelledby="remove-community-h"><h2 id="remove-community-h">Remove from Language access?</h2><p>Language Access Community of Practice will leave My Resources. Your review of it will stay in My reviews.</p><div class="acts"><button class="btn" type="button" popovertarget="remove-community" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="remove-community" popovertargetaction="hide">Remove</button></div></div><div class="dlg" popover id="move-checker" role="dialog" aria-labelledby="move-checker-h"><h2 id="move-checker-h">Move to another list</h2><p>Plain Language Checker is on Language access.</p><fieldset><legend>Move it to</legend><label><input type="radio" name="mv-checker" checked autofocus>Health fair season</label><label><input type="radio" name="mv-checker">Home visits and training</label></fieldset><p class="note">Moving it resets its status to Want to use.</p><div class="acts"><button class="btn" type="button" popovertarget="move-checker" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="move-checker" popovertargetaction="hide">Move resource</button></div></div><div class="dlg" popover id="remove-checker" role="dialog" aria-labelledby="remove-checker-h"><h2 id="remove-checker-h">Remove from Language access?</h2><p>Plain Language Checker will leave My Resources.</p><div class="acts"><button class="btn" type="button" popovertarget="remove-checker" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="remove-checker" popovertargetaction="hide">Remove</button></div></div><div class="dlg" popover id="move-adaptation" role="dialog" aria-labelledby="move-adaptation-h"><h2 id="move-adaptation-h">Move to another list</h2><p>Health Materials Cultural Adaptation is on Language access.</p><fieldset><legend>Move it to</legend><label><input type="radio" name="mv-adaptation" checked autofocus>Health fair season</label><label><input type="radio" name="mv-adaptation">Home visits and training</label></fieldset><p class="note">Moving a resource resets its status to Want to use. This one already has that status.</p><div class="acts"><button class="btn" type="button" popovertarget="move-adaptation" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="move-adaptation" popovertargetaction="hide">Move resource</button></div></div><div class="dlg" popover id="remove-adaptation" role="dialog" aria-labelledby="remove-adaptation-h"><h2 id="remove-adaptation-h">Remove from Language access?</h2><p>Health Materials Cultural Adaptation will leave My Resources.</p><div class="acts"><button class="btn" type="button" popovertarget="remove-adaptation" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="remove-adaptation" popovertargetaction="hide">Remove</button></div></div><div class="dlg" popover id="move-flyers" role="dialog" aria-labelledby="move-flyers-h"><h2 id="move-flyers-h">Move to another list</h2><p>Bilingual Event Flyer Templates is on Health fair season.</p><fieldset><legend>Move it to</legend><label><input type="radio" name="mv-flyers" checked autofocus>Language access</label><label><input type="radio" name="mv-flyers">Home visits and training</label></fieldset><p class="note">Moving it resets its status to Want to use.</p><div class="acts"><button class="btn" type="button" popovertarget="move-flyers" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="move-flyers" popovertargetaction="hide">Move resource</button></div></div><div class="dlg" popover id="remove-flyers" role="dialog" aria-labelledby="remove-flyers-h"><h2 id="remove-flyers-h">Remove from Health fair season?</h2><p>Bilingual Event Flyer Templates will leave My Resources. Your review of it will stay in My reviews.</p><div class="acts"><button class="btn" type="button" popovertarget="remove-flyers" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="remove-flyers" popovertargetaction="hide">Remove</button></div></div><div class="dlg" popover id="move-consultation" role="dialog" aria-labelledby="move-consultation-h"><h2 id="move-consultation-h">Move to another list</h2><p>Health Message Consultation is on Health fair season.</p><fieldset><legend>Move it to</legend><label><input type="radio" name="mv-consultation" checked autofocus>Language access</label><label><input type="radio" name="mv-consultation">Home visits and training</label></fieldset><p class="note">Moving a resource resets its status to Want to use. This one already has that status.</p><div class="acts"><button class="btn" type="button" popovertarget="move-consultation" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="move-consultation" popovertargetaction="hide">Move resource</button></div></div><div class="dlg" popover id="remove-consultation" role="dialog" aria-labelledby="remove-consultation-h"><h2 id="remove-consultation-h">Remove from Health fair season?</h2><p>Health Message Consultation will leave My Resources.</p><div class="acts"><button class="btn" type="button" popovertarget="remove-consultation" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="remove-consultation" popovertargetaction="hide">Remove</button></div></div><div class="dlg" popover id="move-dataset" role="dialog" aria-labelledby="move-dataset-h"><h2 id="move-dataset-h">Move to another list</h2><p>Rural Health Information Needs Dataset is on Health fair season.</p><fieldset><legend>Move it to</legend><label><input type="radio" name="mv-dataset" checked autofocus>Language access</label><label><input type="radio" name="mv-dataset">Home visits and training</label></fieldset><p class="note">Moving it resets its status to Want to use.</p><div class="acts"><button class="btn" type="button" popovertarget="move-dataset" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="move-dataset" popovertargetaction="hide">Move resource</button></div></div><div class="dlg" popover id="remove-dataset" role="dialog" aria-labelledby="remove-dataset-h"><h2 id="remove-dataset-h">Remove from Health fair season?</h2><p>Rural Health Information Needs Dataset will leave My Resources. Your review of it will stay in My reviews.</p><div class="acts"><button class="btn" type="button" popovertarget="remove-dataset" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="remove-dataset" popovertargetaction="hide">Remove</button></div></div><div class="dlg" popover id="move-aging" role="dialog" aria-labelledby="move-aging-h"><h2 id="move-aging-h">Move to another list</h2><p>Healthy Aging Group Curriculum is on Home visits and training.</p><fieldset><legend>Move it to</legend><label><input type="radio" name="mv-aging" checked autofocus>Language access</label><label><input type="radio" name="mv-aging">Health fair season</label></fieldset><p class="note">Moving it resets its status to Want to use.</p><div class="acts"><button class="btn" type="button" popovertarget="move-aging" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="move-aging" popovertargetaction="hide">Move resource</button></div></div><div class="dlg" popover id="remove-aging" role="dialog" aria-labelledby="remove-aging-h"><h2 id="remove-aging-h">Remove from Home visits and training?</h2><p>Healthy Aging Group Curriculum will leave My Resources.</p><div class="acts"><button class="btn" type="button" popovertarget="remove-aging" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="remove-aging" popovertargetaction="hide">Remove</button></div></div><div class="dlg" popover id="move-chw" role="dialog" aria-labelledby="move-chw-h"><h2 id="move-chw-h">Move to another list</h2><p>Community Health Worker Program Support is on Home visits and training.</p><fieldset><legend>Move it to</legend><label><input type="radio" name="mv-chw" checked autofocus>Language access</label><label><input type="radio" name="mv-chw">Health fair season</label></fieldset><p class="note">Moving it resets its status to Want to use.</p><div class="acts"><button class="btn" type="button" popovertarget="move-chw" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="move-chw" popovertargetaction="hide">Move resource</button></div></div><div class="dlg" popover id="remove-chw" role="dialog" aria-labelledby="remove-chw-h"><h2 id="remove-chw-h">Remove from Home visits and training?</h2><p>Community Health Worker Program Support will leave My Resources.</p><div class="acts"><button class="btn" type="button" popovertarget="remove-chw" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="remove-chw" popovertargetaction="hide">Remove</button></div></div><div class="dlg" popover id="move-skills" role="dialog" aria-labelledby="move-skills-h"><h2 id="move-skills-h">Move to another list</h2><p>Motivational Conversations Skills Lab is on Home visits and training.</p><fieldset><legend>Move it to</legend><label><input type="radio" name="mv-skills" checked autofocus>Language access</label><label><input type="radio" name="mv-skills">Health fair season</label></fieldset><p class="note">Moving it resets its status to Want to use.</p><div class="acts"><button class="btn" type="button" popovertarget="move-skills" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="move-skills" popovertargetaction="hide">Move resource</button></div></div><div class="dlg" popover id="remove-skills" role="dialog" aria-labelledby="remove-skills-h"><h2 id="remove-skills-h">Remove from Home visits and training?</h2><p>Motivational Conversations Skills Lab will leave My Resources. Your review of it will stay in My reviews.</p><div class="acts"><button class="btn" type="button" popovertarget="remove-skills" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="remove-skills" popovertargetaction="hide">Remove</button></div></div><div class="dlg" popover id="move-mentoring" role="dialog" aria-labelledby="move-mentoring-h"><h2 id="move-mentoring-h">Move to another list</h2><p>New Community Health Worker Mentoring is on Home visits and training.</p><fieldset><legend>Move it to</legend><label><input type="radio" name="mv-mentoring" checked autofocus>Language access</label><label><input type="radio" name="mv-mentoring">Health fair season</label></fieldset><p class="note">Moving a resource resets its status to Want to use. This one already has that status.</p><div class="acts"><button class="btn" type="button" popovertarget="move-mentoring" popovertargetaction="hide">Cancel</button><button class="btn solid" type="button" popovertarget="move-mentoring" popovertargetaction="hide">Move resource</button></div></div><div class="dlg" popover id="remove-mentoring" role="dialog" aria-labelledby="remove-mentoring-h"><h2 id="remove-mentoring-h">Remove from Home visits and training?</h2><p>New Community Health Worker Mentoring will leave My Resources.</p><div class="acts"><button class="btn" type="button" popovertarget="remove-mentoring" popovertargetaction="hide" autofocus>Cancel</button><button class="btn red" type="button" popovertarget="remove-mentoring" popovertargetaction="hide">Remove</button></div></div></body></html>
