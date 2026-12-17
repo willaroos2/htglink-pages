@@ -1,6 +1,9 @@
 import { Bookmark, BookmarkCheck, BookmarkX, ChevronDown, Plus } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
+import { useNavigate } from 'react-router'
+import { toast } from 'sonner'
 import { useShallow } from 'zustand/react/shallow'
+import { myResourcesPaths } from '@/app/paths'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import {
@@ -25,6 +28,7 @@ import { useDemoStore } from '@/store/demo-store'
  * choose a list or create one; it's added as "Want to use" (or moved, if it was
  * on another list). Once saved, the status dropdown below changes its status.
  * The user chose this over the spec's "Have you already used this?" prompt.
+ * Every save shows a success toast with Undo and View list (user decision, December 2026).
  */
 interface SaveToListProps {
   resourceId: ResourceId
@@ -53,26 +57,40 @@ export function SaveToList({
   const communityPartnerId = useDemoStore((s) => s.session.communityPartnerId)
   const lists = useDemoStore(useShallow((s) => s.data.lists.filter((l) => l.community_partner_id === s.session.communityPartnerId)))
   const placement = useDemoStore(useShallow((s) => savedPlacement(s.data, communityPartnerId, resourceId)))
-  const { saveToList, saveToNewList, removeFromList } = useDemoStore(
+  const { saveToList, saveToNewList, removeFromList, undoSave } = useDemoStore(
     useShallow((s) => ({
       saveToList: s.saveToList,
       saveToNewList: s.saveToNewList,
       removeFromList: s.removeFromList,
+      undoSave: s.undoSave,
     })),
   )
+  const navigate = useNavigate()
+
+  /** The toast after a save. Undo puts the resource back as it was (and deletes a list made for it). */
+  const confirmSave = (listId: string, listName: string, createdListId?: string) => {
+    const previous = placement?.item
+    toast.success(`${previous ? 'Moved' : 'Saved'} to ${listName}`, {
+      description: resourceName,
+      cancel: { label: 'Undo', onClick: () => undoSave(resourceId, previous, createdListId) },
+      action: { label: 'View list', onClick: () => navigate(myResourcesPaths.list(listId)) },
+    })
+  }
 
   const [newListOpen, setNewListOpen] = useState(false)
   const [newListName, setNewListName] = useState('')
   const choose = (listId: string) => {
     if (listId === placement?.list.id) return
     saveToList(resourceId, listId)
+    confirmSave(listId, lists.find((l) => l.id === listId)?.name ?? 'your list')
   }
 
   const createAndSave = (event: FormEvent) => {
     event.preventDefault()
     const name = newListName.trim()
     if (!name) return
-    saveToNewList(resourceId, name)
+    const listId = saveToNewList(resourceId, name)
+    confirmSave(listId, name, listId)
     setNewListOpen(false)
     setNewListName('')
   }

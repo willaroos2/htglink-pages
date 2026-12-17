@@ -76,7 +76,7 @@ interface ResourceCardProps {
    * the list button (on sm a list icon becomes that button). lg always has it in the rail.
    */
   status?: boolean
-  /** A menu such as Not interested: in the corner on sm. On md it is a labelled button, inside the reason if there is one, otherwise in the footer. On lg it is a labelled button at the bottom of the rail. */
+  /** A menu such as Not interested: in the corner on sm, or to the right of Save to list when the footer has it. On md it is a labelled button, inside the reason if there is one, otherwise in the footer. On lg it is a labelled button at the bottom of the rail. */
   menu?: ReactNode
   /** One more control: at the end of an sm row, in the footer of md, or beside the ratings on lg (Review resource). */
   action?: ReactNode
@@ -117,10 +117,12 @@ export function ResourceCard({
 
   // On md the menu is a labelled button: inside the reason when there is one, otherwise in the footer.
   const menuInReason = size === 'md' && !!reason
-  const menuInTray = size === 'md' && !reason
-  const cornerMenu = size === 'sm' ? menu : undefined
   // On sm, the list selector stays in the corner on its own. Next to the status picker both go in the footer.
   const smStatus = size === 'sm' && status
+  const footerSave = save === 'full' || save === 'compact' ? save : smStatus && save === 'icon' ? 'compact' : undefined
+  // On sm the menu sits in the corner, or in the footer to the right of a Save to list button.
+  const menuInTray = (size === 'md' && !reason) || (size === 'sm' && !!footerSave)
+  const cornerMenu = size === 'sm' && !footerSave ? menu : undefined
   const iconSave = save === 'icon' && size !== 'lg' && !smStatus
   const corner = (iconSave || cornerMenu) && (
     <div className="relative z-10 ml-auto flex shrink-0 items-center gap-1 self-start">
@@ -128,7 +130,6 @@ export function ResourceCard({
       {cornerMenu}
     </div>
   )
-  const footerSave = save === 'full' || save === 'compact' ? save : smStatus && save === 'icon' ? 'compact' : undefined
   const showStatus = status && (size === 'sm' || size === 'md')
   const trayControls = size !== 'lg' && (footerSave || showStatus || tray || (menuInTray && menu)) && (
     <div className="relative z-10 flex min-w-0 flex-wrap items-center gap-2">

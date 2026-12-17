@@ -132,6 +132,23 @@ export function deleteList(data: DemoData, communityPartnerId: CommunityPartnerI
   }
 }
 
+/**
+ * Undo a save (the toast after Save to list): put the resource back as it was before, on its
+ * old list with its old status, or off My Resources if it wasn't saved. A list made for the save
+ * (`createdListId`) is deleted too.
+ */
+export function undoSave(
+  data: DemoData,
+  communityPartnerId: CommunityPartnerId,
+  resourceId: ResourceId,
+  previous: ListItem | undefined,
+  createdListId?: string,
+): DemoData {
+  const others = data.listItems.filter((i) => !(i.community_partner_id === communityPartnerId && i.resource_id === resourceId))
+  const restored = { ...data, listItems: previous ? [...others, previous] : others }
+  return createdListId ? deleteList(restored, communityPartnerId, createdListId) : restored
+}
+
 /** Remove a resource from its list, and so from My Resources. Usage and feedback are kept. */
 export function removeFromList(
   data: DemoData,

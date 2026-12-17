@@ -76,14 +76,8 @@ export function ExplorePicks({ data, cpId, filters, onChange }: ExplorePicksProp
       rating={resourceRating(data, r.id)}
       to={explorePaths.resource(r.id)}
       tags={size === 'sm' ? true : undefined}
-      save={size === 'sm' ? 'icon' : undefined}
-      {...(size === 'md'
-        ? {
-            save: 'compact' as const,
-            status: true,
-            menu: <NotInterestedMenu resource={r} labelled />,
-          }
-        : {})}
+      save="compact"
+      menu={<NotInterestedMenu resource={r} labelled />}
     />
   )
 

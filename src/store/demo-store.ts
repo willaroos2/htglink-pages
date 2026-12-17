@@ -5,6 +5,7 @@ import type {
   AccountType,
   CommunityPartnerId,
   DemoData,
+  ListItem,
   ProviderId,
   OrganizationId,
   ResourceId,
@@ -40,6 +41,8 @@ interface DemoState extends PersistedState {
   saveToNewList: (resourceId: ResourceId, listName: string) => string
   setStatus: (resourceId: ResourceId, status: Status) => void
   removeFromList: (resourceId: ResourceId) => void
+  /** Puts a resource back as it was before a save; deletes `createdListId`, a list made for that save. */
+  undoSave: (resourceId: ResourceId, previous: ListItem | undefined, createdListId?: string) => void
   /** Creates an empty list. Returns its id. */
   createList: (name: string) => string
   renameList: (listId: string, name: string) => void
@@ -123,6 +126,8 @@ export const useDemoStore = create<DemoState>()(
         set((s) => ({ data: workflow.setStatus(s.data, s.session.communityPartnerId, resourceId, status) })),
       removeFromList: (resourceId) =>
         set((s) => ({ data: workflow.removeFromList(s.data, s.session.communityPartnerId, resourceId) })),
+      undoSave: (resourceId, previous, createdListId) =>
+        set((s) => ({ data: workflow.undoSave(s.data, s.session.communityPartnerId, resourceId, previous, createdListId) })),
       createList: (name) => {
         const { data, session } = get()
         const created = workflow.createList(data, session.communityPartnerId, name)

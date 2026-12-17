@@ -213,6 +213,12 @@ export function ResourceCardsTab() {
                   excludes: ['saveIcon'],
                 },
                 {
+                  key: 'menu',
+                  label: 'Not interested (corner, or beside the Save to list button)',
+                  prop: 'menu',
+                  on: false,
+                },
+                {
                   key: 'action',
                   label: 'Button at the end',
                   prop: 'action',
@@ -232,6 +238,7 @@ export function ResourceCardsTab() {
                   meta={on.meta ? 'Completed use Dec 3' : undefined}
                   status={on.status}
                   save={saveFor(on)}
+                  menu={on.menu ? <NotInterestedMenu resource={rated} labelled /> : undefined}
                   action={
                     on.action ? (
                       <Button variant="outline" size="sm" className="relative z-10 shrink-0">
