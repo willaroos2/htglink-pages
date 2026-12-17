@@ -7,6 +7,7 @@ import type {
   List,
   ListItem,
   OrganizationId,
+  RecentSearch,
   Resource,
   ResourceId,
   ResourceUpdate,
@@ -223,4 +224,13 @@ export function myReviews(data: DemoData, communityPartnerId: CommunityPartnerId
       return [{ feedback, resource, providerName, complete: isFeedbackComplete(feedback) }]
     })
     .sort((a, b) => b.feedback.submitted_on.localeCompare(a.feedback.submitted_on))
+}
+
+/** A partner's recent searches on Resources, newest first (latest date, then latest recorded). */
+export function recentSearchesFor(data: DemoData, communityPartnerId: CommunityPartnerId): RecentSearch[] {
+  return data.recentSearches
+    .map((r, i) => ({ r, i }))
+    .filter(({ r }) => r.community_partner_id === communityPartnerId)
+    .sort((a, b) => b.r.searched_on.localeCompare(a.r.searched_on) || b.i - a.i)
+    .map(({ r }) => r)
 }

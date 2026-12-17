@@ -1,4 +1,4 @@
-import { Link2, Menu } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { useState } from 'react'
 import { Link, matchPath, useLocation } from 'react-router'
 import { homePath, NAVIGATION, navPath, type NavItem } from '@/app/navigation'
@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils'
 import { useDemoStore } from '@/store/demo-store'
 import { ProfileMenu } from './profile-menu'
 import { SearchField } from './search-field'
+import logoUrl from '@/assets/htglink-logo.svg'
 
 /**
  * The product's top navigation, from the low-fi wireframe.
@@ -65,9 +66,7 @@ export function TopNav() {
             aria-label="The Link, home"
             className="flex shrink-0 items-center gap-2 rounded-md font-heading font-semibold"
           >
-            <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-              <Link2 className="size-4" aria-hidden />
-            </span>
+            <img src={logoUrl} alt="" className="size-9 shrink-0" />
             <span className="hidden md:inline">The Link</span>
           </Link>
           <div className="hidden lg:block">{linkGroup('Main', items.filter((item) => item.group === 'start'))}</div>

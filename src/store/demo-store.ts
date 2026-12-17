@@ -18,7 +18,7 @@ import * as workflow from '@/domain/workflow'
  * Bump whenever the shape of DemoData or the seed data changes (including CSV edits).
  * Saved data with any other version is discarded and the seed is loaded.
  */
-export const SCHEMA_VERSION = 16
+export const SCHEMA_VERSION = 18
 export const STORAGE_KEY = 'htlink-demo'
 
 export interface Session {

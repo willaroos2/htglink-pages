@@ -51,7 +51,7 @@ export function ResourcesPage() {
     navigate({ search: exploreSearch('browse', { ...filters, ...next }) }, { state })
 
   const sidebar = (bare: boolean, onNavigate?: () => void) => (
-    <ExploreSidebar data={data} filters={filters} guidedSearches={guidedSearches} bare={bare} onNavigate={onNavigate} />
+    <ExploreSidebar data={data} filters={filters} bare={bare} onNavigate={onNavigate} />
   )
   // Remember the last filtered search, for "Continue your last search" on Home.
   const search = hasFilters(filters) ? exploreSearch('browse', filters).slice(1) : null
@@ -70,7 +70,7 @@ export function ResourcesPage() {
           <ResultsHeader data={data} filters={filters} guidedSearches={guidedSearches} go={go} filtersButton={filtersButton} />
         )}
         sidebar={sidebar}
-        description="Filter by type, community goal, audience or a saved search."
+        description="Filter by type, community goal, who it’s for or what it helps with."
         activeCount={activeCount}
       >
         {() => <Browse data={data} filters={filters} guidedSearches={guidedSearches} go={go} />}
@@ -149,11 +149,10 @@ function Browse({ data, filters, guidedSearches, go }: Omit<BrowseProps, 'filter
   const chips = filterTags(filters)
   const clearAll = { query: '', categories: [], subcategories: [], goals: [], audiences: [], barriers: [] }
   /** The removable filter chips: on the page, or inside the Help me find a resource banner. */
-  const chipList = (inBanner: boolean) => (
+  const chipList = () => (
     <FilterChips
       chips={chips.map((c) => ({ id: c.label, label: c.label, onRemove: () => go(c.clear) }))}
       onClearAll={() => go(clearAll)}
-      onMuted={inBanner}
     />
   )
 
@@ -169,12 +168,12 @@ function Browse({ data, filters, guidedSearches, go }: Omit<BrowseProps, 'filter
         <FromFindBanner
           search={fromFind}
           filters={filters}
-          chips={chips.length > 0 && chipList(true)}
+          chips={chips.length > 0 && chipList()}
           onReset={() => go({ ...guidedSearchFilters(fromFind), sort: filters.sort })}
           onDismiss={() => go({ fromFind: '' }, { findMoved: true })}
         />
       ) : (
-        chipList(false)
+        chipList()
       )}
 
       {results.length === 0 ? (
@@ -217,7 +216,7 @@ function FromFindBanner({ search, filters, chips, onReset, onDismiss }: FromFind
   const changed = !sameFilters(filters, { ...original, sort: filters.sort })
   const [open, setOpen] = useState('')
   return (
-    <section aria-label="Your search" className="flex flex-col rounded-lg bg-muted">
+    <section aria-label="Your search" className="flex flex-col rounded-lg bg-card">
       <div className="flex items-start gap-2 p-3 sm:pl-4">
         <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-start gap-2 text-sm">
@@ -227,7 +226,7 @@ function FromFindBanner({ search, filters, chips, onReset, onDismiss }: FromFind
             </span>
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <Button asChild variant="outline" size="sm" className="bg-background">
+            <Button asChild variant="outline" size="sm">
               <Link to={`${explorePaths.find}?${search.search}&saved=${search.id}`}>
                 <ArrowLeft data-icon="inline-start" />
                 Refine search
@@ -240,7 +239,7 @@ function FromFindBanner({ search, filters, chips, onReset, onDismiss }: FromFind
         </Button>
       </div>
       {chips && (
-        <Accordion type="single" collapsible value={open} onValueChange={setOpen} className="border-t border-background px-3 sm:px-4">
+        <Accordion type="single" collapsible value={open} onValueChange={setOpen} className="border-t px-3 sm:px-4">
           <AccordionItem value="filters">
             <div className="flex items-center gap-2">
               <AccordionTrigger className="flex-none">

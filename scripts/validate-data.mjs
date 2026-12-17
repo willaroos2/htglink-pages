@@ -136,7 +136,7 @@ for (const g of guidedSearches) {
 // Explore sorts, for recent searches
 const SORTS = ['completed', 'rated', 'saved', 'newest']
 
-// Recent searches: one per partner; Explore's URL query with known values, finding something
+// Recent searches: at most five per partner; Explore's URL query with known values, finding something
 for (const s of recentSearches) {
   check(partnerIds.has(s.community_partner_id), `${s.id}: unknown community partner`)
   check(s.searched_on <= TODAY, `${s.id}: searched in the future`)
@@ -156,7 +156,9 @@ for (const s of recentSearches) {
   })
   check(found, `${s.id}: finds no resources`)
 }
-check(new Set(recentSearches.map((s) => s.community_partner_id)).size === recentSearches.length, 'recent searches: more than one for a partner')
+for (const id of new Set(recentSearches.map((s) => s.community_partner_id))) {
+  check(recentSearches.filter((s) => s.community_partner_id === id).length <= 5, `recent searches: more than five for ${id}`)
+}
 
 // Recent views: known partner and resource, not in the future, a resource once per partner, at most 10 each
 const resourceIdSet = new Set(resources.map((r) => r.id))

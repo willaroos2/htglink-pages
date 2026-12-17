@@ -3,15 +3,18 @@ import { Link, useNavigate } from 'react-router'
 import { explorePaths } from '@/app/paths'
 import { Button } from '@/components/ui/button'
 import { describeFilters, describeFiltersShort, exploreSearch, readFilters } from '@/domain/explore'
+import { guidedSearchFilters } from '@/domain/guided-search'
+import { recentSearchesFor } from '@/domain/selectors'
 import type { CommunityPartner, DemoData } from '@/domain/types'
 
 /**
  * The greeting, the big search, and the partner's saved and recent searches (home feed
- * mockup). Search opens Resources, like the search in the top navigation.
+ * mockup). Search opens Resources, like the search in the top navigation. A saved search opens its
+ * results on Resources, as its Saved searches dropdown does, not Help me find a resource (user decision, December 2026).
  */
 export function HomeHero({ data, partner }: { data: DemoData; partner?: CommunityPartner }) {
   const navigate = useNavigate()
-  const recent = data.recentSearches.find((r) => r.community_partner_id === partner?.id)
+  const recent = partner ? recentSearchesFor(data, partner.id)[0] : undefined
   const recentFilters = recent ? readFilters(new URLSearchParams(recent.search)) : undefined
   const guided = data.guidedSearches.filter((g) => g.community_partner_id === partner?.id)
 
@@ -59,7 +62,7 @@ export function HomeHero({ data, partner }: { data: DemoData; partner?: Communit
             {guided.map((g) => (
               <li key={g.id} className="min-w-0">
                 <Button asChild variant="outline" size="sm" className="max-w-full">
-                  <Link to={{ pathname: explorePaths.find, search: `?${g.search}&saved=${g.id}` }}>
+                  <Link to={{ pathname: explorePaths.resources, search: exploreSearch('browse', guidedSearchFilters(g)) }}>
                     <Bookmark data-icon="inline-start" />
                     <span className="sr-only">Saved: </span>
                     <span className="truncate">{g.name}</span>

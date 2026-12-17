@@ -208,14 +208,26 @@ export function clearNotInterested(data: DemoData, communityPartnerId: Community
   }
 }
 
-/** Remembers a partner's last Explore search (one per partner), for Home. */
+/** How many recent searches are kept for each partner. */
+const MAX_SEARCHES = 5
+
+/**
+ * Remembers a partner's search on Resources, for Home and the top navigation's search panel.
+ * Keeps the last five (newest last); repeating one moves it to the end.
+ */
 export function recordSearch(data: DemoData, communityPartnerId: CommunityPartnerId, search: string): DemoData {
-  const mine = data.recentSearches.find((r) => r.community_partner_id === communityPartnerId)
-  if (mine?.search === search) return data
+  const mine = data.recentSearches.filter((r) => r.community_partner_id === communityPartnerId)
+  if (mine[mine.length - 1]?.search === search) return data
+  const repeat = mine.find((r) => r.search === search)
+  const kept = mine.filter((r) => r !== repeat).slice(-(MAX_SEARCHES - 1))
   const others = data.recentSearches.filter((r) => r.community_partner_id !== communityPartnerId)
   return {
     ...data,
-    recentSearches: [...others, { id: mine?.id ?? newId('rs'), community_partner_id: communityPartnerId, search, searched_on: today() }],
+    recentSearches: [
+      ...others,
+      ...kept,
+      { id: repeat?.id ?? newId('rs'), community_partner_id: communityPartnerId, search, searched_on: today() },
+    ],
   }
 }
 
